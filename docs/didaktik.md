@@ -216,6 +216,24 @@ Alle fünf PRIMM-Phasen und alle sechs Aufgabentypen kommen in Kapitel 1 vor: Vo
 
 ---
 
+## 14. Kapitel 2 „Radar“: Missionen im Einzelnen
+
+Kapitel 2 setzt die Freigabestufe 1 voraus und endet mit einem Live-Einsatz (Freigabeprüfung 2). Es bringt Wahrheitswerte, Vergleiche, `if`/`elif`/`else` sowie `and`/`or`/`not`. Eine eigene Radar-Maschine gibt es noch nicht; die Variablenanzeige trägt die Visualisierung (Wahrheitswerte erscheinen mit eigenem Typsymbol). Die Maschine ist als Ausbau vorgesehen.
+
+| Nr. | Mission | PRIMM | Typ | Lernziel | Adressierte Fehlvorstellung | Begründung der Mechanik |
+|---|---|---|---|---|---|---|
+| 2.1 | Wahr oder falsch? | Vorhersagen | Vorhersage (Auswahl) | Ergebnis eines Vergleichs vorhersagen | `"4711" == 4711` sei wahr; Vergleich liefere einen Wert statt `True`/`False` | Text und Zahl sehen gleich aus. Jede Option bekommt eine eigene Rückmeldung. |
+| 2.2 | Freund oder Feind | Ausführen | Vorhersage mit Schrittmodus | Nur ein Zweig von `if`/`else` läuft | beide Zweige laufen | Im Schrittmodus springt die Markierung sichtbar über den nicht gewählten Zweig. |
+| 2.3 | Welche Zeilen laufen? | Untersuchen | Zeile anklicken | Ausgeführte Zeilen bei gegebenem Wert bestimmen | Einrückung ist bedeutungslos | Der Auftrag nennt ausdrücklich, dass `if`/`else`-Zeilen nicht zählen. So misst die Aufgabe das Zweigverständnis und nicht die Kenntnis der Spur. |
+| 2.4 | Ein Gleichheitszeichen zu wenig | Untersuchen | Reparatur | `=` (Zuweisung) von `==` (Vergleich) unterscheiden | `=` im `if` | Echter Syntaxfehler mit deutscher Erklärung (`syntax_gleich_vergleich`). Die Fehlermeldung ist hier der Lerngegenstand. |
+| 2.5 | Genau auf der Grenze | Verändern | Reparatur | `>` und `>=` unterscheiden | Grenzwert gehört nicht dazu | Der Fehler tritt nur bei genau 50 auf. Die Randfälle 49, 50 und 51 sind fester Bestandteil der Tests. |
+| 2.6 | Drei Bedrohungsstufen | Verändern | Verändern | Mehrfachauswahl mit `elif` | Reihenfolge der Bedingungen egal | Grenzfälle 40/41 und 70/71. Die Rückmeldung erkennt die vertauschte Reihenfolge und benennt sie. |
+| 2.7 | Kennung und Signal kombinieren | Selbst schreiben (mit Gerüst) | Parsons mit Ablenkern und Einrückung | `and` einsetzen, Block einrücken | `or` im Alltagssinn („entweder oder“) | Erste Parsons-Aufgabe mit Einrückung. Der `or`-Ablenker scheitert an Fall „richtige Kennung, schwaches Signal“. |
+| 2.8 | Schildsteuerung | Selbst schreiben | Schreiben | Zusammengesetzte Bedingung als `bool` speichern | Vergleich nur in `if` verwendbar | Geprüft wird auch der Typ: `schild_an` muss `True` oder `False` sein. |
+| 2.9 | Live-Einsatz: Radarwache | Selbst schreiben | Schreiben, Live-Einsatz (Freigabeprüfung 2) | Mehrstufige Einstufung mit `and`/`or` und Grenzfällen | Lösung gilt nur für das Beispiel | Zufallsobjekte decken jeden Zweig ab, dazu Grenzfälle (Signal 19/20, 120/121 m/s, Kennung 4999/5000). Fest eingetragene Kennungen scheitern. |
+
+---
+
 ## Literatur
 
 - Aleven, V., Stahl, E., Schworm, S., Fischer, F., & Wallace, R. (2003). Help seeking and help design in interactive learning environments. *Review of Educational Research, 73*(3), 277–320.

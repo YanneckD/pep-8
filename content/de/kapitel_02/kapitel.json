@@ -3,9 +3,24 @@
 	"titel": "Radar",
 	"modul": "radar",
 	"modul_name": "Radar · Freund-Feind-Erkennung",
-	"python": "Wahrheitswerte, Vergleiche, if/elif/else, and/or/not",
-	"beschreibung": "Dieses Modul ist in Planung. Siehe docs/content_plan.md.",
+	"python": "Wahrheitswerte (bool), Vergleiche, if/elif/else, and/or/not",
+	"beschreibung": "Das Radar sieht Objekte, aber die Auswertung ist manipuliert. Entscheide mit Bedingungen, wer Freund und wer Feind ist.",
 	"freigabe_noetig": 1,
-	"geplant": true,
-	"missionen": []
+	"freigabepruefung": {
+		"mission": "k02_m09_live_radarwache",
+		"stufe": 2
+	},
+	"story_start": "k02_start",
+	"story_ende": "k02_ende",
+	"missionen": [
+		"k02_m01_vorhersage_vergleich",
+		"k02_m02_ausfuehren_einstufung",
+		"k02_m03_zeilen_zweig",
+		"k02_m04_reparatur_gleich",
+		"k02_m05_reparatur_grenze",
+		"k02_m06_veraendern_stufen",
+		"k02_m07_parsons_kennung",
+		"k02_m08_schreiben_schild",
+		"k02_m09_live_radarwache"
+	]
 }

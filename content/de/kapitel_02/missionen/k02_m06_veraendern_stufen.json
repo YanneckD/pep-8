@@ -1,0 +1,37 @@
+{
+	"id": "k02_m06_veraendern_stufen",
+	"kapitel": 2,
+	"titel": "Drei Bedrohungsstufen",
+	"primm_phase": "modify",
+	"typ": "veraendern",
+	"modus": "simulator",
+	"lernziel": "Eine Mehrfachauswahl mit elif ergänzen; die Reihenfolge der Bedingungen beachten",
+	"fehlvorstellung": "reihenfolge_der_bedingungen",
+	"auftrag": "Bisher kennt die Bedrohungsanzeige nur zwei Stufen. Erweitere sie auf drei:\n• über 70: rot\n• über 40 (bis 70): gelb\n• sonst: gruen\nDie Variable bedrohung (0 bis 100) stellt das Radar bereit. Ergänze eine Stufe mit elif.",
+	"bezeichner": {},
+	"startcode": "# bedrohung wird vom Radar bereitgestellt (0 bis 100)\nif bedrohung > 70:\n    stufe = \"rot\"\nelse:\n    stufe = \"gruen\"\nprint(stufe)\n",
+	"musterloesung": "# bedrohung wird vom Radar bereitgestellt (0 bis 100)\nif bedrohung > 70:\n    stufe = \"rot\"\nelif bedrohung > 40:\n    stufe = \"gelb\"\nelse:\n    stufe = \"gruen\"\nprint(stufe)\n",
+	"tests": "tests/k02_m06.py",
+	"bereitgestellt": [
+		{
+			"name": "bedrohung",
+			"beschreibung": "Bedrohungswert von 0 bis 100 (ganze Zahl)"
+		}
+	],
+	"bausteine": [
+		"elif",
+		">",
+		"else"
+	],
+	"hinweise": [
+		"elif heißt „sonst, wenn …“ und steht zwischen if und else.",
+		"Die Reihenfolge ist wichtig: Python prüft von oben nach unten und nimmt den ersten passenden Zweig. Würdest du > 40 zuerst prüfen, wäre jeder Wert über 70 auch „gelb“.",
+		"if bedrohung > 70:\n    stufe = \"rot\"\nelif bedrohung > 40:\n    stufe = \"gelb\"\nelse:\n    stufe = \"gruen\"\nprint(stufe)"
+	],
+	"visualisierung": {
+		"variablen": true
+	},
+	"story": {
+		"nachher": "k02_pip_log_2"
+	}
+}

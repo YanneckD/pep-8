@@ -1,6 +1,6 @@
 # Content-Plan: Raumstation PEP-8
 
-Dieses Dokument plant alle Kapitel nach Kapitel 1. Umgesetzt sind bisher Kapitel 0 „Erwachen“ und Kapitel 1 „Notstrom“ (siehe `didaktik.md`, Abschnitt 13). Kapitel 2 bis 7 und das Finale sind als Stationsmodule bereits angelegt (`content/de/kapitel_02` … `finale`, jeweils `"geplant": true`). Sie erscheinen im Spiel als „in Planung“.
+Dieses Dokument plant alle Kapitel nach Kapitel 2. Umgesetzt sind bisher Kapitel 0 „Erwachen“, Kapitel 1 „Notstrom“ und Kapitel 2 „Radar“ (die tatsächlichen Missionen weichen im Detail vom Plan unten ab, siehe `didaktik.md`, Abschnitt 14) (siehe `didaktik.md`, Abschnitt 13). Kapitel 3 bis 7 und das Finale sind als Stationsmodule bereits angelegt (`content/de/kapitel_02` … `finale`, jeweils `"geplant": true`). Sie erscheinen im Spiel als „in Planung“.
 
 Für jedes Kapitel sind festgehalten:
 - Story-Beitrag
@@ -21,7 +21,7 @@ Grundsätze für alle Kapitel:
 
 ---
 
-## Kapitel 2: Radar · Freund-Feind-Erkennung (setzt Freigabe 1 voraus)
+## Kapitel 2: Radar · Freund-Feind-Erkennung (setzt Freigabe 1 voraus) — umgesetzt
 
 **Story:** Das Radar meldet unbekannte Objekte. Sind es Rettungsshuttles oder Drohnen des Syndikats? Dr. Pips Erkennungscode ist manipuliert und lässt Drohnen mit einer bestimmten Kennung durch. Erster deutlicher Hinweis auf einen Insider.
 

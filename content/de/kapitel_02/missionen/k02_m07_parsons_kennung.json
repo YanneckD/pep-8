@@ -1,0 +1,47 @@
+{
+	"id": "k02_m07_parsons_kennung",
+	"kapitel": 2,
+	"titel": "Kennung und Signal kombinieren",
+	"primm_phase": "make",
+	"typ": "parsons",
+	"modus": "simulator",
+	"lernziel": "Zwei Bedingungen mit and verknüpfen und den Programmaufbau mit Einrückung herstellen",
+	"fehlvorstellung": "oder_als_entweder_oder",
+	"auftrag": "Ein Objekt gilt nur dann als „Freund“, wenn es die richtige Kennung 4711 hat UND ein starkes Signal von mindestens 50 sendet. Sonst ist es „Unklar“. Setze das Programm zusammen und rücke die Zeilen richtig ein. Zwei Bausteine sind manipuliert und gehören nicht dazu. Die Variablen kennung und signal stellt das Radar bereit.",
+	"bezeichner": {},
+	"startcode": "",
+	"musterloesung": "if kennung == 4711 and signal >= 50:\n    status = \"Freund\"\nelse:\n    status = \"Unklar\"\nprint(status)\n",
+	"tests": "tests/k02_m07.py",
+	"bereitgestellt": [
+		{
+			"name": "kennung",
+			"beschreibung": "Kennung des Objekts (ganze Zahl)"
+		},
+		{
+			"name": "signal",
+			"beschreibung": "Signalstärke von 0 bis 100 (ganze Zahl)"
+		}
+	],
+	"parsons": {
+		"zeilen": [
+			"if kennung == 4711 and signal >= 50:",
+			"    status = \"Freund\"",
+			"else:",
+			"    status = \"Unklar\"",
+			"print(status)"
+		],
+		"ablenker": [
+			"if kennung == 4711 or signal >= 50:",
+			"if kennung = 4711 and signal >= 50:"
+		],
+		"einrueckung": true
+	},
+	"hinweise": [
+		"Beide Bedingungen müssen gleichzeitig stimmen. Welches Wort verlangt das: and oder or?",
+		"Die Zeile nach einem Doppelpunkt gehört in den Block darunter und wird eingerückt. print steht ganz links.",
+		"if kennung == 4711 and signal >= 50:\n    status = \"Freund\"\nelse:\n    status = \"Unklar\"\nprint(status)"
+	],
+	"visualisierung": {
+		"variablen": true
+	}
+}

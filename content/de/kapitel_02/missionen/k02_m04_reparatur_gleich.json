@@ -1,0 +1,35 @@
+{
+	"id": "k02_m04_reparatur_gleich",
+	"kapitel": 2,
+	"titel": "Ein Gleichheitszeichen zu wenig",
+	"primm_phase": "investigate",
+	"typ": "reparatur",
+	"modus": "simulator",
+	"lernziel": "Zuweisung (=) und Vergleich (==) unterscheiden",
+	"fehlvorstellung": "gleich_statt_doppelgleich",
+	"auftrag": "Der Erkennungscode von Dr. Pip stürzt ab, bevor er ein Objekt prüfen kann. Freunde haben die Kennung 4711, alle anderen Objekte sind Feinde. Repariere das Programm, sodass status richtig gesetzt wird. Die Variable kennung stellt das Radar bereit.",
+	"bezeichner": {},
+	"startcode": "# kennung wird vom Radar bereitgestellt\nif kennung = 4711:\n    status = \"Freund\"\nelse:\n    status = \"Feind\"\nprint(status)\n",
+	"musterloesung": "# kennung wird vom Radar bereitgestellt\nif kennung == 4711:\n    status = \"Freund\"\nelse:\n    status = \"Feind\"\nprint(status)\n",
+	"tests": "tests/k02_m04.py",
+	"bereitgestellt": [
+		{
+			"name": "kennung",
+			"beschreibung": "Kennung des Objekts (ganze Zahl, ändert sich)"
+		}
+	],
+	"bausteine": [
+		"==",
+		"=",
+		"if",
+		"else"
+	],
+	"hinweise": [
+		"Lies die Fehlermeldung: Python zeigt dir die Zeile mit der Bedingung.",
+		"Ein = speichert einen Wert. Wenn du fragen willst, ob zwei Werte gleich sind, brauchst du ==.",
+		"if kennung == 4711:\n    status = \"Freund\"\nelse:\n    status = \"Feind\"\nprint(status)"
+	],
+	"visualisierung": {
+		"variablen": true
+	}
+}

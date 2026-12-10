@@ -1,0 +1,47 @@
+{
+	"id": "k02_m01_vorhersage_vergleich",
+	"kapitel": 2,
+	"titel": "Wahr oder falsch?",
+	"primm_phase": "predict",
+	"typ": "vorhersage",
+	"modus": "simulator",
+	"lernziel": "Vorhersagen, ob ein Vergleich True oder False ergibt; Text und Zahl sind nie gleich",
+	"fehlvorstellung": "text_gleich_zahl",
+	"auftrag": "Das Radar meldet eine Objektkennung als Text und die gespeicherte Freund-Kennung als Zahl. Lies das Programm und überlege, bevor du startest: Was zeigt es an?",
+	"bezeichner": {
+		"kennung": "kennung"
+	},
+	"startcode": "{{kennung}} = \"4711\"\nfreund = 4711\nprint({{kennung}} == freund)\n",
+	"vorhersage": {
+		"frage": "Was steht auf dem Monitor?",
+		"art": "auswahl",
+		"ziel": "ausgabe",
+		"optionen": [
+			{
+				"text": "True",
+				"rueckmeldung": "Das sieht gleich aus, ist es aber nicht: \"4711\" in Anführungszeichen ist Text, 4711 ist eine Zahl. Python hält sie für verschieden.",
+				"fehlvorstellung": "text_gleich_zahl"
+			},
+			{
+				"text": "False",
+				"rueckmeldung": "Richtig: Ein Text und eine Zahl sind nie gleich, auch wenn sie gleich aussehen. Der Vergleich == liefert hier False."
+			},
+			{
+				"text": "Fehler",
+				"rueckmeldung": "Vergleichen ist erlaubt, auch wenn die Typen verschieden sind. Das Ergebnis ist dann einfach False. Fehler gibt es erst bei Rechnungen wie \"4711\" + 1."
+			},
+			{
+				"text": "4711",
+				"rueckmeldung": "Ein Vergleich liefert keinen der beiden Werte, sondern einen Wahrheitswert: True oder False.",
+				"fehlvorstellung": "vergleich_liefert_wert"
+			}
+		]
+	},
+	"hinweise": [
+		"== fragt: „Sind beide Seiten gleich?“ Die Antwort ist immer True oder False.",
+		"Achte auf die Anführungszeichen: Was ist \"4711\", was ist 4711?"
+	],
+	"visualisierung": {
+		"variablen": true
+	}
+}

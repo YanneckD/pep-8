@@ -1,0 +1,48 @@
+{
+	"id": "k02_m02_ausfuehren_einstufung",
+	"kapitel": 2,
+	"titel": "Freund oder Feind",
+	"primm_phase": "run",
+	"typ": "vorhersage",
+	"modus": "simulator",
+	"lernziel": "Verfolgen, dass bei if/else nur ein Zweig ausgeführt wird",
+	"fehlvorstellung": "beide_zweige_laufen",
+	"auftrag": "Das Radar stuft ein Objekt nach seiner Geschwindigkeit ein. Was zeigt das Programm an? Danach läuft es Schritt für Schritt ab: Achte darauf, welche Zeilen übersprungen werden.",
+	"bezeichner": {
+		"einstufung": "einstufung"
+	},
+	"startcode": "geschwindigkeit = 80\nif geschwindigkeit > 100:\n    {{einstufung}} = \"Drohne\"\nelse:\n    {{einstufung}} = \"Shuttle\"\nprint({{einstufung}})\n",
+	"vorhersage": {
+		"frage": "Was steht auf dem Monitor?",
+		"art": "auswahl",
+		"ziel": "ausgabe",
+		"schrittmodus": true,
+		"optionen": [
+			{
+				"text": "Shuttle",
+				"rueckmeldung": "Richtig: 80 > 100 ist False, also läuft nur der else-Zweig."
+			},
+			{
+				"text": "Drohne",
+				"rueckmeldung": "80 ist nicht größer als 100. Die Bedingung ist False, deshalb wird der Zweig unter if übersprungen.",
+				"fehlvorstellung": "beide_zweige_laufen"
+			},
+			{
+				"text": "Drohne und Shuttle",
+				"rueckmeldung": "Es läuft immer nur ein Zweig: entweder if oder else, nie beide. Der zweite Wert würde den ersten ohnehin überschreiben.",
+				"fehlvorstellung": "beide_zweige_laufen"
+			},
+			{
+				"text": "Fehler",
+				"rueckmeldung": "Das Programm ist gültiges Python. if/else wählt einfach einen Weg."
+			}
+		]
+	},
+	"hinweise": [
+		"Prüfe die Bedingung hinter if: Ist 80 > 100 wahr oder falsch?",
+		"Ist die Bedingung falsch, überspringt Python den eingerückten Block und springt zu else."
+	],
+	"visualisierung": {
+		"variablen": true
+	}
+}

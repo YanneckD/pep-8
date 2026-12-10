@@ -1,0 +1,35 @@
+{
+	"id": "k02_m05_reparatur_grenze",
+	"kapitel": 2,
+	"titel": "Genau auf der Grenze",
+	"primm_phase": "modify",
+	"typ": "reparatur",
+	"modus": "simulator",
+	"lernziel": "Randfälle bei Vergleichen: Unterschied zwischen > und >=",
+	"fehlvorstellung": "grenzwert_ausgeschlossen",
+	"auftrag": "Das Radar soll ab einer Signalstärke von 50 ein Objekt melden. Bei genau 50 meldet es aber nur „Rauschen“. Finde den Fehler und repariere ihn. Die Variable signal (0 bis 100) stellt das Radar bereit.",
+	"bezeichner": {},
+	"startcode": "# signal wird vom Radar bereitgestellt (0 bis 100)\nif signal > 50:\n    status = \"Objekt\"\nelse:\n    status = \"Rauschen\"\nprint(status)\n",
+	"musterloesung": "# signal wird vom Radar bereitgestellt (0 bis 100)\nif signal >= 50:\n    status = \"Objekt\"\nelse:\n    status = \"Rauschen\"\nprint(status)\n",
+	"tests": "tests/k02_m05.py",
+	"bereitgestellt": [
+		{
+			"name": "signal",
+			"beschreibung": "Signalstärke des Objekts von 0 bis 100 (ganze Zahl)"
+		}
+	],
+	"bausteine": [
+		">",
+		">=",
+		"<",
+		"<="
+	],
+	"hinweise": [
+		"Probiere die Randwerte aus: Was passiert bei 49, 50 und 51?",
+		"„Ab 50“ heißt: 50 gehört dazu. > schließt die Grenze aus, >= schließt sie ein.",
+		"if signal >= 50:\n    status = \"Objekt\"\nelse:\n    status = \"Rauschen\"\nprint(status)"
+	],
+	"visualisierung": {
+		"variablen": true
+	}
+}

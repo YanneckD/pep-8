@@ -1,0 +1,52 @@
+{
+	"id": "k02_m09_live_radarwache",
+	"kapitel": 2,
+	"titel": "Live-Einsatz: Radarwache",
+	"primm_phase": "make",
+	"typ": "schreiben",
+	"modus": "live",
+	"lernziel": "Eine mehrstufige Einstufung mit if/elif/else schreiben, die für alle Werte inklusive Grenzfällen stimmt",
+	"fehlvorstellung": "nur_beispielwert",
+	"auftrag": "Jetzt gilt es. Das Radar liefert Objekt für Objekt. Dein Programm stuft jedes ein und speichert das Ergebnis in einstufung:\n1. Signalstärke unter 20: „Rauschen“\n2. Sonst: „Freund“, wenn die Kennung 4711 ist ODER wenn die Kennung mindestens 5000 ist UND die Geschwindigkeit höchstens 120 beträgt.\n3. Alles andere: „Feind“.\nDas Radar stellt kennung, signal und geschwindigkeit bereit. Mit dem Probelauf kannst du das erste Objekt gefahrlos testen. Erst „Einsatz starten“ zählt.",
+	"bezeichner": {},
+	"startcode": "# kennung, signal und geschwindigkeit werden vom Radar bereitgestellt\n",
+	"musterloesung": "# kennung, signal und geschwindigkeit werden vom Radar bereitgestellt\nif signal < 20:\n    einstufung = \"Rauschen\"\nelif kennung == 4711 or (kennung >= 5000 and geschwindigkeit <= 120):\n    einstufung = \"Freund\"\nelse:\n    einstufung = \"Feind\"\n",
+	"tests": "tests/k02_m09.py",
+	"schrittlimit": 2000,
+	"bereitgestellt": [
+		{
+			"name": "kennung",
+			"beschreibung": "Kennung des Objekts (ganze Zahl)"
+		},
+		{
+			"name": "signal",
+			"beschreibung": "Signalstärke von 0 bis 100 (ganze Zahl)"
+		},
+		{
+			"name": "geschwindigkeit",
+			"beschreibung": "Geschwindigkeit in m/s (ganze Zahl)"
+		}
+	],
+	"bausteine": [
+		"if",
+		"elif",
+		"else",
+		"and",
+		"or",
+		"("
+	],
+	"hinweise": [
+		"Prüfe zuerst das Rauschen. Wenn das Signal zu schwach ist, ist alles andere egal.",
+		"Für „Freund“ brauchst du or und and zusammen. Klammern machen klar, was zusammengehört: A or (B and C).",
+		"if signal < 20:\n    einstufung = \"Rauschen\"\nelif kennung == 4711 or (kennung >= 5000 and geschwindigkeit <= 120):\n    einstufung = \"Freund\"\nelse:\n    einstufung = \"Feind\""
+	],
+	"einsatz": {
+		"wellen": 8
+	},
+	"visualisierung": {
+		"variablen": true
+	},
+	"story": {
+		"vorher": "k02_einsatz_briefing"
+	}
+}

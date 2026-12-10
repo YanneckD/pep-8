@@ -1,0 +1,39 @@
+{
+	"id": "k02_m08_schreiben_schild",
+	"kapitel": 2,
+	"titel": "Schildsteuerung",
+	"primm_phase": "make",
+	"typ": "schreiben",
+	"modus": "simulator",
+	"lernziel": "Eine zusammengesetzte Bedingung mit and und not selbst schreiben und das Ergebnis als Wahrheitswert speichern",
+	"fehlvorstellung": "bedingung_unvollstaendig",
+	"auftrag": "Der Schild soll sich nur einschalten, wenn die Bedrohung über 50 liegt UND genug Energie da ist (mindestens 20 kW). Speichere das Ergebnis in der Variable schild_an (True oder False). Das Radar stellt bedrohung und energie bereit.\nTipp: Du brauchst kein if. Ein Vergleich liefert selbst schon True oder False.",
+	"bezeichner": {},
+	"startcode": "# bedrohung (0 bis 100) und energie (in kW) werden vom Radar bereitgestellt\n",
+	"musterloesung": "# bedrohung (0 bis 100) und energie (in kW) werden vom Radar bereitgestellt\nschild_an = bedrohung > 50 and energie >= 20\nprint(schild_an)\n",
+	"tests": "tests/k02_m08.py",
+	"bereitgestellt": [
+		{
+			"name": "bedrohung",
+			"beschreibung": "Bedrohungswert von 0 bis 100 (ganze Zahl)"
+		},
+		{
+			"name": "energie",
+			"beschreibung": "Verfügbare Schildenergie in kW (ganze Zahl)"
+		}
+	],
+	"bausteine": [
+		"and",
+		"not",
+		">",
+		">="
+	],
+	"hinweise": [
+		"Du brauchst zwei Vergleiche, die beide wahr sein müssen. Verbinde sie mit and.",
+		"Ein Vergleich wie bedrohung > 50 ist selbst ein Wahrheitswert. Du kannst ihn direkt in einer Variable speichern.",
+		"schild_an = bedrohung > 50 and energie >= 20\nprint(schild_an)"
+	],
+	"visualisierung": {
+		"variablen": true
+	}
+}

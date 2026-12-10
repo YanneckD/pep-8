@@ -1,0 +1,92 @@
+{
+	"k02_start": {
+		"art": "szene",
+		"titel": "Das Radar sieht alles, versteht aber nichts",
+		"zeilen": [
+			{
+				"sprecher": "system",
+				"text": "RADAR · Objekte im Anflug · Auswertung manipuliert"
+			},
+			{
+				"sprecher": "zen",
+				"text": "Das Radar sieht viele Objekte. Aber wer ist Freund, wer ist Feind? Das muss dein Code entscheiden."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Dafür brauchst du Bedingungen: „Wenn dies gilt, tu das, sonst etwas anderes.“ Eine Bedingung ist eine Frage, auf die es nur die Antworten True oder False gibt."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Ein Leitsatz aus meinem Programm: „Lesbarkeit zählt.“ Schreibe Bedingungen so, dass man sie wie einen Satz lesen kann, {name}."
+			}
+		]
+	},
+	"k02_funk_objekte": {
+		"art": "funk",
+		"titel": "Unbekannte Objekte",
+		"zeilen": [
+			{
+				"sprecher": "funk",
+				"text": "Station PEP-8, hier Bordradar. Mehrere Objekte im Anflug. Einige antworten auf unseren Ruf, andere nicht."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Ein Objekt ist ein Freund, wenn seine Kennung stimmt. Aber Vorsicht: Was nach der richtigen Kennung aussieht, muss nicht gleich sein."
+			}
+		]
+	},
+	"k02_pip_log_2": {
+		"art": "logbuch",
+		"titel": "Logbuch Dr. Pip · Tag 215",
+		"zeilen": [
+			{
+				"sprecher": "pip",
+				"text": "Im Erkennungscode habe ich einen merkwürdigen Sonderfall gefunden: Eine bestimmte Kennung wird immer als Freund durchgewinkt, egal wie das Signal aussieht."
+			},
+			{
+				"sprecher": "pip",
+				"text": "Das stand nicht in meiner Fassung. Jemand mit Zugriff auf die Station hat es eingebaut."
+			}
+		]
+	},
+	"k02_einsatz_briefing": {
+		"art": "szene",
+		"titel": "Live-Einsatz",
+		"zeilen": [
+			{
+				"sprecher": "system",
+				"text": "LIVE-EINSATZ · Radarwache · Objekte nähern sich"
+			},
+			{
+				"sprecher": "zen",
+				"text": "Jetzt wertet dein Code jedes Objekt selbst aus. Achte auf die Grenzfälle: Genau 20, genau 120, genau 5000."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Hinweise kosten Freigabepunkte. Wenn alle Objekte richtig eingestuft sind, erhältst du die Sicherheitsfreigabe Stufe 2."
+			}
+		]
+	},
+	"k02_ende": {
+		"art": "szene",
+		"titel": "Radar online",
+		"zeilen": [
+			{
+				"sprecher": "system",
+				"text": "Radar · Freund-Feind-Erkennung · AKTIV"
+			},
+			{
+				"sprecher": "zen",
+				"text": "Das Radar arbeitet, {name}. Du hast Sicherheitsfreigabe Stufe 2."
+			},
+			{
+				"sprecher": "syndikat",
+				"text": "… Kontakt verloren. Sie haben unsere Hintertür gefunden. Dann eben mit Schwärmen …"
+			},
+			{
+				"sprecher": "zen",
+				"text": "Als Nächstes greifen ganze Drohnenschwärme an. Dafür muss dein Code Dinge wiederholen können: mit Schleifen."
+			}
+		]
+	}
+}

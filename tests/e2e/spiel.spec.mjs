@@ -1,4 +1,4 @@
-// Spieltests: Kapitel 0 und 1 vollständig durchspielen, Fehlererklärungen,
+// Spieltests: Kapitel 0 bis 2 vollständig durchspielen, Fehlererklärungen,
 // Hinweise, Live-Einsatz, signierte Abgabe, Endlosschleife, Englisch, Layout.
 // Die Lösungen kommen aus den Inhaltsdateien (Musterlösungen), damit die Tests
 // mit den Inhalten synchron bleiben.
@@ -41,6 +41,8 @@ const VORHERSAGEN = {
 	k01_m01_vorhersage_energie: "55",
 	k01_m02_ausfuehren_reserve: "30",
 	k01_m04_vorhersage_reihenfolge: "25",
+	k02_m01_vorhersage_vergleich: "False",
+	k02_m02_ausfuehren_einstufung: "Shuttle",
 };
 
 async function loese(page, m) {
@@ -55,7 +57,7 @@ async function loese(page, m) {
 			await befehl(page, "zeilen", { zeilen: m.zeile_anklicken.richtige_zeilen });
 			break;
 		case "parsons":
-			await befehl(page, "parsons", { bloecke: m.parsons.zeilen.map((t) => ({ text: t, einrueckung: 0 })) });
+			await befehl(page, "parsons", { bloecke: m.parsons.zeilen.map((t) => ({ text: t.trim(), einrueckung: (t.length - t.trimStart().length) / 4 })) });
 			await befehl(page, "ausfuehren");
 			break;
 		default:
@@ -73,7 +75,7 @@ async function loese(page, m) {
 }
 
 test.describe("Raumstation PEP-8", () => {
-	test("Kapitel 0 und 1 durchspielen, signierte Abgabe", async ({ page }, info) => {
+	test("Kapitel 0 bis 2 durchspielen, signierte Abgabe", async ({ page }, info) => {
 		test.setTimeout(300_000);
 		const { fehler, extern } = await spielLaden(page);
 		expect((await befehl(page, "zustand")).wert.bildschirm).toBe("ProfileScreen");
@@ -86,14 +88,14 @@ test.describe("Raumstation PEP-8", () => {
 		await befehl(page, "station");
 		await page.screenshot({ path: info.outputPath("station.png") });
 
-		for (const ordner of ["kapitel_00", "kapitel_01"]) {
+		for (const ordner of ["kapitel_00", "kapitel_01", "kapitel_02"]) {
 			await befehl(page, "kapitel", { ordner });
 			for (const m of ladeMissionen("de", ordner)) {
 				await loese(page, m);
 			}
 		}
 		const z = (await befehl(page, "zustand")).wert;
-		expect(z.freigabe).toBeGreaterThanOrEqual(1);
+		expect(z.freigabe).toBeGreaterThanOrEqual(2);
 		expect(z.abzeichen).toEqual(expect.arrayContaining(["freigabe_1", "modul_terminal", "modul_notstrom", "erste_vorhersage"]));
 		await page.screenshot({ path: info.outputPath("nach_kapitel_1.png") });
 

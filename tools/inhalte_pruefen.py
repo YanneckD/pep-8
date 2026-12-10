@@ -202,7 +202,7 @@ class Pruefer:
         if typ == "parsons":
             p = m.get("parsons", {})
             zeilen = p.get("zeilen", [])
-            if "\n".join(z.strip() for z in zeilen) != m.get("musterloesung", "").strip():
+            if "\n".join(zeilen).strip() != m.get("musterloesung", "").strip():
                 self.problem(ort, "Parsons-Zeilen ergeben nicht die Musterlösung")
             for ablenker in p.get("ablenker", []):
                 # Ablenker anstelle der Zeile, der er am ähnlichsten ist, muss scheitern

@@ -1,0 +1,34 @@
+{
+	"id": "k02_m03_zeilen_zweig",
+	"kapitel": 2,
+	"titel": "Welche Zeilen laufen?",
+	"primm_phase": "investigate",
+	"typ": "zeile_anklicken",
+	"modus": "simulator",
+	"lernziel": "Bei gegebener Signalstärke die tatsächlich ausgeführten Zeilen bestimmen; Einrückung markiert den Zweig",
+	"fehlvorstellung": "einrueckung_bedeutungslos",
+	"auftrag": "Untersuche das Programm. Die Signalstärke ist 70. Tippe alle Zeilen an, die dabei tatsächlich ausgeführt werden, und prüfe dann. Die Zeilen mit if und else zählen nicht, nur die Anweisungen.",
+	"bezeichner": {},
+	"startcode": "signal = 70\nif signal > 50:\n    print(\"Objekt erkannt\")\n    status = \"sichtbar\"\nelse:\n    print(\"Nur Rauschen\")\n    status = \"unsichtbar\"\nprint(\"Scan beendet\")\n",
+	"zeile_anklicken": {
+		"frage": "Welche Anweisungen laufen bei signal = 70? (Mehrere Zeilen möglich)",
+		"richtige_zeilen": [
+			1,
+			3,
+			4,
+			8
+		],
+		"rueckmeldung_falsch": "Noch nicht ganz. 70 > 50 ist wahr, also läuft der eingerückte Block unter if. Der Block unter else wird übersprungen. Eine Zeile ohne Einrückung läuft immer.",
+		"erklaerung": "Zeile 1 läuft immer. Die Bedingung in Zeile 2 ist wahr, daher laufen die Zeilen 3 und 4 unter if. Die Zeilen 6 und 7 unter else werden übersprungen. Zeile 8 ist nicht eingerückt und läuft immer."
+	},
+	"hinweise": [
+		"Setze 70 in die Bedingung ein: Ist 70 > 50?",
+		"Alles, was unter dem Zweig eingerückt ist, der nicht gewählt wird, wird übersprungen. Zeile 8 gehört zu keinem Zweig."
+	],
+	"visualisierung": {
+		"variablen": true
+	},
+	"story": {
+		"vorher": "k02_funk_objekte"
+	}
+}
