@@ -141,10 +141,12 @@ func _build() -> void:
 		_vis_panel.add_child(machine)
 	_vis_panel.add_child(Ui.label(Ui.t("vis.variablen", "Variablen"), 14, Ui.c_text_dim))
 	board = VariableBoard.new()
-	board.custom_minimum_size = Vector2(0, 140)
+	# Mit Funktionen braucht die Anzeige Platz für den Arbeitsbereich
+	var uses_functions := not mission.station_call.is_empty() or mission.start_code.contains("def ") or mission.solution.contains("def ")
+	board.custom_minimum_size = Vector2(0, 200 if uses_functions else 140)
 	_vis_panel.add_child(board)
 	console = OutputConsole.new()
-	console.custom_minimum_size = Vector2(0, 110)
+	console.custom_minimum_size = Vector2(0, 90 if uses_functions else 110)
 	_vis_panel.add_child(console)
 	controls = TraceControls.new(player)
 	_vis_panel.add_child(controls)
@@ -279,7 +281,7 @@ func _focus_tab(index: int) -> void:
 # ------------------------------------------------------- Aufgabentypen
 func _configure_for_type() -> void:
 	editor.set_snippets(mission.snippets)
-	editor.set_provided(mission.provided, {})
+	editor.set_provided(mission.provided, {}, mission.station_call)
 	board.set_provided(mission.provided_names())
 	match mission.type:
 		Mission.TYPE_PREDICT:
@@ -536,7 +538,13 @@ func _show_outcome(outcome: Dictionary, step_mode: bool) -> void:
 		player.first()
 	var beispiel: Dictionary = result.get("beispiel", {})
 	if not beispiel.is_empty():
-		editor.set_provided(mission.provided, beispiel.get("werte", {}))
+		var station := mission.station_call.duplicate()
+		if not station.is_empty() and beispiel.has("aufruf"):
+			station["aufruf"] = str(beispiel["aufruf"])
+			var info: Dictionary = result.get("station", {}) if result.get("station") is Dictionary else {}
+			if bool(info.get("aufgerufen", false)):
+				station["rueckgabe"] = str((info.get("rueckgabe", {}) as Dictionary).get("r", ""))
+		editor.set_provided(mission.provided, beispiel.get("werte", {}), station)
 	var tests: Dictionary = outcome.get("tests", {})
 	if mission.is_live() and outcome.has("live"):
 		await _animate_waves(tests)
@@ -727,6 +735,10 @@ func e2e_state() -> Dictionary:
 		# Anteil der Anzeige-Spalte an der Breite (nur breites Layout sinnvoll)
 		"anzeige_anteil": _vis_panel.size.x / maxf(1.0, _body.size.x),
 		"parsons_untereinander": parsons != null and parsons.columns_stacked(),
+		"station": session.last_result.get("station", {}),
+		"rahmen": (step.get("st", []) as Array).map(func(f: Dictionary) -> String: return str(f.get("name", ""))),
+		"ereignis": str(step.get("e", "")),
+		"station_anzeige": editor.provided_text(),
 	}
 
 

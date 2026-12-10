@@ -1,0 +1,33 @@
+{
+	"id": "k05_m05_reparatur_parameter",
+	"kapitel": 5,
+	"titel": "Fehlender Parameter",
+	"primm_phase": "modify",
+	"typ": "reparatur",
+	"modus": "simulator",
+	"lernziel": "Parameter und Argumente zuordnen: Für jeden Wert im Aufruf braucht die Funktion einen Parameter",
+	"fehlvorstellung": "parameter_argument_anzahl",
+	"auftrag": "Die Station ruft energiebedarf(schilde, kosten) auf: wie viele Schilde sie braucht und wie viel Energie ein Schild kostet. Dr. Pips Werkzeug kennt nur einen Parameter und rechnet immer mit 15 kW. Repariere es so, dass es die Kosten der Station verwendet.",
+	"bezeichner": {},
+	"startcode": "def energiebedarf(schilde):\n    gesamt = schilde * 15\n    return gesamt\n",
+	"musterloesung": "def energiebedarf(schilde, kosten):\n    gesamt = schilde * kosten\n    return gesamt\n",
+	"tests": "tests/k05_m05.py",
+	"station_ruft": {
+		"signatur": "energiebedarf(schilde, kosten)",
+		"beschreibung": "Die Station erwartet den gesamten Energiebedarf in kW."
+	},
+	"bausteine": [
+		", kosten"
+	],
+	"hinweise": [
+		"Lies die Fehlermeldung: Mit wie vielen Werten ruft die Station auf, und wie viele Parameter hat die def-Zeile?",
+		"Ergänze in der def-Zeile einen zweiten Parameter. Die Station übergibt die Werte in der Reihenfolge schilde, kosten. Verwende den neuen Parameter auch in der Rechnung.",
+		"def energiebedarf(schilde, kosten):\n    gesamt = schilde * kosten"
+	],
+	"visualisierung": {
+		"variablen": true
+	},
+	"story": {
+		"vorher": "k05_funk_wartung"
+	}
+}

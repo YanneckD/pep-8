@@ -1,0 +1,44 @@
+{
+	"id": "k05_m01_vorhersage_aufruf",
+	"kapitel": 5,
+	"titel": "Wann läuft das Werkzeug?",
+	"primm_phase": "predict",
+	"typ": "vorhersage",
+	"modus": "simulator",
+	"lernziel": "Eine Funktion läuft erst beim Aufruf; der Aufruf liefert den Rückgabewert",
+	"fehlvorstellung": "funktion_laeuft_bei_def",
+	"auftrag": "Das erste Werkzeug aus Dr. Pips Kasten. Lies das Programm genau und überlege, bevor du startest: Was steht auf dem Monitor, und in welcher Reihenfolge?",
+	"bezeichner": {},
+	"startcode": "def schildstaerke(bedrohung):\n    print(\"Werkzeug startet\")\n    return bedrohung * 2\n\nprint(\"Station bereit\")\nstaerke = schildstaerke(15)\nprint(\"Schild:\", staerke)\n",
+	"vorhersage": {
+		"frage": "Was steht auf dem Monitor?",
+		"art": "auswahl",
+		"ziel": "ausgabe",
+		"optionen": [
+			{
+				"text": "Werkzeug startet\nStation bereit\nSchild: 30",
+				"rueckmeldung": "Die def-Zeile legt das Werkzeug nur an, sie startet es nicht. Der Rumpf läuft erst, wenn schildstaerke(15) aufgerufen wird.",
+				"fehlvorstellung": "funktion_laeuft_bei_def"
+			},
+			{
+				"text": "Station bereit\nWerkzeug startet\nSchild: 30",
+				"rueckmeldung": "Richtig: def legt die Funktion nur an. Erst der Aufruf schildstaerke(15) führt den Rumpf aus. return gibt 30 zurück, und das landet in staerke."
+			},
+			{
+				"text": "Station bereit\nSchild: 30",
+				"rueckmeldung": "Beim Aufruf läuft der ganze Rumpf, also auch das print in der Funktion."
+			},
+			{
+				"text": "Station bereit\nWerkzeug startet\nSchild: 15",
+				"rueckmeldung": "15 ist der Wert, mit dem das Werkzeug aufgerufen wird. Zurück kommt bedrohung * 2."
+			}
+		]
+	},
+	"hinweise": [
+		"Eine def-Zeile beschreibt nur, was das Werkzeug tun soll. Wann wird es benutzt?",
+		"Folge dem Programm ab der ersten Zeile ohne Einrückung nach dem def-Block."
+	],
+	"visualisierung": {
+		"variablen": true
+	}
+}

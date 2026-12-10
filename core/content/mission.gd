@@ -40,6 +40,7 @@ var time_limit_s: float = 4.0
 var hints: PackedStringArray = []
 var snippets: PackedStringArray = []
 var provided: Array = []          # [{name, beschreibung}]
+var station_call: Dictionary = {} # Block "station_ruft": {signatur, beschreibung}
 var prediction: Dictionary = {}   # Block "vorhersage"
 var click_line: Dictionary = {}   # Block "zeile_anklicken"
 var parsons: Dictionary = {}      # Block "parsons"
@@ -76,6 +77,7 @@ static func from_dict(data: Dictionary, folder: String, number: int) -> Mission:
 	m.hints = PackedStringArray(d.get("hinweise", []))
 	m.snippets = PackedStringArray(d.get("bausteine", []))
 	m.provided = d.get("bereitgestellt", [])
+	m.station_call = d.get("station_ruft", {}) if d.get("station_ruft") is Dictionary else {}
 	m.prediction = d.get("vorhersage", {})
 	m.click_line = d.get("zeile_anklicken", {})
 	m.parsons = d.get("parsons", {})

@@ -42,5 +42,8 @@
 	"speicher": {"titel": "Memory full", "text": "Your program needs too much memory.", "tipp": "Is a list perhaps growing endlessly?"},
 	"endlosschleife": {"titel": "Infinite loop?", "text": "Your program was stopped after {limit} steps. Probably a loop never ends (last line {zeile}).", "tipp": "Check whether the loop condition ever changes. Go through the last steps in the display."},
 	"zeitlimit": {"titel": "Time limit exceeded", "text": "Your program took too long and was stopped after {limit} seconds.", "tipp": "Does a loop run very often or with very large numbers? The station keeps running, try again."},
-	"unbekannt": {"titel": "Error: {art}", "text": "An error occurred in line {zeile}: {meldung}", "tipp": "Read Python's original message and look at the marked line."}
+	"unbekannt": {"titel": "Error: {art}", "text": "An error occurred in line {zeile}: {meldung}", "tipp": "Read Python's original message and look at the marked line."},
+	"station_funktion_fehlt": {"titel": "Function not found", "text": "The station wants to call {aufruf}. But your program has no function {fn}().", "tipp": "The function must have exactly this name and be created with def {fn}(…):."},
+	"station_funktion_fehlt_vorschlag": {"titel": "Function not found", "text": "The station wants to call {aufruf}. Your program has no function {fn}(), but it has a function {vorschlag}().", "tipp": "The station calls the function by its name. Rename {vorschlag} to {fn}."},
+	"station_argumente": {"titel": "Wrong number of parameters", "text": "The station calls {aufruf} with {anzahl} value(s). But your function {fn}() expects {erwartet} parameter(s) in line {zeile}.", "tipp": "For every value in the call the def line needs one parameter, in the same order."}
 }

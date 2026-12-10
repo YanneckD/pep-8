@@ -268,6 +268,24 @@ Kapitel 4 setzt die Freigabestufe 3 voraus und endet mit dem Live-Einsatz „Mut
 | 4.8 | Vorausplanen | Selbst schreiben | Schreiben | Slicing; Nachbarn über Indizes vergleichen | Slicing über das Ende hinaus sei ein Fehler | Randfälle: kürzer als drei, leer, gleiche Werte nicht benachbart. |
 | 4.9 | Live-Einsatz: Mutterschiff | Selbst schreiben | Schreiben, Live-Einsatz (Freigabeprüfung 4) | Liste durchlaufen, Ergebnisliste und Summe | Lösung gilt nur für das Beispiel | Zufällige Folgen; Randfälle leere Folge, einzelner EMP, 15 gleiche Angriffe. |
 
+## 17. Kapitel 5 „Werkzeugkasten“: Missionen im Einzelnen
+
+Kapitel 5 setzt die Freigabestufe 4 voraus und endet mit dem Live-Einsatz „Werkzeugtest“ (Freigabeprüfung 5, höchste Stufe). Es bringt Funktionen: `def`, Parameter, `return`, den eigenen Arbeitsbereich einer Funktion und das Wiederverwenden vorhandener Funktionen. Stufe 4 ist Voraussetzung, weil mehrere Missionen Listen übergeben oder zurückgeben.
+
+Neue Mechanik: Ab der Reparatur 5.4 ruft die **Station** die Funktion der Spielenden selbst auf (Feld `station_ruft` in der Mission, `aufruf=ruft(...)` in der Testdatei). Geprüft wird nur der Rückgabewert. Über dem Editor steht, welchen Aufruf die Station macht, und nach dem Lauf, was sie zurückbekommen hat. So wird die Kernfehlvorstellung „`print` statt `return`“ unmittelbar sichtbar: Auf dem Monitor steht die richtige Zahl, die Station bekommt aber `None`. Die Variablenanzeige zeigt das Hauptprogramm und darunter den Arbeitsbereich der Funktion mit Parametern und lokalen Variablen. Fehlt die Funktion oder passt die Zahl der Parameter nicht, erklärt das Spiel das mit eigenen Meldungen (`station_funktion_fehlt`, `station_argumente`).
+
+| Nr. | Mission | PRIMM | Typ | Lernziel | Adressierte Fehlvorstellung | Begründung der Mechanik |
+|---|---|---|---|---|---|---|
+| 5.1 | Wann läuft das Werkzeug? | Vorhersagen | Vorhersage (Auswahl) | Funktion läuft erst beim Aufruf | Funktion läuft schon bei `def` | Ein `print` im Rumpf macht die Reihenfolge sichtbar. |
+| 5.2 | Der Arbeitsbereich | Ausführen | Vorhersage mit Schrittmodus | Parameter und lokale Variablen | Parameter sind global | Parameter und Variable im Hauptprogramm heißen gleich. Im Schrittmodus stehen beide getrennt nebeneinander. |
+| 5.3 | print oder return? | Untersuchen | Vorhersage (Auswahl) | `print` zeigt an, `return` gibt zurück | `print` statt `return` | Zwei Fassungen desselben Werkzeugs; jede falsche Option entspricht einer Verwechslung. |
+| 5.4 | Schild ohne Wirkung | Untersuchen | Reparatur | `print` durch `return` ersetzen | `print` statt `return` | Die Station ruft auf und bekommt `None`; die Rückmeldung nennt den Wert auf dem Monitor. |
+| 5.5 | Fehlender Parameter | Verändern | Reparatur | Parameter und Argumente zuordnen | Anzahl der Argumente egal | Die Station übergibt zwei Werte. Der Fehler wird an der def-Zeile erklärt. Zufällige Kosten entlarven die fest eingetragenen 15 kW. |
+| 5.6 | Werkzeug erweitern | Verändern | Verändern | Weiteren Parameter auswerten | — | Wahrheitswert als Parameter; Randfälle 0 Drohnen mit und ohne Schild. |
+| 5.7 | Sortieranlage | Selbst schreiben (mit Gerüst) | Parsons mit Einrückung | Funktion mit Schleife, `return` danach | `return` in der Schleife | Die Einrückung von `return` entscheidet. Ablenker `print(schwere)` und `def` ohne Parameter. |
+| 5.8 | def abwehr(angriffe) | Selbst schreiben | Schreiben | Liste zurückgeben, Funktion wiederverwenden | Rückgabe vs. Ausgabe | Dr. Pips `gegenmassnahme()` ist vorgegeben und wird in der eigenen Funktion aufgerufen. Randfälle: leere Folge, unbekannter Angriff. |
+| 5.9 | Live-Einsatz: Werkzeugtest | Selbst schreiben | Schreiben, Live-Einsatz (Freigabeprüfung 5) | Funktion für beliebige Argumente | Lösung gilt nur für das Beispiel | `return` in der Schleife ist hier richtig (vorzeitiges Ende). Randfälle: keine Angriffe, kein Vorrat, Vorrat reicht genau. |
+
 ---
 
 ## Literatur

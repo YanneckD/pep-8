@@ -5,7 +5,7 @@
 	"modul_name": "Sensoren",
 	"python": "try/except, Eingaben prüfen",
 	"beschreibung": "Dieses Modul ist in Planung. Siehe docs/content_plan.md.",
-	"freigabe_noetig": 4,
+	"freigabe_noetig": 5,
 	"geplant": true,
 	"missionen": []
 }

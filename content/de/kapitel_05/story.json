@@ -1,0 +1,102 @@
+{
+	"k05_start": {
+		"art": "szene",
+		"titel": "Das Werkzeuglager",
+		"zeilen": [
+			{
+				"sprecher": "system",
+				"text": "Werkzeuglager · Zugang geöffnet · Wärmequelle: Arbeitsstation, noch eingeschaltet"
+			},
+			{
+				"sprecher": "zen",
+				"text": "Dr. Pip ist nicht hier. Aber die Arbeitsstation läuft noch, und daneben steht der Werkzeugkasten."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Darin liegen keine Schraubenschlüssel, {name}, sondern Funktionen: kleine Programme mit Namen, die die Station bei Bedarf aufruft."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Ab jetzt ruft die Station deine Werkzeuge selbst auf. Sie gibt Werte hinein und arbeitet mit dem weiter, was zurückkommt."
+			}
+		]
+	},
+	"k05_pip_notiz": {
+		"art": "logbuch",
+		"titel": "Notiz am Werkzeugkasten",
+		"zeilen": [
+			{
+				"sprecher": "pip",
+				"text": "Wer das hier findet: Das Wartungsprotokoll kam nicht von außen. Es wurde von innen eingespielt, über einen echten Wartungszugang."
+			},
+			{
+				"sprecher": "pip",
+				"text": "Ich baue Werkzeuge, mit denen sich die Protokolle der Station auswerten lassen. Fertig bin ich nicht geworden. Vertraut keinem Werkzeug, das ihr nicht selbst geprüft habt."
+			}
+		]
+	},
+	"k05_zen_return": {
+		"art": "szene",
+		"titel": "Explizit",
+		"zeilen": [
+			{
+				"sprecher": "zen",
+				"text": "„Explicit is better than implicit.“ Explizit ist besser als implizit."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Was eine Funktion zurückgibt, steht ausdrücklich hinter return. Was sie nur anzeigt, sieht ein Mensch, aber die Station bekommt nichts davon."
+			}
+		]
+	},
+	"k05_funk_wartung": {
+		"art": "funk",
+		"titel": "Unbekannter Kanal",
+		"zeilen": [
+			{
+				"sprecher": "syndikat",
+				"text": "Ihr wühlt in alten Werkzeugkisten? Wie rührend. Unsere Wartungstechnik ist längst an Bord."
+			},
+			{
+				"sprecher": "zen",
+				"text": "„Längst an Bord.“ Das passt zu Dr. Pips Notiz. Lass uns die Werkzeuge schnell fertig machen."
+			}
+		]
+	},
+	"k05_einsatz_briefing": {
+		"art": "szene",
+		"titel": "Live-Einsatz",
+		"zeilen": [
+			{
+				"sprecher": "system",
+				"text": "LIVE-EINSATZ · Schwarmangriff · Schildplanung über Werkzeug schildplan()"
+			},
+			{
+				"sprecher": "zen",
+				"text": "Die Station fragt dein Werkzeug vor jeder Welle. Die Wellen sind jedes Mal anders, manchmal ist der Vorrat leer oder es kommt gar nichts."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Hinweise kosten Freigabepunkte. Hält der Schild, erhältst du die Sicherheitsfreigabe Stufe 5, die höchste Stufe."
+			}
+		]
+	},
+	"k05_ende": {
+		"art": "szene",
+		"titel": "Werkzeuge geprüft",
+		"zeilen": [
+			{
+				"sprecher": "system",
+				"text": "Schwarm abgewehrt · Werkzeugkasten: alle Werkzeuge geprüft"
+			},
+			{
+				"sprecher": "zen",
+				"text": "Gut gemacht, {name}. Du hast Sicherheitsfreigabe Stufe 5. Damit kommst du an alle Protokolle der Station."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Auf Dr. Pips Arbeitsstation liegt eine Datei mit dem Namen „spur.log“. Mit deinen Werkzeugen können wir sie auswerten."
+			}
+		]
+	}
+}

@@ -1,0 +1,40 @@
+{
+	"id": "k05_m09_live_werkzeugtest",
+	"kapitel": 5,
+	"titel": "Live-Einsatz: Werkzeugtest",
+	"primm_phase": "make",
+	"typ": "schreiben",
+	"modus": "live",
+	"lernziel": "Eine Funktion schreiben, die für beliebige Argumente und Randfälle den richtigen Wert zurückgibt",
+	"fehlvorstellung": "nur_beispielwert",
+	"auftrag": "Jetzt gilt es. Ein Schwarm greift an, und die Station fragt vor jeder Welle dein Werkzeug: schildplan(staerken, vorrat).\nstaerken ist die Liste der Angriffe in ihrer Reihenfolge, vorrat die Energie des Schilds in kW. Jeder gehaltene Angriff kostet so viel Energie, wie er stark ist. Ist ein Angriff stärker als der restliche Vorrat, bricht der Schild zusammen: Dieser und alle folgenden Angriffe werden nicht mehr gehalten.\nGib zurück, wie viele Angriffe der Schild hält.\nBeispiel: schildplan([30, 20, 40, 10], 60) gibt 2 zurück.\nMit dem Probelauf testest du die erste Welle gefahrlos. Erst „Einsatz starten“ zählt.",
+	"bezeichner": {},
+	"startcode": "def schildplan(staerken, vorrat):\n    gehalten = 0\n    \n    return gehalten\n",
+	"musterloesung": "def schildplan(staerken, vorrat):\n    gehalten = 0\n    for staerke in staerken:\n        if staerke > vorrat:\n            return gehalten\n        vorrat = vorrat - staerke\n        gehalten = gehalten + 1\n    return gehalten\n",
+	"tests": "tests/k05_m09.py",
+	"schrittlimit": 3000,
+	"station_ruft": {
+		"signatur": "schildplan(staerken, vorrat)",
+		"beschreibung": "Die Station erwartet die Anzahl der gehaltenen Angriffe."
+	},
+	"bausteine": [
+		"for staerke in staerken:",
+		"if staerke > vorrat:",
+		"vorrat = vorrat - staerke",
+		"return"
+	],
+	"hinweise": [
+		"Gehe die Angriffe der Reihe nach durch. Für jeden prüfst du zuerst, ob der restliche Vorrat noch reicht.",
+		"Reicht er nicht, ist der Plan fertig: Gib sofort die bisherige Anzahl zurück. Sonst ziehst du die Stärke vom Vorrat ab und zählst den Angriff.",
+		"    for staerke in staerken:\n        if staerke > vorrat:\n            return gehalten\n        vorrat = vorrat - staerke\n        gehalten = gehalten + 1"
+	],
+	"einsatz": {
+		"wellen": 8
+	},
+	"visualisierung": {
+		"variablen": true
+	},
+	"story": {
+		"vorher": "k05_einsatz_briefing"
+	}
+}

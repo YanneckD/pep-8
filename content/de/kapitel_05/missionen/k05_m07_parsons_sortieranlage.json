@@ -1,0 +1,42 @@
+{
+	"id": "k05_m07_parsons_sortieranlage",
+	"kapitel": 5,
+	"titel": "Sortieranlage",
+	"primm_phase": "make",
+	"typ": "parsons",
+	"modus": "simulator",
+	"lernziel": "Eine Funktion mit Schleife bauen, die ihr Ergebnis erst nach der Schleife zurückgibt",
+	"fehlvorstellung": "return_in_schleife",
+	"auftrag": "Die Sortieranlage ruft schwere_pakete(gewichte) auf. Die Funktion soll eine Liste aller Gewichte über 100 kg zurückgeben. Setze sie zusammen und rücke richtig ein. Zwei Bausteine sind manipuliert.",
+	"bezeichner": {},
+	"startcode": "",
+	"musterloesung": "def schwere_pakete(gewichte):\n    schwere = []\n    for gewicht in gewichte:\n        if gewicht > 100:\n            schwere.append(gewicht)\n    return schwere\n",
+	"tests": "tests/k05_m07.py",
+	"station_ruft": {
+		"signatur": "schwere_pakete(gewichte)",
+		"beschreibung": "Die Anlage leitet die zurückgegebenen Pakete auf das Schwerlastband."
+	},
+	"parsons": {
+		"zeilen": [
+			"def schwere_pakete(gewichte):",
+			"    schwere = []",
+			"    for gewicht in gewichte:",
+			"        if gewicht > 100:",
+			"            schwere.append(gewicht)",
+			"    return schwere"
+		],
+		"ablenker": [
+			"    print(schwere)",
+			"def schwere_pakete():"
+		],
+		"einrueckung": true
+	},
+	"hinweise": [
+		"Die Station übergibt die Liste beim Aufruf. Die def-Zeile braucht dafür einen Parameter.",
+		"return beendet die Funktion sofort. Steht es in der Schleife, kommt die Liste schon nach dem ersten Paket zurück. Rücke es so ein, dass es erst nach der Schleife läuft.",
+		"def schwere_pakete(gewichte):\n    schwere = []\n    for gewicht in gewichte:\n        if gewicht > 100:\n            schwere.append(gewicht)\n    return schwere"
+	],
+	"visualisierung": {
+		"variablen": true
+	}
+}

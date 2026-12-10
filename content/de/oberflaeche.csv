@@ -8,6 +8,8 @@ editor.bereitgestellt,Vom Bordcomputer bereitgestellt:
 editor.einruecken,Einrücken
 editor.schrift_groesser,Schrift größer
 editor.schrift_kleiner,Schrift kleiner
+editor.station_rueckgabe,Rückgabe:
+editor.station_ruft,Die Station ruft deine Funktion auf:
 editor.titel,Bordterminal
 editor.ursprung,Ursprungscode
 editor.ursprung_tipp,Den Code der Aufgabe wiederherstellen

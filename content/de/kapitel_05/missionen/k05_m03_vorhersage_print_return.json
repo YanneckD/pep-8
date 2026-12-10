@@ -1,0 +1,48 @@
+{
+	"id": "k05_m03_vorhersage_print_return",
+	"kapitel": 5,
+	"titel": "print oder return?",
+	"primm_phase": "investigate",
+	"typ": "vorhersage",
+	"modus": "simulator",
+	"lernziel": "print zeigt einen Wert nur an, return gibt ihn an die aufrufende Stelle zurück",
+	"fehlvorstellung": "print_statt_return",
+	"auftrag": "Dr. Pip hat zwei Fassungen desselben Werkzeugs gebaut. Die eine benutzt print, die andere return. Was zeigt das Programm an?",
+	"bezeichner": {},
+	"startcode": "def schild_a(bedrohung):\n    print(bedrohung * 2)\n\ndef schild_b(bedrohung):\n    return bedrohung * 2\n\na = schild_a(20)\nb = schild_b(20)\nprint(\"Schild A:\", a)\nprint(\"Schild B:\", b)\n",
+	"vorhersage": {
+		"frage": "Was steht auf dem Monitor?",
+		"art": "auswahl",
+		"ziel": "ausgabe",
+		"optionen": [
+			{
+				"text": "Schild A: 40\nSchild B: 40",
+				"rueckmeldung": "schild_a zeigt 40 nur auf dem Monitor an. Zurück gibt es nichts, also bekommt a den Wert None.",
+				"fehlvorstellung": "print_statt_return"
+			},
+			{
+				"text": "40\nSchild A: None\nSchild B: 40",
+				"rueckmeldung": "Richtig: schild_a zeigt 40 an, gibt aber nichts zurück. Eine Funktion ohne return liefert None. schild_b gibt 40 zurück und zeigt selbst nichts an."
+			},
+			{
+				"text": "40\nSchild A: 40\nSchild B: 40",
+				"rueckmeldung": "print zeigt den Wert nur an. Er kommt dadurch nicht zur aufrufenden Stelle zurück: a bekommt None.",
+				"fehlvorstellung": "print_statt_return"
+			},
+			{
+				"text": "40\n40\nSchild A: None\nSchild B: 40",
+				"rueckmeldung": "return zeigt nichts an. Es gibt den Wert nur zurück. Angezeigt wird er erst durch das print im Hauptprogramm."
+			}
+		]
+	},
+	"hinweise": [
+		"Welche der beiden Funktionen hat ein return? Was liefert die andere zurück?",
+		"Eine Funktion ohne return gibt den besonderen Wert None zurück."
+	],
+	"visualisierung": {
+		"variablen": true
+	},
+	"story": {
+		"nachher": "k05_zen_return"
+	}
+}

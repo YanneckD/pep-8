@@ -1,0 +1,32 @@
+{
+	"id": "k05_m08_schreiben_abwehr",
+	"kapitel": 5,
+	"titel": "def abwehr(angriffe)",
+	"primm_phase": "make",
+	"typ": "schreiben",
+	"modus": "simulator",
+	"lernziel": "Eine Funktion schreiben, die eine Liste zurückgibt, und dabei eine vorhandene Funktion wiederverwenden",
+	"fehlvorstellung": "print_statt_return",
+	"auftrag": "Die Abwehr ruft abwehr(angriffe) auf und erwartet eine Liste mit der passenden Gegenmaßnahme für jeden Angriff, in derselben Reihenfolge. Dr. Pips Werkzeug gegenmassnahme(angriff) kennt die Gegenmaßnahme für einen einzelnen Angriff, auch für unbekannte. Schreibe abwehr so, dass sie es wiederverwendet.\nBeispiel: abwehr([\"Laser\", \"Ionen\"]) gibt [\"Spiegel\", \"Schild\"] zurück.",
+	"bezeichner": {},
+	"startcode": "# Aus Dr. Pips Werkzeugkasten:\ndef gegenmassnahme(angriff):\n    if angriff == \"Laser\":\n        return \"Spiegel\"\n    if angriff == \"Rakete\":\n        return \"Abfangen\"\n    if angriff == \"EMP\":\n        return \"Abschirmen\"\n    return \"Schild\"\n\n# Dein Werkzeug:\n",
+	"musterloesung": "# Aus Dr. Pips Werkzeugkasten:\ndef gegenmassnahme(angriff):\n    if angriff == \"Laser\":\n        return \"Spiegel\"\n    if angriff == \"Rakete\":\n        return \"Abfangen\"\n    if angriff == \"EMP\":\n        return \"Abschirmen\"\n    return \"Schild\"\n\n# Dein Werkzeug:\ndef abwehr(angriffe):\n    plan = []\n    for angriff in angriffe:\n        plan.append(gegenmassnahme(angriff))\n    return plan\n",
+	"tests": "tests/k05_m08.py",
+	"station_ruft": {
+		"signatur": "abwehr(angriffe)",
+		"beschreibung": "Die Abwehr schaltet die zurückgegebenen Gegenmaßnahmen nacheinander."
+	},
+	"bausteine": [
+		"def abwehr(angriffe):",
+		"gegenmassnahme(angriff)",
+		"return"
+	],
+	"hinweise": [
+		"Lege in der Funktion eine leere Liste an, durchlaufe angriffe und hänge für jeden Angriff etwas an.",
+		"Was angehängt wird, liefert dir gegenmassnahme(angriff). Gib die fertige Liste nach der Schleife mit return zurück.",
+		"def abwehr(angriffe):\n    plan = []\n    for angriff in angriffe:\n        plan.append(gegenmassnahme(angriff))\n    return plan"
+	],
+	"visualisierung": {
+		"variablen": true
+	}
+}

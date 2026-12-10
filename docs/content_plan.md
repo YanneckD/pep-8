@@ -1,6 +1,6 @@
 # Content-Plan: Raumstation PEP-8
 
-Dieses Dokument plant alle Kapitel nach Kapitel 4. Umgesetzt sind bisher die Kapitel 0 bis 4 (die tatsächlichen Missionen weichen im Detail vom Plan unten ab, siehe `didaktik.md`, Abschnitte 14 bis 16) (siehe `didaktik.md`, Abschnitt 13). Kapitel 5 bis 7 und das Finale sind als Stationsmodule bereits angelegt (`content/de/kapitel_02` … `finale`, jeweils `"geplant": true`). Sie erscheinen im Spiel als „in Planung“.
+Dieses Dokument plant alle Kapitel nach Kapitel 4. Umgesetzt sind bisher die Kapitel 0 bis 5 (die tatsächlichen Missionen weichen im Detail vom Plan unten ab, siehe `didaktik.md`, Abschnitte 14 bis 17) (siehe `didaktik.md`, Abschnitt 13). Kapitel 6, 7 und das Finale sind als Stationsmodule bereits angelegt (`content/de/kapitel_06` … `finale`, jeweils `"geplant": true`). Sie erscheinen im Spiel als „in Planung“.
 
 Für jedes Kapitel sind festgehalten:
 - Story-Beitrag
@@ -87,7 +87,7 @@ Grundsätze für alle Kapitel:
 
 ---
 
-## Kapitel 5: Werkzeugkasten · Maschinen als Funktionen (Freigabe 3)
+## Kapitel 5: Werkzeugkasten · Maschinen als Funktionen (Freigabe 4) — umgesetzt
 
 **Story:** Dr. Pips Werkzeugkasten wird gefunden: eine Sammlung halbfertiger Funktionen. Die spielende Person führt sie weiter. Eigene Funktionen bleiben im Werkzeugkasten und lassen sich in späteren Kapiteln wiederverwenden. In einer Notiz steht Dr. Pips Verdacht gegen das Wartungsprotokoll.
 
@@ -105,11 +105,11 @@ Grundsätze für alle Kapitel:
 | 5.6 | Werkzeug erweitern | modify | Verändern | Weiteren Parameter mit sinnvoller Bedeutung ergänzen | — |
 | 5.7 | Sortieranlage | make | Parsons | Funktion mit Schleife und `return` nach der Schleife | `return` in der Schleife bricht ab |
 | 5.8 | `def abwehr(angriffe)` | make | Schreiben | Liste von Gegenmaßnahmen zurückgeben | Rückgabe vs. Ausgabe |
-| 5.9 | Live: Werkzeugtest | make | Live-Einsatz (Freigabe 4) | Station ruft Funktion mit Zufallsdaten und Randfällen auf | — |
+| 5.9 | Live: Werkzeugtest | make | Live-Einsatz (Freigabe 5) | Station ruft Funktion mit Zufallsdaten und Randfällen auf | — |
 
 ---
 
-## Kapitel 6*: Daten-Forensik · dem Anaconda-Syndikat auf der Spur (Freigabe 4)
+## Kapitel 6*: Daten-Forensik · dem Anaconda-Syndikat auf der Spur (Freigabe 5)
 
 *Nur umsetzen, wenn es sich natürlich einfügt.* Nach Kapitel 5 ist das der Fall: Die Werkzeuge aus Kapitel 5 werden zur Auswertung benutzt.
 
@@ -129,7 +129,7 @@ Grundsätze für alle Kapitel:
 | 6.6 | Frachtbilanz (optional mit dict) | make | Schreiben | Zählen pro Kategorie |
 | 6.7 | Live: Spurensicherung | make | Live-Einsatz | Zufällige Protokolle korrekt auswerten |
 
-## Kapitel 7*: Korrupte Sensordaten (Freigabe 4)
+## Kapitel 7*: Korrupte Sensordaten (Freigabe 5)
 
 **Story:** Das Syndikat stört die Sensoren mit kaputten Daten. Robuste Maschinen dürfen dadurch nicht abstürzen.
 
@@ -142,7 +142,7 @@ Grundsätze für alle Kapitel:
 | 7.3 | Zu breit gefangen | investigate | Untersuchen | Warum `except:` ohne Typ Fehler versteckt („Errors should never pass silently.“) |
 | 7.4 | Mittelwert ohne Daten | modify | Verändern | Division durch null vermeiden |
 | 7.5 | Robuster Sensorleser | make | Schreiben | Liste mit gemischten Werten verarbeiten |
-| 7.6 | Live: Störsignal | make | Live-Einsatz (Freigabe 5) | Randfälle: leere, kaputte und extreme Daten |
+| 7.6 | Live: Störsignal | make | Live-Einsatz | Randfälle: leere, kaputte und extreme Daten |
 
 ## Finale: Angriff auf den Stationskern (Freigabe 5)
 
@@ -208,6 +208,7 @@ Missionen sind Dateien, kein Programmcode des Spiels. Godot-Kenntnisse sind nich
 2. Die `id` in die Liste `missionen` der `kapitel.json` eintragen. Die Reihenfolge dort ist die Reihenfolge im Spiel.
 3. Bei Code-Aufgaben eine Testdatei `content/de/kapitel_XX/tests/<name>.py` anlegen. Sie braucht:
    - `faelle(zufall)`: liefert eine Liste von `fall(art, werte, eingaben, titel)`.
+     Soll die Station eine Funktion der Spielenden aufrufen (ab Kapitel 5), bekommt der Fall `aufruf=ruft("name", arg1, arg2)`. In `pruefe` steht dann der Rückgabewert in `lauf.rueckgabe`, die Argumente in `fall.argumente`. In der Mission beschreibt `station_ruft` (`signatur`, `beschreibung`) den Aufruf für die Anzeige über dem Editor.
    - `pruefe(fall, lauf)`: gibt `None` zurück, wenn bestanden, sonst eine Rückmeldung in einfacher Sprache.
    - optional `anzeige(fall, lauf)` für die Maschinen-Animation im Live-Einsatz.
 4. Prüfen mit `python tools/inhalte_pruefen.py`. Das Skript führt die Musterlösung mit vielen Zufallswerten aus und prüft unter anderem:

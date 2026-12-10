@@ -77,7 +77,7 @@ Dieselbe Laufzeit läuft im Browser (Pyodide) und am Desktop (`python/pep8_cli.p
 | `ausfuehrung.py` | Kompilieren, Ausführen in eigenem Namensraum, Spur über `sys.settrace`, Schritt- und Zeitlimit, `input()` aus Funksprüchen, Import-Sperre (nur `ERLAUBTE_MODULE`), Begrenzung der Ausgabe |
 | `fehler.py` | Fehler → Schlüssel + Werte (z. B. `name_unbekannt` mit Vorschlägen, `typ_text_plus_zahl`), Zeile im Schülercode |
 | `werte.py` | Darstellbare Schnappschüsse von Werten (gekürzt, sicher) |
-| `pruefung.py` | Testrahmen: `faelle(zufall)`, `pruefe(fall, lauf)`, `anzeige(fall, lauf)`, `TestLauf`, `ungefaehr` |
+| `pruefung.py` | Testrahmen: `faelle(zufall)`, `pruefe(fall, lauf)`, `anzeige(fall, lauf)`, `TestLauf`, `ungefaehr`, `ruft(...)` für Aufrufe durch die Station |
 | `lehrkraft.py` | Signaturen der Abgaben prüfen, Ähnlichkeit von Code (normalisierte Token, `difflib`) |
 
 ## Datenfluss einer Code-Mission
@@ -89,7 +89,7 @@ Dieselbe Laufzeit läuft im Browser (Pyodide) und am Desktop (`python/pep8_cli.p
    - Limits
    - übersetzte Meldungen
 2. `Python.run()` → `PyodideRunner` → `PEP8.run()` → Worker → `pep8_runtime.ausfuehren`.
-3. `pruefung.pruefen` erzeugt die Fälle aus dem Seed. Der Code läuft einmal pro Fall, `pruefe` bewertet jeden Lauf. Der erste Lauf liefert die Spur für die Anzeige.
+3. `pruefung.pruefen` erzeugt die Fälle aus dem Seed. Der Code läuft einmal pro Fall, `pruefe` bewertet jeden Lauf. Der erste Lauf liefert die Spur für die Anzeige. Hat ein Fall einen `aufruf` (ab Kapitel 5), ruft `Lauf` nach dem Hauptprogramm die genannte Funktion mit kopierten Argumenten auf, noch unter dem Tracer. Die Spur zeigt dann Hauptprogramm und Arbeitsbereich; der Rückgabewert steht in `lauf.rueckgabe` und im Ergebnis unter `station`.
 4. Das Ergebnis enthält:
    - die Fälle mit Art (beispiel/zufall/rand) und Rückmeldung
    - die Spur

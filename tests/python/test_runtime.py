@@ -197,6 +197,65 @@ class TestPruefung(unittest.TestCase):
         self.assertIn("testfehler", e)
 
 
+class TestStationsaufruf(unittest.TestCase):
+    TESTS = (
+        "def faelle(zufall):\n"
+        "    return [fall('beispiel', aufruf=ruft('doppelt', 4)), fall('rand', aufruf=ruft('doppelt', 0))]\n"
+        "def pruefe(fall, lauf):\n"
+        "    if lauf.rueckgabe != fall.argumente[0] * 2:\n"
+        "        return f'falsch: {lauf.rueckgabe!r}'\n"
+    )
+
+    def pruefe(self, code: str) -> dict:
+        return ausfuehren({"code": code, "tests": self.TESTS, "seed": 3})
+
+    def test_rueckgabe_richtig(self):
+        e = self.pruefe("def doppelt(x):\n    y = x * 2\n    return y\n")
+        self.assertTrue(e["tests"]["bestanden"])
+        self.assertEqual(e["station"]["rueckgabe"]["r"], "8")
+        self.assertEqual(e["beispiel"]["aufruf"], "doppelt(4)")
+
+    def test_spur_zeigt_hauptprogramm_und_arbeitsbereich(self):
+        e = self.pruefe("a = 1\ndef doppelt(x):\n    return x * 2\n")
+        aufruf = next(s for s in e["spur"] if s["e"] == "aufruf")
+        self.assertEqual([r["name"] for r in aufruf["st"]], ["<modul>", "doppelt"])
+        self.assertIn("a", aufruf["st"][0]["v"])
+        rueck = next(s for s in e["spur"] if s["e"] == "rueckgabe")
+        self.assertEqual(rueck["rw"]["r"], "8")
+
+    def test_print_statt_return(self):
+        e = self.pruefe("def doppelt(x):\n    print(x * 2)\n")
+        self.assertFalse(e["tests"]["bestanden"])
+        self.assertEqual(e["tests"]["faelle"][0]["meldung"], "falsch: None")
+
+    def test_funktion_fehlt(self):
+        e = self.pruefe("def doppel(x):\n    return x * 2\n")
+        self.assertEqual(e["fehler"]["schluessel"], "station_funktion_fehlt_vorschlag")
+        self.assertEqual(e["fehler"]["parameter"]["vorschlag"], "doppel")
+        self.assertIn("doppelt(4)", e["tests"]["faelle"][0]["meldung"])
+
+    def test_falsche_parameterzahl(self):
+        e = self.pruefe("def doppelt(x, y):\n    return x * 2\n")
+        self.assertEqual(e["fehler"]["schluessel"], "station_argumente")
+        self.assertEqual(e["fehler"]["zeile"], 1)
+        self.assertEqual(e["fehler"]["parameter"]["erwartet"], "2")
+
+    def test_endlosschleife_im_aufruf(self):
+        e = self.pruefe("def doppelt(x):\n    while True:\n        pass\n")
+        self.assertEqual(e["fehler"]["schluessel"], "endlosschleife")
+        self.assertIn("doppelt(4)", e["tests"]["faelle"][0]["meldung"])
+
+    def test_argumente_werden_kopiert(self):
+        tests = (
+            "def faelle(zufall):\n"
+            "    return [fall('beispiel', aufruf=ruft('leeren', [1, 2]))]\n"
+            "def pruefe(fall, lauf):\n"
+            "    return None if fall.argumente[0] == [1, 2] else 'veraendert'\n"
+        )
+        e = ausfuehren({"code": "def leeren(liste):\n    liste.clear()\n", "tests": tests})
+        self.assertTrue(e["tests"]["bestanden"])
+
+
 class TestJson(unittest.TestCase):
     def test_json_rundweg(self):
         text = ausfuehren_json(json.dumps({"id": 3, "code": "x = float('nan')\ny = 'ü'"}))

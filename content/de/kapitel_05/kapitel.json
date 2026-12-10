@@ -3,9 +3,24 @@
 	"titel": "Werkzeugkasten",
 	"modul": "werkzeug",
 	"modul_name": "Werkzeugkasten",
-	"python": "def, Parameter, return statt print",
-	"beschreibung": "Dieses Modul ist in Planung. Siehe docs/content_plan.md.",
-	"freigabe_noetig": 3,
-	"geplant": true,
-	"missionen": []
+	"python": "Funktionen: def, Parameter, return statt print, Arbeitsbereich (lokale Variablen), Funktionen wiederverwenden",
+	"beschreibung": "Im Werkzeuglager liegt Dr. Pips Werkzeugkasten: halbfertige Funktionen. Ab jetzt ruft die Station deine Funktionen selbst auf. Was zählt, ist der Rückgabewert.",
+	"freigabe_noetig": 4,
+	"freigabepruefung": {
+		"mission": "k05_m09_live_werkzeugtest",
+		"stufe": 5
+	},
+	"story_start": "k05_start",
+	"story_ende": "k05_ende",
+	"missionen": [
+		"k05_m01_vorhersage_aufruf",
+		"k05_m02_ausfuehren_arbeitsbereich",
+		"k05_m03_vorhersage_print_return",
+		"k05_m04_reparatur_return",
+		"k05_m05_reparatur_parameter",
+		"k05_m06_veraendern_werkzeug",
+		"k05_m07_parsons_sortieranlage",
+		"k05_m08_schreiben_abwehr",
+		"k05_m09_live_werkzeugtest"
+	]
 }

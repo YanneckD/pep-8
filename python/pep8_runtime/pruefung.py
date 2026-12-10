@@ -13,6 +13,13 @@ und definiert:
     def anzeige(fall, lauf):   # optional: Daten für die Maschinen-Animation
         return {"module": {...}}
 
+Ab Kapitel 5 ruft die Station Funktionen der Spielenden auf. Dazu bekommt
+ein Fall einen Aufruf; geprüft wird dann der Rückgabewert:
+
+    fall("zufall", aufruf=ruft("schildstaerke", 40, 20))
+    ...
+    if lauf.rueckgabe != 60: ...
+
 `zufall` ist ein random.Random mit dem gespeicherten Seed. Dadurch kann das
 Lehrkraft-Werkzeug jeden Lauf exakt wiederholen.
 
@@ -27,12 +34,13 @@ from __future__ import annotations
 import random
 import traceback
 
-from .ausfuehrung import Lauf
+from .ausfuehrung import Lauf, aufruf_text
 from .werte import schnappschuss
 
 STANDARD_TEXTE = {
     "variable_fehlt": "Die Station sucht die Variable „{name}“, findet sie aber nicht. Hast du sie umbenannt oder vergessen?",
     "fall_fehler": "Bei diesem Fall ist dein Code mit einem Fehler abgebrochen (Zeile {zeile}).",
+    "fall_fehler_station": "Die Station hat {aufruf} aufgerufen. Dabei ist ein Fehler aufgetreten.",
     "testdatei_fehler": "Die Testdatei dieser Aufgabe enthält einen Fehler. Bitte der Lehrkraft melden.",
 }
 
@@ -64,6 +72,19 @@ class Fall(dict):
     def titel(self) -> str:
         return self["titel"]
 
+    @property
+    def aufruf(self) -> dict | None:
+        return self.get("aufruf")
+
+    @property
+    def argumente(self) -> list:
+        return list((self.get("aufruf") or {}).get("argumente", []))
+
+
+def ruft(funktion: str, *argumente) -> dict:
+    """Aufruf durch die Station: ruft("schild", 40) heißt schild(40)."""
+    return {"funktion": funktion, "argumente": list(argumente)}
+
 
 def fall(art: str, werte: dict | None = None, eingaben: list | None = None, titel: str | None = None, **extra) -> Fall:
     if art not in ARTEN:
@@ -93,6 +114,8 @@ class TestLauf:
         self.fehler: dict | None = lauf.fehler
         self.schritte: int = lauf.schritte
         self.eingaben_gelesen: list[str] = lauf.gelesene_eingaben
+        self.aufgerufen: bool = lauf.aufgerufen
+        self.rueckgabe = lauf.rueckgabe
 
     def variable(self, name: str):
         if name not in self.variablen:
@@ -110,6 +133,7 @@ def _testmodul(quelltext: str) -> dict:
     namensraum = {
         "__name__": "aufgabentest",
         "fall": fall,
+        "ruft": ruft,
         "ungefaehr": ungefaehr,
         "VariableFehlt": VariableFehlt,
     }
@@ -148,6 +172,7 @@ def pruefen(anfrage: dict) -> dict:
         aufzeichnen=bool(anfrage.get("spur", True)),
         spur_limit=int(anfrage.get("spur_limit", 800)),
         seed=seed,
+        aufruf=beispiel.aufruf,
     ).starten()
     ergebnis = vis.als_dict()
     ergebnis["beispiel"] = _fall_info(beispiel)
@@ -168,11 +193,14 @@ def pruefen(anfrage: dict) -> dict:
             zeitlimit_s=zeitlimit,
             aufzeichnen=False,
             seed=seed + i + 1,
+            aufruf=f.aufruf,
         ).starten()
         tl = TestLauf(lauf)
         meldung = None
         testfehler = None
-        if lauf.fehler:
+        if lauf.fehler and lauf.fehler_im_aufruf:
+            meldung = texte["fall_fehler_station"].format(aufruf=aufruf_text(f.aufruf), zeile=lauf.fehler.get("zeile") or "?")
+        elif lauf.fehler:
             meldung = texte["fall_fehler"].format(zeile=lauf.fehler.get("zeile") or "?")
         else:
             try:
@@ -221,4 +249,5 @@ def _fall_info(f: Fall) -> dict:
         "titel": f.titel,
         "werte": {n: schnappschuss(w) for n, w in f.werte.items()},
         "eingaben": list(f.eingaben),
+        **({"aufruf": aufruf_text(f.aufruf)} if f.aufruf else {}),
     }

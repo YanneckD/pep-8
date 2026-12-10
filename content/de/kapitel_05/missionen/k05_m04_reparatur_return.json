@@ -1,0 +1,30 @@
+{
+	"id": "k05_m04_reparatur_return",
+	"kapitel": 5,
+	"titel": "Schild ohne Wirkung",
+	"primm_phase": "investigate",
+	"typ": "reparatur",
+	"modus": "simulator",
+	"lernziel": "Ein print durch return ersetzen, damit die Station mit dem Ergebnis arbeiten kann",
+	"fehlvorstellung": "print_statt_return",
+	"auftrag": "Ab jetzt ruft die Station Dr. Pips Werkzeuge selbst auf. Für die Schildsteuerung ruft sie schildstaerke(bedrohung) auf und stellt den Schild auf den Wert, den die Funktion zurückgibt. Die richtige Stärke erscheint zwar auf dem Monitor, aber der Schild bleibt aus. Repariere das Werkzeug.",
+	"bezeichner": {},
+	"startcode": "def schildstaerke(bedrohung):\n    staerke = bedrohung * 2 + 10\n    print(staerke)\n",
+	"musterloesung": "def schildstaerke(bedrohung):\n    staerke = bedrohung * 2 + 10\n    return staerke\n",
+	"tests": "tests/k05_m04.py",
+	"station_ruft": {
+		"signatur": "schildstaerke(bedrohung)",
+		"beschreibung": "Der Rückgabewert wird die Schildstärke."
+	},
+	"bausteine": [
+		"return"
+	],
+	"hinweise": [
+		"Prüfe dein Werkzeug und schau dir an, was die Station zurückbekommt. Steht dort None?",
+		"print zeigt den Wert nur auf dem Monitor an. Damit die Station den Wert bekommt, muss die Funktion ihn zurückgeben.",
+		"    return staerke"
+	],
+	"visualisierung": {
+		"variablen": true
+	}
+}

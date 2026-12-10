@@ -1,5 +1,6 @@
 {
 	"variable_fehlt": "Die Station sucht die Variable „{name}“, findet sie aber nicht. Hast du sie umbenannt oder vergessen?",
 	"fall_fehler": "Bei diesem Fall ist dein Code mit einem Fehler abgebrochen (Zeile {zeile}).",
+	"fall_fehler_station": "Die Station hat {aufruf} aufgerufen. Dabei ist ein Fehler aufgetreten.",
 	"testdatei_fehler": "Die Testdatei dieser Aufgabe enthält einen Fehler. Bitte der Lehrkraft melden."
 }

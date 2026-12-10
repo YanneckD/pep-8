@@ -14,6 +14,7 @@ Schutz vor Endlosschleifen:
 from __future__ import annotations
 
 import builtins
+import copy
 import linecache
 import random
 import sys
@@ -102,6 +103,7 @@ class Lauf:
         aufzeichnen: bool = True,
         spur_limit: int = 800,
         seed: int | None = None,
+        aufruf: dict | None = None,
     ) -> None:
         self.code = code
         self.bereitgestellt = dict(bereitgestellt or {})
@@ -111,6 +113,12 @@ class Lauf:
         self.aufzeichnen = aufzeichnen
         self.spur_limit = spur_limit
         self.seed = seed
+        # Aufruf durch die Station (ab Kapitel 5): {"funktion": name, "argumente": [...]}
+        self.aufruf = dict(aufruf) if aufruf else None
+        self.aufgerufen = False
+        self.rueckgabe: object = None
+        self._im_stationsaufruf = False
+        self.fehler_im_aufruf = False
 
         self.ausgabe = Ausgabe()
         self.spur: list[dict] = []
@@ -165,6 +173,10 @@ class Lauf:
                     rahmen.append({"name": f.f_code.co_name, "zeile": f.f_lineno, "v": variablen})
             f = f.f_back
         rahmen.reverse()  # Modul zuerst, innerster Aufruf zuletzt
+        if self._im_stationsaufruf and (not rahmen or rahmen[0]["name"] != "<modul>"):
+            # Die Station ruft die Funktion auf, nachdem das Hauptprogramm
+            # durchgelaufen ist. Das Hauptprogramm bleibt sichtbar.
+            rahmen.insert(0, {"name": "<modul>", "zeile": 0, "v": namensraum_schnappschuss(self.namensraum, self._ausblenden)})
         return rahmen
 
     def _aufnehmen(self, frame, ereignis: str, extra: dict | None = None) -> None:
@@ -235,6 +247,11 @@ class Lauf:
         sys.settrace(self._global_trace)
         try:
             exec(code_obj, self.namensraum)
+            if self.aufruf:
+                self._station_ruft()
+        except _FunktionFehlt as exc:
+            self.fehler = exc.fehler
+            self.fehler_im_aufruf = True
         except Abbruch as exc:
             limit = self.schrittlimit if exc.grund == "schrittlimit" else self.zeitlimit_s
             self.fehler = fehlermodul.abbruch(exc.grund, self._letzte_zeile, limit)
@@ -242,7 +259,12 @@ class Lauf:
             pass
         except BaseException as exc:  # noqa: BLE001 – jeder Schülerfehler wird erklärt
             self.fehler = fehlermodul.analysiere(exc, self.namensraum)
+            if self._im_stationsaufruf:
+                self._stationsfehler_ergaenzen(exc)
         finally:
+            if self.fehler and self._im_stationsaufruf:
+                self.fehler_im_aufruf = True
+            self._im_stationsaufruf = False
             sys.settrace(alt_trace)
             sys.stdout = alt_stdout
 
@@ -257,6 +279,51 @@ class Lauf:
                 endschritt["in"] = self._offene_eingabe
             self.spur.append(endschritt)
         return self
+
+    # ------------------------------------------------------- Stationsaufruf
+    def aufruf_text(self) -> str:
+        return aufruf_text(self.aufruf)
+
+    def _station_ruft(self) -> None:
+        name = str(self.aufruf.get("funktion", ""))
+        funktion = self.namensraum.get(name)
+        if not callable(funktion) or getattr(getattr(funktion, "__code__", None), "co_filename", None) != DATEINAME:
+            eigene = {n: w for n, w in self.namensraum.items()
+                      if n not in self._ausblenden and callable(w)
+                      and getattr(getattr(w, "__code__", None), "co_filename", None) == DATEINAME}
+            vorschlaege = [n for n in fehlermodul._namensvorschlaege(name, eigene) if n in eigene]
+            raise _FunktionFehlt({
+                "art": "Station",
+                "schluessel": "station_funktion_fehlt" if not vorschlaege else "station_funktion_fehlt_vorschlag",
+                "zeile": None,
+                "spalte": None,
+                "meldung": f"{name}() nicht gefunden",
+                "original": f"Station: Funktion {name}() nicht gefunden",
+                "parameter": {"fn": name, "aufruf": self.aufruf_text(), "vorschlag": vorschlaege[0] if vorschlaege else ""},
+            })
+        argumente = copy.deepcopy(list(self.aufruf.get("argumente", [])))
+        self._im_stationsaufruf = True
+        self.rueckgabe = funktion(*argumente)
+        self._im_stationsaufruf = False
+        self.aufgerufen = True
+
+    def _stationsfehler_ergaenzen(self, exc: BaseException) -> None:
+        """Fehler direkt beim Aufruf (falsche Anzahl Werte) liegt in keiner Schülerzeile."""
+        if self.fehler is None or self.fehler.get("zeile") is not None:
+            return
+        name = str(self.aufruf.get("funktion", ""))
+        funktion = self.namensraum.get(name)
+        code = getattr(funktion, "__code__", None)
+        if code is not None:
+            self.fehler["zeile"] = code.co_firstlineno
+        if isinstance(exc, TypeError) and "argument" in str(exc):
+            self.fehler["schluessel"] = "station_argumente"
+            self.fehler["parameter"] = {
+                "fn": name,
+                "aufruf": self.aufruf_text(),
+                "anzahl": str(len(self.aufruf.get("argumente", []))),
+                "erwartet": str(code.co_argcount) if code is not None else "?",
+            }
 
     # ------------------------------------------------------------ Ergebnis
     def nutzer_variablen(self) -> dict:
@@ -279,4 +346,19 @@ class Lauf:
             "bereitgestellt": sorted(self.bereitgestellt.keys()),
             "eingaben_gelesen": self.gelesene_eingaben,
             "import_this": self.import_this,
+            **({"station": {"aufruf": self.aufruf_text(), "aufgerufen": self.aufgerufen,
+                            "rueckgabe": schnappschuss(self.rueckgabe)}} if self.aufruf else {}),
         }
+
+
+class _FunktionFehlt(Exception):
+    def __init__(self, fehler: dict):
+        super().__init__(fehler["meldung"])
+        self.fehler = fehler
+
+
+def aufruf_text(aufruf: dict | None) -> str:
+    """Lesbare Form eines Stationsaufrufs, z. B. schild(40, 'EMP')."""
+    if not aufruf:
+        return ""
+    return f"{aufruf.get('funktion', '')}({', '.join(repr(a) for a in aufruf.get('argumente', []))})"

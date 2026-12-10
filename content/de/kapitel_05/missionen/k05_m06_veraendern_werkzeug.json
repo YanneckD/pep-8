@@ -1,0 +1,32 @@
+{
+	"id": "k05_m06_veraendern_werkzeug",
+	"kapitel": 5,
+	"titel": "Werkzeug erweitern",
+	"primm_phase": "modify",
+	"typ": "veraendern",
+	"modus": "simulator",
+	"lernziel": "Eine Funktion um einen weiteren Parameter erweitern und ihn im Rumpf auswerten",
+	"fehlvorstellung": "parameter_argument_anzahl",
+	"auftrag": "Das Werkzeug abwehr_energie(drohnen) berechnet, wie viel Energie die Abwehr braucht: 8 kW pro Drohne. Die Station will zusätzlich angeben, ob der Schild läuft. Sie ruft jetzt abwehr_energie(drohnen, schild) auf. schild ist True oder False. Läuft der Schild, kommen 25 kW dazu.",
+	"bezeichner": {},
+	"startcode": "def abwehr_energie(drohnen):\n    energie = drohnen * 8\n    return energie\n",
+	"musterloesung": "def abwehr_energie(drohnen, schild):\n    energie = drohnen * 8\n    if schild:\n        energie = energie + 25\n    return energie\n",
+	"tests": "tests/k05_m06.py",
+	"station_ruft": {
+		"signatur": "abwehr_energie(drohnen, schild)",
+		"beschreibung": "Die Station erwartet die benötigte Energie in kW."
+	},
+	"bausteine": [
+		", schild",
+		"if schild:",
+		"+ 25"
+	],
+	"hinweise": [
+		"Die def-Zeile braucht einen zweiten Parameter mit dem Namen schild.",
+		"Prüfe mit if, ob schild True ist, und erhöhe dann die Energie, bevor sie zurückgegeben wird.",
+		"    if schild:\n        energie = energie + 25"
+	],
+	"visualisierung": {
+		"variablen": true
+	}
+}

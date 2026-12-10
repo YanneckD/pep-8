@@ -1,0 +1,48 @@
+{
+	"id": "k05_m02_ausfuehren_arbeitsbereich",
+	"kapitel": 5,
+	"titel": "Der Arbeitsbereich",
+	"primm_phase": "run",
+	"typ": "vorhersage",
+	"modus": "simulator",
+	"lernziel": "Parameter und lokale Variablen leben im eigenen Arbeitsbereich der Funktion",
+	"fehlvorstellung": "parameter_global",
+	"auftrag": "Hier heißt der Parameter genauso wie eine Variable im Hauptprogramm. Was zeigt das Programm an? Danach läuft es Schritt für Schritt ab: Achte auf den Kasten „Arbeitsbereich von energie_fuer()“.",
+	"bezeichner": {},
+	"startcode": "def energie_fuer(schilde):\n    schilde = schilde * 15\n    return schilde\n\nschilde = 3\nbedarf = energie_fuer(schilde)\nprint(schilde, bedarf)\n",
+	"vorhersage": {
+		"frage": "Was steht auf dem Monitor?",
+		"art": "auswahl",
+		"ziel": "ausgabe",
+		"schrittmodus": true,
+		"optionen": [
+			{
+				"text": "3 45",
+				"rueckmeldung": "Richtig: Die Funktion bekommt den Wert 3 in ihren eigenen Arbeitsbereich. Dort wird ihr schilde zu 45. Das schilde im Hauptprogramm bleibt 3."
+			},
+			{
+				"text": "45 45",
+				"rueckmeldung": "Der Parameter schilde ist eine eigene Variable im Arbeitsbereich der Funktion. Ändert die Funktion ihn, bleibt das schilde im Hauptprogramm gleich.",
+				"fehlvorstellung": "parameter_global"
+			},
+			{
+				"text": "3 3",
+				"rueckmeldung": "In der Funktion wird schilde zu 45, und genau dieser Wert wird zurückgegeben und in bedarf gespeichert."
+			},
+			{
+				"text": "Fehler",
+				"rueckmeldung": "Ein Parameter darf genauso heißen wie eine Variable im Hauptprogramm. Es sind trotzdem zwei verschiedene Variablen."
+			}
+		]
+	},
+	"hinweise": [
+		"Beim Aufruf bekommt die Funktion einen eigenen Arbeitsbereich. Was dort passiert, bleibt dort.",
+		"Nur der Wert hinter return kommt zurück ins Hauptprogramm."
+	],
+	"visualisierung": {
+		"variablen": true
+	},
+	"story": {
+		"nachher": "k05_pip_notiz"
+	}
+}

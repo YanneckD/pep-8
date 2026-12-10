@@ -157,12 +157,25 @@ func set_snippets(extra: PackedStringArray) -> void:
 
 ## Bereitgestellte Variablen anzeigen ("Vom Bordcomputer bereitgestellt").
 ## values: name -> Schnappschuss (aus der Laufzeit) oder leer
-func set_provided(descriptions: Array, values: Dictionary) -> void:
-	if descriptions.is_empty():
+## station: Funktion, die die Station aufruft (ab Kapitel 5):
+##   {signatur, beschreibung} aus der Mission, nach einem Lauf zusätzlich
+##   {aufruf, rueckgabe} des Beispielfalls
+func set_provided(descriptions: Array, values: Dictionary, station: Dictionary = {}) -> void:
+	if descriptions.is_empty() and station.is_empty():
 		_provided_label.visible = false
 		return
 	var lines := PackedStringArray()
-	lines.append("[color=#%s]%s[/color]" % [Ui.c_warn.to_html(false), Ui.t("editor.bereitgestellt", "Vom Bordcomputer bereitgestellt:")])
+	if not station.is_empty():
+		lines.append("[color=#%s]%s[/color]" % [Ui.c_warn.to_html(false), Ui.t("editor.station_ruft", "Die Station ruft deine Funktion auf:")])
+		var shown := str(station.get("aufruf", station.get("signatur", "")))
+		var line := "  [code]%s[/code]" % shown.replace("[", "[lb]")
+		if station.has("rueckgabe"):
+			line += "  %s [code]%s[/code]" % [Ui.t("editor.station_rueckgabe", "Rückgabe:"), str(station["rueckgabe"]).replace("[", "[lb]")]
+		else:
+			line += "  [color=#%s]%s[/color]" % [Ui.c_text_dim.to_html(false), str(station.get("beschreibung", ""))]
+		lines.append(line)
+	if not descriptions.is_empty():
+		lines.append("[color=#%s]%s[/color]" % [Ui.c_warn.to_html(false), Ui.t("editor.bereitgestellt", "Vom Bordcomputer bereitgestellt:")])
 	for d: Variant in descriptions:
 		var var_name := str(d.get("name", "")) if d is Dictionary else str(d)
 		var desc := str(d.get("beschreibung", "")) if d is Dictionary else ""
@@ -172,6 +185,11 @@ func set_provided(descriptions: Array, values: Dictionary) -> void:
 		lines.append("  [code]%s[/code]%s  [color=#%s]%s[/color]" % [var_name, value, Ui.c_text_dim.to_html(false), desc])
 	_provided_label.text = "\n".join(lines)
 	_provided_label.visible = true
+
+
+## Für E2E-Tests: Text der Anzeige "bereitgestellt / Station ruft auf"
+func provided_text() -> String:
+	return _provided_label.get_parsed_text() if _provided_label.visible else ""
 
 
 func set_font_size(size: int) -> void:

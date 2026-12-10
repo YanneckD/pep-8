@@ -214,5 +214,20 @@
 		"titel": "Fehler: {art}",
 		"text": "In Zeile {zeile} ist ein Fehler aufgetreten: {meldung}",
 		"tipp": "Lies die Originalmeldung von Python und schau dir die markierte Zeile an."
+	},
+	"station_funktion_fehlt": {
+		"titel": "Funktion nicht gefunden",
+		"text": "Die Station will {aufruf} aufrufen. In deinem Programm gibt es aber keine Funktion {fn}().",
+		"tipp": "Die Funktion muss genau so heißen und mit def {fn}(…): angelegt sein."
+	},
+	"station_funktion_fehlt_vorschlag": {
+		"titel": "Funktion nicht gefunden",
+		"text": "Die Station will {aufruf} aufrufen. In deinem Programm gibt es keine Funktion {fn}(), aber eine Funktion {vorschlag}().",
+		"tipp": "Die Station ruft die Funktion über ihren Namen auf. Benenne {vorschlag} in {fn} um."
+	},
+	"station_argumente": {
+		"titel": "Falsche Anzahl Parameter",
+		"text": "Die Station ruft {aufruf} mit {anzahl} Wert(en) auf. Deine Funktion {fn}() erwartet in Zeile {zeile} aber {erwartet} Parameter.",
+		"tipp": "Für jeden Wert im Aufruf braucht die def-Zeile einen Parameter, in derselben Reihenfolge."
 	}
 }

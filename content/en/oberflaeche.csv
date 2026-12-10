@@ -8,6 +8,8 @@ editor.bereitgestellt,Provided by the on-board computer:
 editor.einruecken,Indent
 editor.schrift_groesser,Larger font
 editor.schrift_kleiner,Smaller font
+editor.station_rueckgabe,Return value:
+editor.station_ruft,The station calls your function:
 editor.titel,Terminal
 editor.ursprung,Original code
 editor.ursprung_tipp,Restore the task's original code

@@ -1,4 +1,4 @@
-// Spieltests: Kapitel 0 bis 4 vollständig durchspielen, Fehlererklärungen,
+// Spieltests: Kapitel 0 bis 5 vollständig durchspielen, Fehlererklärungen,
 // Hinweise, Live-Einsatz, signierte Abgabe, Endlosschleife, Englisch, Layout.
 // Die Lösungen kommen aus den Inhaltsdateien (Musterlösungen), damit die Tests
 // mit den Inhalten synchron bleiben.
@@ -47,6 +47,9 @@ const VORHERSAGEN = {
 	k03_m02_ausfuehren_welle: "3",
 	k04_m01_vorhersage_index: "Rakete",
 	k04_m02_ausfuehren_laenge: "4 EMP",
+	k05_m01_vorhersage_aufruf: "Station bereit\nWerkzeug startet\nSchild: 30",
+	k05_m02_ausfuehren_arbeitsbereich: "3 45",
+	k05_m03_vorhersage_print_return: "40\nSchild A: None\nSchild B: 40",
 };
 
 async function loese(page, m) {
@@ -79,8 +82,8 @@ async function loese(page, m) {
 }
 
 test.describe("Raumstation PEP-8", () => {
-	test("Kapitel 0 bis 4 durchspielen, signierte Abgabe", async ({ page }, info) => {
-		test.setTimeout(300_000);
+	test("Kapitel 0 bis 5 durchspielen, signierte Abgabe", async ({ page }, info) => {
+		test.setTimeout(480_000);
 		const { fehler, extern } = await spielLaden(page);
 		expect((await befehl(page, "zustand")).wert.bildschirm).toBe("ProfileScreen");
 
@@ -92,14 +95,14 @@ test.describe("Raumstation PEP-8", () => {
 		await befehl(page, "station");
 		await page.screenshot({ path: info.outputPath("station.png") });
 
-		for (const ordner of ["kapitel_00", "kapitel_01", "kapitel_02", "kapitel_03", "kapitel_04"]) {
+		for (const ordner of ["kapitel_00", "kapitel_01", "kapitel_02", "kapitel_03", "kapitel_04", "kapitel_05"]) {
 			await befehl(page, "kapitel", { ordner });
 			for (const m of ladeMissionen("de", ordner)) {
 				await loese(page, m);
 			}
 		}
 		const z = (await befehl(page, "zustand")).wert;
-		expect(z.freigabe).toBeGreaterThanOrEqual(4);
+		expect(z.freigabe).toBe(5);
 		expect(z.abzeichen).toEqual(expect.arrayContaining(["freigabe_1", "modul_terminal", "modul_notstrom", "erste_vorhersage"]));
 		await page.screenshot({ path: info.outputPath("nach_kapitel_1.png") });
 
@@ -142,6 +145,40 @@ test.describe("Raumstation PEP-8", () => {
 		expect(loesung.ok).toBe(true);
 		expect(loesung.text).toContain("reserve_energie = 50");
 		await page.screenshot({ path: info.outputPath("hinweise.png") });
+	});
+
+	test("Kapitel 5: Die Station ruft die Funktion auf", async ({ page }, info) => {
+		await spielLaden(page);
+		await befehl(page, "profil_frei", { name: "Nova" });
+		await befehl(page, "oeffne_mission", { id: "k05_m04_reparatur_return" });
+		expect((await mission(page)).station_anzeige).toContain("schildstaerke(bedrohung)");
+		// Startcode: print statt return, die Station bekommt None
+		await befehl(page, "ausfuehren");
+		let z = await mission(page);
+		expect(z.geloest).toBe(false);
+		expect(z.station.aufruf).toBe("schildstaerke(20)");
+		expect(z.station.rueckgabe.r).toBe("None");
+		expect(z.station_anzeige).toContain("None");
+		await page.screenshot({ path: info.outputPath("station_none.png") });
+		await befehl(page, "code", { text: "def schildstaerke(bedrohung):\n    staerke = bedrohung * 2 + 10\n    return staerke\n" });
+		await befehl(page, "ausfuehren", { schritte: true });
+		z = await mission(page);
+		expect(z.geloest).toBe(true);
+		expect(z.station.rueckgabe.r).toBe("50");
+		// Vorletzter Schritt: Rückgabe aus dem Arbeitsbereich der Funktion
+		await befehl(page, "spur", { index: z.schritte - 2 });
+		z = await mission(page);
+		expect(z.ereignis).toBe("rueckgabe");
+		expect(z.rahmen).toEqual(["<modul>", "schildstaerke"]);
+		await page.screenshot({ path: info.outputPath("station_rueckgabe.png") });
+		// Falsche Parameterzahl wird erklärt
+		await befehl(page, "oeffne_mission", { id: "k05_m05_reparatur_parameter" });
+		await befehl(page, "ausfuehren");
+		z = await mission(page);
+		expect(z.letztes.fehler).toBe("station_argumente");
+		expect(z.letztes.fehler_zeile).toBe(1);
+		expect(z.letztes.fehler_titel).toBe("Falsche Anzahl Parameter");
+		await page.screenshot({ path: info.outputPath("station_argumente.png") });
 	});
 
 	test("Live-Einsatz: falscher Code verliert Wellen, kein Game Over", async ({ page }, info) => {
