@@ -3,9 +3,24 @@
 	"titel": "Mutterschiff",
 	"modul": "mutterschiff",
 	"modul_name": "Angriffsmuster",
-	"python": "Listen: Index, len, append, in, Durchlaufen",
-	"beschreibung": "Dieses Modul ist in Planung. Siehe docs/content_plan.md.",
+	"python": "Listen: Index ab 0, negativer Index, len, append, in, Durchlaufen mit for, Slicing",
+	"beschreibung": "Das Mutterschiff kündigt seine Angriffsfolge an. Wer die Liste lesen kann, kann die passende Abwehr planen.",
 	"freigabe_noetig": 3,
-	"geplant": true,
-	"missionen": []
+	"freigabepruefung": {
+		"mission": "k04_m09_live_mutterschiff",
+		"stufe": 4
+	},
+	"story_start": "k04_start",
+	"story_ende": "k04_ende",
+	"missionen": [
+		"k04_m01_vorhersage_index",
+		"k04_m02_ausfuehren_laenge",
+		"k04_m03_zeilen_fracht",
+		"k04_m04_reparatur_index",
+		"k04_m05_veraendern_abwehrplan",
+		"k04_m06_veraendern_emp",
+		"k04_m07_parsons_filter",
+		"k04_m08_schreiben_muster",
+		"k04_m09_live_mutterschiff"
+	]
 }

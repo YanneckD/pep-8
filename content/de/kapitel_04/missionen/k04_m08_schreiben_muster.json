@@ -1,0 +1,34 @@
+{
+	"id": "k04_m08_schreiben_muster",
+	"kapitel": 4,
+	"titel": "Vorausplanen",
+	"primm_phase": "make",
+	"typ": "schreiben",
+	"modus": "simulator",
+	"lernziel": "Mit Slicing Teillisten bilden und mit Indizes benachbarte Elemente vergleichen",
+	"fehlvorstellung": "slicing_grenzen",
+	"auftrag": "Das Mutterschiff wiederholt sich gern. Schreibe ein Programm, das zwei Dinge berechnet:\n1. erste_drei: eine Liste mit den ersten drei Angriffen (oder weniger, wenn die Folge kürzer ist). Nutze Slicing.\n2. doppelt: wie oft ein Angriff genau gleich ist wie der direkt davor.\nBeispiel: Bei [\"Laser\", \"Laser\", \"EMP\", \"EMP\", \"EMP\"] ist erste_drei = [\"Laser\", \"Laser\", \"EMP\"] und doppelt = 3.\nDie Liste angriffe stellt das Radar bereit.",
+	"bezeichner": {},
+	"startcode": "# angriffe wird vom Radar bereitgestellt (Liste)\n",
+	"musterloesung": "# angriffe wird vom Radar bereitgestellt (Liste)\nerste_drei = angriffe[:3]\ndoppelt = 0\nfor i in range(1, len(angriffe)):\n    if angriffe[i] == angriffe[i - 1]:\n        doppelt = doppelt + 1\nprint(erste_drei, doppelt)\n",
+	"tests": "tests/k04_m08.py",
+	"bereitgestellt": [
+		{
+			"name": "angriffe",
+			"beschreibung": "Angriffsfolge (Liste von Texten, kann leer sein)"
+		}
+	],
+	"bausteine": [
+		"[:3]",
+		"range(1, len(angriffe))",
+		"[i - 1]"
+	],
+	"hinweise": [
+		"angriffe[:3] liefert die Elemente mit den Indizes 0, 1 und 2. Ist die Liste kürzer, gibt es einfach weniger, aber keinen Fehler.",
+		"Um jeden Angriff mit dem davor zu vergleichen, brauchst du Indizes. Beginne bei 1, denn der erste Angriff hat keinen Vorgänger.",
+		"erste_drei = angriffe[:3]\ndoppelt = 0\nfor i in range(1, len(angriffe)):\n    if angriffe[i] == angriffe[i - 1]:\n        doppelt = doppelt + 1"
+	],
+	"visualisierung": {
+		"variablen": true
+	}
+}

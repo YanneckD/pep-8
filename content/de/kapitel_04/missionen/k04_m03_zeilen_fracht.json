@@ -1,0 +1,35 @@
+{
+	"id": "k04_m03_zeilen_fracht",
+	"kapitel": 4,
+	"titel": "Frachtliste",
+	"primm_phase": "investigate",
+	"typ": "zeile_anklicken",
+	"modus": "simulator",
+	"lernziel": "Unterscheiden, wann eine Liste verändert und wann sie nur gelesen wird",
+	"fehlvorstellung": "append_gibt_neue_liste",
+	"auftrag": "Untersuche das Programm. In welchen Zeilen bekommt {{fracht}} einen neuen Inhalt? Tippe die Zeilennummern an und prüfe dann.",
+	"bezeichner": {
+		"fracht": "fracht"
+	},
+	"startcode": "{{fracht}} = [\"Wasser\", \"Akku\"]\nprint({{fracht}}[0])\n{{fracht}}.append(\"Ersatzteil\")\nanzahl = len({{fracht}})\nneu = {{fracht}} + [\"Sauerstoff\"]\n{{fracht}}.append(\"Medizin\")\nprint({{fracht}})\n",
+	"zeile_anklicken": {
+		"frage": "In welchen Zeilen bekommt {{fracht}} einen neuen Inhalt? (Mehrere Zeilen möglich)",
+		"richtige_zeilen": [
+			1,
+			3,
+			6
+		],
+		"rueckmeldung_falsch": "Noch nicht ganz. Eine Liste ändert sich, wenn ihr etwas zugewiesen wird oder wenn eine Methode wie append() sie verändert. Lesen mit [0] oder len() ändert nichts.",
+		"erklaerung": "Zeile 1 legt die Liste an. Die Zeilen 3 und 6 hängen mit append() ein Element an. Zeile 5 ist die Falle: {{fracht}} + [\"Sauerstoff\"] baut eine neue Liste und speichert sie in neu. {{fracht}} selbst bleibt dabei unverändert."
+	},
+	"hinweise": [
+		"Lesen (mit [ ] oder len) ändert eine Liste nicht. append() verändert sie direkt.",
+		"Zeile 5 speichert ihr Ergebnis in einer anderen Variable. Schau im Schrittmodus nach, ob sich {{fracht}} dabei ändert."
+	],
+	"visualisierung": {
+		"variablen": true
+	},
+	"story": {
+		"nachher": "k04_pip_log_4"
+	}
+}

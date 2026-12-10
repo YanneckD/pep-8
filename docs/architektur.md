@@ -111,7 +111,7 @@ Das Werkzeug ist reines HTML/JavaScript ohne Framework. Es lädt `../pep8_bridge
 | Befehl | Was |
 |---|---|
 | `npm run test:python` | Unittests der Python-Laufzeit (Ausführung, Fehler, Testrahmen, Lehrkraft-Aktionen) |
-| `npm run test:inhalte` | `tools/inhalte_pruefen.py`. Für alle Missionen und Sprachen prüft es: Lösung besteht mit vielen Seeds, Startcode besteht nicht, Vorhersagen, Parsons, Story-Verweise, Platzhalter, Hinweise, UI-Texte vollständig |
+| `npm run test:inhalte` | `tools/inhalte_pruefen.py`. Für alle Missionen und Sprachen prüft es: Lösung besteht mit vielen Seeds, Startcode besteht nicht, Vorhersagen, Parsons, Story-Verweise, Platzhalter, Hinweise, UI-Texte vollständig, alle Zeichen in den Spielschriften vorhanden |
 | `npm run test:skripte` | Alle GDScript-Dateien kompilieren (Godot headless) |
 | `npm run test:unit` | GUT-Unittests (`tests/unit`): Punkte, Vorhersagen, Schlüssel, Export, Speichern, Mission, Inhalte |
 | `npm run test:e2e` | Playwright gegen `build/web` in Chromium, Firefox, WebKit, Android-Chrome, iOS-Safari und Tablet |

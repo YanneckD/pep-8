@@ -157,8 +157,8 @@ spur.regler,Ausführung zurückspulen oder vorspulen
 spur.rueckgabe,Rückgabe aus {fn}()
 spur.schritt,Schritt
 spur.tempo,Tempo
-spur.vor,Schritt vor (Alt+→)
-spur.zurueck,Schritt zurück (Alt+←)
+spur.vor,Schritt vor (Alt + Pfeil rechts)
+spur.zurueck,Schritt zurück (Alt + Pfeil links)
 start.manipuliert,Warnung: Der Spielstand wurde außerhalb des Spiels verändert.
 start.module,{n} Stationsmodule erkannt.
 station.abzeichen,Abzeichen ({n})

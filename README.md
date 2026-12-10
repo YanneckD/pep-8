@@ -6,7 +6,7 @@ Die Raumstation PEP-8 wird von Drohnen des Anaconda-Syndikats angegriffen. Der C
 
 **Stand:**
 - Kapitel 0 „Erwachen“ (3 Missionen) und Kapitel 1 „Notstrom“ (Variablen, Datentypen, `input`, f-Strings; 10 Missionen + 1 Variante + Live-Einsatz) sind spielbar.
-- Kapitel 2 „Radar“ (Bedingungen) und Kapitel 3 „Abwehr“ (Schleifen) sind spielbar, je 9 Missionen inkl. Live-Einsatz. Kapitel 4 bis 7 und das Finale sind geplant (`docs/content_plan.md`).
+- Kapitel 2 „Radar“ (Bedingungen), Kapitel 3 „Abwehr“ (Schleifen) und Kapitel 4 „Mutterschiff“ (Listen) sind spielbar, je 9 Missionen inkl. Live-Einsatz. Kapitel 5 bis 7 und das Finale sind geplant (`docs/content_plan.md`).
 - Ein Lehrkraft-Werkzeug ist enthalten.
 - Englisch ist als Beispiel für eine zweite Sprache angelegt.
 

@@ -1,6 +1,6 @@
 # Content-Plan: Raumstation PEP-8
 
-Dieses Dokument plant alle Kapitel nach Kapitel 3. Umgesetzt sind bisher Kapitel 0 „Erwachen“, Kapitel 1 „Notstrom“, Kapitel 2 „Radar“ und Kapitel 3 „Abwehr“ (die tatsächlichen Missionen weichen im Detail vom Plan unten ab, siehe `didaktik.md`, Abschnitte 14 und 15) (siehe `didaktik.md`, Abschnitt 13). Kapitel 4 bis 7 und das Finale sind als Stationsmodule bereits angelegt (`content/de/kapitel_02` … `finale`, jeweils `"geplant": true`). Sie erscheinen im Spiel als „in Planung“.
+Dieses Dokument plant alle Kapitel nach Kapitel 4. Umgesetzt sind bisher die Kapitel 0 bis 4 (die tatsächlichen Missionen weichen im Detail vom Plan unten ab, siehe `didaktik.md`, Abschnitte 14 bis 16) (siehe `didaktik.md`, Abschnitt 13). Kapitel 5 bis 7 und das Finale sind als Stationsmodule bereits angelegt (`content/de/kapitel_02` … `finale`, jeweils `"geplant": true`). Sie erscheinen im Spiel als „in Planung“.
 
 Für jedes Kapitel sind festgehalten:
 - Story-Beitrag
@@ -65,7 +65,7 @@ Grundsätze für alle Kapitel:
 
 ---
 
-## Kapitel 4: Angriffsmuster des Mutterschiffs (Freigabe 3)
+## Kapitel 4: Angriffsmuster des Mutterschiffs (Freigabe 3) — umgesetzt
 
 **Story:** Ein Drohnen-Mutterschiff erscheint. Es kündigt seine Angriffsfolge an, weil seine Programmierung arrogant ist, und das ist die Chance der Station. Funksprüche des Syndikats werden häufiger.
 

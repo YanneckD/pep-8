@@ -1,0 +1,36 @@
+{
+	"id": "k04_m04_reparatur_index",
+	"kapitel": 4,
+	"titel": "Falscher Index",
+	"primm_phase": "investigate",
+	"typ": "reparatur",
+	"modus": "simulator",
+	"lernziel": "Einen IndexError verstehen und das letzte Element richtig ansprechen",
+	"fehlvorstellung": "laenge_gleich_letzter_index",
+	"auftrag": "Die Anzeige soll den letzten angekündigten Angriff zeigen. Sie stürzt aber jedes Mal ab. Repariere das Programm. Die Liste angriffe stellt das Radar bereit, und ihre Länge ändert sich.",
+	"bezeichner": {},
+	"startcode": "# angriffe wird vom Radar bereitgestellt (Liste)\nletzter = angriffe[len(angriffe)]\nprint(\"Letzter Angriff:\", letzter)\n",
+	"musterloesung": "# angriffe wird vom Radar bereitgestellt (Liste)\nletzter = angriffe[len(angriffe) - 1]\nprint(\"Letzter Angriff:\", letzter)\n",
+	"tests": "tests/k04_m04.py",
+	"bereitgestellt": [
+		{
+			"name": "angriffe",
+			"beschreibung": "Angriffsfolge des Mutterschiffs (Liste von Texten, mindestens ein Element)"
+		}
+	],
+	"bausteine": [
+		"- 1",
+		"[-1]"
+	],
+	"hinweise": [
+		"Lies die Fehlermeldung. Welchen Index versucht das Programm zu lesen, und welche Indizes gibt es?",
+		"Eine Liste mit 4 Elementen hat die Indizes 0 bis 3. Der letzte Index ist also len(angriffe) - 1. Kürzer geht es mit [-1].",
+		"letzter = angriffe[len(angriffe) - 1]"
+	],
+	"visualisierung": {
+		"variablen": true
+	},
+	"story": {
+		"vorher": "k04_zen_index"
+	}
+}

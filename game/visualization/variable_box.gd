@@ -17,7 +17,7 @@ var _name_label: Label
 var _type_label: Label
 var _value_holder: Control
 var _value_label: Label
-var _shelf: HBoxContainer
+var _shelf: HFlowContainer
 var _note: Label
 var _style: StyleBoxFlat
 
@@ -58,8 +58,9 @@ func _init(name_text: String, snap: Dictionary, is_provided: bool = false) -> vo
 	v.add_child(_value_holder)
 	_value_label = _make_value_label("")
 	_value_holder.add_child(_value_label)
-	_shelf = HBoxContainer.new()
-	_shelf.add_theme_constant_override("separation", 3)
+	_shelf = HFlowContainer.new()
+	_shelf.add_theme_constant_override("h_separation", 3)
+	_shelf.add_theme_constant_override("v_separation", 4)
 	_shelf.visible = false
 	v.add_child(_shelf)
 	_note = Ui.label("", 12, Ui.c_text_dim)
@@ -141,6 +142,12 @@ func _fill_shelf(snap: Dictionary, old: Dictionary) -> void:
 		c.queue_free()
 	var items: Array = snap.get("w", [])
 	var old_items: Array = old.get("w", []) if old.get("t") == snap.get("t") else []
+	# Mindestbreite nach Inhalt (begrenzt): kurze Listen stehen in einer Reihe,
+	# lange brechen erst ab etwa 420 px um.
+	var total := 0.0
+	for item: Dictionary in items:
+		total += clampf(Ui.font_mono.get_string_size(value_text(item), HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 12, SLOT_WIDTH, 160.0) + 3.0
+	_shelf.custom_minimum_size.x = minf(total, 420.0)
 	if items.is_empty():
 		var empty := Ui.label(Ui.t("vis.leere_liste", "leer (0 Einträge)"), 14, Ui.c_text_dim)
 		_shelf.add_child(empty)
@@ -155,7 +162,10 @@ func _fill_shelf(snap: Dictionary, old: Dictionary) -> void:
 		sb.content_margin_top = 2
 		sb.content_margin_bottom = 2
 		cell.add_theme_stylebox_override("panel", sb)
-		cell.custom_minimum_size = Vector2(SLOT_WIDTH, 32)
+		# Breite nach Inhalt (bis 160 px), damit Texte wie "Rakete" lesbar bleiben;
+		# das Regal bricht bei Platzmangel in die nächste Zeile um.
+		var text_w := Ui.font_mono.get_string_size(value_text(item), HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 12
+		cell.custom_minimum_size = Vector2(clampf(text_w, SLOT_WIDTH, 160.0), 32)
 		var vl := Label.new()
 		vl.text = value_text(item)
 		vl.add_theme_font_override("font", Ui.font_mono)

@@ -1,0 +1,42 @@
+{
+	"id": "k04_m09_live_mutterschiff",
+	"kapitel": 4,
+	"titel": "Live-Einsatz: Mutterschiff",
+	"primm_phase": "make",
+	"typ": "schreiben",
+	"modus": "live",
+	"lernziel": "Eine Liste durchlaufen, eine passende Ergebnisliste aufbauen und Werte aufsummieren, auch für leere Listen",
+	"fehlvorstellung": "nur_beispielwert",
+	"auftrag": "Jetzt gilt es. Das Mutterschiff funkt vor jedem Angriff seine Folge. Dein Programm plant die Abwehr:\n1. abwehr: eine Liste mit der passenden Gegenmaßnahme für jeden Angriff, in derselben Reihenfolge:\n   für „Laser“: „Spiegel“, für „Rakete“: „Abfangen“, für „EMP“: „Abschirmen“\n2. energie: die Summe der Energie aller Gegenmaßnahmen. Spiegel kostet 5 kW, Abfangen 12 kW und Abschirmen 20 kW.\nDie Liste angriffe stellt das Radar bereit. Mit dem Probelauf testest du die erste Folge gefahrlos. Erst „Einsatz starten“ zählt.",
+	"bezeichner": {},
+	"startcode": "# angriffe wird vom Radar bereitgestellt (Liste)\n",
+	"musterloesung": "# angriffe wird vom Radar bereitgestellt (Liste)\nabwehr = []\nenergie = 0\nfor angriff in angriffe:\n    if angriff == \"Laser\":\n        abwehr.append(\"Spiegel\")\n        energie = energie + 5\n    elif angriff == \"Rakete\":\n        abwehr.append(\"Abfangen\")\n        energie = energie + 12\n    else:\n        abwehr.append(\"Abschirmen\")\n        energie = energie + 20\n",
+	"tests": "tests/k04_m09.py",
+	"schrittlimit": 3000,
+	"bereitgestellt": [
+		{
+			"name": "angriffe",
+			"beschreibung": "Angriffsfolge: Liste aus \"Laser\", \"Rakete\" und \"EMP\" (kann leer sein)"
+		}
+	],
+	"bausteine": [
+		"abwehr = []",
+		"for",
+		"append()",
+		"elif"
+	],
+	"hinweise": [
+		"Lege vor der Schleife eine leere Liste und eine Energiesumme mit 0 an.",
+		"In der Schleife entscheidest du mit if/elif/else je Angriff, was angehängt wird und wie viel Energie dazukommt.",
+		"abwehr = []\nenergie = 0\nfor angriff in angriffe:\n    if angriff == \"Laser\":\n        abwehr.append(\"Spiegel\")\n        energie = energie + 5\n    elif angriff == \"Rakete\":\n        abwehr.append(\"Abfangen\")\n        energie = energie + 12\n    else:\n        abwehr.append(\"Abschirmen\")\n        energie = energie + 20"
+	],
+	"einsatz": {
+		"wellen": 8
+	},
+	"visualisierung": {
+		"variablen": true
+	},
+	"story": {
+		"vorher": "k04_einsatz_briefing"
+	}
+}

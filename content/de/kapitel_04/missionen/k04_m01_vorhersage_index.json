@@ -1,0 +1,46 @@
+{
+	"id": "k04_m01_vorhersage_index",
+	"kapitel": 4,
+	"titel": "Der zweite Angriff",
+	"primm_phase": "predict",
+	"typ": "vorhersage",
+	"modus": "simulator",
+	"lernziel": "Auf ein Listenelement über seinen Index zugreifen; der Index beginnt bei 0",
+	"fehlvorstellung": "index_beginnt_bei_1",
+	"auftrag": "Das Mutterschiff hat seine Angriffsfolge gefunkt. Lies das Programm und überlege, bevor du startest: Was steht auf dem Monitor?",
+	"bezeichner": {
+		"angriffe": "angriffe"
+	},
+	"startcode": "{{angriffe}} = [\"Laser\", \"Rakete\", \"EMP\"]\nprint({{angriffe}}[1])\n",
+	"vorhersage": {
+		"frage": "Was zeigt print({{angriffe}}[1]) an?",
+		"art": "auswahl",
+		"ziel": "ausgabe",
+		"optionen": [
+			{
+				"text": "Laser",
+				"rueckmeldung": "Laser ist das erste Element. Python zählt aber ab 0: Laser hat den Index 0.",
+				"fehlvorstellung": "index_beginnt_bei_1"
+			},
+			{
+				"text": "Rakete",
+				"rueckmeldung": "Richtig: Der Index beginnt bei 0. Laser ist [0], Rakete ist [1], EMP ist [2]."
+			},
+			{
+				"text": "EMP",
+				"rueckmeldung": "EMP steht an Index 2. [1] ist das Element dazwischen."
+			},
+			{
+				"text": "Fehler",
+				"rueckmeldung": "Die Liste hat drei Elemente mit den Indizes 0, 1 und 2. Index 1 gibt es also."
+			}
+		]
+	},
+	"hinweise": [
+		"Die Zahl in eckigen Klammern ist die Position in der Liste. Bei welcher Zahl beginnt Python zu zählen?",
+		"Schreibe die Indizes unter die Elemente: Laser 0, Rakete 1, EMP 2."
+	],
+	"visualisierung": {
+		"variablen": true
+	}
+}

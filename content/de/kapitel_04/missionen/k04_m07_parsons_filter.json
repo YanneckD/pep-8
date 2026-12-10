@@ -1,0 +1,43 @@
+{
+	"id": "k04_m07_parsons_filter",
+	"kapitel": 4,
+	"titel": "Starke Angriffe aussortieren",
+	"primm_phase": "make",
+	"typ": "parsons",
+	"modus": "simulator",
+	"lernziel": "Eine Ergebnisliste aus einer anderen Liste aufbauen (filtern)",
+	"fehlvorstellung": "append_gibt_neue_liste",
+	"auftrag": "Setze das Programm zusammen: Es soll aus der Liste staerken alle Werte über 50 heraussuchen und in der Liste starke sammeln. Am Ende zeigt es starke an. Rücke richtig ein. Zwei Bausteine sind manipuliert. Die Liste staerken stellt das Radar bereit.",
+	"bezeichner": {},
+	"startcode": "",
+	"musterloesung": "starke = []\nfor wert in staerken:\n    if wert > 50:\n        starke.append(wert)\nprint(starke)\n",
+	"tests": "tests/k04_m07.py",
+	"bereitgestellt": [
+		{
+			"name": "staerken",
+			"beschreibung": "Stärken der angekündigten Angriffe (Liste von ganzen Zahlen)"
+		}
+	],
+	"parsons": {
+		"zeilen": [
+			"starke = []",
+			"for wert in staerken:",
+			"    if wert > 50:",
+			"        starke.append(wert)",
+			"print(starke)"
+		],
+		"ablenker": [
+			"        starke = starke.append(wert)",
+			"for wert in range(staerken):"
+		],
+		"einrueckung": true
+	},
+	"hinweise": [
+		"Die leere Ergebnisliste wird einmal vor der Schleife angelegt.",
+		"append() verändert die Liste direkt und gibt nichts zurück. Und for läuft direkt über die Elemente einer Liste, ohne range.",
+		"starke = []\nfor wert in staerken:\n    if wert > 50:\n        starke.append(wert)\nprint(starke)"
+	],
+	"visualisierung": {
+		"variablen": true
+	}
+}

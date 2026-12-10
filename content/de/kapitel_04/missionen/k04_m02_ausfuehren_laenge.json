@@ -1,0 +1,47 @@
+{
+	"id": "k04_m02_ausfuehren_laenge",
+	"kapitel": 4,
+	"titel": "Wie lang ist die Folge?",
+	"primm_phase": "run",
+	"typ": "vorhersage",
+	"modus": "simulator",
+	"lernziel": "len() und der negative Index: Die Länge ist um eins größer als der letzte Index",
+	"fehlvorstellung": "laenge_gleich_letzter_index",
+	"auftrag": "Die Station misst die Angriffsfolge. Was zeigt das Programm an? Danach läuft es Schritt für Schritt ab: Schau dir die Liste in der Variablenanzeige an.",
+	"bezeichner": {
+		"angriffe": "angriffe"
+	},
+	"startcode": "{{angriffe}} = [\"Laser\", \"Laser\", \"Rakete\", \"EMP\"]\nanzahl = len({{angriffe}})\nprint(anzahl, {{angriffe}}[-1])\n",
+	"vorhersage": {
+		"frage": "Was steht auf dem Monitor?",
+		"art": "auswahl",
+		"ziel": "ausgabe",
+		"schrittmodus": true,
+		"optionen": [
+			{
+				"text": "4 EMP",
+				"rueckmeldung": "Richtig: Die Liste hat 4 Elemente. [-1] zählt von hinten und liefert das letzte Element."
+			},
+			{
+				"text": "3 EMP",
+				"rueckmeldung": "3 ist der Index des letzten Elements. len() zählt aber die Elemente, und das sind 4.",
+				"fehlvorstellung": "laenge_gleich_letzter_index"
+			},
+			{
+				"text": "4 Laser",
+				"rueckmeldung": "[-1] bedeutet nicht „das erste“, sondern zählt von hinten: das letzte Element."
+			},
+			{
+				"text": "Fehler",
+				"rueckmeldung": "Negative Indizes sind erlaubt. [-1] ist das letzte Element, [-2] das vorletzte."
+			}
+		]
+	},
+	"hinweise": [
+		"len() zählt, wie viele Elemente in der Liste stehen.",
+		"Ein negativer Index zählt von hinten: [-1] ist das letzte Element."
+	],
+	"visualisierung": {
+		"variablen": true
+	}
+}

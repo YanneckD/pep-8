@@ -1,0 +1,102 @@
+{
+	"k04_start": {
+		"art": "szene",
+		"titel": "Das Mutterschiff",
+		"zeilen": [
+			{
+				"sprecher": "system",
+				"text": "WARNUNG · Großes Objekt · Drohnen-Mutterschiff in Reichweite"
+			},
+			{
+				"sprecher": "syndikat",
+				"text": "Station PEP-8. Wir sind fair: Hier ist unsere Angriffsfolge. Ihr werdet sie trotzdem nicht aufhalten."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Es ist arrogant genug, uns seine Pläne zu verraten. Die Folge kommt als Liste: viele Werte unter einem Namen, in fester Reihenfolge."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Achtung, {name}: Python zählt die Plätze in einer Liste ab 0, nicht ab 1."
+			}
+		]
+	},
+	"k04_pip_log_4": {
+		"art": "logbuch",
+		"titel": "Logbuch Dr. Pip · Tag 220",
+		"zeilen": [
+			{
+				"sprecher": "pip",
+				"text": "Das Wartungsprotokoll lässt sich nicht löschen. Jemand hat Kopien in drei Modulen versteckt."
+			},
+			{
+				"sprecher": "pip",
+				"text": "Ich habe eine Liste aller verdächtigen Dateien angelegt und arbeite sie ab. Bisher: 14 Einträge. Ich ziehe mich ins Werkzeuglager zurück, dort ist das Netz abgetrennt."
+			}
+		]
+	},
+	"k04_zen_index": {
+		"art": "szene",
+		"titel": "Außerhalb der Liste",
+		"zeilen": [
+			{
+				"sprecher": "zen",
+				"text": "Die Anzeige hat versucht, einen Platz hinter dem Ende der Liste zu lesen. Dort ist nichts."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Das ist einer der häufigsten Fehler beim Programmieren überhaupt. Er hat sogar einen Namen: „um eins daneben“."
+			}
+		]
+	},
+	"k04_funk_rettung": {
+		"art": "funk",
+		"titel": "Hilferuf",
+		"zeilen": [
+			{
+				"sprecher": "funk",
+				"text": "PEP-8, hier Frachter Kassiopeia. Das Mutterschiff hat uns mit einem EMP lahmgelegt. Habt ihr eine Abschirmung?"
+			},
+			{
+				"sprecher": "zen",
+				"text": "Wir können ihnen helfen, wenn wir wissen, wann die EMP-Angriffe kommen. Die Liste verrät es."
+			}
+		]
+	},
+	"k04_einsatz_briefing": {
+		"art": "szene",
+		"titel": "Live-Einsatz",
+		"zeilen": [
+			{
+				"sprecher": "system",
+				"text": "LIVE-EINSATZ · Mutterschiff · Angriffsfolge wird übertragen"
+			},
+			{
+				"sprecher": "zen",
+				"text": "Das Mutterschiff wechselt seine Folge bei jedem Anflug. Manchmal täuscht es nur an und schickt gar nichts. Dein Plan muss für jede Liste stimmen."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Hinweise kosten Freigabepunkte. Hält die Abwehr, erhältst du die Sicherheitsfreigabe Stufe 4."
+			}
+		]
+	},
+	"k04_ende": {
+		"art": "szene",
+		"titel": "Mutterschiff zieht ab",
+		"zeilen": [
+			{
+				"sprecher": "system",
+				"text": "Mutterschiff · Rückzug · Angriffsmuster gespeichert"
+			},
+			{
+				"sprecher": "zen",
+				"text": "Es zieht sich zurück, {name}. Du hast Sicherheitsfreigabe Stufe 4."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Im Werkzeuglager hat die Sensorik eine Wärmequelle gefunden. Und eine Kiste mit Dr. Pips Werkzeugen: halbfertige Funktionen."
+			}
+		]
+	}
+}

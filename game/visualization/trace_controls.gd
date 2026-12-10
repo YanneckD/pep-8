@@ -19,10 +19,10 @@ func _init(trace_player: TracePlayer) -> void:
 	row.add_theme_constant_override("separation", 4)
 	add_child(row)
 	_buttons.append(_mk(row, "⏮", player.first, Ui.t("spur.anfang", "Zum Anfang (Pos1)")))
-	_buttons.append(_mk(row, "◀", player.prev, Ui.t("spur.zurueck", "Schritt zurück (Alt+←)")))
+	_buttons.append(_mk(row, "◀", player.prev, Ui.t("spur.zurueck", "Schritt zurück (Alt + Pfeil links)")))
 	_play_button = _mk(row, "▶", player.toggle_play, Ui.t("spur.abspielen", "Abspielen / Anhalten (Alt+Leertaste)"))
 	_buttons.append(_play_button)
-	_buttons.append(_mk(row, "▶|", player.next, Ui.t("spur.vor", "Schritt vor (Alt+→)")))
+	_buttons.append(_mk(row, "▶|", player.next, Ui.t("spur.vor", "Schritt vor (Alt + Pfeil rechts)")))
 	_buttons.append(_mk(row, "⏭", player.last, Ui.t("spur.ende", "Zum Ende (Ende)")))
 	_info = Ui.label("", 0, Ui.c_text_dim)
 	_info.size_flags_horizontal = Control.SIZE_EXPAND_FILL

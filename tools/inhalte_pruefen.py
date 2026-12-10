@@ -12,6 +12,8 @@ Geprüft wird je Mission:
   * Story-Verweise existieren, Kapitel listet nur vorhandene Missionen
   * Hinweise: Simulator 2–3 Stufen, letzte Stufe bei Code-Aufgaben = Lösung
   * UI-Texte: de/oberflaeche.csv passt zum Code, andere Sprachen vollständig
+  * Zeichen: Jedes Zeichen in Inhalten und UI-Texten gibt es in den Spielschriften
+    (sonst erscheint ein leeres Kästchen; braucht fontTools, sonst übersprungen)
 
 Ausgabe: Liste der Probleme, Exit-Code 1 bei Fehlern.
 """
@@ -268,7 +270,29 @@ def _gemeinsam(a: str, b: str) -> int:
     return int(difflib.SequenceMatcher(None, a, b).ratio() * 1000)
 
 
+def zeichen_pruefen(p: "Pruefer", sprachen: list[str]) -> None:
+    try:
+        from fontTools.ttLib import TTFont
+    except ImportError:
+        print("Hinweis: fontTools fehlt, Zeichenprüfung übersprungen (pip install fonttools)")
+        return
+    vorhanden: set[int] = set()
+    for datei in ("AtkinsonHyperlegibleNext.ttf", "AtkinsonHyperlegibleMono.ttf", "PEP8Symbole.ttf"):
+        vorhanden |= set(TTFont(WURZEL / "fonts" / datei).getBestCmap())
+    for s in sprachen:
+        basis = WURZEL / "content" / s
+        for datei in sorted(basis.rglob("*")):
+            if datei.suffix not in (".json", ".csv") or not datei.is_file():
+                continue
+            fehlend = sorted({z for z in datei.read_text("utf-8") if ord(z) > 127 and ord(z) not in vorhanden and z not in "\ufeff"})
+            if fehlend:
+                ort = datei.relative_to(WURZEL / "content").as_posix()
+                p.problem(ort, "Zeichen fehlen in den Schriften: " + " ".join(f"{z} (U+{ord(z):04X})" for z in fehlend))
+
+
 def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--seeds", type=int, default=30)
     ap.add_argument("--sprache", action="append")
@@ -290,6 +314,7 @@ def main() -> int:
         fehlend = [k for k in code_texte if k not in vorhanden]
         if s != "de" and fehlend:
             p.problem(f"{s}/oberflaeche.csv", f"{len(fehlend)} Schlüssel fehlen, z. B. {fehlend[:3]}")
+    zeichen_pruefen(p, sprachen)
     for z in p.probleme:
         print("✗", z)
     print(f"Missionen geprüft: {p.geprueft}, Probleme: {len(p.probleme)}")

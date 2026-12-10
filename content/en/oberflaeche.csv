@@ -157,8 +157,8 @@ spur.regler,Rewind or fast-forward the execution
 spur.rueckgabe,Return from {fn}()
 spur.schritt,Step
 spur.tempo,Speed
-spur.vor,Step forward (Alt+→)
-spur.zurueck,Step back (Alt+←)
+spur.vor,Step forward (Alt + right arrow)
+spur.zurueck,Step back (Alt + left arrow)
 start.manipuliert,Warning: the save game was changed outside the game.
 start.module,{n} station modules detected.
 station.abzeichen,Badges ({n})

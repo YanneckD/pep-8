@@ -252,6 +252,24 @@ Kapitel 3 setzt die Freigabestufe 2 voraus und endet mit dem Live-Einsatz „Sch
 
 ---
 
+## 16. Kapitel 4 „Mutterschiff“: Missionen im Einzelnen
+
+Kapitel 4 setzt die Freigabestufe 3 voraus und endet mit dem Live-Einsatz „Mutterschiff“ (Freigabeprüfung 4). Es bringt Listen: Index ab 0, negativer Index, `len`, `append`, `in`, Durchlaufen mit `for` und einfaches Slicing. Die Variablenanzeige zeigt Listen als Regal mit Indizes unter jedem Fach. So bleibt der Unterschied zwischen Position und Inhalt sichtbar.
+
+| Nr. | Mission | PRIMM | Typ | Lernziel | Adressierte Fehlvorstellung | Begründung der Mechanik |
+|---|---|---|---|---|---|---|
+| 4.1 | Der zweite Angriff | Vorhersagen | Vorhersage (Auswahl) | Zugriff über den Index | Index beginnt bei 1 | Die naheliegende falsche Antwort „Laser“ bekommt eine eigene Rückmeldung zum Zählen ab 0. |
+| 4.2 | Wie lang ist die Folge? | Ausführen | Vorhersage mit Schrittmodus | `len` und `[-1]` | Länge gleich letzter Index; negativer Index unzulässig | Die Option „3 EMP“ verwechselt Länge und letzten Index. |
+| 4.3 | Frachtliste | Untersuchen | Zeile anklicken | Verändern vs. Lesen einer Liste | `+` verändere die Liste; Lesen verändere sie | Die Falle `neu = fracht + [...]` baut eine neue Liste. Im Schrittmodus bleibt `fracht` dabei sichtbar unverändert. |
+| 4.4 | Falscher Index | Untersuchen | Reparatur | IndexError beheben | Letzter Index ist `len(...)` | Echter IndexError mit deutscher Erklärung; Listen zufälliger Länge, Randfall mit nur einem Element. |
+| 4.5 | Passender Schild | Verändern | Verändern | Ergebnisliste mit `append` aufbauen | Liste beim Durchlaufen verändern | Der Test prüft auch, dass `angriffe` unverändert bleibt. Randfall: leere Liste. |
+| 4.6 | Ist ein EMP dabei? | Verändern | Verändern | `in`; Vorkommen zählen | Zählen ohne Akkumulator | Randfälle „kein EMP“ und „leere Folge“. |
+| 4.7 | Starke Angriffe aussortieren | Selbst schreiben (mit Gerüst) | Parsons mit Einrückung | Filtern in eine neue Liste | `append` gebe eine neue Liste zurück | Ablenker `starke = starke.append(wert)` (führt zu `None`) und `range(staerken)`. |
+| 4.8 | Vorausplanen | Selbst schreiben | Schreiben | Slicing; Nachbarn über Indizes vergleichen | Slicing über das Ende hinaus sei ein Fehler | Randfälle: kürzer als drei, leer, gleiche Werte nicht benachbart. |
+| 4.9 | Live-Einsatz: Mutterschiff | Selbst schreiben | Schreiben, Live-Einsatz (Freigabeprüfung 4) | Liste durchlaufen, Ergebnisliste und Summe | Lösung gilt nur für das Beispiel | Zufällige Folgen; Randfälle leere Folge, einzelner EMP, 15 gleiche Angriffe. |
+
+---
+
 ## Literatur
 
 - Aleven, V., Stahl, E., Schworm, S., Fischer, F., & Wallace, R. (2003). Help seeking and help design in interactive learning environments. *Review of Educational Research, 73*(3), 277–320.
