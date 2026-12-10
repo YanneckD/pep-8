@@ -1,0 +1,47 @@
+{
+	"k00_start": {
+		"art": "szene",
+		"titel": "Notbetrieb",
+		"zeilen": [
+			{"sprecher": "system", "text": "PEP-8 Forschungsstation · Orbit Gasriese K-7 · Notstromkreis aktiv · Crew evakuiert"},
+			{"sprecher": "zen", "text": "Das Terminal reagiert. Gut. Ich bin ZEN, die Ausbildungs-KI dieser Station."},
+			{"sprecher": "zen", "text": "{name}, vor 31 Stunden wurde PEP-8 durch einen Cyberangriff lahmgelegt. Die Crew ist evakuiert. Du bist die einzige Person an Bord mit Zugang zur Systemtechnik."},
+			{"sprecher": "zen", "text": "Viele automatische Systeme sind beschädigt oder manipuliert. Wir stellen sie Modul für Modul wieder her. Mit Code, in Python."},
+			{"sprecher": "zen", "text": "Zuerst prüfen wir, ob das Bordterminal Befehle zuverlässig ausführt. Im Simulator kannst du nichts kaputt machen. Probiere ruhig aus."}
+		]
+	},
+	"k00_m02_vorher": {
+		"art": "szene",
+		"titel": "Statusmeldung",
+		"zeilen": [
+			{"sprecher": "zen", "text": "Das Terminal führt die Zeilen von oben nach unten aus und überspringt Kommentare. Jetzt bist du dran: Sende eine Statusmeldung unter deinem Rufzeichen."}
+		]
+	},
+	"k00_m03_nachher": {
+		"art": "funk",
+		"titel": "Gestörter Funkspruch",
+		"zeilen": [
+			{"sprecher": "funk", "text": "… krrz … hier Dr. … Pip … falls jemand das empfängt … traut nicht dem Wartungsprotokoll … es wurde … krrrz …"},
+			{"sprecher": "zen", "text": "Der Spruch ist 30 Stunden alt. Dr. Pip war unser Chefingenieur. Seit dem Angriff fehlt von ihm jede Spur."}
+		]
+	},
+	"k00_ende": {
+		"art": "szene",
+		"titel": "Terminal bereit",
+		"zeilen": [
+			{"sprecher": "zen", "text": "Das Terminal arbeitet zuverlässig. Nächstes Ziel: der Notstrom. Ohne stabile Energie hält die Lebenserhaltung noch 14 Stunden."},
+			{"sprecher": "zen", "text": "Im Archiv liegt übrigens ein Eintrag zur Namensgebung der Station. Er ist nicht dringend, aber vielleicht interessant."}
+		]
+	},
+	"k00_namen": {
+		"art": "logbuch",
+		"titel": "Archiv: Wie die Station zu ihren Namen kam",
+		"optional": true,
+		"frei_nach": "k00_m03_schreiben_systemcheck",
+		"zeilen": [
+			{"sprecher": "pip", "text": "Notiz für Neue: Die Station heißt PEP-8 nach der Stilrichtlinie für Python-Code („PEP 8“). Ordnung im Code ist hier oben überlebenswichtig."},
+			{"sprecher": "pip", "text": "Unsere Ausbildungs-KI heißt ZEN nach dem „Zen of Python“, neunzehn Leitsätzen für guten Code. Wer im Simulator „import this“ eingibt, kann sie lesen."},
+			{"sprecher": "pip", "text": "Und ich? „pip“ heißt das Werkzeug, mit dem man Python-Pakete installiert. Meine Kolleginnen fanden das lustig. Ich auch, ehrlich gesagt."}
+		]
+	}
+}

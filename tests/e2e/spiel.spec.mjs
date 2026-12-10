@@ -1,0 +1,219 @@
+// Spieltests: Kapitel 0 und 1 vollständig durchspielen, Fehlererklärungen,
+// Hinweise, Live-Einsatz, signierte Abgabe, Endlosschleife, Englisch, Layout.
+// Die Lösungen kommen aus den Inhaltsdateien (Musterlösungen), damit die Tests
+// mit den Inhalten synchron bleiben.
+import { test, expect } from "@playwright/test";
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+import { fileURLToPath } from "node:url";
+import { spielLaden, befehl, mission } from "./hilfen.mjs";
+
+const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+function ersetze(text, abbildung) {
+	let t = text;
+	for (const [k, v] of Object.entries(abbildung || {})) t = t.split(`{{${k}}}`).join(v);
+	return t;
+}
+
+function ladeMissionen(sprache, ordner) {
+	const basis = path.join(WURZEL, "content", sprache, ordner);
+	const kap = JSON.parse(fs.readFileSync(path.join(basis, "kapitel.json"), "utf8"));
+	return kap.missionen.map((id) => {
+		const roh = JSON.parse(fs.readFileSync(path.join(basis, "missionen", id + ".json"), "utf8"));
+		return JSON.parse(ersetze(JSON.stringify(roh), roh.bezeichner));
+	});
+}
+
+function schluessel(klasse, pseudonym, geheimnis) {
+	const nutz = `${klasse}-${pseudonym}-${geheimnis}`;
+	let summe = 0;
+	for (let i = 0; i < nutz.length; i++) summe += (i + 1) * nutz.codePointAt(i);
+	const g = geheimnis.match(/.{4}/g).join("-");
+	return `${klasse}-${pseudonym}-${g}-${ALPHABET[summe % 31]}`;
+}
+
+// Richtige Antworten der Vorhersage-Aufgaben (bewusst getrennt von den Inhalten)
+const VORHERSAGEN = {
+	k00_m01_vorhersage_status: "Notstrom: aktiv\nBordterminal: online\nVerbindung zu ZEN wird aufgebaut",
+	k01_m01_vorhersage_energie: "55",
+	k01_m02_ausfuehren_reserve: "30",
+	k01_m04_vorhersage_reihenfolge: "25",
+};
+
+async function loese(page, m) {
+	const r = await befehl(page, "oeffne_mission", { id: m.id });
+	expect(r.wert, `Mission ${m.id} öffnen`).toBeNull();
+	switch (m.typ) {
+		case "vorhersage":
+			await befehl(page, "vorhersage", { antwort: VORHERSAGEN[m.id] });
+			expect((await mission(page)).letztes.richtig, `${m.id}: Vorhersage richtig`).toBe(true);
+			break;
+		case "zeile_anklicken":
+			await befehl(page, "zeilen", { zeilen: m.zeile_anklicken.richtige_zeilen });
+			break;
+		case "parsons":
+			await befehl(page, "parsons", { bloecke: m.parsons.zeilen.map((t) => ({ text: t, einrueckung: 0 })) });
+			await befehl(page, "ausfuehren");
+			break;
+		default:
+			await befehl(page, "code", { text: m.musterloesung });
+			if (m.modus === "live") {
+				await befehl(page, "probelauf");
+				const probe = await mission(page);
+				expect(probe.geloest, "Probelauf löst den Einsatz nicht").toBe(false);
+			}
+			await befehl(page, "ausfuehren");
+	}
+	const z = await mission(page);
+	expect(z.geloest, `${m.id} gelöst (${JSON.stringify(z.letztes)})`).toBe(true);
+	await befehl(page, "weiter");
+}
+
+test.describe("Raumstation PEP-8", () => {
+	test("Kapitel 0 und 1 durchspielen, signierte Abgabe", async ({ page }, info) => {
+		test.setTimeout(300_000);
+		const { fehler, extern } = await spielLaden(page);
+		expect((await befehl(page, "zustand")).wert.bildschirm).toBe("ProfileScreen");
+
+		const code = schluessel("9B", "NOVA", "ABCDEFGHJKLMNPQR");
+		const falsch = await befehl(page, "schluessel", { code: code.slice(0, -1) + (code.endsWith("A") ? "B" : "A") });
+		expect(falsch.wert.ok).toBe(false);
+		const ok = await befehl(page, "schluessel", { code });
+		expect(ok.wert.ok, JSON.stringify(ok.wert)).toBe(true);
+		await befehl(page, "station");
+		await page.screenshot({ path: info.outputPath("station.png") });
+
+		for (const ordner of ["kapitel_00", "kapitel_01"]) {
+			await befehl(page, "kapitel", { ordner });
+			for (const m of ladeMissionen("de", ordner)) {
+				await loese(page, m);
+			}
+		}
+		const z = (await befehl(page, "zustand")).wert;
+		expect(z.freigabe).toBeGreaterThanOrEqual(1);
+		expect(z.abzeichen).toEqual(expect.arrayContaining(["freigabe_1", "modul_terminal", "modul_notstrom", "erste_vorhersage"]));
+		await page.screenshot({ path: info.outputPath("nach_kapitel_1.png") });
+
+		// Signierte Abgabe: HMAC-SHA256 über den Payload-Text mit dem Geheimnis
+		const datei = JSON.parse((await befehl(page, "export")).wert);
+		expect(datei.format).toBe("pep8-export");
+		const erwartet = crypto.createHmac("sha256", "ABCDEFGHJKLMNPQR").update(datei.payload, "utf8").digest("hex");
+		expect(datei.signatur).toBe(erwartet);
+		const payload = JSON.parse(datei.payload);
+		expect(payload.schueler_id).toBe("NOVA");
+		expect(payload.klasse).toBe("9B");
+		const manipuliert = datei.payload.replace('"NOVA"', '"MAX"');
+		expect(crypto.createHmac("sha256", "ABCDEFGHJKLMNPQR").update(manipuliert, "utf8").digest("hex")).not.toBe(datei.signatur);
+		fs.writeFileSync(info.outputPath("abgabe.pep8"), JSON.stringify(datei, null, "\t"));
+
+		expect(extern, "keine externen Anfragen").toEqual([]);
+		expect(fehler.filter((f) => !f.includes("favicon")), "keine Konsolenfehler").toEqual([]);
+	});
+
+	test("Fehlererklärung, Hinweise und Lösungssperre", async ({ page }, info) => {
+		await spielLaden(page);
+		await befehl(page, "profil_frei", { name: "Nova" });
+		await befehl(page, "oeffne_mission", { id: "k01_m05_reparatur_text_zahl" });
+		await befehl(page, "ausfuehren");
+		let z = await mission(page);
+		expect(z.letztes.fehler).toBe("typ_text_plus_zahl");
+		expect(z.letztes.fehler_zeile).toBe(3);
+		expect(z.letztes.fehler_titel).toBe("Text und Zahl gemischt");
+		await page.screenshot({ path: info.outputPath("fehler.png") });
+
+		expect((await befehl(page, "hinweis")).wert.ok).toBe(true);
+		expect((await befehl(page, "hinweis")).wert.ok).toBe(true);
+		// Lösung erst nach zwei eigenen Versuchen
+		const gesperrt = (await befehl(page, "hinweis")).wert;
+		expect(gesperrt.ok).toBe(false);
+		expect(gesperrt.grund).toBe("erst_versuchen");
+		await befehl(page, "code", { text: 'reserve_energie = "50" + "25"\n' });
+		await befehl(page, "ausfuehren");
+		const loesung = (await befehl(page, "hinweis")).wert;
+		expect(loesung.ok).toBe(true);
+		expect(loesung.text).toContain("reserve_energie = 50");
+		await page.screenshot({ path: info.outputPath("hinweise.png") });
+	});
+
+	test("Live-Einsatz: falscher Code verliert Wellen, kein Game Over", async ({ page }, info) => {
+		await spielLaden(page);
+		await befehl(page, "profil_frei", { name: "Nova" });
+		await befehl(page, "oeffne_mission", { id: "k01_m10_live_notstrom" });
+		// Reserve vergessen: Beispielwelle 110 kW ergibt falsche Werte
+		await befehl(page, "code", { text: "reserve = 10\nlebenserhaltung = energie * 60 / 100\nlicht = energie * 25 / 100\nlabor = energie - lebenserhaltung - licht\n" });
+		await befehl(page, "ausfuehren");
+		let z = await mission(page);
+		expect(z.letztes.live.bestanden).toBe(false);
+		expect(z.geloest).toBe(false);
+		await page.waitForTimeout(1500);
+		await page.screenshot({ path: info.outputPath("live_fehlgeschlagen.png") });
+		// Hinweis im Einsatz kostet Punkte
+		const h = (await befehl(page, "hinweis")).wert;
+		expect(h.ok).toBe(true);
+		expect(h.kosten).toBeGreaterThan(0);
+		await befehl(page, "code", { text: "reserve = 10\nverfuegbar = energie - reserve\nlebenserhaltung = verfuegbar * 0.6\nlicht = verfuegbar * 0.25\nlabor = verfuegbar - lebenserhaltung - licht\n" });
+		await befehl(page, "ausfuehren");
+		z = await mission(page);
+		expect(z.letztes.live.bestanden).toBe(true);
+		expect(z.letztes.live.eigenstaendigkeit).toBe(false);
+		expect(z.letztes.live.sterne).toBe(2);
+		expect(z.letztes.live.punkte).toBeLessThan(100);
+		await page.waitForTimeout(6000);
+		await page.screenshot({ path: info.outputPath("live_bestanden.png") });
+	});
+
+	test("Endlosschleife wird abgebrochen, Spiel bleibt bedienbar", async ({ page }) => {
+		await spielLaden(page);
+		await befehl(page, "profil_frei", { name: "Nova" });
+		await befehl(page, "oeffne_mission", { id: "k00_m03_schreiben_systemcheck" });
+		await befehl(page, "code", { text: "x = 0\nwhile True:\n    x = x + 1\n" });
+		await befehl(page, "ausfuehren");
+		expect((await mission(page)).letztes.fehler).toBe("endlosschleife");
+		const m = ladeMissionen("de", "kapitel_00").find((x) => x.id === "k00_m03_schreiben_systemcheck");
+		await befehl(page, "code", { text: m.musterloesung });
+		await befehl(page, "ausfuehren");
+		expect((await mission(page)).geloest).toBe(true);
+	});
+
+	test("Englisch: neue Sprache ohne Codeänderung", async ({ page }, info) => {
+		await spielLaden(page, "&sprache=en");
+		const z = (await befehl(page, "zustand")).wert;
+		expect(z.sprache).toBe("en");
+		expect(z.kapitel).toEqual(["kapitel_01"]);
+		await befehl(page, "profil_frei", { name: "Nova" });
+		await befehl(page, "oeffne_mission", { id: "k01_m05_repair_text_number" });
+		expect((await mission(page)).code).toContain("backup_power");
+		await befehl(page, "ausfuehren");
+		const fehler = (await mission(page)).letztes;
+		expect(fehler.fehler).toBe("typ_text_plus_zahl");
+		expect(fehler.fehler_titel).toBe("Text and number mixed");
+		await page.screenshot({ path: info.outputPath("englisch.png") });
+		const m = ladeMissionen("en", "kapitel_01")[0];
+		await befehl(page, "code", { text: m.musterloesung });
+		await befehl(page, "ausfuehren");
+		expect((await mission(page)).geloest).toBe(true);
+	});
+
+	test("Layout passt sich an (Smartphone: Reiter)", async ({ page }, info) => {
+		await spielLaden(page);
+		await befehl(page, "profil_frei", { name: "Nova" });
+		await befehl(page, "oeffne_mission", { id: "k01_m07_veraendern_labor" });
+		await befehl(page, "ausfuehren", { schritte: true });
+		const z = (await befehl(page, "zustand")).wert;
+		const schmal = (page.viewportSize()?.width ?? 1280) < 900;
+		expect(z.layout_schmal).toBe(schmal);
+		await page.screenshot({ path: info.outputPath("mission_layout.png") });
+
+		// Parsons: lange Code-Zeilen dürfen die Anzeige-Spalte nicht zusammendrücken
+		await befehl(page, "oeffne_mission", { id: "k01_m08_parsons_reserve" });
+		const p = await mission(page);
+		expect(p.typ).toBe("parsons");
+		if (!schmal) {
+			expect(p.anzeige_anteil).toBeGreaterThan(0.3);
+		}
+		await page.screenshot({ path: info.outputPath("parsons_layout.png") });
+	});
+});

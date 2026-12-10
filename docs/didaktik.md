@@ -1,0 +1,242 @@
+# Didaktische Begründung: Raumstation PEP-8
+
+*Für die Fachbereichsleitung Informatik. Stand: Dezember 2026, erster Entwicklungsdurchgang (Kapitel 0 und 1 spielbar).*
+
+## Kurzfassung
+
+Raumstation PEP-8 ist ein Lernspiel im Browser. Jugendliche ab etwa 14 Jahren lernen damit Python von Grund auf. Die Spielhandlung *ist* das Programmieren: Jede Reparatur an der beschädigten Station ist eine Programmieraufgabe, und sonst gibt es keine Spielinhalte. Die Aufgabenfolge orientiert sich an empirisch untersuchten Ansätzen der Informatikdidaktik:
+
+- PRIMM: erst Code lesen, dann verändern, dann selbst schreiben
+- sichtbares Ausführungsmodell
+- gezielte Arbeit an typischen Fehlvorstellungen
+- getrennte Lern- und Leistungssituationen mit formativer Rückmeldung
+
+Das Spiel läuft ohne Installation, ohne Server und ohne externe Dienste. Es speichert nur Pseudonyme.
+
+Das Spiel unterstützt den Unterricht, es ersetzt ihn nicht. Die Grenzen sind in Abschnitt 12 benannt.
+
+> **Hinweis zu den Quellen:** Alle Literaturangaben beziehen sich auf veröffentlichte Arbeiten. Wo Einzelheiten wie Seitenzahlen oder Heftnummern nicht sicher belegt werden konnten, steht **„zu prüfen“**. Vor einer Weitergabe nach außen sollten diese Stellen mit den Originalen abgeglichen werden.
+
+---
+
+## 1. PRIMM als didaktisches Rückgrat
+
+PRIMM steht für *Predict, Run, Investigate, Modify, Make*. Der Ansatz wurde von Sentance, Waite und Kallia (2019) beschrieben und im Schulunterricht untersucht. Lernende arbeiten zuerst mit funktionierendem Code: Sie sagen voraus, was er tut, führen ihn aus und untersuchen ihn. Erst danach verändern sie ihn und schreiben schließlich eigenen Code. Das senkt die Einstiegshürde. Gleichzeitig lenkt es die Aufmerksamkeit auf das Verstehen statt auf planloses Ausprobieren. Die Autorinnen begründen das soziokulturell: Gemeinsames Sprechen über Code und der schrittweise Übergang von „fremdem“ zu „eigenem“ Code stehen im Mittelpunkt.
+
+**Umsetzung im Spiel:**
+- Jede Mission ist in den Inhaltsdateien genau einer PRIMM-Phase zugeordnet (Feld `primm_phase`). Die Phase wird über der Aufgabe angezeigt („Vorhersagen“, „Untersuchen“ …).
+- Jedes Kapitel durchläuft alle fünf Phasen. In Kapitel 1 sind es zehn Missionen (Tabelle in Abschnitt 13).
+- Vorhersagen werden **vor** dem Ausführen abgefragt. Danach zeigt das Spiel die tatsächliche Ausführung Schritt für Schritt. Bei einer falschen Vorhersage springt die Anzeige zum ersten Schritt, an dem Vorhersage und Ausführung auseinanderlaufen. Dazu kommt die Frage: „Wo bist du von der Ausführung abgewichen?“
+
+## 2. Lesen vor Schreiben
+
+Die ITiCSE-Arbeitsgruppe um Lister et al. (2004) hat Studierende aus mehreren Ländern untersucht. Viele konnten kurzen Code nicht zuverlässig nachvollziehen („tracing“). Die Autorinnen und Autoren folgern, dass die Fähigkeit, Code zu lesen und zu verfolgen, dem Schreiben vorausgeht und eigens geübt werden muss.
+
+**Umsetzung im Spiel:** Folgende Aufgabentypen trainieren das Lesen fremden Codes, bevor freies Schreiben verlangt wird:
+- Vorhersage mit Auswahl oder Freitext
+- Zeile anklicken
+- Vorhersage für veränderten Code („Was passiert, wenn Zeile 3 und 4 vertauscht werden?“)
+- Reparatur
+
+In der Story stammt dieser fremde Code von Dr. Pip, dem verschwundenen Chefingenieur, oder wurde vom Angreifer manipuliert. Das Lesen von Code wird so Teil der Spielhandlung.
+
+## 3. Sichtbares Ausführungsmodell („Notional Machine“)
+
+Du Boulay (1986) beschreibt, dass Anfängerinnen und Anfänger eine Vorstellung davon brauchen, was „die Maschine“ beim Ausführen tut. Er nennt diese Vorstellung *notional machine*. Viele Fehler entstehen aus einem falschen Modell. Sorva (2013) fasst die Forschung zusammen und begründet, warum ein solches Modell ausdrücklich gelehrt und sichtbar gemacht werden sollte. Werkzeuge wie Python Tutor (Guo, 2013) zeigen, dass sich Ausführungsschritte gut visualisieren lassen.
+
+**Umsetzung im Spiel:**
+- **Variablen als beschriftete Kisten.** Der Typ ist durch Farbe *und* Symbol gekennzeichnet: `#` ganze Zahl, `0,5` Kommazahl, `Aa` Text, `✓✗` Wahrheitswert. Bekommt eine Variable einen neuen Wert, wird der alte sichtbar *ersetzt*. So wird erlebbar: Eine Variable hält genau einen Wert.
+- **Listen als Regale** mit sichtbaren Indizes ab 0. Ab Kapitel 4 kommen sie in den Aufgaben vor.
+- **Funktionsaufrufe als eigener Arbeitsbereich**, der erscheint und wieder verschwindet. Der Rückgabewert „fährt“ zur aufrufenden Stelle. Ab Kapitel 5 kommt das in den Aufgaben vor.
+- **Erst ausführen, dann abspielen:** Das Programm läuft vollständig, und jede Zeile wird mit allen Variablenwerten aufgezeichnet. Die Lernenden können danach vor- und zurückspulen, Einzelschritte gehen und das Tempo wählen. Die aktuelle Zeile ist im Editor markiert.
+- **Maschinen** wie der Energieverteiler in Kapitel 1 zeigen die Wirkung der Variablen in der Spielwelt. Ein Modul bekommt nur Strom, wenn die entsprechende Variable einen passenden Wert hat.
+
+## 4. Gezielte Bearbeitung typischer Fehlvorstellungen
+
+Typische Fehlvorstellungen beim Programmierenlernen sind gut dokumentiert, zum Beispiel in der Übersicht von Qian und Lehman (2017) und im Katalog von Sorva (2012, Anhang; zu prüfen). Das Spiel spricht sie gezielt an. Jede Mission nennt in ihrer Datei die adressierte Fehlvorstellung (Feld `fehlvorstellung`). Bei Auswahlaufgaben sind die falschen Optionen so gewählt, dass sie einer bestimmten Fehlvorstellung entsprechen. Wer sie wählt, bekommt eine passende Rückmeldung.
+
+| Fehlvorstellung | Wo im Spiel | Wie |
+|---|---|---|
+| `=` bedeutet „ist gleich“ (Gleichung statt Zuweisung) | 1.1, 1.3 | `energie = energie + 15` vorhersagen; Option „Fehler“ und Option „0“ zielen auf die Gleichungsvorstellung. In 1.3 wird nur bei Zuweisungen ein neuer Wert gespeichert. |
+| Eine Variable enthält mehrere Werte oder „merkt sich“ die Rechnung | 1.1, 1.2, 1.7 | Die Kiste ersetzt den alten Wert sichtbar. In 1.7 wird `rest` nicht automatisch neu berechnet, wenn ein Modul dazukommt. |
+| `print` verändert eine Variable | 1.3 | Die Zeile `print(reserve - verbrauch)` rechnet, speichert aber nichts. |
+| Die Reihenfolge der Anweisungen ist egal | 0.1, 1.4, 1.8 | Ausgabe-Reihenfolge vorhersagen; vertauschte Zeilen; Parsons-Aufgabe |
+| Kommentare werden ausgeführt | 0.1 | Option mit „Hauptreaktor: online“ |
+| Text und Zahl sind dasselbe (`"50"` vs. `50`) | 1.5, 1.5b, 1.6 | TypeError beim Addieren (1.5). Stilles Aneinanderhängen `"12" + "8"` ergibt `"128"` (1.5b). `input()` liefert Text (1.6). |
+| Komma statt Punkt bei Kommazahlen | 1.9 | Hinweis und Fehlererklärung zu `273.15` |
+| Lösung gilt nur für das Beispiel (hart kodierte Werte) | 1.7, 1.10 | Zufällige Testwerte; fest eingetragene Zahlen scheitern an der nächsten Welle |
+| `print` statt `return` | Kapitel 5 (geplant) | Nur der Rückgabewert wirkt auf die Maschine. `print` erscheint nur auf dem Kontrollmonitor. |
+| Listenindex beginnt bei 1 | Kapitel 4 (geplant) | Regal mit sichtbaren Indizes ab 0; Randfälle |
+| Schleife um eins verschoben (off by one) | Kapitel 3 (geplant) | Wellen zählen; Randfälle 0 und 1 |
+
+## 5. Kognitive Belastung und Hilfsgerüste
+
+Die Theorie der kognitiven Belastung (Sweller, 1988) besagt: Das Arbeitsgedächtnis ist begrenzt. Freies Problemlösen beansprucht es so stark, dass für den Aufbau von Wissen wenig Kapazität bleibt. Dagegen helfen Aufgaben mit Hilfsgerüst, die später schrittweise abgebaut werden.
+
+- **Parsons-Aufgaben** (Parsons & Haden, 2006): Vorgegebene Codezeilen werden in die richtige Reihenfolge gebracht. Die Lernenden müssen sich auf Struktur und Ablauf konzentrieren, nicht auf die Schreibweise. Ericson, Margulieux und Rick (2017) fanden Hinweise, dass Parsons-Aufgaben bei ähnlichem Lernerfolg weniger Zeit brauchen als das Schreiben oder Korrigieren desselben Codes (Einzelheiten zu prüfen). Im Spiel gibt es auch falsche Bausteine („Ablenker“), die gezielt Fehlvorstellungen aufgreifen. In 1.8 sind das `input` ohne `int` und die Subtraktion in falscher Richtung.
+- **Veränderungs- und Reparaturaufgaben** geben einen funktionierenden oder fast funktionierenden Rahmen vor.
+- **Abbau des Gerüsts** im Kapitel: Vorhersagen → Untersuchen → Reparieren → Verändern → Puzzle → Selbst schreiben → Live-Einsatz.
+- **Bausteinleiste** im Editor (`:`, `()`, `""`, Einrücken …) mit den Schlüsselwörtern der jeweiligen Aufgabe. Sie entlastet von Tippfehlern, besonders auf Tablets.
+
+## 6. Trennung von Lern- und Leistungssituationen, formatives Feedback
+
+Black und Wiliam (1998) zeigen in ihrer Übersichtsarbeit, dass formative Beurteilung das Lernen deutlich unterstützen kann. Gemeint sind Rückmeldungen, die zeigen, wo man steht und wie es weitergeht. Hattie und Timperley (2007) unterscheiden Ebenen von Feedback und betonen Rückmeldungen zur Aufgabe und zum Vorgehen.
+
+**Umsetzung im Spiel:** Die Trennung ist in der Spielwelt begründet.
+
+| | Simulator (Lernsituation) | Live-Einsatz (Leistungssituation) |
+|---|---|---|
+| Fehler | folgenlos, beliebig viele Versuche | kosten Punkte, aber kein „Game Over“ |
+| Hinweise | Stufe 1 und 2 kostenlos; Lösung erst nach zwei eigenen Versuchen | jede Stufe kostet Freigabepunkte |
+| Wertung | Fortschritt und Abzeichen | Sterne (Korrektheit, Robustheit, Eigenständigkeit) und Punkte, exportierbar |
+
+Testergebnisse werden **in einfacher Sprache** formuliert, zum Beispiel: „Bei 144 kW ist rest = 59. Das Labor wird noch nicht abgezogen.“ Eine Meldung wie „Test 3 failed“ gibt es nicht. Python-Fehlermeldungen werden ins Deutsche übertragen, die fehlerhafte Zeile wird markiert, und die Originalmeldung lässt sich aufklappen. So lernen die Jugendlichen auch, echte Fehlermeldungen zu lesen.
+
+Die Forschung zu „verbesserten“ Fehlermeldungen ist nicht eindeutig (Becker et al., 2019; Denny, Luxton-Reilly & Carpenter, 2014: Einzelheiten zu prüfen). Das Spiel ersetzt die Originalmeldung deshalb nicht, sondern ergänzt sie. Es nennt immer die Zeile und einen konkreten nächsten Schritt.
+
+## 7. Hilfesuche
+
+Aleven et al. (2003) zeigen in ihrer Übersicht, dass Lernende in interaktiven Lernumgebungen Hilfe oft ungünstig nutzen. Manche vermeiden sie, obwohl sie sie bräuchten. Andere klicken sich bis zur Lösung durch, ohne nachzudenken.
+
+**Konsequenz im Spiel:**
+- Im Simulator sind Hinweise der Stufen 1 und 2 **kostenlos**. Wer Hilfe bestraft, schreckt gerade schwächere Lernende von der Hilfesuche ab.
+- Die vollständige Lösung (Stufe 3) gibt es erst nach **zwei eigenen Versuchen**. Ein Versuch zählt nur, wenn der Code verändert wurde. So kann niemand einfach durchklicken.
+- Wer ohne Hinweis löst, erhält das Abzeichen „Eigenständig gelöst“. Das ist ein Bonus statt einer Strafe.
+- Wer die Lösung aufgedeckt hat, bekommt später eine **Variante** derselben Aufgabe angeboten (in Kapitel 1: 1.5b). Diese Wiederholung ist eine Gelegenheit zum verteilten Üben (vgl. Cepeda et al., 2006), kein Strafpunkt.
+
+## 8. Verallgemeinerung durch Zufallsdaten
+
+Testfälle werden bei jedem Durchlauf mit neuen Zufallswerten erzeugt. Es gibt drei Arten:
+- sichtbare Beispiele
+- versteckte Zufallstests
+- Randfälle wie 0, Höchstwerte und Kommazahlen
+
+Fest eingetragene Zahlen scheitern deshalb an der nächsten „Welle“. Genau daran erleben die Lernenden, **wozu** Variablen gut sind. Das Spiel folgt dabei dem Prinzip „Problem vor Konzept“: Das Werkzeug wird eingeführt, wenn das Spiel es nötig macht. Das ist verwandt mit Kapurs Arbeiten zu *productive failure* (Kapur, 2008), wobei das Spiel hier deutlich stärker anleitet.
+
+Der Seed jedes Durchlaufs wird gespeichert. Das Lehrkraft-Werkzeug kann jeden Lauf deshalb exakt wiederholen.
+
+## 9. Motivation ohne Ablenkung
+
+Alle Spielelemente sind direkt an Lernhandlungen gekoppelt:
+- Story
+- Freigabestufen
+- sichtbarer Wiederaufbau der Station (Lichter gehen an, Module leuchten)
+- Live-Einsätze mit Wellen-Animation
+
+Es gibt keine Spielinhalte, die man ohne Programmieren erledigen kann: kein Ballern, keine Sprungpassagen. Gegner sind ausschließlich Drohnen, Störsignale und Schadsoftware, nie Menschen.
+
+Bezug zur Selbstbestimmungstheorie (Deci & Ryan, 2000; Ryan & Deci, 2000):
+- **Kompetenzerleben:** Die Wirkung des eigenen Codes ist sichtbar, zum Beispiel wenn ein Modul Strom bekommt oder eine Welle gehalten wird. Fortschritt zeigt sich an Freigabestufen und Abzeichen.
+- **Autonomie:** Eigene Lösungswege sind möglich, weil die Tests das Ergebnis prüfen und nicht die Schreibweise. Dazu kommen optionale Inhalte (Logbuch, geheimes Abzeichen für `import this`) und Bestwerte bei den Ausführungsschritten. Optimiert wird nie nach Zeichenzahl, weil das unleserlichen Code belohnen würde.
+- **Soziale Eingebundenheit:** Das Klassenziel zeigt im Lehrkraft-Werkzeug, wie viele Personen ein Ziel gemeinsam erreicht haben. Die Wochen-Simulation gibt allen dieselben Angriffswellen und erlaubt einen freiwilligen Vergleich mit Pseudonymen. Herausforderungen unter Mitschülerinnen und Mitschülern sind geplant (siehe `content_plan.md`).
+
+## 10. Bezug zu Bildungsstandards
+
+Die Kapitel lassen sich den Bildungsstandards Informatik der Gesellschaft für Informatik zuordnen: Sekundarstufe I (GI, 2008) und Sekundarstufe II (GI, 2016). Schwerpunkte sind der Inhaltsbereich **„Algorithmen“** und der Prozessbereich **„Modellieren und Implementieren“**. Daneben kommen „Information und Daten“ (Datentypen, Listen) und „Darstellen und Interpretieren“ (Ausführung verfolgen, Fehlermeldungen deuten) vor.
+
+| Kapitel | Inhaltsbereiche (GI) | Prozessbereiche (GI) |
+|---|---|---|
+| 0 Erwachen | Algorithmen (Sequenz) | Modellieren und Implementieren; Darstellen und Interpretieren |
+| 1 Notstrom | Information und Daten (Datentypen); Algorithmen | Modellieren und Implementieren; Darstellen und Interpretieren |
+| 2 Radar (geplant) | Algorithmen (Verzweigung); Information und Daten (Wahrheitswerte) | Modellieren und Implementieren; Begründen und Bewerten |
+| 3 Abwehr (geplant) | Algorithmen (Wiederholung) | Modellieren und Implementieren |
+| 4 Angriffsmuster (geplant) | Information und Daten (Listen); Algorithmen | Modellieren und Implementieren; Strukturieren und Vernetzen |
+| 5 Werkzeugkasten (geplant) | Algorithmen (Unterprogramme) | Strukturieren und Vernetzen; Modellieren und Implementieren |
+| 6/7 (geplant) | Information und Daten; Informatik, Mensch und Gesellschaft (Datenauswertung, Angriffe) | Begründen und Bewerten |
+
+Die Bezeichnungen der Bereiche entsprechen den GI-Empfehlungen. Die genaue Zuordnung zu einzelnen Kompetenzformulierungen ist **zu prüfen**.
+
+**KMK:** Bei einer Recherche im Dezember 2026 waren auf den Seiten der KMK **keine Bildungsstandards Informatik für die Allgemeine Hochschulreife** zu finden. Für Informatik werden dort weiterhin die *Einheitlichen Prüfungsanforderungen in der Abiturprüfung Informatik* (EPA) geführt. Bildungsstandards für die Allgemeine Hochschulreife gibt es dagegen etwa für Mathematik (2012) sowie für Biologie, Chemie und Physik (2020). Bitte vor Weitergabe erneut **prüfen**.
+
+Der jeweilige Landeslehrplan oder das Kerncurriculum kann in der Tabelle ergänzt werden.
+
+## 11. Datenschutz und Einsatzfähigkeit
+
+- **Rein lokal:**
+  - Das Spiel ist eine Sammlung statischer Dateien und braucht keinen Server mit Programmlogik. Python läuft im Browser (Pyodide) und wird mitgeliefert.
+  - Zur Laufzeit gibt es keine Anfragen an fremde Server (in den automatischen Tests geprüft). Es gibt keine Telemetrie und keine Anmeldung.
+- **Pseudonym:**
+  - Im Spiel gibt es nur einen frei wählbaren Rufnamen und das Pseudonym aus dem Zugangsschlüssel. Klarnamen werden nicht abgefragt.
+  - Die Zuordnung von Pseudonym zu Person führt die Lehrkraft außerhalb des Spiels.
+- **Speicherorte:**
+  - Der Spielstand liegt im Browser des Geräts.
+  - Abgaben sind Dateien, die die Schülerinnen und Schüler selbst weitergeben, zum Beispiel über die Lernplattform.
+  - Klassenlisten liegen im Browser des Lehrkraft-Geräts und als Datei bei der Lehrkraft.
+  - Einzelheiten stehen in `hosting.md` und im README.
+- **Computerraum:**
+  - Das Spiel läuft in aktuellen Browsern ohne Installation und ohne besondere Server-Einstellungen.
+  - Die Spielstände lassen sich als Datei sichern, falls Schulrechner zurückgesetzt werden.
+
+## 12. Grenzen
+
+- **Kein vollständiger Fälschungsschutz ohne Server.**
+  - Abgaben sind mit einem persönlichen Schlüssel signiert (HMAC-SHA256). Wer diesen Schlüssel kennt, kann jedoch signieren.
+  - Abgesichert wird deshalb durch die Kombination aus drei Prüfungen:
+    - Die Signatur ordnet die Abgabe einer Person zu.
+    - Das Lehrkraft-Werkzeug führt den Code mit denselben Zufallswerten **erneut aus**. Gefälschte Ergebnisse fallen auf.
+    - Ähnlichkeitsprüfung: Abgeschriebener Code mit umbenannten Variablen fällt auf.
+  - Ein Ähnlichkeitstreffer ist ein Gesprächsanlass, kein Beweis. Kurze Aufgaben haben zwangsläufig ähnliche Lösungen.
+- **Smartphone eingeschränkt:**
+  - Vorhersage-, Untersuchungs- und Puzzle-Aufgaben funktionieren gut.
+  - Freies Schreiben ist über ein eigenes Eingabefeld mit Bausteinleiste möglich, bleibt auf kleinen Bildschirmen aber mühsam.
+  - Tablet und Desktop sind die Zielgeräte.
+- **Automatische Prüfung ist begrenzt.** Die Tests prüfen das Verhalten des Codes, nicht seine Qualität. Lesbarkeit, Benennung und Vorgehen bleiben Thema im Unterricht.
+- **Das Spiel ersetzt keinen Unterricht.** Es bietet Übung, Rückmeldung und einen roten Faden. Erklärungen, Gespräche über Lösungswege und das Einordnen in größere Zusammenhänge leistet die Lehrkraft.
+- **Empirische Prüfung steht aus.** Die Gestaltung stützt sich auf die genannte Forschung. Ob das Spiel selbst wirksam ist, muss eine Erprobung im Unterricht zeigen.
+
+---
+
+## 13. Kapitel 1 „Notstrom“: Missionen im Einzelnen
+
+Kapitel 0 „Erwachen“ (drei Missionen) geht voraus:
+
+| Nr. | Mission | PRIMM | Typ | Lernziel | Fehlvorstellung |
+|---|---|---|---|---|---|
+| 0.1 | Was meldet das Terminal? | Vorhersagen | Vorhersage (Auswahl) | `print`-Ausgaben vorhersagen; Ablauf von oben nach unten; Kommentare | Kommentar wird ausgeführt; Reihenfolge |
+| 0.2 | Statusmeldung senden | Verändern | Verändern | Texte in `print` ändern, Zeile ergänzen | Text ohne Anführungszeichen |
+| 0.3 | Systemcheck | Selbst schreiben | Schreiben | eigenes Programm mit mehreren Ausgaben und Kommentar | Reihenfolge |
+
+Kapitel 1:
+
+| Nr. | Mission | PRIMM | Typ | Lernziel | Adressierte Fehlvorstellung | Begründung der Mechanik |
+|---|---|---|---|---|---|---|
+| 1.1 | Wie viel Energie? | Vorhersagen | Vorhersage (Auswahl) | Wert einer Variable nach mehreren Zuweisungen vorhersagen | `=` als Gleichung; Zuweisung ändert nichts | Jede falsche Option entspricht einer Fehlvorstellung und bekommt eine eigene Rückmeldung. Danach zeigt die Ausführung, wie der Wert ersetzt wird. |
+| 1.2 | Restenergie | Ausführen | Vorhersage (Freitext) mit Schrittmodus | Programm schrittweise ausführen, Werte verfolgen | Variable merkt sich die Rechnung | Freitext statt Auswahl zwingt zum eigenen Rechnen. Der Schrittmodus mit Energieverteiler macht jede Zuweisung sichtbar. |
+| 1.3 | Wo ändert sich der Wert? | Untersuchen | Zeile anklicken | Zuweisungen von Ausgaben unterscheiden | `print` verändert die Variable | Die Ablenkerzeile `print(reserve - verbrauch)` rechnet, speichert aber nicht. Die Rückmeldung nennt die Regel „links vom =“. |
+| 1.4 | Vertauschte Befehle | Untersuchen | Vorhersage für veränderten Code | Reihenfolge bestimmt das Ergebnis | Reihenfolge egal | Vorher und nachher werden direkt verglichen. Ausgeführt und angezeigt wird die vertauschte Fassung. |
+| 1.5 | Fehler in der Reserveanzeige | Verändern | Reparatur | Text und Zahl unterscheiden, TypeError beheben | `"50"` und `50` sind dasselbe | Echter Absturz mit deutscher Erklärung und markierter Zeile. Die Bezeichner sind übersetzbar (`{{reserve}}` → `reserve_energie`). |
+| 1.5b | Wiederholung: Seltsame Summe | Verändern | Reparatur (Variante) | Text wird aneinandergehängt, Zahlen addiert | dieselbe | Wird nur angeboten, wenn bei 1.5 die Lösung aufgedeckt wurde. Diesmal ohne Absturz: Der falsche Wert `"128"` muss über die Typanzeige gefunden werden. |
+| 1.6 | Energie von zwei Shuttles | Verändern | Verändern | `input()` lesen, mit `int()` umwandeln | `input()` liefert eine Zahl | Eingaben kommen als „Funksprüche“ mit Zufallswerten. Ohne `int()` scheitert die Summe sichtbar. |
+| 1.7 | Drittes Modul anschließen | Verändern | Verändern | Programm um Variable erweitern, Rechnung anpassen | Variable aktualisiert sich von selbst | Bereitgestellte, zufällige `energie`. Der Energieverteiler zeigt alle Module. Eine fest eingetragene Lösung scheitert an den Zufallstests. |
+| 1.8 | Notprogramm zusammensetzen | Selbst schreiben (mit Gerüst) | Parsons mit Ablenkern | Programm in sinnvolle Reihenfolge bringen | Reihenfolge egal; `input` ohne `int` | Senkt die Belastung vor dem freien Schreiben. Die zwei Ablenker greifen frühere Fehlvorstellungen auf. |
+| 1.9 | Akku-Meldung | Selbst schreiben | Schreiben | Berechnungen mit Kommazahlen und Prozent; f-String | Komma statt Punkt | Kelvin in Celsius und Prozent in Leistung, mit Zufallswerten und Randfällen (0 %, 0 °C). Die Ausgabe wird tolerant geprüft. |
+| 1.10 | Live-Einsatz: Notstrom halten | Selbst schreiben | Schreiben, Live-Einsatz (Freigabeprüfung 1) | Allgemein gültige Verteilungsrechnung | Lösung gilt nur für das Beispiel | Ein kostenloser Probelauf prüft das Beispiel. Der Einsatz prüft zufällige Wellen und Randfälle (10 kW, krumme Werte, Spitzenlast). Sterne für Korrektheit, Robustheit und Eigenständigkeit. Kein Game Over. |
+
+Alle fünf PRIMM-Phasen und alle sechs Aufgabentypen kommen in Kapitel 1 vor: Vorhersage, Zeile anklicken, Parsons, Reparatur, Verändern und Schreiben.
+
+---
+
+## Literatur
+
+- Aleven, V., Stahl, E., Schworm, S., Fischer, F., & Wallace, R. (2003). Help seeking and help design in interactive learning environments. *Review of Educational Research, 73*(3), 277–320.
+- Becker, B. A., Denny, P., Pettit, R., Bouchard, D., Bouvier, D. J., Harrington, B., … Prather, J. (2019). Compiler error messages considered unhelpful: The landscape of text-based programming error message research. In *Proceedings of the Working Group Reports on Innovation and Technology in Computer Science Education (ITiCSE-WGR '19)* (S. 177–210). ACM. *(Autorenliste und Seiten zu prüfen)*
+- Black, P., & Wiliam, D. (1998). Assessment and classroom learning. *Assessment in Education: Principles, Policy & Practice, 5*(1), 7–74.
+- Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. *Psychological Bulletin, 132*(3), 354–380.
+- Deci, E. L., & Ryan, R. M. (2000). The “what” and “why” of goal pursuits: Human needs and the self-determination of behavior. *Psychological Inquiry, 11*(4), 227–268.
+- Denny, P., Luxton-Reilly, A., & Carpenter, D. (2014). Enhancing syntax error messages appears ineffectual. In *Proceedings of the 2014 Conference on Innovation & Technology in Computer Science Education (ITiCSE '14)* (S. 273–278). ACM. *(Seiten zu prüfen)*
+- du Boulay, B. (1986). Some difficulties of learning to program. *Journal of Educational Computing Research, 2*(1), 57–73.
+- Ericson, B. J., Margulieux, L. E., & Rick, J. (2017). Solving Parsons problems versus fixing and writing code. In *Proceedings of the 17th Koli Calling International Conference on Computing Education Research* (S. 20–29). ACM. *(Seiten zu prüfen)*
+- Gesellschaft für Informatik (GI) (2008). *Grundsätze und Standards für die Informatik in der Schule. Bildungsstandards Informatik für die Sekundarstufe I.* Beilage zu LOG IN, 28(150/151). *(Heftangabe zu prüfen)*
+- Gesellschaft für Informatik (GI) (2016). *Bildungsstandards Informatik für die Sekundarstufe II.* Beilage zu LOG IN, 36(183/184). *(Heftangabe zu prüfen)*
+- Guo, P. J. (2013). Online Python Tutor: Embeddable web-based program visualization for CS education. In *Proceedings of the 44th ACM Technical Symposium on Computer Science Education (SIGCSE '13)* (S. 579–584). ACM.
+- Hattie, J., & Timperley, H. (2007). The power of feedback. *Review of Educational Research, 77*(1), 81–112.
+- Kapur, M. (2008). Productive failure. *Cognition and Instruction, 26*(3), 379–424.
+- Kultusministerkonferenz (KMK). *Einheitliche Prüfungsanforderungen in der Abiturprüfung Informatik* (EPA). *(Beschlussdatum und aktuelle Fassung zu prüfen)*
+- Lister, R., Adams, E. S., Fitzgerald, S., Fone, W., Hamer, J., Lindholm, M., McCartney, R., Moström, J. E., Sanders, K., Seppälä, O., Simon, B., & Thomas, L. (2004). A multi-national study of reading and tracing skills in novice programmers. *ACM SIGCSE Bulletin, 36*(4), 119–150.
+- Parsons, D., & Haden, P. (2006). Parson's programming puzzles: A fun and effective learning tool for first programming courses. In *Proceedings of the 8th Australasian Conference on Computing Education (ACE '06)* (S. 157–163).
+- Qian, Y., & Lehman, J. (2017). Students' misconceptions and other difficulties in introductory programming: A literature review. *ACM Transactions on Computing Education, 18*(1), Article 1.
+- Ryan, R. M., & Deci, E. L. (2000). Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being. *American Psychologist, 55*(1), 68–78.
+- Sentance, S., Waite, J., & Kallia, M. (2019). Teaching computer programming with PRIMM: A sociocultural perspective. *Computer Science Education, 29*(2–3), 136–176.
+- Sorva, J. (2012). *Visual program simulation in introductory programming education* (Dissertation). Aalto University. *(Anhang mit Fehlvorstellungskatalog zu prüfen)*
+- Sorva, J. (2013). Notional machines and introductory programming education. *ACM Transactions on Computing Education, 13*(2), Article 8.
+- Sweller, J. (1988). Cognitive load during problem solving: Effects on learning. *Cognitive Science, 12*(2), 257–285.

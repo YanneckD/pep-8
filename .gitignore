@@ -1,0 +1,12 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+/build/
+/node_modules/
+/tests/e2e/test-results/
+/tests/e2e/report/
+
+# Testergebnisse und Python-Cache
+/test-results/
+__pycache__/
+*.pyc

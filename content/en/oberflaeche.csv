@@ -1,0 +1,228 @@
+key,en
+abzeichen.neu,New badge
+abzeichen.titel,Badges
+allgemein.abbrechen,Cancel
+editor.ausruecken,Dedent
+editor.bearbeiten,Edit code
+editor.bereitgestellt,Provided by the on-board computer:
+editor.einruecken,Indent
+editor.schrift_groesser,Larger font
+editor.schrift_kleiner,Smaller font
+editor.titel,Terminal
+editor.ursprung,Original code
+editor.ursprung_tipp,Restore the task's original code
+editor.wiederhergestellt,Original code restored.
+einstellungen.kontrast,High contrast
+einstellungen.loeschen,Delete
+einstellungen.python,Python runtime: {info}
+einstellungen.schrift,Interface font size
+einstellungen.sprache,Language
+einstellungen.story_aus,Do not show story automatically before missions
+einstellungen.technik,Technical
+einstellungen.titel,Settings
+einstellungen.version,Game version {version}
+einstellungen.zuruecksetzen,Delete save game …
+einstellungen.zuruecksetzen_frage,Really delete the whole save game? Back it up first under “Profile and submission”.
+fehler.in_zeile,Show line {zeile}
+fehler.original_verbergen,Hide original message
+fehler.original_zeigen,Show Python's original message
+fehler.tipp,Tip:
+freigabe.neu,Clearance level {stufe} reached! New parts of the station are open.
+hinweis.alle,No more hints
+hinweis.bestaetigen,This hint costs {kosten} clearance points. Show it?
+hinweis.erst_versuchen,The solution is only available after your own attempts. Try {n} more time(s).
+hinweis.ja,Show hint
+hinweis.knopf,Hint
+hinweis.knopf_loesung,Show solution
+hinweis.knopf_stufe,Hint {stufe}/{gesamt}
+hinweis.kosten_text,(−{kosten} clearance points)
+hinweis.loesung,Solution
+hinweis.stufe_1,Hint 1 · Nudge
+hinweis.stufe_2,Hint 2 · Concrete tip
+hinweis.stufe_3,Hint 3 · Solution
+kapitel.eigenstaendig,on your own
+kapitel.geloest,solved
+kapitel.gesperrt,solve the previous mission first
+kapitel.punkte,Points
+kapitel.python,Python: {themen}
+kapitel.starten,Start
+kapitel.station,◀ Station
+kapitel.story,View briefing
+kapitel.wiederholen,Repeat
+kapitel.wiederholung,"Practice for “{titel}”: a similar task, this time on your own?"
+kapitel.wiederholung_los,Start variant
+live.ausfall,Failure!
+live.gehalten,Mission successful!
+live.kein_gameover,No problem: your progress is kept. Check the feedback and start the mission again.
+live.nicht_gehalten,The station did not hold.
+live.probelauf,"Test run (example only, free)"
+live.probelauf_info,Test run: only the example case was checked. The live mission adds random waves and edge cases.
+live.punkte,Clearance points: {punkte}
+live.starten,▶ Start live mission
+live.stern_eigen,Independence: no hints
+live.stern_korrekt,Correctness: all random waves
+live.stern_robust,Robustness: edge cases too
+logbuch.leer,No entries yet.
+logbuch.neu,(new)
+logbuch.titel,Logbook and radio messages
+maschine.offline,offline
+mission.ausfuehren,▶ Run and check
+mission.ausfuehren_tipp,Ctrl+Enter
+mission.bereits_geloest,You have already solved this mission. You can repeat it as often as you like.
+mission.bestwert,New personal best: {schritte} execution steps.
+mission.eigenstaendig,Badge “Solved on your own”.
+mission.geloest,Mission complete!
+mission.interner_fehler,The on-board computer has a problem.
+mission.laeuft,On-board computer is calculating …
+mission.lernziel,Learning goal:
+mission.live_info,Live mission: failed attempts and hints cost clearance points. Your progress is never lost.
+mission.python_laedt,"Python core is still starting, one moment …"
+mission.reiter_anzeige,Display
+mission.reiter_auftrag,Task
+mission.reiter_rueckmeldung,Feedback
+mission.schritt,Step by step
+mission.weiter,Continue
+mission.zurueck,◀ Back
+modus.live,LIVE MISSION
+modus.simulator,Simulator
+parsons.ausruecken,Dedent
+parsons.einruecken,Indent
+parsons.einrueckung,Indent: {n}
+parsons.hoch,▲ Up
+parsons.leer,Put some blocks into your program first.
+parsons.programm,Your program
+parsons.pruefen,▶ Check program
+parsons.runter,▼ Down
+parsons.vorrat,Blocks (not all are needed)
+parsons.vorschau,Assembled program
+parsons.zuruecklegen,Put back
+primm.investigate,Investigate
+primm.make,Make
+primm.modify,Modify
+primm.predict,Predict
+primm.run,Run
+profil.angemeldet,Signed in as [b]{name}[/b] (class {klasse}). Submissions are signed.
+profil.anwaerter,Trainee
+profil.einleitung,"The station has been attacked. You take over as a systems engineering trainee.\nDid your teacher give you an access key? Then enter it here. Without a key you can play freely but cannot create a valid submission."
+profil.export_fehler,The file could not be created.
+profil.export_knopf,Create submission file
+profil.export_ok,Submission file created: {ort}
+profil.export_text,Creates a signed file with your solutions. Give it to your teacher (e.g. via the learning platform).
+profil.export_titel,Submission for your teacher
+profil.export_unsigniert,Note: not signed without an access key.
+profil.frei,Free play as [b]{name}[/b]. Without an access key the submission is not valid.
+profil.frei_los,Play with this call sign
+profil.frei_text,Choose a call sign (no real name needed). The station will address you with it.
+profil.frei_titel,Play without a key
+profil.gespeichert,Saved.
+profil.laden,Load save game
+profil.laden_fehler,This is not a valid save file.
+profil.laden_ok,Save game loaded.
+profil.manipuliert,The save game was changed outside the game. This will be noted in the submission.
+profil.rufname,"Call sign, e.g. Nova"
+profil.schluessel_datei,Load key file
+profil.schluessel_fehler_datei_ungueltig,This file is not a valid key file.
+profil.schluessel_fehler_format,The key is invalid. Please copy it exactly (mind the hyphens).
+profil.schluessel_fehler_pruefzeichen,The last check character does not match. Probably one character was mistyped.
+profil.schluessel_fehler_zeichen,"The key contains characters that are not allowed (e.g. 0, O, 1 or I)."
+profil.schluessel_ok,"Key valid. Welcome, {name}!"
+profil.schluessel_pruefen,Use key
+profil.schluessel_titel,Access key from your teacher
+profil.sichern,Save game to file
+profil.sicherung_ok,Save game backed up: {ort}
+profil.sicherung_text,"Your save game is stored only in this browser. Back it up as a file if school computers get reset."
+profil.sicherung_titel,Back up save game
+profil.titel,Profile and submission
+profil.willkommen,Welcome aboard PEP-8
+profil.woche_aus,Weekly simulation turned off.
+profil.woche_fehler,Invalid weekly code.
+profil.woche_ok,Weekly code applied.
+profil.woche_setzen,Apply
+profil.woche_text,"If your teacher hands out a weekly code, everyone gets the same attack waves in the live mission."
+profil.woche_titel,Weekly simulation
+sprecher.funk,Radio
+sprecher.pip,Dr. Pip
+sprecher.syndikat,???
+sprecher.system,PEP-8
+sprecher.zen,ZEN
+spur.abspielen,Play / pause (Alt+Space)
+spur.anfang,To start (Home)
+spur.aufruf,Call of {fn}()
+spur.ende,To end (End)
+spur.fehler_zeile,Error in line {zeile}
+spur.leer,Nothing executed yet. Run your program.
+spur.naechste_zeile,Next: line {zeile}
+spur.programmende,End of program
+spur.regler,Rewind or fast-forward the execution
+spur.rueckgabe,Return from {fn}()
+spur.schritt,Step
+spur.tempo,Speed
+spur.vor,Step forward (Alt+→)
+spur.zurueck,Step back (Alt+←)
+start.manipuliert,Warning: the save game was changed outside the game.
+start.module,{n} station modules detected.
+station.abzeichen,Badges ({n})
+station.bordbuch,Log
+station.einstellungen,Settings
+station.freigabe,Clearance {stufe}
+station.freigabestufe,Clearance level {stufe} of 5
+station.geplant,planned
+station.gesperrt,This module is still locked.
+station.kapitel,Chapter
+station.logbuch,Logbook and radio messages
+station.logbuch_kurz,Logbook
+station.module,Station modules
+station.person,Systems engineering: {name}
+station.profil,Profile and submission
+station.titel,Research station PEP-8
+station.vorhersagen,Predictions: {richtig} of {gesamt} correct
+story.art_funk,Radio message
+story.art_logbuch,Logbook
+story.art_szene,Scene
+story.ueberspringen,Skip
+story.weiter,Continue ▶
+tests.alle_ok,All checks passed – even with new random values.
+tests.art_beispiel,Example
+tests.art_rand,Edge case
+tests.art_zufall,Random test
+tests.zusammenfassung,{ok} of {n} checks passed
+tests.zusammenfassung_live,{ok} of {n} waves held
+typ_aufgabe.parsons,Puzzle
+typ_aufgabe.reparatur,Repair
+typ_aufgabe.schreiben,Write
+typ_aufgabe.veraendern,Modify
+typ_aufgabe.vorhersage,Prediction
+typ_aufgabe.zeile_anklicken,Find the line
+vis.arbeitsbereich,Workspace of {fn}()
+vis.ausgabe_gekuerzt,[… output shortened]
+vis.bereitgestellt,Provided by the on-board computer
+vis.bereitgestellt_kurz,⚡ On-board computer
+vis.funk,Radio messages received: {werte}
+vis.gekuerzt,shortened ({n} characters in total)
+vis.hauptprogramm,Main program
+vis.index,Index {i}
+vis.keine_variablen,No variables yet.
+vis.kontrollmonitor,Monitor (print)
+vis.leere_liste,empty (0 items)
+vis.liste_gekuerzt,"… shortened, {n} items in total"
+vis.rueckgabewert,Return value
+vis.spur_gekuerzt,"Note: the trace only shows the first steps, the program ran longer."
+vis.variablen,Variables
+vorhersage.abgeben,Submit prediction
+vorhersage.ausgefuehrt_variante,This changed version was executed:
+vorhersage.deine,Your prediction:
+vorhersage.eingabe,Your prediction
+vorhersage.erst_waehlen,Choose or type your prediction first.
+vorhersage.falsch,The execution gives a different result.
+vorhersage.reflexion,Where did you differ from the execution? Go through it step by step and watch the boxes.
+vorhersage.richtig,Your prediction is correct!
+vorhersage.springen,Jump to the first differing step
+vorhersage.tatsaechlich,Actual:
+zeile.anleitung,Click the line(s) in the code. Click again to deselect.
+zeile.beobachten,Run and watch
+zeile.erst_waehlen,Select at least one line first.
+zeile.falsch,"Not quite. Look closely at where a value is assigned."
+zeile.falsche,This selection does not fit: line {zeilen}
+zeile.fehlen,At least one line is still missing.
+zeile.pruefen,Check selection
+zeile.richtig,Exactly right!

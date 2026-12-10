@@ -1,0 +1,66 @@
+{
+	"id": "k01_m07_veraendern_labor",
+	"kapitel": 1,
+	"titel": "Drittes Modul anschließen",
+	"primm_phase": "modify",
+	"typ": "veraendern",
+	"modus": "simulator",
+	"lernziel": "Ein bestehendes Programm um eine Variable erweitern und die Rechnung anpassen",
+	"fehlvorstellung": "variable_aktualisiert_sich",
+	"auftrag": "Das Labor braucht 10 kW, um Proben zu kühlen.\n1. Lege eine Variable labor mit dem Wert 10 an.\n2. Passe die Berechnung von rest an, damit auch das Labor abgezogen wird.\nDie Variable energie stellt die Station bereit. Ihr Wert ändert sich bei jedem Test.",
+	"bezeichner": {},
+	"startcode": "# energie wird von der Station bereitgestellt\nlebenserhaltung = 60\nlicht = 15\nrest = energie - lebenserhaltung - licht\nprint(\"Rest:\", rest, \"kW\")\n",
+	"musterloesung": "# energie wird von der Station bereitgestellt\nlebenserhaltung = 60\nlicht = 15\nlabor = 10\nrest = energie - lebenserhaltung - licht - labor\nprint(\"Rest:\", rest, \"kW\")\n",
+	"tests": "tests/k01_m07.py",
+	"bereitgestellt": [
+		{
+			"name": "energie",
+			"beschreibung": "Aktuelle Leistung des Notstromreaktors in kW (ganze Zahl, ändert sich)"
+		}
+	],
+	"bausteine": [
+		"labor",
+		"-",
+		"="
+	],
+	"hinweise": [
+		"Die neue Zeile labor = 10 muss vor der Berechnung von rest stehen. Warum?",
+		"rest wird nicht von allein neu berechnet. Ergänze in Zeile mit rest = … noch „- labor“.",
+		"lebenserhaltung = 60\nlicht = 15\nlabor = 10\nrest = energie - lebenserhaltung - licht - labor\nprint(\"Rest:\", rest, \"kW\")"
+	],
+	"visualisierung": {
+		"variablen": true,
+		"maschine": "energieverteiler",
+		"quelle": {
+			"name": "Notstromreaktor",
+			"variable": "energie",
+			"einheit": "kW"
+		},
+		"module": [
+			{
+				"name": "Lebenserhaltung",
+				"variable": "lebenserhaltung",
+				"max": 120,
+				"einheit": "kW"
+			},
+			{
+				"name": "Licht",
+				"variable": "licht",
+				"max": 60,
+				"einheit": "kW"
+			},
+			{
+				"name": "Labor",
+				"variable": "labor",
+				"max": 60,
+				"einheit": "kW"
+			},
+			{
+				"name": "Rest",
+				"variable": "rest",
+				"max": 120,
+				"einheit": "kW"
+			}
+		]
+	}
+}

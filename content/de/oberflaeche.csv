@@ -1,0 +1,226 @@
+schluessel,de
+abzeichen.neu,Neues Abzeichen
+abzeichen.titel,Abzeichen
+allgemein.abbrechen,Abbrechen
+editor.ausruecken,Ausrücken
+editor.bearbeiten,Code bearbeiten
+editor.bereitgestellt,Vom Bordcomputer bereitgestellt:
+editor.einruecken,Einrücken
+editor.schrift_groesser,Schrift größer
+editor.schrift_kleiner,Schrift kleiner
+editor.titel,Bordterminal
+editor.ursprung,Ursprungscode
+editor.ursprung_tipp,Den Code der Aufgabe wiederherstellen
+editor.wiederhergestellt,Ursprungscode wiederhergestellt.
+einstellungen.kontrast,Hoher Kontrast
+einstellungen.loeschen,Löschen
+einstellungen.python,Python-Laufzeit: {info}
+einstellungen.schrift,Schriftgröße der Oberfläche
+einstellungen.sprache,Sprache
+einstellungen.story_aus,Story vor Missionen nicht automatisch zeigen
+einstellungen.technik,Technik
+einstellungen.titel,Einstellungen
+einstellungen.version,Spielversion {version}
+einstellungen.zuruecksetzen,Spielstand löschen …
+einstellungen.zuruecksetzen_frage,Wirklich den gesamten Spielstand löschen? Sichere ihn vorher unter „Profil und Abgabe“.
+fehler.in_zeile,Zeile {zeile} anzeigen
+fehler.original_verbergen,Originalmeldung verbergen
+fehler.original_zeigen,Originalmeldung von Python anzeigen
+fehler.tipp,Tipp:
+freigabe.neu,Freigabestufe {stufe} erreicht! Neue Bereiche der Station sind offen.
+hinweis.alle,Keine weiteren Hinweise
+hinweis.bestaetigen,Dieser Hinweis kostet {kosten} Freigabepunkte. Anzeigen?
+hinweis.erst_versuchen,Die Lösung gibt es erst nach eigenen Versuchen. Probiere es noch {n}-mal selbst.
+hinweis.ja,Hinweis anzeigen
+hinweis.knopf,Hinweis
+hinweis.knopf_loesung,Lösung zeigen
+hinweis.knopf_stufe,Hinweis {stufe}/{gesamt}
+hinweis.kosten_text,(−{kosten} Freigabepunkte)
+hinweis.loesung,Lösung
+hinweis.stufe_1,Hinweis 1 · Denkanstoß
+hinweis.stufe_2,Hinweis 2 · Konkreter Tipp
+hinweis.stufe_3,Hinweis 3 · Lösung
+kapitel.eigenstaendig,eigenständig
+kapitel.geloest,gelöst
+kapitel.gesperrt,erst die vorherige Mission lösen
+kapitel.punkte,Punkte
+kapitel.python,Python: {themen}
+kapitel.starten,Starten
+kapitel.station,◀ Station
+kapitel.story,Briefing ansehen
+kapitel.wiederholen,Wiederholen
+kapitel.wiederholung,"Wiederholung zu „{titel}“: eine ähnliche Aufgabe, diesmal ganz allein?"
+kapitel.wiederholung_los,Variante starten
+live.ausfall,Ausfall!
+live.gehalten,Einsatz erfolgreich!
+live.kein_gameover,Kein Problem: Dein Fortschritt bleibt erhalten. Prüfe die Rückmeldungen und starte den Einsatz erneut.
+live.nicht_gehalten,Die Station hat nicht gehalten.
+live.probelauf,"Probelauf (nur Beispiel, kostenlos)"
+live.probelauf_info,Probelauf: Nur der Beispielfall wurde geprüft. Im Einsatz kommen zufällige Wellen und Randfälle dazu.
+live.punkte,Freigabepunkte: {punkte}
+live.starten,▶ Einsatz starten
+live.stern_eigen,Eigenständigkeit: ohne Hinweise
+live.stern_korrekt,Korrektheit: alle Zufallswellen
+live.stern_robust,Robustheit: auch Randfälle
+logbuch.leer,Noch keine Einträge.
+logbuch.neu,(neu)
+logbuch.titel,Logbuch und Funksprüche
+maschine.offline,offline
+mission.ausfuehren,▶ Ausführen und prüfen
+mission.ausfuehren_tipp,Strg+Enter
+mission.bereits_geloest,Diese Mission hast du bereits gelöst. Du kannst sie beliebig wiederholen.
+mission.bestwert,Neuer persönlicher Bestwert: {schritte} Ausführungsschritte.
+mission.eigenstaendig,Abzeichen „Eigenständig gelöst“.
+mission.geloest,Mission erfüllt!
+mission.interner_fehler,Der Bordcomputer hat ein Problem.
+mission.laeuft,Bordcomputer rechnet …
+mission.lernziel,Lernziel:
+mission.live_info,Live-Einsatz: Fehlversuche und Hinweise kosten Freigabepunkte. Dein Fortschritt geht nie verloren.
+mission.python_laedt,"Python-Kern startet noch, einen Moment …"
+mission.reiter_anzeige,Anzeige
+mission.reiter_auftrag,Auftrag
+mission.reiter_rueckmeldung,Rückmeldung
+mission.schritt,Schritt für Schritt
+mission.weiter,Weiter
+mission.zurueck,◀ Zurück
+modus.live,LIVE-EINSATZ
+modus.simulator,Simulator
+parsons.ausruecken,Ausrücken
+parsons.einruecken,Einrücken
+parsons.einrueckung,Einrückung: {n}
+parsons.hoch,▲ Hoch
+parsons.leer,Lege zuerst Bausteine in dein Programm.
+parsons.programm,Dein Programm
+parsons.pruefen,▶ Programm prüfen
+parsons.runter,▼ Runter
+parsons.vorrat,Bausteine (nicht alle werden gebraucht)
+parsons.vorschau,Zusammengesetztes Programm
+parsons.zuruecklegen,Zurücklegen
+primm.investigate,Untersuchen
+primm.make,Selbst schreiben
+primm.modify,Verändern
+primm.predict,Vorhersagen
+primm.run,Ausführen
+profil.angemeldet,Angemeldet als [b]{name}[/b] (Klasse {klasse}). Abgaben werden signiert.
+profil.anwaerter,Anwärter·in
+profil.einleitung,"Die Station wurde angegriffen. Du übernimmst als Anwärterin oder Anwärter für Systemtechnik.\nHast du von deiner Lehrkraft einen Zugangsschlüssel bekommen? Dann gib ihn hier ein. Ohne Schlüssel kannst du frei spielen, aber keine gültige Abgabe erzeugen."
+profil.export_fehler,Die Datei konnte nicht erzeugt werden.
+profil.export_knopf,Abgabedatei erzeugen
+profil.export_ok,Abgabedatei erzeugt: {ort}
+profil.export_text,Erzeugt eine signierte Datei mit deinen Lösungen. Gib sie deiner Lehrkraft (z. B. über die Lernplattform).
+profil.export_titel,Abgabe für die Lehrkraft
+profil.export_unsigniert,Achtung: ohne Zugangsschlüssel nicht signiert.
+profil.frei,Freies Spiel als [b]{name}[/b]. Ohne Zugangsschlüssel ist die Abgabe nicht gültig.
+profil.frei_los,Mit diesem Rufnamen spielen
+profil.frei_text,Wähle einen Rufnamen (kein echter Name nötig). Die Station spricht dich damit an.
+profil.frei_titel,Ohne Schlüssel spielen
+profil.gespeichert,Gespeichert.
+profil.laden,Spielstand laden
+profil.laden_fehler,Das ist keine gültige Spielstand-Datei.
+profil.laden_ok,Spielstand geladen.
+profil.manipuliert,Der Spielstand wurde außerhalb des Spiels verändert. Das wird in der Abgabe vermerkt.
+profil.rufname,"Rufname, z. B. Nova"
+profil.schluessel_datei,Schlüsseldatei laden
+profil.schluessel_fehler_datei_ungueltig,Diese Datei ist keine gültige Schlüsseldatei.
+profil.schluessel_fehler_format,Der Schlüssel ist ungültig. Bitte genau abschreiben (Bindestriche beachten).
+profil.schluessel_fehler_pruefzeichen,Das letzte Prüfzeichen passt nicht. Wahrscheinlich ist ein Zeichen vertippt.
+profil.schluessel_fehler_zeichen,"Der Schlüssel enthält Zeichen, die nicht vorkommen dürfen (z. B. 0, O, 1 oder I)."
+profil.schluessel_ok,"Schlüssel gültig. Willkommen, {name}!"
+profil.schluessel_pruefen,Schlüssel übernehmen
+profil.schluessel_titel,Zugangsschlüssel der Lehrkraft
+profil.sichern,Spielstand speichern
+profil.sicherung_ok,Spielstand gesichert: {ort}
+profil.sicherung_text,"Der Spielstand liegt nur in diesem Browser. Sichere ihn als Datei, wenn Schulrechner zurückgesetzt werden."
+profil.sicherung_titel,Spielstand sichern
+profil.titel,Profil und Abgabe
+profil.willkommen,Willkommen an Bord der PEP-8
+profil.woche_aus,Wochen-Simulation ausgeschaltet.
+profil.woche_fehler,Ungültiger Wochen-Code.
+profil.woche_ok,Wochen-Code übernommen.
+profil.woche_setzen,Übernehmen
+profil.woche_text,"Gibt deine Lehrkraft einen Wochen-Code aus, bekommen alle im Live-Einsatz dieselben Angriffswellen."
+profil.woche_titel,Wochen-Simulation
+sprecher.funk,Funk
+sprecher.pip,Dr. Pip
+sprecher.syndikat,???
+sprecher.system,PEP-8
+sprecher.zen,ZEN
+spur.abspielen,Abspielen / Anhalten (Alt+Leertaste)
+spur.anfang,Zum Anfang (Pos1)
+spur.aufruf,Aufruf von {fn}()
+spur.ende,Zum Ende (Ende)
+spur.fehler_zeile,Fehler in Zeile {zeile}
+spur.leer,Noch keine Ausführung. Starte dein Programm.
+spur.naechste_zeile,Als Nächstes: Zeile {zeile}
+spur.programmende,Programmende
+spur.regler,Ausführung zurückspulen oder vorspulen
+spur.rueckgabe,Rückgabe aus {fn}()
+spur.schritt,Schritt
+spur.tempo,Tempo
+spur.vor,Schritt vor (Alt+→)
+spur.zurueck,Schritt zurück (Alt+←)
+start.manipuliert,Warnung: Der Spielstand wurde außerhalb des Spiels verändert.
+start.module,{n} Stationsmodule erkannt.
+station.abzeichen,Abzeichen ({n})
+station.einstellungen,Einstellungen
+station.freigabe,Freigabe {stufe}
+station.freigabestufe,Freigabestufe {stufe} von 5
+station.geplant,in Planung
+station.gesperrt,Dieses Modul ist noch gesperrt.
+station.kapitel,Kapitel
+station.logbuch_kurz,Logbuch
+station.module,Stationsmodule
+station.person,Systemtechnik: {name}
+station.profil,Profil und Abgabe
+station.titel,Forschungsstation PEP-8
+station.vorhersagen,Vorhersagen: {richtig} von {gesamt} richtig
+story.art_funk,Funkspruch
+story.art_logbuch,Logbuch
+story.art_szene,Szene
+story.ueberspringen,Überspringen
+story.weiter,Weiter ▶
+tests.alle_ok,Alle Prüfungen bestanden – auch mit neuen Zufallswerten.
+tests.art_beispiel,Beispiel
+tests.art_rand,Randfall
+tests.art_zufall,Zufallstest
+tests.zusammenfassung,{ok} von {n} Prüfungen bestanden
+tests.zusammenfassung_live,{ok} von {n} Wellen gehalten
+typ_aufgabe.parsons,Puzzle
+typ_aufgabe.reparatur,Reparatur
+typ_aufgabe.schreiben,Schreiben
+typ_aufgabe.veraendern,Verändern
+typ_aufgabe.vorhersage,Vorhersage
+typ_aufgabe.zeile_anklicken,Zeile finden
+vis.arbeitsbereich,Arbeitsbereich von {fn}()
+vis.ausgabe_gekuerzt,[… Ausgabe gekürzt]
+vis.bereitgestellt,Vom Bordcomputer bereitgestellt
+vis.bereitgestellt_kurz,⚡ Bordcomputer
+vis.funk,Funksprüche empfangen: {werte}
+vis.gekuerzt,gekürzt (insgesamt {n} Zeichen)
+vis.hauptprogramm,Hauptprogramm
+vis.index,Index {i}
+vis.keine_variablen,Noch keine Variablen.
+vis.kontrollmonitor,Kontrollmonitor (print)
+vis.leere_liste,leer (0 Einträge)
+vis.liste_gekuerzt,"… gekürzt, insgesamt {n} Einträge"
+vis.rueckgabewert,Rückgabewert
+vis.spur_gekuerzt,"Hinweis: Die Spur zeigt nur die ersten Schritte, das Programm lief länger."
+vis.variablen,Variablen
+vorhersage.abgeben,Vorhersage abgeben
+vorhersage.ausgefuehrt_variante,Ausgeführt wurde die veränderte Fassung:
+vorhersage.deine,Deine Vorhersage:
+vorhersage.eingabe,Deine Vorhersage
+vorhersage.erst_waehlen,Wähle oder schreibe zuerst deine Vorhersage.
+vorhersage.falsch,Die Ausführung ergibt etwas anderes.
+vorhersage.reflexion,Wo bist du von der Ausführung abgewichen? Gehe Schritt für Schritt durch und beobachte die Kisten.
+vorhersage.richtig,Deine Vorhersage stimmt!
+vorhersage.springen,Zum ersten abweichenden Schritt springen
+vorhersage.tatsaechlich,Tatsächlich:
+zeile.anleitung,Klicke die Zeile(n) im Code an. Nochmal klicken hebt die Auswahl auf.
+zeile.beobachten,Ausführen und beobachten
+zeile.erst_waehlen,Wähle zuerst mindestens eine Zeile aus.
+zeile.falsch,"Noch nicht ganz. Schau dir genau an, wo ein Wert zugewiesen wird."
+zeile.falsche,Diese Auswahl passt nicht: Zeile {zeilen}
+zeile.fehlen,Es fehlt noch mindestens eine Zeile.
+zeile.pruefen,Auswahl prüfen
+zeile.richtig,Genau richtig!

@@ -1,0 +1,11 @@
+{
+	"nummer": 2,
+	"titel": "Radar",
+	"modul": "radar",
+	"modul_name": "Radar · Freund-Feind-Erkennung",
+	"python": "Wahrheitswerte, Vergleiche, if/elif/else, and/or/not",
+	"beschreibung": "Dieses Modul ist in Planung. Siehe docs/content_plan.md.",
+	"freigabe_noetig": 1,
+	"geplant": true,
+	"missionen": []
+}

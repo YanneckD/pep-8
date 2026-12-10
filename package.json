@@ -1,0 +1,23 @@
+{
+  "name": "raumstation-pep-8",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Python-Lernspiel Raumstation PEP-8 (Godot + Pyodide) – Build- und Testwerkzeuge",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build_web.mjs",
+    "build:debug": "node tools/build_web.mjs --debug",
+    "build:dateien": "node tools/build_web.mjs --nur-dateien",
+    "serve": "node tools/serve.mjs",
+    "test": "npm run test:python && npm run test:inhalte && npm run test:skripte && npm run test:unit",
+    "test:python": "python -m unittest discover -s tests/python -v",
+    "test:inhalte": "python tools/inhalte_pruefen.py",
+    "test:skripte": "node tools/godot_tests.mjs skripte",
+    "test:unit": "node tools/godot_tests.mjs",
+    "test:e2e": "playwright test -c tests/e2e/playwright.config.mjs",
+    "texte": "python tools/ui_texte_extrahieren.py"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0"
+  }
+}

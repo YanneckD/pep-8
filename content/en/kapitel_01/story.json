@@ -1,0 +1,11 @@
+{
+	"k01_start": {
+		"art": "szene",
+		"titel": "Unstable reactor",
+		"zeilen": [
+			{"sprecher": "system", "text": "WARNING · Emergency reactor unstable · Automatic distribution offline"},
+			{"sprecher": "zen", "text": "I am ZEN, the station's training AI. The attack crashed the reserve display, {name}. Let's repair it."},
+			{"sprecher": "zen", "text": "One of my guiding principles: “Errors should never pass silently.” An error message is a clue, not a verdict."}
+		]
+	}
+}

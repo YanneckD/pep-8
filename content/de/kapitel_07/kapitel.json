@@ -1,0 +1,11 @@
+{
+	"nummer": 7,
+	"titel": "Sensordaten",
+	"modul": "sensoren",
+	"modul_name": "Sensoren",
+	"python": "try/except, Eingaben prüfen",
+	"beschreibung": "Dieses Modul ist in Planung. Siehe docs/content_plan.md.",
+	"freigabe_noetig": 4,
+	"geplant": true,
+	"missionen": []
+}

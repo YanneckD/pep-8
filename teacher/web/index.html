@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>PEP-8 · Lehrkraft-Werkzeug</title>
+	<link rel="stylesheet" href="lehrkraft.css">
+	<!-- Gleiche Python-Laufzeit wie das Spiel (Pyodide im Web Worker) -->
+	<script src="../pep8_bridge.js"></script>
+	<script src="schluessel.js"></script>
+	<script src="lehrkraft.js" defer></script>
+</head>
+<body>
+	<header class="kopf">
+		<div>
+			<h1>Raumstation PEP-8 · Lehrkraft-Werkzeug</h1>
+			<p class="leise">Alle Daten bleiben auf diesem Gerät. Es werden keine Daten an Server gesendet.</p>
+		</div>
+		<div class="status" id="python-status" role="status" aria-live="polite">Python-Kern lädt …</div>
+	</header>
+
+	<nav class="reiter" role="tablist" aria-label="Bereiche">
+		<button role="tab" id="tab-klasse" aria-controls="bereich-klasse" aria-selected="true">1 · Klasse und Schlüssel</button>
+		<button role="tab" id="tab-abgaben" aria-controls="bereich-abgaben" aria-selected="false" tabindex="-1">2 · Abgaben prüfen</button>
+		<button role="tab" id="tab-uebersicht" aria-controls="bereich-uebersicht" aria-selected="false" tabindex="-1">3 · Übersicht und Klassenziel</button>
+		<button role="tab" id="tab-aehnlich" aria-controls="bereich-aehnlich" aria-selected="false" tabindex="-1">4 · Ähnliche Lösungen</button>
+		<button role="tab" id="tab-woche" aria-controls="bereich-woche" aria-selected="false" tabindex="-1">5 · Wochen-Simulation</button>
+	</nav>
+
+	<main>
+		<!-- 1 Klasse -->
+		<section id="bereich-klasse" role="tabpanel" aria-labelledby="tab-klasse">
+			<h2>Klasse und Zugangsschlüssel</h2>
+			<p>Jede Person bekommt einen persönlichen Schlüssel. Damit werden Abgaben signiert und lassen sich eindeutig zuordnen.
+				Verwende <strong>Pseudonyme</strong>, keine echten Namen. Die Zuordnung zu echten Namen führst du getrennt, zum Beispiel auf Papier.</p>
+			<div class="zeile">
+				<label>Klasse <input id="klasse-name" maxlength="16" placeholder="z. B. 9B" autocomplete="off"></label>
+				<label>Gespeicherte Klasse
+					<select id="klasse-wahl"><option value="">– neue Klasse –</option></select>
+				</label>
+			</div>
+			<label class="block">Pseudonyme (eins pro Zeile, nur A–Z und 0–9)
+				<textarea id="pseudonyme" rows="8" spellcheck="false" placeholder="ORION12&#10;VEGA47&#10;…"></textarea>
+			</label>
+			<div class="knoepfe">
+				<label>Anzahl <input id="vorschlag-anzahl" type="number" min="1" max="40" value="25"></label>
+				<button id="vorschlagen">Pseudonyme vorschlagen</button>
+				<button id="schluessel-erzeugen" class="primaer">Schlüssel erzeugen / aktualisieren</button>
+			</div>
+			<p class="hinweis" id="klasse-meldung" role="status" aria-live="polite"></p>
+			<div class="knoepfe">
+				<button id="drucken">Schlüssel drucken</button>
+				<button id="klasse-speichern">Klassenliste als Datei sichern</button>
+				<label class="datei-knopf">Klassenliste laden<input type="file" id="klasse-laden" accept=".json,application/json"></label>
+				<button id="klasse-loeschen" class="gefahr">Klasse von diesem Gerät löschen</button>
+			</div>
+			<p class="warnung">Die Klassenliste enthält die geheimen Teile der Schlüssel. Bewahre sie sicher auf. Ohne sie lassen sich Signaturen nicht prüfen.</p>
+			<table id="schluessel-tabelle" class="tabelle">
+				<caption>Schlüssel der Klasse</caption>
+				<thead><tr><th scope="col">Pseudonym</th><th scope="col">Zugangsschlüssel</th><th scope="col">Datei</th></tr></thead>
+				<tbody></tbody>
+			</table>
+		</section>
+
+		<!-- 2 Abgaben -->
+		<section id="bereich-abgaben" role="tabpanel" aria-labelledby="tab-abgaben" hidden>
+			<h2>Abgaben prüfen</h2>
+			<p>Lade die <code>.pep8</code>-Dateien der Klasse, gern viele auf einmal. Geprüft werden die Signatur und, auf Wunsch, die Lösungen selbst:
+				Jede Abgabe läuft noch einmal mit <em>denselben</em> Zufallswerten wie im Spiel.</p>
+			<div id="ablage" class="ablage" tabindex="0">
+				<p>Dateien hierher ziehen oder</p>
+				<label class="datei-knopf primaer">Abgaben auswählen<input type="file" id="abgaben-dateien" accept=".pep8,application/json" multiple></label>
+			</div>
+			<div class="knoepfe">
+				<button id="alle-nachpruefen" disabled>Alle Lösungen erneut ausführen</button>
+				<button id="abgaben-leeren">Liste leeren</button>
+				<span id="nachpruef-fortschritt" class="leise" role="status" aria-live="polite"></span>
+			</div>
+			<table id="abgaben-tabelle" class="tabelle">
+				<caption>Eingelesene Abgaben</caption>
+				<thead><tr>
+					<th scope="col">Pseudonym</th><th scope="col">Signatur</th><th scope="col">Spielstand</th>
+					<th scope="col">Freigabe</th><th scope="col">Gelöst</th><th scope="col">Hinweise</th>
+					<th scope="col">Nachgeprüft</th><th scope="col">Exportiert</th><th scope="col"><span class="sr">Details</span></th>
+				</tr></thead>
+				<tbody></tbody>
+			</table>
+			<div id="details" class="details" hidden></div>
+			<details class="erklaerung">
+				<summary>Was bedeuten die Prüfungen?</summary>
+				<ul>
+					<li><strong>Signatur gültig:</strong> Die Datei stammt vom Schlüssel dieser Person und wurde nach dem Export nicht verändert.</li>
+					<li><strong>Signatur ungültig:</strong> Die Datei wurde verändert oder mit einem anderen Schlüssel erstellt.</li>
+					<li><strong>Spielstand verändert:</strong> Der Spielstand wurde außerhalb des Spiels bearbeitet, bevor exportiert wurde.</li>
+					<li><strong>Nachgeprüft:</strong> Der gespeicherte Code wurde mit denselben Testfällen erneut ausgeführt. „abweichend“ heißt: Das gespeicherte Ergebnis passt nicht zum Code.</li>
+					<li>Ohne Server ist das kein vollständiger Fälschungsschutz. Wer den geheimen Schlüssel kennt, kann signieren. Signatur, Nachprüfung und Ähnlichkeit ergeben zusammen ein gutes Bild, aber keinen Beweis.</li>
+				</ul>
+			</details>
+		</section>
+
+		<!-- 3 Übersicht -->
+		<section id="bereich-uebersicht" role="tabpanel" aria-labelledby="tab-uebersicht" hidden>
+			<h2>Übersicht und Klassenziel</h2>
+			<div class="zeile">
+				<label>Klassenziel: Mission
+					<select id="ziel-mission"></select>
+				</label>
+				<label>bis <input type="date" id="ziel-datum"></label>
+			</div>
+			<div id="ziel-anzeige" class="ziel" role="status" aria-live="polite"></div>
+			<div class="knoepfe">
+				<button id="csv-export">Übersicht als CSV speichern</button>
+			</div>
+			<div class="tabelle-rahmen">
+				<table id="uebersicht-tabelle" class="tabelle matrix">
+					<caption>Stand je Person und Mission (✓ gelöst, ★ Sterne im Live-Einsatz, H Hinweise, ◐ begonnen; Vorhersagen: richtig von gesamt)</caption>
+					<thead></thead>
+					<tbody></tbody>
+				</table>
+			</div>
+		</section>
+
+		<!-- 4 Ähnlichkeit -->
+		<section id="bereich-aehnlich" role="tabpanel" aria-labelledby="tab-aehnlich" hidden>
+			<h2>Ähnliche Lösungen</h2>
+			<p>Verglichen wird die Struktur des Codes. Variablennamen, Zahlen, Texte und Kommentare zählen dabei nicht.
+				Kurze Aufgaben haben zwangsläufig ähnliche Lösungen. Paare, die beide der Musterlösung gleichen, stehen deshalb am Ende.
+				Ein Treffer ist ein Anlass für ein Gespräch, kein Beweis.</p>
+			<div class="knoepfe">
+				<label>Schwelle <input type="range" id="schwelle" min="70" max="100" value="90"> <span id="schwelle-wert">90 %</span></label>
+				<button id="aehnlich-start" class="primaer" disabled>Vergleichen</button>
+			</div>
+			<table id="aehnlich-tabelle" class="tabelle">
+				<caption>Ähnliche Paare</caption>
+				<thead><tr><th scope="col">Mission</th><th scope="col">Person A</th><th scope="col">Person B</th><th scope="col">Ähnlichkeit</th><th scope="col">Bemerkung</th><th scope="col"><span class="sr">Vergleich</span></th></tr></thead>
+				<tbody></tbody>
+			</table>
+			<div id="vergleich" class="vergleich" hidden></div>
+		</section>
+
+		<!-- 5 Woche -->
+		<section id="bereich-woche" role="tabpanel" aria-labelledby="tab-woche" hidden>
+			<h2>Wochen-Simulation</h2>
+			<p>Mit einem Wochen-Code bekommen alle Personen im Live-Einsatz dieselben „Angriffswellen“, also dieselben Zufallswerte.
+				So lassen sich Ergebnisse vergleichen und gemeinsam besprechen. Die Personen geben den Code im Spiel unter „Profil und Abgabe“ ein.</p>
+			<div class="knoepfe">
+				<button id="woche-neu" class="primaer">Neuen Wochen-Code erzeugen</button>
+			</div>
+			<p class="wochen-code" id="woche-code" aria-live="polite">–</p>
+			<h3>Ergebnisse dieser Woche (freiwilliger Vergleich, nur Pseudonyme)</h3>
+			<p class="leise">Berücksichtigt werden eingelesene Abgaben (Bereich 2), die mit diesem Wochen-Code gespielt wurden.</p>
+			<table id="woche-tabelle" class="tabelle">
+				<thead><tr><th scope="col">Platz</th><th scope="col">Pseudonym</th><th scope="col">Live-Einsätze</th><th scope="col">Sterne</th><th scope="col">Freigabepunkte</th><th scope="col">Schritte (weniger ist effizienter)</th></tr></thead>
+				<tbody></tbody>
+			</table>
+		</section>
+	</main>
+
+	<!-- Druckansicht der Schlüssel (nur beim Drucken sichtbar) -->
+	<div id="druck" class="druck" aria-hidden="true"></div>
+</body>
+</html>

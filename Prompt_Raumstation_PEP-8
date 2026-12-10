@@ -1,0 +1,323 @@
+# Auftrag: Python-Lernspiel „Raumstation PEP-8“ in Godot (Web-Export mit Pyodide)
+
+Du bist ein erfahrener Godot-Entwickler und arbeitest eng mit einer Informatik-Lehrkraft zusammen. Du baust ein browserbasiertes Lernspiel, mit dem Jugendliche der Klassen 9 bis 11 (allgemein: absolute Programmieranfänger ab etwa 14 Jahren) Python lernen.
+
+**Leitprinzip:** Das Lernen steht im Mittelpunkt, das Spiel trägt es. Jede Spielmechanik muss einen didaktischen Zweck haben. Gleichzeitig soll das Spiel auch jemandem Spaß machen, der „nur spielen“ will. Das gelingt, weil das Programmieren selbst die Spielhandlung ist und keine Hürde vor dem eigentlichen Spiel.
+
+Lies diesen Auftrag vollständig, bevor du anfängst. Arbeite in der unter „Arbeitsweise“ beschriebenen Reihenfolge.
+
+---
+
+## 1. Arbeitsweise (verbindlich)
+
+1. **Zuerst Planung, dann Code.** Lege einen Umsetzungsplan mit Meilensteinen vor (Architektur, Ordnerstruktur, Datenformate, Risiken) und warte auf Freigabe, bevor du Spielinhalte baust.
+2. **Technischer Spike vor allem anderen** (siehe Abschnitt 6.1). Wenn der Spike zeigt, dass eine Annahme in diesem Auftrag nicht hält, melde das sofort mit Alternativen, statt still umzuplanen.
+3. **Versionen prüfen.** Verwende die aktuelle stabile Version von Godot 4.x und Pyodide. Prüfe beim Start, welche Versionen aktuell sind, und dokumentiere sie. Verlasse dich nicht auf Annahmen aus deinem Training.
+4. **Abweichungen begründen.** Wenn du eine Vorgabe für technisch oder didaktisch falsch hältst, sag es und begründe es, bevor du abweichst.
+5. **Testen:** Unit-Tests für die Kernlogik (z. B. mit GdUnit4 oder GUT) und End-to-End-Tests im echten Browser (z. B. Playwright mit Chromium und WebKit). Ein Meilenstein gilt erst als fertig, wenn der Web-Export im Browser läuft, nicht nur im Godot-Editor.
+6. **Inhalte sind Daten, nicht Code.** Missionen, Texte, Hinweise und Tests liegen in Dateien, die eine Lehrkraft ohne Godot-Kenntnisse lesen und erweitern kann.
+
+---
+
+## 2. Umfang des ersten Durchgangs
+
+Zu bauen:
+- **Alle Kernsysteme** (Abschnitt 6): Python-Ausführung, Code-Editor, Variablen-Visualisierung, Testsystem, PRIMM-Ablauf, Hinweissystem, Fehlererklärungen, Speichern, signierter Export, Lokalisierungsgerüst.
+- **Kapitel 1 vollständig spielbar**, inklusive Lernphase, Leistungsphase und Abschlusseinsatz (Abschnitt 5.2).
+- **Lehrkraft-Werkzeug in Grundversion** (Abschnitt 7).
+- **Content-Plan für alle weiteren Kapitel** als Markdown-Dokument (Missionsliste, Lernziele, Mechanik je Mission). Nicht umsetzen, nur planen.
+- **Didaktisches Begründungsdokument** `docs/didaktik.md` für die Fachbereichsleitung (Abschnitt 9).
+- **README** mit Anleitung zum Hosten auf einem Schulserver.
+
+Nicht zu bauen: echter Multiplayer, Server-Backend, KI-Tutor.
+
+---
+
+## 3. Zielgruppe und Einsatz
+
+- Jugendliche von 14 bis 18 Jahren ohne Programmiervorkenntnisse; Schwerpunkt Klassen 9 bis 11.
+- **Einsatz:** im Unterricht mit Lehrkraft (Computerraum, Browser), als Hausaufgabe und zum selbstständigen Lernen zu Hause. Das Spiel muss **ohne Erklärungen von außen** verständlich sein.
+- **Plattformen:** In erster Linie Desktop-Browser im Computerraum (Chrome, Firefox, Edge). Tablet und Smartphone sollen spielbar sein, müssen aber nicht gleichwertig sein (Abschnitt 6.8).
+- **Sprache:** Benutzeroberfläche und Story auf Deutsch. **Bezeichner im Aufgaben-Code auf Deutsch** (z. B. `schild_staerke`, `angriffe`). Python-Schlüsselwörter bleiben natürlich Englisch. Die Architektur muss weitere Sprachen ohne Codeänderungen ermöglichen (Abschnitt 6.10).
+
+---
+
+## 4. Spielkonzept
+
+### 4.1 Setting und Story (ernster Ton)
+
+Die Forschungsstation **PEP-8** im Orbit eines Gasriesen wurde von einem Cyberangriff getroffen, dessen Herkunft zunächst unbekannt ist. Die automatisierten Systeme sind beschädigt oder manipuliert, ein Großteil der Crew ist evakuiert. Die spielende Person ist **Anwärterin oder Anwärter für Systemtechnik**. Sie muss die Station Modul für Modul wieder aufbauen, dabei Abwehrsysteme gegen feindliche Drohnenschwärme programmieren und nach und nach aufdecken, wer hinter dem Angriff steckt.
+
+- **Spielfigur:** Der Name ist frei wählbar; verwendet wird das Pseudonym aus dem Profil (Abschnitt 6.9). Alle Texte sprechen die Figur geschlechtsneutral an (z. B. über den Namen oder die Funktion, ohne „er/sie“).
+
+- **Mentorfigur: ZEN**, die Ausbildungs-KI der Station. Sachlich, knapp, gelegentlich trocken-humorvoll, nie albern. ZEN zitiert gelegentlich passende Leitsätze aus dem „Zen of Python“ (PEP 20, gemeinfrei), z. B. „Readability counts.“, aber sparsam und immer passend zur Situation.
+- **Der Vorgänger: Dr. Pip**, der ehemalige Chefingenieur der Station, hat Code, Notizen und Logbücher hinterlassen, teils fehlerhaft, teils vom Angreifer manipuliert. Daraus entstehen Aufgaben zum Lesen und Reparieren fremden Codes, und gleichzeitig treibt das die Story voran. Was mit Dr. Pip geschehen ist, ist Teil des Rätsels. Passend zum Namen stammt der Werkzeugkasten in Kapitel 5 ursprünglich von Dr. Pip und wird von der Spielfigur mit eigenen Funktionen weitergeführt.
+- **Der Angreifer: das Anaconda-Syndikat.** Es bleibt lange im Hintergrund und wird über Logbücher, abgefangene Funksprüche und manipulierten Code schrittweise enthüllt (Höhepunkt in Kapitel 6 und im Finale). Das Syndikat tritt nur über Drohnen, Schadsoftware und Nachrichten in Erscheinung, nie als Kampf gegen Menschen.
+- **Anspielungen auf Python:** Stationsname (PEP 8, Stilrichtlinie), Mentor-KI (Zen of Python), Dr. Pip (Paketverwaltung) und Anaconda-Syndikat sind bewusste Anspielungen für Eingeweihte. Lernende, die sie erkennen, sollen ein kleines Aha-Erlebnis haben (z. B. ein optionales Logbuch, das die Namen erklärt, oder ein Abzeichen für `import this` im Simulator). Für das Verständnis der Story sind sie nicht nötig.
+- **Gegner sind ausschließlich Drohnen, Störsignale und Schadsoftware**, niemals Menschen. Gewalt wird nicht dargestellt; „Waffen“ sind Abwehrsysteme (Schilde, Störsender, Abfangdrohnen). Das ist für die Akzeptanz an Schulen wichtig.
+- **Spannungsbogen:** Jedes Kapitel stellt ein Modul der Station wieder her und deckt einen Teil des Rätsels auf. Story wird in kurzen Logbuch-Einträgen, Funksprüchen und Szenen zwischen den Missionen erzählt und ist überspringbar.
+
+### 4.2 Lernsituation und Leistungssituation sind Teil der Spielwelt
+
+Die didaktisch notwendige Trennung von Lernen und Leistung wird in der Spielwelt begründet:
+
+| | **Simulator (Lernsituation)** | **Live-Einsatz / Freigabeprüfung (Leistungssituation)** |
+|---|---|---|
+| Spielwelt | Trainingsdeck der Ausbildungs-KI, alles simuliert | Echte Systeme der Station, echte Angriffe |
+| Fehler | folgenlos, beliebig viele Versuche | kosten Punkte, aber kein „Game Over“, das Fortschritt löscht |
+| Hinweise | Stufe 1 und 2 kostenlos; Stufe 3 (Lösung) erst nach mindestens zwei eigenen Versuchen | jede Stufe kostet Freigabepunkte |
+| Wertung | Fortschritt und Abzeichen, keine Note | Sterne und Freigabepunkte, exportierbar für die Lehrkraft |
+| Ziel | verstehen, ausprobieren | zeigen, was man kann |
+
+- **Freigabestufen 1 bis 5** werden über Freigabeprüfungen erreicht, schalten neue Bereiche der Station frei und dienen als Fortschrittsanzeige.
+- **Bonus statt Strafe im Lernmodus:** Wer eine Simulator-Aufgabe ohne Hinweis löst, bekommt ein Abzeichen „Eigenständig gelöst“. Wer die Lösung aufgedeckt hat, bekommt später eine **Variante derselben Aufgabe** zur Wiederholung angeboten (verteiltes Üben, kein Strafpunkt).
+- Begründung: Wenn Hilfe schon in der Lernphase bestraft wird, holen sich gerade schwächere Lernende keine Hilfe mehr und bleiben stecken (vermiedene Hilfesuche). Die vollständige Lösung ist trotzdem an eigene Versuche gebunden, damit niemand einfach durchklickt.
+
+### 4.3 Missionstypen (Mischung aus Maschinen und Daten)
+
+1. **Maschinen-Missionen:** Ein Stationsmodul (Schildgenerator, Radar, Sortieranlage, Reparaturroboter, Energieverteiler, Abfangdrohne) wird durch Code gesteuert. Ab Kapitel 5 ist jede Maschine eine **Funktion**: Die Station ruft die Funktion mit Daten auf und verwendet den Rückgabewert.
+   - **`print` und `return` sichtbar unterschieden:** `print`-Ausgaben erscheinen nur auf dem Kontrollmonitor. Was mit `return` zurückgegeben wird, wirkt tatsächlich auf die Maschine (Schild baut sich auf, Paket fährt aufs Band). Damit wird einer der häufigsten Anfängerfehler unmittelbar erlebbar.
+2. **Daten-Missionen:** Logbücher, Sensoraufzeichnungen, Funkprotokolle und Frachtlisten auswerten, um herauszufinden, was passiert ist (z. B. „Welche Drohne sendete zur Angriffszeit?“). Strings, Listen, Schleifen und Filter werden hier ganz natürlich gebraucht.
+3. **Abwehr-Einsätze (Bossgegner):** Ein Drohnen-Mutterschiff kündigt seine Angriffsfolge als **Liste** an, z. B. `angriffe = ["Laser", "Laser", "Rakete", "Laser", "EMP", "Rakete"]`. Die Liste wird **bei jedem Durchlauf zufällig neu erzeugt**. Der Code muss also allgemein funktionieren und kann nicht für eine bestimmte Folge fest eingetragen werden (verallgemeinern statt fest einprogrammieren). Mögliche Steigerungen:
+   - pro Angriff den passenden Schild wählen (Schleife + Bedingung),
+   - Energiebudget einhalten (Akkumulator),
+   - Muster erkennen und vorausplanen (Listen-Indizes, Zählen),
+   - später als Funktion `def abwehr(angriffe):`, die eine Liste von Gegenmaßnahmen zurückgibt.
+   Der Ablauf wird als Animation abgespielt. Das ist das Spektakel für die, die vor allem spielen wollen.
+4. **Reparatur nach Hackerangriff:** Eine Maschine läuft mit manipuliertem oder fehlerhaftem Code. Die Spielenden lesen den Code, finden die Fehler und beheben sie (Fehlersuche in fremdem Code).
+5. **Code-Zeilen ordnen (Parsons-Aufgaben):** Wiederherstellung eines zerstückelten Programms: Vorgegebene Zeilen (teils mit falschen Ablenkern) per Ziehen in die richtige Reihenfolge und Einrückung bringen. Dient als Hilfsgerüst vor dem freien Schreiben und als Hauptmodus auf dem Smartphone.
+
+### 4.4 Wettbewerb und Zusammenarbeit (ohne echten Multiplayer)
+
+Wettbewerb nur dort, wo er beim Lernen hilft und Spaß macht, nie in der benoteten Leistungssituation:
+- **Herausforderungen von Mitschülern (Hauptmechanik):** Im Modus „Angriffssimulation entwerfen“ erstellen Spielende selbst ein Angriffsmuster (eine Liste plus Regeln) und exportieren es als Herausforderungsdatei. Mitschüler importieren sie und müssen eine Abwehr programmieren. Das ist zugleich eine Lernaufgabe: Wer gute Testfälle entwirft, muss das Problem durchdrungen haben.
+- **Wochen-Simulation:** Die Lehrkraft verteilt einen festen Zufallswert (Seed), sodass alle dieselbe Aufgabe bekommen. Die Ergebnisse können freiwillig verglichen werden; die Rangliste erstellt das Lehrkraft-Werkzeug nur mit Pseudonymen.
+- **Kooperatives Klassenziel:** Das Lehrkraft-Werkzeug zeigt, wie viele Module die Klasse **gemeinsam** wiederhergestellt hat („Klasse gegen die Schadsoftware“).
+- **Persönliche Bestwerte:** Eigene Bestwerte und eine anonyme Verteilung der Ergebnisse („Dein Code braucht weniger Schritte als 70 % der Lösungen“).
+
+### 4.5 Was das Spiel auch für reine Spieler reizvoll macht
+
+- Die Folgen des eigenen Codes sind spektakulär und sichtbar (Schilde, Abwehrsequenzen, Wiederaufbau der Station, Lichter gehen wieder an).
+- Ein Rätsel in der Story, das man lösen will.
+- Die Station verändert sich sichtbar mit dem Fortschritt (Bereiche schalten frei, Optik verbessert sich).
+- Optionale Herausforderungen zur Optimierung (weniger Ausführungsschritte, weniger Energieverbrauch). Kein Code-Golf nach Zeichenzahl, weil das unleserlichen Code belohnt.
+- Bewusst **kein** reiner Spielinhalt ohne Programmieren (kein Ballern, keine Sprungpassagen). Wo es Action gibt, wird sie durch Code gesteuert.
+
+---
+
+## 5. Lehrplan
+
+### 5.1 Kapitelübersicht
+
+Pflicht: Kapitel 0 bis 5. Kapitel 6 und 7 sind ausdrücklich gewünscht, aber **nur, wenn sie sich natürlich einfügen**; nichts soll aufgesetzt wirken.
+
+| Kap. | Stationsmodul / Story | Python-Inhalte | Typische Mechanik |
+|---|---|---|---|
+| 0 | Erwachen: Bordterminal startet, Funk zur Ausbildungs-KI | `print`, Strings, Kommentare, Programmablauf von oben nach unten | Statusmeldungen senden, erste Vorhersagen |
+| 1 | **Notstrom** – Energieverteilung wiederherstellen | Variablen, Zuweisung, `int`/`float`/`str`, Rechnen, Typumwandlung, f-Strings | Sensorwerte umrechnen, Energie verteilen |
+| 2 | Radar – Freund-Feind-Erkennung | `bool`, Vergleiche, `if`/`elif`/`else`, `and`/`or`/`not` | Signale klassifizieren, Schild je nach Bedrohung |
+| 3 | Abwehrsysteme – Drohnenschwärme | `for`, `range`, `while`, Akkumulator, Zähler | Wellen abwehren, Energie über Zeit |
+| 4 | Angriffsmuster des Mutterschiffs | Listen: Index, `len`, `append`, `in`, Durchlaufen, einfaches Slicing | Boss-Angriffslisten (zufällig), Frachtlisten |
+| 5 | Werkzeugkasten – Maschinen als Funktionen | `def`, Parameter, `return` vs. `print`, Wiederverwendung, Gültigkeitsbereich (Grundlagen) | Maschinenlogik als Funktion; eigene Funktionen bleiben im Werkzeugkasten |
+| 6* | Daten-Forensik – dem Anaconda-Syndikat auf der Spur | String-Methoden (`split`, `lower`, `count`, …), Listen + Funktionen kombiniert, optional Dictionaries | Logbücher auswerten, Nachrichten entschlüsseln |
+| 7* | Korrupte Sensordaten | `try`/`except`, Eingaben prüfen | Robuste Maschinen gegen beschädigte Daten |
+| Finale | Angriff auf den Stationskern | alles kombiniert | mehrstufiger Abwehr-Einsatz |
+
+`input()` wird als **Funkverbindung** eingeführt. In der Testumgebung kommen die Eingaben aus vordefinierten bzw. zufällig erzeugten Funksprüchen (siehe 6.2).
+
+### 5.2 Kapitel 1 „Notstrom“ (Prototyp, vollständig umzusetzen)
+
+Ziel: Kapitel 1 muss den kompletten Spielablauf vorführen: Story, PRIMM-Phasen, Variablen-Anzeige, Fehlererklärungen, Hinweise, Simulator, Live-Einsatz, Export. Es setzt Kapitel 0 voraus; baue daher eine **kurze Version von Kapitel 0** (2 bis 3 Missionen) als Einstieg mit.
+
+Vorschlag für den Ablauf (8 bis 12 Missionen, du darfst begründet anpassen):
+1. **Vorhersagen:** Code mit Variablen lesen und tippen, welchen Wert `energie` am Ende hat.
+2. **Ausführen und vergleichen:** schrittweise ausführen, Variablen-Kisten beobachten, mit der eigenen Vorhersage vergleichen.
+3. **Untersuchen:** „Klicke die Zeile an, in der `reserve` verändert wird.“ / „Was passiert, wenn Zeile 3 und 4 vertauscht werden?“ Die Fehlvorstellung „`=` heißt gleich“ wird gezielt angesprochen (`x = x + 1`).
+4. **Code-Zeilen ordnen:** Energieberechnung aus vorgegebenen Zeilen zusammensetzen.
+5. **Reparieren:** Der Code von Dr. Pip verwechselt `"50"` und `50` (TypeError beim Addieren). Finden und beheben.
+6. **Verändern:** Vorhandenen Verteiler-Code an eine neue Anforderung anpassen (drittes Modul versorgen).
+7. **Selbst schreiben:** Aus Sensorwerten (Temperatur in Kelvin, Batteriestand in %) die verfügbare Leistung berechnen und als f-String melden.
+8. **Live-Einsatz „Notstrom halten“:** Die Station meldet in mehreren Wellen **zufällige** Sensorwerte. Der Code muss die Energie allgemein richtig verteilen. Fest eingetragene Zahlen scheitern an der nächsten Welle, und genau dadurch wird erlebbar, wozu Variablen da sind.
+
+---
+
+## 6. Technische Architektur
+
+### 6.1 Technischer Spike (zuerst, vor allem anderen)
+
+Baue einen minimalen Durchstich und berichte das Ergebnis, bevor du weitermachst:
+1. Godot-4.x-Web-Export mit **eigener HTML-Vorlage** (Custom HTML Shell).
+2. **Pyodide läuft in einem Web Worker**, nicht im Hauptthread.
+3. Hin- und Rückweg Godot → JavaScript → Worker → Python → zurück über `JavaScriptBridge`, inklusive Callback.
+4. Eine Ausführungsspur (Trace) mit Zeilennummern und Variablenwerten wird erzeugt und in Godot angezeigt.
+5. `while True: pass` friert das Spiel **nicht** ein und wird nach Zeitlimit oder Schrittlimit mit verständlicher Meldung abgebrochen.
+6. Getestet in Chrome, Firefox, Safari (macOS) sowie auf einem Mobilgerät (Android-Chrome, iOS-Safari).
+7. Auslieferung als rein statische Dateien von einem einfachen Webserver, **ohne Zugriff auf ein CDN zur Laufzeit** (Schulnetze blockieren oft externe Domains). Pyodide wird lokal mitgeliefert.
+8. Prüfe, ob der Single-Thread-Web-Export von Godot ausreicht, damit keine besonderen Server-Header (COOP/COEP für SharedArrayBuffer) nötig sind. Schulserver können solche Header oft nicht setzen. Dokumentiere das Ergebnis.
+9. Prüfe Texteingabe im Godot-Web-Export auf Mobilgeräten (Bildschirmtastatur). Das ist ein bekanntes Risiko.
+
+### 6.2 Python-Ausführung
+
+- **`PythonRunner`** als Schnittstelle in GDScript. Implementierungen:
+  - `PyodideRunner` (Web, Produktion),
+  - `LocalPythonRunner` (nur Entwicklung am Desktop, ruft ein lokales Python per `OS.execute` auf), damit Inhalte ohne Browser getestet werden können. Dieselbe Python-Laufzeitumgebung (Trace, Tests, Fehleranalyse) wird in beiden verwendet.
+- **Ausführungsmodell: erst ausführen, dann abspielen.** Der Code läuft im Worker vollständig. Dabei zeichnet `sys.settrace` jede Zeile mit einem Schnappschuss der Variablen auf. Godot spielt diese Spur danach als Animation ab: Einzelschritt, Wiedergabe, Geschwindigkeit, Zurückspulen. Das entkoppelt Ausführung und Visualisierung und ermöglicht Zurückspulen.
+- **Schutz vor Endlosschleifen:** Schrittlimit im Tracer (konfigurierbar pro Aufgabe) plus Zeitlimit. Wenn der Worker nicht mehr reagiert, wird er beendet und neu gestartet. Pyodide wird gecacht, damit ein Neustart schnell geht.
+- **Grenzen:** Ausgabe begrenzt (Zeichen/Zeilen), Variablen-Schnappschüsse gekürzt (lange Listen/Strings abgeschnitten, mit Hinweis).
+- **`input()`** wird pro Aufgabe durch vordefinierte bzw. zufällige Eingaben ersetzt und im Spiel als eingehender Funkspruch angezeigt.
+- **Vorgegebene Variablen:** In frühen Kapiteln stellt die Aufgabe Variablen mit Zufallswerten bereit (z. B. `sensor_temperatur`), die im Editor als „Vom Bordcomputer bereitgestellt“ gekennzeichnet sind. Ab Kapitel 5 definieren die Spielenden Funktionen, die das Spiel mit Daten aufruft.
+- **Einschränkungen in der Laufzeitumgebung:** Imports von `js`, `pyodide` und Netzwerkmodulen für Schülercode blockieren (Import-Hook). Das ist kein vollständiger Schutz und muss es auch nicht sein, weil die Bewertung von der Lehrkraft nachgeprüft wird (Abschnitt 7).
+
+### 6.3 Code-Editor
+
+- Godot `CodeEdit` mit Python-Syntaxhervorhebung, Zeilennummern, automatischer Einrückung (4 Leerzeichen), Klammerergänzung, aktueller Zeile während der Wiedergabe hervorgehoben.
+- **Leiste mit Code-Bausteinen** zum Antippen (`:`, `()`, `[]`, `""`, Einrücken/Ausrücken, häufige Schlüsselwörter des aktuellen Kapitels). Am Desktop hilfreich, auf Mobilgeräten unverzichtbar.
+- Ausführen, Schritt für Schritt, Zurücksetzen, „Ursprungscode wiederherstellen“.
+- Schriftgröße einstellbar; eine gut lesbare Monospace-Schrift mitliefern.
+
+### 6.4 Variablen-Visualisierung
+
+- Variablen erscheinen als **beschriftete Kisten** mit Typkennzeichnung (Zahl, Kommazahl, Text, Wahrheitswert farblich und per Symbol unterschieden, nicht nur durch Farbe).
+- **Listen als Regale** mit sichtbaren Indizes ab 0.
+- Funktionsaufrufe als **eigener Arbeitsbereich**, der erscheint und wieder verschwindet (lokale Variablen, Parameter, Rückgabewert fährt zur aufrufenden Stelle).
+- Änderungen werden animiert (alter Wert wird ersetzt, nicht überschrieben dargestellt), damit „eine Variable hält genau einen Wert“ sichtbar wird.
+
+### 6.5 Testsystem und Wertung
+
+- Jede Aufgabe hat Tests als Python-Code in der Aufgabendatei, die nach dem Schülercode im selben Worker laufen.
+- **Zufällige Testfälle mit Seed:** Jeder Durchlauf erzeugt neue Daten; der Seed wird gespeichert, damit das Lehrkraft-Werkzeug den Lauf exakt nachvollziehen kann.
+- Arten von Tests: sichtbare Beispieltests, versteckte Zufallstests, Randfälle (leere Liste, 0, negative Werte – passend zum Kapitel).
+- **Rückmeldung zu den Tests** in einfacher Sprache: „Bei 3 Drohnen hat dein Schild gehalten, bei 0 Drohnen nicht. Was gibt dein Code zurück, wenn die Liste leer ist?“ Keine bloße Ausgabe wie „Test 4 failed“.
+- **Wertung im Leistungsmodus** (Sterne): Korrektheit (alle Zufallstests), Robustheit (Randfälle), Eigenständigkeit (Hinweise), optional Effizienz (Ausführungsschritte). Nie die Zeichenzahl.
+
+### 6.6 Fehlererklärungen
+
+- Python-Fehlermeldungen werden in **verständliches Deutsch** übersetzt. Mindestens: `SyntaxError` (fehlender Doppelpunkt, Klammern, Anführungszeichen), `IndentationError`, `NameError` (mit „Meintest du …?“ über `difflib`), `TypeError` (Text + Zahl), `ValueError` (`int("abc")`), `IndexError`, `ZeroDivisionError`, Endlosschleife (Schrittlimit).
+- Fehlerhafte Zeile markieren, die Originalmeldung aufklappbar anzeigen (Lernende sollen echte Fehlermeldungen lesen lernen).
+- Fehlererklärungen sind Inhaltsdateien und damit übersetzbar.
+
+### 6.7 PRIMM-Ablauf und Hinweissystem
+
+- Jede Aufgabe hat eine **PRIMM-Phase** (`predict`, `run`, `investigate`, `modify`, `make`) und einen Aufgabentyp (Vorhersage mit Auswahl- oder Freitextantwort, Zeile anklicken, Parsons, Reparatur, freies Schreiben).
+- Vorhersagen werden **vor** dem Ausführen abgefragt und danach mit dem Ergebnis verglichen. Bei falscher Vorhersage wird eine kurze Reflexion angeboten („Wo bist du von der Ausführung abgewichen?“, Sprung zum ersten abweichenden Schritt).
+- **Hinweise in drei Stufen:** 1) Denkanstoß, 2) konkreter Hinweis bzw. Teil-Code, 3) Lösung. Kosten gemäß Abschnitt 4.2.
+- Hinweisnutzung, Versuche und Vorhersagen werden für den Export erfasst.
+
+### 6.8 Mobilgeräte
+
+- Responsives Layout (Querformat am Tablet, gestapeltes Layout am Smartphone).
+- Auf dem Smartphone werden **Parsons-Aufgaben, Vorhersagen und Untersuchungsfragen** bevorzugt; freies Schreiben ist möglich, aber mit Bausteinleiste.
+- Wenn sich im Spike zeigt, dass Texteingabe mobil unbrauchbar ist, schlage eine Lösung vor (z. B. ein HTML-Eingabefeld über dem Spiel), statt den Mobilsupport stillschweigend zu streichen.
+
+### 6.9 Speichern, Profil und signierter Export
+
+- Speichern **lokal** (`user://`, im Web IndexedDB). Speicherstände mit Prüfsumme, damit einfaches Bearbeiten auffällt.
+- **Profil an einen Schlüssel der Lehrkraft gebunden:** Die Lehrkraft erzeugt im Lehrkraft-Werkzeug pro Schüler einen persönlichen Zugangsschlüssel (Pseudonym + Geheimnis, als kurzer Code oder Datei). Die Schülerin gibt ihn einmalig ein. Ohne Schlüssel ist freies Spielen möglich, dann aber ohne gültigen Export.
+- **Exportdatei** (versioniertes JSON): Schüler-ID, Klasse, Spielversion, je Mission der **eingereichte Code**, Seeds, Testergebnisse, Hinweisnutzung, Versuche, Zeitstempel. Signiert mit HMAC-SHA256 über den persönlichen Schlüssel.
+- **Ehrlich dokumentieren:** Ohne Server ist kein vollständiger Fälschungsschutz möglich. Wer den Schlüssel kennt, kann signieren. Die Absicherung entsteht deshalb aus der Kombination: Signatur (Zuordnung zur Person), **erneutes Ausführen des eingereichten Codes durch das Lehrkraft-Werkzeug** (gefälschte Punktzahlen bringen nichts) und Ähnlichkeitsprüfung (abgeschriebener Code fällt auf).
+- **Später nachrüstbar:** Eine Schnittstelle `SyncProvider` mit `LocalFileProvider` jetzt. Ein späterer `SchoolServerProvider` (HTTP) oder das Synchronisieren der Exportdateien über einen Schulordner muss ohne Umbau möglich sein.
+- **Datenschutz:** Nur Pseudonyme, keine Klarnamen im Spiel, keine Telemetrie, keine externen Requests. Im README kurz beschreiben, welche Daten wo liegen.
+
+### 6.10 Lokalisierung
+
+- UI-Texte über Godots `TranslationServer` (CSV oder PO).
+- Missionsinhalte pro Sprache in eigenen Ordnern, z. B. `content/de/kapitel_01/*.json`.
+- **Bezeichner im Code sind übersetzbar:** Aufgaben verwenden Platzhalter bzw. eine Zuordnungstabelle (z. B. `{{schild}}` → `schild_staerke` / `shield_strength`), die von Startcode, Tests, Hinweisen und Visualisierung gemeinsam genutzt wird. Eine neue Sprache bedeutet: neue Inhaltsdateien, keine Codeänderung.
+
+### 6.11 Aufgabenformat (Beispiel, du darfst es verbessern)
+
+```json
+{
+  "id": "k01_m05_reparatur_typfehler",
+  "kapitel": 1,
+  "primm_phase": "investigate",
+  "typ": "reparatur",
+  "modus": "simulator",
+  "lernziel": "Unterschied zwischen Text und Zahl erkennen und Typumwandlung anwenden",
+  "story": { "vorher": "logbuch_k01_05", "nachher": "funk_k01_05" },
+  "bezeichner": { "reserve": "reserve_energie", "zufuhr": "zufuhr" },
+  "startcode": "{{reserve}} = \"50\"\n{{zufuhr}} = 25\ngesamt = {{reserve}} + {{zufuhr}}\nprint(gesamt)",
+  "bereitgestellt": [],
+  "tests": "tests/k01_m05.py",
+  "schrittlimit": 2000,
+  "hinweise": [
+    "Schau dir an, welchen Typ die beiden Werte haben.",
+    "Einer der Werte steht in Anführungszeichen. Was bedeutet das für Python?",
+    "{{reserve}} = 50"
+  ],
+  "visualisierung": { "variablen": true, "maschine": "energieverteiler" }
+}
+```
+
+### 6.12 Weitere Anforderungen
+
+- **Ladezeit:** Pyodide wird während Intro/Story vorgeladen; der Ladebildschirm ist in die Spielwelt eingebettet („Bordcomputer startet …“). Ein Service Worker cacht das Spiel für wiederholte Besuche.
+- **Barrierearmut:** skalierbare Schrift, kontrastreiches Farbschema, Information nie nur über Farbe, keine Zeitlimits im Lernmodus, vollständige Tastaturbedienung am Desktop.
+- **Code-Qualität:** statisch typisiertes GDScript, klare Trennung von Spiellogik, Lernlogik und Darstellung, kommentierte Schnittstellen.
+
+---
+
+## 7. Lehrkraft-Werkzeug (Grundversion)
+
+Eigene Seite bzw. eigener Modus im selben Web-Build, rein lokal:
+1. **Klasse anlegen:** Pseudonyme eingeben → persönliche Zugangsschlüssel erzeugen (druckbar als Liste mit Codes).
+2. **Exportdateien importieren** (mehrere auf einmal).
+3. **Signatur prüfen** und Zuordnung zur Person anzeigen.
+4. **Eingereichten Code erneut ausführen** mit den gespeicherten Seeds und Ergebnisse mit den gemeldeten vergleichen (Abweichungen markieren).
+5. **Ähnlichkeitsprüfung:** Code normalisieren (Kommentare, Leerzeichen, Variablennamen) und auffällig ähnliche Abgaben verschiedener Personen markieren. Nur als Hinweis, nicht als automatisches Urteil.
+6. **Übersicht:** Tabelle mit Missionen, Sternen, Hinweisnutzung, Vorhersage-Trefferquote; Export als CSV.
+7. **Klassenziel** (kooperativer Fortschritt) und optional **Wochen-Simulation** (Seed festlegen, Ergebnisse vergleichen, nur Pseudonyme).
+
+---
+
+## 8. Ordnerstruktur (Vorschlag)
+
+```
+/core         PythonRunner, TraceModel, TaskEngine, Scoring, ErrorExplainer, Save, Export, Sync, Locale
+/game         Szenen: Station, Missionen, Editor, Visualisierung, Story
+/content/de   Missionen (JSON), Tests (.py), Story-Texte, Fehlererklärungen
+/python       Python-Laufzeitumgebung: Tracer, Testrahmen, Import-Hook, Fehleranalyse
+/web          HTML-Vorlage, Worker-Skript, Service Worker, Pyodide (lokal)
+/teacher      Lehrkraft-Werkzeug
+/tests        Unit- und End-to-End-Tests
+/docs         didaktik.md, content_plan.md, hosting.md, architektur.md
+```
+
+---
+
+## 9. Didaktische Begründung (für `docs/didaktik.md` ausarbeiten)
+
+Die Fachbereichsleitung muss überzeugt werden. Erstelle daraus ein sauberes Dokument mit Literaturangaben. **Erfinde keine Quellen.** Wenn du eine Angabe nicht sicher belegen kannst, markiere sie als „zu prüfen“. Folgende Begründungslinien sollen enthalten sein:
+
+1. **PRIMM als didaktisches Rückgrat** (Sentance, Waite & Kallia, 2019, *Computer Science Education*). Die Reihenfolge Vorhersagen → Ausführen → Untersuchen → Verändern → Selbst schreiben führt vom Lesen zum Schreiben. Lernende arbeiten zunächst mit funktionierendem Code, bevor sie selbst etwas erstellen müssen; das senkt die Einstiegshürde und fördert das Verständnis statt reinem Ausprobieren. Im Spiel ist jede Aufgabe einer PRIMM-Phase zugeordnet; jedes Kapitel durchläuft alle Phasen.
+2. **Lesen vor Schreiben** (Lister et al., 2004, ITiCSE Working Group). Die Fähigkeit, Code nachzuvollziehen, geht der Fähigkeit voraus, Code zu schreiben. Vorhersage-, Untersuchungs- und Reparaturaufgaben trainieren genau das.
+3. **Sichtbares Ausführungsmodell / „Notional Machine“** (du Boulay, 1986; Sorva, 2013). Viele Anfängerfehler entstehen aus falschen Vorstellungen davon, was der Computer tut. Die Variablen-Kisten, Listen-Regale und Funktions-Arbeitsbereiche machen das Ausführungsmodell sichtbar.
+4. **Gezielte Bearbeitung typischer Fehlvorstellungen:** `=` als Gleichheit statt Zuweisung; Variable enthält mehrere Werte; `print` vs. `return`; Text vs. Zahl; Listenindex beginnt bei 0; Schleifen um eins verschoben. Für jede Fehlvorstellung benennen, welche Mission sie adressiert.
+5. **Kognitive Belastung** (Sweller, 1988; Theorie der kognitiven Belastung). Parsons-Aufgaben (Parsons & Haden, 2006; Ericson et al.) und Veränderungsaufgaben reduzieren die Belastung gegenüber freiem Schreiben; Hilfsgerüste werden im Verlauf abgebaut.
+6. **Trennung von Lern- und Leistungssituationen** und formatives Feedback (Black & Wiliam, 1998). Fehler im Simulator sind folgenlos und erwünscht; bewertet wird nur im Live-Einsatz. Das Testfeedback ist formativ formuliert (was stimmt nicht, wo nachsehen), nicht nur richtig/falsch.
+7. **Hilfesuche** (Aleven et al., 2003, *Review of Educational Research*). Begründung, warum Hinweise im Lernmodus kostenlos sind und die Lösung trotzdem an eigene Versuche gebunden ist.
+8. **Verallgemeinerung durch Zufallsdaten.** Zufällige Testfälle und Angriffsmuster verhindern fest eingetragene Lösungen und machen erlebbar, wozu Variablen, Schleifen und Funktionen da sind (Problem vor Konzept: Das Werkzeug wird erst eingeführt, wenn das Spiel es nötig macht).
+9. **Motivation ohne Ablenkung.** Spielelemente (Story, Freigabestufen, Wiederaufbau, Abwehr-Einsätze) sind direkt an Lernhandlungen gekoppelt; es gibt keine Spielinhalte, die man ohne Programmieren erledigen kann. Kurz auf die Selbstbestimmungstheorie (Deci & Ryan) eingehen: Kompetenzerleben (sichtbare Wirkung), Autonomie (eigene Lösungswege, optionale Herausforderungen), soziale Eingebundenheit (Klassenziel, Herausforderungen unter Mitschülern).
+10. **Bezug zu Bildungsstandards:** Zuordnung der Kapitel zu den Bildungsstandards Informatik der Gesellschaft für Informatik (Sekundarstufe I, 2008; Sekundarstufe II, 2016), Inhaltsbereich „Algorithmen“ und Prozessbereich „Modellieren und Implementieren“. Prüfe, ob KMK-Bildungsstandards Informatik für die Sekundarstufe II vorliegen, und ergänze sie gegebenenfalls. Hinweis, dass der jeweilige Landeslehrplan ergänzt werden kann.
+11. **Datenschutz und Einsatzfähigkeit:** rein lokal, pseudonym, keine externen Dienste, läuft im Browser ohne Installation im Computerraum.
+12. **Grenzen ehrlich benennen:** kein vollständiger Fälschungsschutz ohne Server; Smartphone eingeschränkt; das Spiel ersetzt keinen Unterricht, sondern unterstützt ihn.
+
+Zusätzlich für jede Mission in Kapitel 1: Lernziel, PRIMM-Phase, adressierte Fehlvorstellung, Begründung der Mechanik (Tabelle).
+
+---
+
+## 10. Abnahmekriterien für den ersten Durchgang
+
+- [ ] Spike-Bericht liegt vor; Endlosschleifen frieren das Spiel nicht ein.
+- [ ] Web-Build läuft als statische Dateien ohne Internetzugriff in Chrome, Firefox und Safari.
+- [ ] Kapitel 0 (kurz) und Kapitel 1 (vollständig) sind durchspielbar, inklusive Live-Einsatz mit Zufallswerten.
+- [ ] Alle fünf PRIMM-Phasen und alle Aufgabentypen kommen in Kapitel 1 vor.
+- [ ] Variablen-Visualisierung mit Einzelschritt und Zurückspulen funktioniert.
+- [ ] Fehlermeldungen erscheinen auf Deutsch mit markierter Zeile.
+- [ ] Hinweissystem mit unterschiedlichen Kosten in Simulator und Live-Einsatz.
+- [ ] Signierter Export; Lehrkraft-Werkzeug prüft Signatur, führt Code erneut aus und markiert ähnliche Abgaben.
+- [ ] Neue Sprache ist ohne Codeänderung anlegbar (mit einer Beispiel-Mission auf Englisch nachweisen).
+- [ ] `docs/didaktik.md`, `docs/content_plan.md`, `docs/hosting.md` und README sind vorhanden.
+- [ ] Bedienbar auf einem Tablet; auf dem Smartphone mindestens Vorhersage-, Untersuchungs- und Parsons-Aufgaben.
+
+Beginne mit dem Umsetzungsplan und dem Spike.

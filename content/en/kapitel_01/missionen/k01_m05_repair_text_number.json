@@ -1,0 +1,22 @@
+{
+	"id": "k01_m05_repair_text_number",
+	"kapitel": 1,
+	"titel": "Bug in the reserve display",
+	"primm_phase": "modify",
+	"typ": "reparatur",
+	"modus": "simulator",
+	"lernziel": "Tell text (str) and numbers (int) apart and fix a type error",
+	"fehlvorstellung": "text_und_zahl_gleich",
+	"auftrag": "The reserve display crashes. Find the bug and repair the program so that {{reserve}} is 75 at the end and gets displayed.",
+	"bezeichner": {"reserve": "backup_power"},
+	"startcode": "{{reserve}} = \"50\"\nextra = 25\n{{reserve}} = {{reserve}} + extra\nprint(\"Reserve now:\", {{reserve}})\n",
+	"musterloesung": "{{reserve}} = 50\nextra = 25\n{{reserve}} = {{reserve}} + extra\nprint(\"Reserve now:\", {{reserve}})\n",
+	"tests": "tests/k01_m05.py",
+	"bausteine": ["int()", "\"\""],
+	"hinweise": [
+		"Read the error message: which two kinds of values are being added here?",
+		"\"50\" in quotes is text, not a number. Python cannot add text and a number.",
+		"{{reserve}} = 50\nextra = 25\n{{reserve}} = {{reserve}} + extra\nprint(\"Reserve now:\", {{reserve}})"
+	],
+	"visualisierung": {"variablen": true}
+}

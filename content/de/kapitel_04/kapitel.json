@@ -1,0 +1,11 @@
+{
+	"nummer": 4,
+	"titel": "Mutterschiff",
+	"modul": "mutterschiff",
+	"modul_name": "Angriffsmuster",
+	"python": "Listen: Index, len, append, in, Durchlaufen",
+	"beschreibung": "Dieses Modul ist in Planung. Siehe docs/content_plan.md.",
+	"freigabe_noetig": 3,
+	"geplant": true,
+	"missionen": []
+}

@@ -1,0 +1,11 @@
+{
+	"nummer": 5,
+	"titel": "Werkzeugkasten",
+	"modul": "werkzeug",
+	"modul_name": "Werkzeugkasten",
+	"python": "def, Parameter, return statt print",
+	"beschreibung": "Dieses Modul ist in Planung. Siehe docs/content_plan.md.",
+	"freigabe_noetig": 3,
+	"geplant": true,
+	"missionen": []
+}

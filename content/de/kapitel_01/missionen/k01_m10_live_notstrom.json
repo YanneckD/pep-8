@@ -1,0 +1,74 @@
+{
+	"id": "k01_m10_live_notstrom",
+	"kapitel": 1,
+	"titel": "Live-Einsatz: Notstrom halten",
+	"primm_phase": "make",
+	"typ": "schreiben",
+	"modus": "live",
+	"lernziel": "Selbstständig eine Verteilungsrechnung schreiben, die für beliebige Eingabewerte stimmt",
+	"fehlvorstellung": "nur_beispielwert",
+	"auftrag": "Jetzt gilt es. Der Reaktor schwankt, und die Energie kommt in Wellen. Dein Programm verteilt jede Welle automatisch:\n1. reserve: 10 kW bleiben immer als Reserve zurück.\n2. Vom Rest bekommt lebenserhaltung 60 Prozent,\n3. licht bekommt 25 Prozent,\n4. labor bekommt, was dann noch übrig ist.\nDie Variable energie stellt die Station bereit. Mit dem Probelauf kannst du die erste Welle gefahrlos testen. Erst „Einsatz starten“ zählt.",
+	"bezeichner": {},
+	"startcode": "# energie wird von der Station bereitgestellt (kW)\nreserve = 10\n",
+	"musterloesung": "# energie wird von der Station bereitgestellt (kW)\nreserve = 10\nverfuegbar = energie - reserve\nlebenserhaltung = verfuegbar * 60 / 100\nlicht = verfuegbar * 25 / 100\nlabor = verfuegbar - lebenserhaltung - licht\n",
+	"tests": "tests/k01_m10.py",
+	"schrittlimit": 2000,
+	"bereitgestellt": [
+		{
+			"name": "energie",
+			"beschreibung": "Leistung des Reaktors in dieser Welle in kW (ändert sich jede Welle)"
+		}
+	],
+	"bausteine": [
+		"verfuegbar",
+		"* 60 / 100",
+		"* 25 / 100",
+		"-"
+	],
+	"hinweise": [
+		"Berechne zuerst, wie viel nach der Reserve übrig ist, und speichere es in einer eigenen Variable.",
+		"60 Prozent von x berechnest du mit x * 60 / 100. Das Labor bekommt den Rest: verfügbar minus die beiden anderen.",
+		"reserve = 10\nverfuegbar = energie - reserve\nlebenserhaltung = verfuegbar * 60 / 100\nlicht = verfuegbar * 25 / 100\nlabor = verfuegbar - lebenserhaltung - licht"
+	],
+	"einsatz": {
+		"wellen": 6
+	},
+	"visualisierung": {
+		"variablen": true,
+		"maschine": "energieverteiler",
+		"quelle": {
+			"name": "Notstromreaktor",
+			"variable": "energie",
+			"einheit": "kW"
+		},
+		"module": [
+			{
+				"name": "Reserve",
+				"variable": "reserve",
+				"max": 20,
+				"einheit": "kW"
+			},
+			{
+				"name": "Lebenserhaltung",
+				"variable": "lebenserhaltung",
+				"max": 150,
+				"einheit": "kW"
+			},
+			{
+				"name": "Licht",
+				"variable": "licht",
+				"max": 70,
+				"einheit": "kW"
+			},
+			{
+				"name": "Labor",
+				"variable": "labor",
+				"max": 50,
+				"einheit": "kW"
+			}
+		]
+	},
+	"story": {
+		"vorher": "k01_einsatz_briefing"
+	}
+}

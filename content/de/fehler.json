@@ -1,0 +1,218 @@
+{
+	"_hinweis": "Verständliche Erklärungen zu Python-Fehlern. Platzhalter in {geschweiften Klammern} füllt das Spiel aus. Die Schlüssel kommen aus python/pep8_runtime/fehler.py.",
+	"syntax_doppelpunkt": {
+		"titel": "Doppelpunkt fehlt",
+		"text": "In Zeile {zeile} fehlt am Ende ein Doppelpunkt. Nach if, elif, else, for, while und def braucht Python ein „:“.",
+		"tipp": "Setze den Doppelpunkt ganz ans Ende der Zeile, zum Beispiel: if energie > 50:"
+	},
+	"syntax_anfuehrungszeichen": {
+		"titel": "Anführungszeichen nicht geschlossen",
+		"text": "In Zeile {zeile} beginnt ein Text mit einem Anführungszeichen, aber er wird nicht wieder geschlossen.",
+		"tipp": "Jeder Text braucht ein Anführungszeichen am Anfang UND am Ende: \"Hallo\"."
+	},
+	"syntax_klammer_offen": {
+		"titel": "Klammer nicht geschlossen",
+		"text": "Eine Klammer „{klammer}“ wird geöffnet, aber nie geschlossen. Python merkt das manchmal erst eine Zeile später.",
+		"tipp": "Zähle die Klammern: Zu jeder öffnenden gehört eine schließende."
+	},
+	"syntax_klammer_zu": {
+		"titel": "Klammer zu viel",
+		"text": "In Zeile {zeile} steht eine schließende Klammer „{klammer}“, zu der es keine öffnende gibt.",
+		"tipp": "Lösche die überzählige Klammer oder ergänze die fehlende öffnende Klammer."
+	},
+	"syntax_klammer_passt_nicht": {
+		"titel": "Klammern passen nicht zusammen",
+		"text": "In Zeile {zeile} wird „{auf}“ geöffnet, aber mit „{zu}“ geschlossen.",
+		"tipp": "Runde Klammern () und eckige Klammern [] müssen paarweise zusammenpassen."
+	},
+	"syntax_gleich_vergleich": {
+		"titel": "= statt ==",
+		"text": "In Zeile {zeile} steht ein einzelnes „=“. Ein einzelnes = bedeutet „lege diesen Wert in die Variable“. Für einen Vergleich braucht Python „==“.",
+		"tipp": "Vergleichen: energie == 50. Zuweisen: energie = 50."
+	},
+	"syntax_zuweisung_falschrum": {
+		"titel": "Zuweisung falsch herum",
+		"text": "In Zeile {zeile} steht links vom = keine Variable. Python liest = immer so: Rechne rechts aus und lege das Ergebnis in die Kiste LINKS.",
+		"tipp": "Schreibe die Variable nach links: energie = 50 statt 50 = energie."
+	},
+	"syntax_komma": {
+		"titel": "Komma vergessen?",
+		"text": "In Zeile {zeile} stehen zwei Werte direkt nebeneinander. Vermutlich fehlt ein Komma dazwischen.",
+		"tipp": "Mehrere Werte in print() oder in einer Liste werden mit Kommas getrennt: print(\"Energie:\", energie)"
+	},
+	"syntax_zahl_name": {
+		"titel": "Name beginnt mit einer Zahl",
+		"text": "In Zeile {zeile} beginnt ein Name mit einer Ziffer oder Zahl und Buchstaben kleben zusammen. Variablennamen dürfen nicht mit einer Zahl anfangen.",
+		"tipp": "Schreibe zum Beispiel modul_2 statt 2modul. Für Malnehmen brauchst du ein *: 2 * x."
+	},
+	"syntax_zeichen": {
+		"titel": "Unbekanntes Zeichen",
+		"text": "In Zeile {zeile} steht das Zeichen „{zeichen}“, das Python nicht versteht. Oft passiert das mit typografischen Anführungszeichen (zum Beispiel aus einer Textverarbeitung).",
+		"tipp": "Verwende die geraden Anführungszeichen \" von der Tastatur."
+	},
+	"syntax_schluesselwort": {
+		"titel": "Schlüsselwort an falscher Stelle",
+		"text": "In Zeile {zeile} steht ein Python-Schlüsselwort an einer Stelle, an der Python es nicht erwartet, oder es wird als Variablenname benutzt.",
+		"tipp": "Wörter wie if, for, while, def, return, True oder None sind reserviert und keine Variablennamen."
+	},
+	"syntax_allgemein": {
+		"titel": "Python versteht Zeile {zeile} nicht",
+		"text": "In Zeile {zeile} (oder kurz davor) ist die Schreibweise nicht gültig.",
+		"tipp": "Prüfe Klammern, Anführungszeichen, Doppelpunkte und Rechenzeichen. Manchmal liegt der Fehler in der Zeile darüber."
+	},
+	"einrueckung_erwartet": {
+		"titel": "Einrückung fehlt",
+		"text": "Nach der Zeile mit dem Doppelpunkt erwartet Python in Zeile {zeile} einen eingerückten Block.",
+		"tipp": "Rücke die Zeile(n) darunter um 4 Leerzeichen ein (Knopf „Einrücken“)."
+	},
+	"einrueckung_unerwartet": {
+		"titel": "Einrückung zu viel",
+		"text": "Zeile {zeile} ist eingerückt, obwohl davor kein Block mit Doppelpunkt beginnt.",
+		"tipp": "Entferne die Leerzeichen am Anfang der Zeile (Knopf „Ausrücken“)."
+	},
+	"einrueckung_passt_nicht": {
+		"titel": "Einrückung passt nicht",
+		"text": "Zeile {zeile} ist anders weit eingerückt als die Zeilen davor.",
+		"tipp": "Zeilen, die zusammengehören, brauchen genau dieselbe Anzahl Leerzeichen (meist 4 oder 8)."
+	},
+	"einrueckung_tab": {
+		"titel": "Tabulator und Leerzeichen gemischt",
+		"text": "In Zeile {zeile} werden Tabulatoren und Leerzeichen gemischt.",
+		"tipp": "Verwende nur Leerzeichen. Der Editor rückt automatisch mit 4 Leerzeichen ein."
+	},
+	"einrueckung_allgemein": {
+		"titel": "Problem mit der Einrückung",
+		"text": "In Zeile {zeile} stimmt die Einrückung nicht.",
+		"tipp": "Prüfe, welche Zeilen zu welchem Block gehören."
+	},
+	"name_unbekannt": {
+		"titel": "Unbekannter Name",
+		"text": "Python kennt in Zeile {zeile} den Namen „{name}“ nicht. Entweder wurde die Variable noch nicht angelegt, oder du wolltest Text schreiben.",
+		"tipp": "Text gehört in Anführungszeichen: \"{name}\". Eine Variable muss vorher einen Wert bekommen: {name} = …"
+	},
+	"name_unbekannt_vorschlag": {
+		"titel": "Unbekannter Name",
+		"text": "Python kennt in Zeile {zeile} den Namen „{name}“ nicht. Meintest du „{vorschlag}“?",
+		"tipp": "Python unterscheidet Groß- und Kleinschreibung: Energie und energie sind zwei verschiedene Namen."
+	},
+	"name_lokal_vor_zuweisung": {
+		"titel": "Variable noch ohne Wert",
+		"text": "In Zeile {zeile} wird „{name}“ benutzt, bevor sie in dieser Funktion einen Wert bekommen hat.",
+		"tipp": "Gib der Variable zuerst einen Wert oder übergib sie als Parameter."
+	},
+	"typ_text_plus_zahl": {
+		"titel": "Text und Zahl gemischt",
+		"text": "In Zeile {zeile} soll Python einen Text und eine Zahl verknüpfen. Für Python ist \"50\" (in Anführungszeichen) Text und 50 eine Zahl. Das passt nicht zusammen.",
+		"tipp": "Zum Rechnen: Text mit int(…) oder float(…) in eine Zahl umwandeln. Für Text: Zahl mit str(…) umwandeln oder einen f-String benutzen."
+	},
+	"typ_operation": {
+		"titel": "Diese Rechnung geht nicht",
+		"text": "In Zeile {zeile} soll „{operator}“ mit den Typen {typ1} und {typ2} ausgeführt werden. Das kann Python nicht.",
+		"tipp": "Prüfe in der Variablenanzeige, welchen Typ die Werte haben."
+	},
+	"typ_nicht_aufrufbar": {
+		"titel": "Das ist keine Funktion",
+		"text": "In Zeile {zeile} steht hinter einem Wert vom Typ {typ} eine Klammer (). Klammern direkt hinter einem Namen bedeuten „Funktion aufrufen“.",
+		"tipp": "Fehlt ein Rechenzeichen? Zum Beispiel 2 * (a + b) statt 2(a + b). Oder heißt eine Variable genauso wie eine Funktion (z. B. print = …)?"
+	},
+	"typ_argument_fehlt": {
+		"titel": "Wert für die Funktion fehlt",
+		"text": "In Zeile {zeile} wird eine Funktion mit zu wenigen Werten aufgerufen.",
+		"tipp": "Schau nach, wie viele Parameter die Funktion in ihrer def-Zeile erwartet."
+	},
+	"typ_argumente_zu_viele": {
+		"titel": "Zu viele Werte für die Funktion",
+		"text": "In Zeile {zeile} bekommt eine Funktion mehr Werte, als sie erwartet.",
+		"tipp": "Vergleiche den Aufruf mit der def-Zeile der Funktion."
+	},
+	"typ_vergleich": {
+		"titel": "Vergleich nicht möglich",
+		"text": "In Zeile {zeile} werden Werte verglichen, die nicht vergleichbar sind, zum Beispiel Text und Zahl.",
+		"tipp": "Wandle zuerst um: int(text) > 5."
+	},
+	"typ_allgemein": {
+		"titel": "Falscher Typ",
+		"text": "In Zeile {zeile} passt der Typ eines Werts nicht zu dem, was damit gemacht werden soll.",
+		"tipp": "Schau dir in der Variablenanzeige die Typen an (Zahl, Kommazahl, Text …)."
+	},
+	"wert_umwandlung_int": {
+		"titel": "Umwandlung in eine Zahl nicht möglich",
+		"text": "In Zeile {zeile} soll {wert} mit int() in eine ganze Zahl umgewandelt werden. Das geht nur, wenn der Text nur aus Ziffern besteht.",
+		"tipp": "Kommazahlen wie \"2.5\" wandelt float() um. Buchstaben lassen sich nicht in Zahlen umwandeln."
+	},
+	"wert_umwandlung_float": {
+		"titel": "Umwandlung in eine Kommazahl nicht möglich",
+		"text": "In Zeile {zeile} soll {wert} mit float() in eine Kommazahl umgewandelt werden. Das geht nicht.",
+		"tipp": "Python verwendet den Punkt als Dezimaltrennzeichen: \"2.5\", nicht \"2,5\"."
+	},
+	"wert_allgemein": {
+		"titel": "Ungültiger Wert",
+		"text": "In Zeile {zeile} hat ein Wert den richtigen Typ, aber einen unpassenden Inhalt.",
+		"tipp": "Lies die Originalmeldung, um zu sehen, welcher Wert gemeint ist."
+	},
+	"index_bereich": {
+		"titel": "Index außerhalb der Liste",
+		"text": "In Zeile {zeile} wird auf ein Element zugegriffen, das es nicht gibt. Die Liste ist kürzer.",
+		"tipp": "Indizes beginnen bei 0. Eine Liste mit 3 Elementen hat die Indizes 0, 1 und 2."
+	},
+	"division_null": {
+		"titel": "Division durch null",
+		"text": "In Zeile {zeile} wird durch null geteilt. Das ist auch für Python nicht möglich.",
+		"tipp": "Prüfe, welchen Wert der Teiler hat. Vielleicht ist er in einem Randfall 0?"
+	},
+	"schluessel_fehlt": {
+		"titel": "Schlüssel nicht vorhanden",
+		"text": "In Zeile {zeile} wird der Schlüssel {schluessel} gesucht, den es im Wörterbuch nicht gibt.",
+		"tipp": "Prüfe die Schreibweise des Schlüssels."
+	},
+	"attribut_fehlt": {
+		"titel": "Unbekannte Methode",
+		"text": "In Zeile {zeile} wird „{attribut}“ bei einem Wert vom Typ {typ} benutzt. Diesen Typ gibt es so nicht.",
+		"tipp": "Prüfe die Schreibweise und den Typ des Werts."
+	},
+	"funk_leer": {
+		"titel": "Kein Funkspruch mehr",
+		"text": "In Zeile {zeile} wartet input() auf einen weiteren Funkspruch, aber es kommt keiner mehr.",
+		"tipp": "Lies nur so oft input() ein, wie Funksprüche angekündigt sind."
+	},
+	"import_gesperrt": {
+		"titel": "Modul nicht verfügbar",
+		"text": "Das Modul „{modul}“ ist auf der Station gesperrt.",
+		"tipp": "Für die Aufgaben brauchst du keine zusätzlichen Module. Erlaubt sind z. B. math und random."
+	},
+	"import_unbekannt": {
+		"titel": "Modul nicht gefunden",
+		"text": "Ein Modul „{modul}“ gibt es nicht.",
+		"tipp": "Prüfe die Schreibweise."
+	},
+	"rekursion": {
+		"titel": "Funktion ruft sich endlos selbst auf",
+		"text": "In Zeile {zeile} ruft sich eine Funktion immer wieder selbst auf, ohne aufzuhören.",
+		"tipp": "Prüfe, ob die Funktion sich versehentlich selbst aufruft."
+	},
+	"ueberlauf": {
+		"titel": "Zahl zu groß",
+		"text": "In Zeile {zeile} wird eine Kommazahl zu groß für den Computer.",
+		"tipp": "Prüfe die Rechnung."
+	},
+	"speicher": {
+		"titel": "Speicher voll",
+		"text": "Dein Programm braucht zu viel Speicher.",
+		"tipp": "Wird vielleicht eine Liste endlos verlängert?"
+	},
+	"endlosschleife": {
+		"titel": "Endlosschleife?",
+		"text": "Dein Programm wurde nach {limit} Schritten angehalten. Wahrscheinlich hört eine Schleife nie auf (zuletzt Zeile {zeile}).",
+		"tipp": "Prüfe, ob sich die Bedingung der Schleife irgendwann ändert. Gehe die letzten Schritte in der Anzeige durch."
+	},
+	"zeitlimit": {
+		"titel": "Zeitlimit überschritten",
+		"text": "Dein Programm hat zu lange gebraucht und wurde nach {limit} Sekunden abgebrochen.",
+		"tipp": "Rechnet eine Schleife sehr oft oder mit sehr großen Zahlen? Die Station läuft weiter, versuche es erneut."
+	},
+	"unbekannt": {
+		"titel": "Fehler: {art}",
+		"text": "In Zeile {zeile} ist ein Fehler aufgetreten: {meldung}",
+		"tipp": "Lies die Originalmeldung von Python und schau dir die markierte Zeile an."
+	}
+}

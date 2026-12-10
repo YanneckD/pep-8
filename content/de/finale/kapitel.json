@@ -1,0 +1,11 @@
+{
+	"nummer": 99,
+	"titel": "Stationskern",
+	"modul": "kern",
+	"modul_name": "Stationskern",
+	"python": "alles kombiniert",
+	"beschreibung": "Dieses Modul ist in Planung. Siehe docs/content_plan.md.",
+	"freigabe_noetig": 5,
+	"geplant": true,
+	"missionen": []
+}

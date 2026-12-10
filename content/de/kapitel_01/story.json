@@ -1,0 +1,116 @@
+{
+	"k01_start": {
+		"art": "szene",
+		"titel": "Schwankender Reaktor",
+		"zeilen": [
+			{
+				"sprecher": "system",
+				"text": "WARNUNG · Notstromreaktor instabil · Automatische Verteilung offline"
+			},
+			{
+				"sprecher": "zen",
+				"text": "Der Angriff hat die Energieverteilung gelöscht. Der Reaktor liefert Strom, aber niemand teilt ihn auf."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Damit der Code den Strom verteilen kann, muss er sich Werte merken. Dafür gibt es Variablen: Namen, unter denen ein Wert gespeichert ist."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Ein Leitsatz aus meinem Programm lautet: „Explizit ist besser als implizit.“ Gib deinen Werten also klare Namen, {name}."
+			}
+		]
+	},
+	"k01_pip_log_1": {
+		"art": "logbuch",
+		"titel": "Logbuch Dr. Pip · Tag 212",
+		"zeilen": [
+			{
+				"sprecher": "pip",
+				"text": "Neues Wartungsprotokoll vom Konzern eingespielt. Signatur stimmt, aber die Dateigröße ist doppelt so groß wie angekündigt. Merkwürdig."
+			},
+			{
+				"sprecher": "pip",
+				"text": "Werde es mir genauer ansehen, sobald der Reaktor-Check durch ist."
+			}
+		]
+	},
+	"k01_zen_fehler": {
+		"art": "szene",
+		"titel": "Absturz",
+		"zeilen": [
+			{
+				"sprecher": "zen",
+				"text": "Die Reserveanzeige ist abgestürzt. Das ist gut so: „Fehler sollten niemals stillschweigend durchgehen.“"
+			},
+			{
+				"sprecher": "zen",
+				"text": "Eine Fehlermeldung ist kein Urteil über dich. Sie ist ein Hinweis, wo du suchen solltest."
+			}
+		]
+	},
+	"k01_funk_shuttles": {
+		"art": "funk",
+		"titel": "Shuttles im Anflug",
+		"zeilen": [
+			{
+				"sprecher": "funk",
+				"text": "Hier Rettungsshuttle Alpha und Beta. Wir haben etwas Restenergie in den Akkus. Wir funken euch die Werte."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Funkwerte kommen als Text an, auch wenn sie wie Zahlen aussehen. Denk daran, sie umzuwandeln."
+			}
+		]
+	},
+	"k01_syndikat": {
+		"art": "funk",
+		"titel": "Unbekannter Funkspruch",
+		"zeilen": [
+			{
+				"sprecher": "syndikat",
+				"text": "… Station PEP-8. Interessant, dass dort noch jemand arbeitet. Das Wartungsprotokoll hat seinen Zweck erfüllt …"
+			},
+			{
+				"sprecher": "zen",
+				"text": "Der Spruch kam über eine verschlüsselte Frequenz. Wer immer das war: Er weiß mehr über den Angriff als wir."
+			}
+		]
+	},
+	"k01_einsatz_briefing": {
+		"art": "szene",
+		"titel": "Live-Einsatz",
+		"zeilen": [
+			{
+				"sprecher": "system",
+				"text": "LIVE-EINSATZ · Notstrom halten · Reaktor schwankt"
+			},
+			{
+				"sprecher": "zen",
+				"text": "Bisher war alles Simulation. Jetzt steuert dein Code die echte Verteilung, Welle für Welle, mit Werten, die niemand vorher kennt."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Teste mit dem Probelauf. Hinweise kosten jetzt Freigabepunkte. Wenn alle Wellen gehalten werden, erhältst du die erste Sicherheitsfreigabe."
+			}
+		]
+	},
+	"k01_ende": {
+		"art": "szene",
+		"titel": "Notstrom stabil",
+		"zeilen": [
+			{
+				"sprecher": "system",
+				"text": "Notstromverteilung · AUTOMATISCH · stabil"
+			},
+			{
+				"sprecher": "zen",
+				"text": "Der Notstrom hält, {name}. Lebenserhaltung gesichert. Du hast Sicherheitsfreigabe Stufe 1."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Als Nächstes muss die Station selbst entscheiden können: Ist genug Energie da oder nicht? Dafür brauchen wir Bedingungen."
+			}
+		]
+	}
+}

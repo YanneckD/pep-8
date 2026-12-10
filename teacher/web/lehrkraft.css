@@ -1,0 +1,114 @@
+/* Lehrkraft-Werkzeug: schlicht, gut lesbar, druckbar. Keine externen Schriften. */
+:root {
+	--bg: #f6f7fb;
+	--karte: #ffffff;
+	--text: #14192b;
+	--leise: #535b73;
+	--akzent: #1f5fbf;
+	--ok: #17733b;
+	--warn: #8a5a00;
+	--fehler: #b3261e;
+	--rand: #c9cfdd;
+	font-family: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
+	font-size: 17px;
+	line-height: 1.5;
+	color: var(--text);
+	background: var(--bg);
+}
+
+body { margin: 0; }
+h1 { font-size: 1.35rem; margin: 0; }
+h2 { font-size: 1.2rem; margin-top: 0; }
+code, pre, .mono { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; }
+.leise { color: var(--leise); margin: 0.2rem 0 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.kopf {
+	display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+	padding: 1rem 1.5rem; background: #0b1630; color: #eef3ff;
+}
+.kopf .leise { color: #b9c6e4; }
+.status { padding: 0.3rem 0.8rem; border-radius: 1rem; background: #23345c; font-size: 0.9rem; }
+.status.bereit { background: #17573a; }
+.status.fehler { background: #7a1d18; }
+
+.reiter { display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.5rem 1.5rem 0; background: #0b1630; }
+.reiter button {
+	border: none; border-radius: 0.5rem 0.5rem 0 0; padding: 0.6rem 1rem; font: inherit;
+	background: #1c2b4f; color: #dfe7fb; cursor: pointer;
+}
+.reiter button[aria-selected="true"] { background: var(--bg); color: var(--text); font-weight: bold; }
+
+main { padding: 1.25rem 1.5rem 3rem; max-width: 1400px; }
+section { background: var(--karte); border: 1px solid var(--rand); border-radius: 0.6rem; padding: 1.25rem; }
+
+label { display: inline-flex; flex-direction: column; gap: 0.2rem; font-weight: 600; }
+label.block { display: flex; margin: 0.75rem 0; }
+input, select, textarea, button { font: inherit; }
+input, select, textarea { padding: 0.45rem 0.6rem; border: 1px solid var(--rand); border-radius: 0.4rem; background: #fff; color: var(--text); font-weight: normal; }
+textarea { font-family: "Cascadia Mono", Consolas, monospace; width: 100%; box-sizing: border-box; }
+.zeile, .knoepfe { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end; margin: 0.75rem 0; }
+
+button, .datei-knopf {
+	display: inline-block; padding: 0.5rem 0.9rem; border-radius: 0.45rem; border: 1px solid var(--rand);
+	background: #eef1f8; color: var(--text); cursor: pointer; font-weight: 600;
+}
+button:hover, .datei-knopf:hover { background: #e1e7f5; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.primaer { background: var(--akzent); border-color: var(--akzent); color: #fff; }
+.primaer:hover { background: #174c9b; }
+.gefahr { color: var(--fehler); }
+.datei-knopf input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.datei-knopf:focus-within, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .ablage:focus-visible {
+	outline: 3px solid #f0a400; outline-offset: 2px;
+}
+
+.hinweis { color: var(--akzent); min-height: 1.5em; }
+.warnung { color: var(--warn); font-size: 0.95rem; }
+
+.tabelle { border-collapse: collapse; width: 100%; margin-top: 1rem; font-size: 0.95rem; }
+.tabelle caption { text-align: left; font-weight: bold; padding-bottom: 0.4rem; }
+.tabelle th, .tabelle td { border-bottom: 1px solid var(--rand); padding: 0.4rem 0.5rem; text-align: left; vertical-align: top; }
+.tabelle thead th { background: #eef1f8; position: sticky; top: 0; }
+.tabelle-rahmen { overflow-x: auto; }
+.matrix td, .matrix th { text-align: center; white-space: nowrap; }
+.matrix td:first-child, .matrix th:first-child { text-align: left; }
+
+.marke { display: inline-block; padding: 0.05rem 0.5rem; border-radius: 0.8rem; font-size: 0.85rem; font-weight: 700; }
+.marke.ok { background: #d9f2e2; color: var(--ok); }
+.marke.warn { background: #fdf0d2; color: var(--warn); }
+.marke.fehler { background: #fadbd8; color: var(--fehler); }
+.marke.neutral { background: #e7eaf2; color: var(--leise); }
+
+.ablage {
+	border: 2px dashed var(--rand); border-radius: 0.6rem; padding: 1.25rem; text-align: center; margin: 0.75rem 0;
+}
+.ablage.aktiv { border-color: var(--akzent); background: #eaf1fd; }
+
+.details, .vergleich { margin-top: 1rem; border: 1px solid var(--rand); border-radius: 0.6rem; padding: 1rem; background: #fbfcff; }
+.details pre, .vergleich pre { background: #0b1630; color: #e8eefc; padding: 0.75rem; border-radius: 0.4rem; overflow-x: auto; font-size: 0.9rem; }
+.vergleich .spalten { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.erklaerung { margin-top: 1.25rem; }
+
+.ziel { margin: 0.75rem 0; }
+.ziel .balken { height: 1rem; background: #e3e7f1; border-radius: 0.5rem; overflow: hidden; max-width: 40rem; }
+.ziel .balken > div { height: 100%; background: var(--ok); }
+
+.wochen-code { font-size: 2.6rem; font-weight: bold; letter-spacing: 0.08em; font-family: "Cascadia Mono", Consolas, monospace; }
+
+.druck { display: none; }
+
+@media (max-width: 700px) {
+	main { padding: 0.75rem; }
+	.vergleich .spalten { grid-template-columns: 1fr; }
+}
+
+@media print {
+	body > *:not(.druck) { display: none !important; }
+	.druck { display: grid !important; grid-template-columns: 1fr 1fr; gap: 0; }
+	.karte {
+		border: 1px dashed #777; padding: 0.6cm; break-inside: avoid; font-size: 11pt;
+	}
+	.karte .code { font-family: "Cascadia Mono", Consolas, monospace; font-size: 12.5pt; font-weight: bold; letter-spacing: 0.03em; margin: 0.3cm 0; }
+	.karte .klein { font-size: 9.5pt; color: #333; }
+}

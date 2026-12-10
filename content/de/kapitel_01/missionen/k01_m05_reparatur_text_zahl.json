@@ -1,0 +1,33 @@
+{
+	"id": "k01_m05_reparatur_text_zahl",
+	"kapitel": 1,
+	"titel": "Fehler in der Reserveanzeige",
+	"primm_phase": "modify",
+	"typ": "reparatur",
+	"modus": "simulator",
+	"lernziel": "Den Unterschied zwischen Text (str) und Zahl (int) erkennen und einen Typfehler beheben",
+	"fehlvorstellung": "text_und_zahl_gleich",
+	"auftrag": "Die Reserveanzeige stürzt ab. Finde den Fehler und repariere das Programm, sodass {{reserve}} am Ende 75 ist und angezeigt wird.",
+	"bezeichner": {
+		"reserve": "reserve_energie"
+	},
+	"startcode": "{{reserve}} = \"50\"\nzusatz = 25\n{{reserve}} = {{reserve}} + zusatz\nprint(\"Reserve jetzt:\", {{reserve}})\n",
+	"musterloesung": "{{reserve}} = 50\nzusatz = 25\n{{reserve}} = {{reserve}} + zusatz\nprint(\"Reserve jetzt:\", {{reserve}})\n",
+	"tests": "tests/k01_m05.py",
+	"bausteine": [
+		"int()",
+		"\"\""
+	],
+	"hinweise": [
+		"Lies die Fehlermeldung: Welche zwei Arten von Werten sollen hier addiert werden?",
+		"\"50\" mit Anführungszeichen ist ein Text, kein Zahlenwert. Python kann Text und Zahl nicht addieren.",
+		"{{reserve}} = 50\nzusatz = 25\n{{reserve}} = {{reserve}} + zusatz\nprint(\"Reserve jetzt:\", {{reserve}})"
+	],
+	"visualisierung": {
+		"variablen": true
+	},
+	"variante": "k01_m05b_reparatur_text_zahl",
+	"story": {
+		"vorher": "k01_zen_fehler"
+	}
+}

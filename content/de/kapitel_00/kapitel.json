@@ -1,0 +1,16 @@
+{
+	"nummer": 0,
+	"titel": "Erwachen",
+	"modul": "terminal",
+	"modul_name": "Bordterminal",
+	"python": "print, Texte, Kommentare, Ablauf von oben nach unten",
+	"beschreibung": "Das Bordterminal startet im Notbetrieb. Bevor du die Station reparieren kannst, musst du prüfen, ob es deine Befehle zuverlässig ausführt.",
+	"freigabe_noetig": 0,
+	"story_start": "k00_start",
+	"story_ende": "k00_ende",
+	"missionen": [
+		"k00_m01_vorhersage_status",
+		"k00_m02_veraendern_meldung",
+		"k00_m03_schreiben_systemcheck"
+	]
+}

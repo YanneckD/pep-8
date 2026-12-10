@@ -1,0 +1,54 @@
+{
+	"id": "k01_m02_ausfuehren_reserve",
+	"kapitel": 1,
+	"titel": "Restenergie",
+	"primm_phase": "run",
+	"typ": "vorhersage",
+	"modus": "simulator",
+	"lernziel": "Ein Programm Schritt für Schritt ausführen und die Variablenwerte verfolgen",
+	"fehlvorstellung": "variable_merkt_rechnung",
+	"auftrag": "Die Station verteilt Energie an zwei Module. Was bleibt in {{reserve}} übrig? Schreibe deine Vorhersage als Zahl. Danach läuft das Programm Schritt für Schritt ab: Beobachte die Variablen.",
+	"bezeichner": {
+		"reserve": "reserve"
+	},
+	"startcode": "energie = 100\nlebenserhaltung = 50\nlicht = 20\n{{reserve}} = energie - lebenserhaltung - licht\nprint(\"Reserve:\", {{reserve}})\n",
+	"vorhersage": {
+		"frage": "Welchen Wert hat {{reserve}} am Ende?",
+		"art": "freitext",
+		"ziel": "variable:{{reserve}}",
+		"schrittmodus": true
+	},
+	"hinweise": [
+		"Setze die Werte aus den Zeilen 1 bis 3 in Zeile 4 ein.",
+		"100 − 50 − 20 = ?"
+	],
+	"visualisierung": {
+		"variablen": true,
+		"maschine": "energieverteiler",
+		"quelle": {
+			"name": "Notstromreaktor",
+			"variable": "energie",
+			"einheit": "kW"
+		},
+		"module": [
+			{
+				"name": "Lebenserhaltung",
+				"variable": "lebenserhaltung",
+				"max": 100,
+				"einheit": "kW"
+			},
+			{
+				"name": "Licht",
+				"variable": "licht",
+				"max": 100,
+				"einheit": "kW"
+			},
+			{
+				"name": "Reserve",
+				"variable": "{{reserve}}",
+				"max": 100,
+				"einheit": "kW"
+			}
+		]
+	}
+}

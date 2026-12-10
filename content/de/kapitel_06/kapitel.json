@@ -1,0 +1,11 @@
+{
+	"nummer": 6,
+	"titel": "Daten-Forensik",
+	"modul": "forensik",
+	"modul_name": "Daten-Forensik",
+	"python": "String-Methoden, Listen und Funktionen kombiniert",
+	"beschreibung": "Dieses Modul ist in Planung. Siehe docs/content_plan.md.",
+	"freigabe_noetig": 4,
+	"geplant": true,
+	"missionen": []
+}

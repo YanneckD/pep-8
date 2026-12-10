@@ -1,0 +1,39 @@
+{
+	"id": "k01_m08_parsons_reserve",
+	"kapitel": 1,
+	"titel": "Notprogramm zusammensetzen",
+	"primm_phase": "make",
+	"typ": "parsons",
+	"modus": "simulator",
+	"lernziel": "Ein Programm aus Bausteinen in sinnvoller Reihenfolge zusammensetzen; falsche Bausteine erkennen",
+	"fehlvorstellung": "reihenfolge_egal",
+	"auftrag": "Ein Angriff hat das Notprogramm zerlegt. Setze es wieder zusammen: Es soll die Reaktorleistung einlesen, 60 kW für die Lebenserhaltung abziehen und den Rest anzeigen. Zwei Bausteine sind manipuliert und gehören nicht ins Programm.",
+	"bezeichner": {},
+	"startcode": "",
+	"musterloesung": "energie = int(input(\"Reaktorleistung: \"))\nlebenserhaltung = 60\nrest = energie - lebenserhaltung\nprint(\"Rest:\", rest)\n",
+	"tests": "tests/k01_m08.py",
+	"parsons": {
+		"zeilen": [
+			"energie = int(input(\"Reaktorleistung: \"))",
+			"lebenserhaltung = 60",
+			"rest = energie - lebenserhaltung",
+			"print(\"Rest:\", rest)"
+		],
+		"ablenker": [
+			"energie = input(\"Reaktorleistung: \")",
+			"rest = lebenserhaltung - energie"
+		],
+		"einrueckung": false
+	},
+	"hinweise": [
+		"Eine Variable muss einen Wert haben, bevor sie benutzt wird. Was muss also ganz oben stehen?",
+		"Ein manipulierter Baustein liest Text statt Zahl. Der andere zieht falsch herum ab.",
+		"energie = int(input(\"Reaktorleistung: \"))\nlebenserhaltung = 60\nrest = energie - lebenserhaltung\nprint(\"Rest:\", rest)"
+	],
+	"visualisierung": {
+		"variablen": true
+	},
+	"story": {
+		"nachher": "k01_syndikat"
+	}
+}

@@ -1,0 +1,45 @@
+{
+	"name": "Deutsch",
+	"kapitel": [
+		"kapitel_00",
+		"kapitel_01",
+		"kapitel_02",
+		"kapitel_03",
+		"kapitel_04",
+		"kapitel_05",
+		"kapitel_06",
+		"kapitel_07",
+		"finale"
+	],
+	"abzeichen": {
+		"eigenstaendig": {
+			"name": "Eigenständig gelöst",
+			"beschreibung": "Eine Simulator-Aufgabe ohne Hinweis gelöst."
+		},
+		"erste_vorhersage": {
+			"name": "Gedankenleser",
+			"beschreibung": "Die erste Vorhersage stimmte mit der Ausführung überein."
+		},
+		"vorhersage_profi": {
+			"name": "Ausführungsmodell im Kopf",
+			"beschreibung": "Fünf Vorhersagen richtig getroffen."
+		},
+		"zen": {
+			"name": "Zen-Leser",
+			"beschreibung": "Im Simulator „import this“ ausgeführt und den Zen of Python gefunden.",
+			"geheim": true
+		},
+		"freigabe_1": {
+			"name": "Freigabestufe 1",
+			"beschreibung": "Die Freigabeprüfung „Notstrom halten“ bestanden."
+		},
+		"modul_terminal": {
+			"name": "Terminal wiederhergestellt",
+			"beschreibung": "Kapitel 0 abgeschlossen: Das Bordterminal arbeitet wieder."
+		},
+		"modul_notstrom": {
+			"name": "Licht an",
+			"beschreibung": "Kapitel 1 abgeschlossen: Der Notstrom ist stabil."
+		}
+	}
+}

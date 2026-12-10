@@ -1,0 +1,30 @@
+{
+	"nummer": 1,
+	"titel": "Notstrom",
+	"modul": "notstrom",
+	"modul_name": "Notstromverteilung",
+	"python": "Variablen, Zuweisung, Datentypen int/float/str, Rechnen, input(), int(), f-Strings",
+	"beschreibung": "Der Notstromreaktor liefert schwankende Energie. Verteile sie so, dass Lebenserhaltung und Licht nie ausfallen.",
+	"freigabe_noetig": 0,
+	"freigabepruefung": {
+		"mission": "k01_m10_live_notstrom",
+		"stufe": 1
+	},
+	"story_start": "k01_start",
+	"story_ende": "k01_ende",
+	"missionen": [
+		"k01_m01_vorhersage_energie",
+		"k01_m02_ausfuehren_reserve",
+		"k01_m03_zeilen_zuweisung",
+		"k01_m04_vorhersage_reihenfolge",
+		"k01_m05_reparatur_text_zahl",
+		"k01_m06_veraendern_shuttles",
+		"k01_m07_veraendern_labor",
+		"k01_m08_parsons_reserve",
+		"k01_m09_schreiben_kuehlung",
+		"k01_m10_live_notstrom"
+	],
+	"varianten": [
+		"k01_m05b_reparatur_text_zahl"
+	]
+}

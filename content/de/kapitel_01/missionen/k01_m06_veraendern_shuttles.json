@@ -1,0 +1,34 @@
+{
+	"id": "k01_m06_veraendern_shuttles",
+	"kapitel": 1,
+	"titel": "Energie von zwei Shuttles",
+	"primm_phase": "modify",
+	"typ": "veraendern",
+	"modus": "simulator",
+	"lernziel": "Eingaben mit input() lesen, mit int() in Zahlen umwandeln und damit rechnen",
+	"fehlvorstellung": "input_liefert_zahl",
+	"auftrag": "Zwei Rettungsshuttles docken an und funken ihre Restenergie. Das Programm liest bisher nur Shuttle A.\n1. Lies auch die Energie von Shuttle B mit input() ein.\n2. Speichere die Summe beider Werte in {{gesamt}}.\n3. Gib {{gesamt}} mit print aus.\nDie Funkwerte sind bei jedem Test anders.",
+	"bezeichner": {
+		"gesamt": "gesamt"
+	},
+	"startcode": "shuttle_a = int(input(\"Energie Shuttle A: \"))\nprint(\"Shuttle A liefert\", shuttle_a, \"kW\")\n",
+	"musterloesung": "shuttle_a = int(input(\"Energie Shuttle A: \"))\nshuttle_b = int(input(\"Energie Shuttle B: \"))\n{{gesamt}} = shuttle_a + shuttle_b\nprint(\"Gesamt:\", {{gesamt}}, \"kW\")\n",
+	"tests": "tests/k01_m06.py",
+	"bausteine": [
+		"input()",
+		"int()",
+		"print()",
+		"+"
+	],
+	"hinweise": [
+		"Kopiere die erste Zeile und passe sie für Shuttle B an.",
+		"input() liefert immer Text. Ohne int() würde Python \"30\" + \"45\" zu \"3045\" zusammenkleben.",
+		"shuttle_a = int(input(\"Energie Shuttle A: \"))\nshuttle_b = int(input(\"Energie Shuttle B: \"))\n{{gesamt}} = shuttle_a + shuttle_b\nprint(\"Gesamt:\", {{gesamt}}, \"kW\")"
+	],
+	"visualisierung": {
+		"variablen": true
+	},
+	"story": {
+		"vorher": "k01_funk_shuttles"
+	}
+}

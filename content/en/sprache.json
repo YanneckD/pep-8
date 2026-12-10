@@ -1,0 +1,14 @@
+{
+	"name": "English (sample)",
+	"kapitel": [
+		"kapitel_01"
+	],
+	"abzeichen": {
+		"eigenstaendig": {"name": "Solved on your own", "beschreibung": "Solved a simulator task without hints."},
+		"erste_vorhersage": {"name": "Mind reader", "beschreibung": "Your first prediction matched the execution."},
+		"vorhersage_profi": {"name": "Execution model in your head", "beschreibung": "Five correct predictions."},
+		"zen": {"name": "Zen reader", "beschreibung": "Ran “import this” in the simulator and found the Zen of Python.", "geheim": true},
+		"freigabe_1": {"name": "Clearance level 1", "beschreibung": "Passed the clearance exam “Hold the emergency power”."},
+		"modul_notstrom": {"name": "Lights on", "beschreibung": "Chapter 1 complete: emergency power is stable."}
+	}
+}

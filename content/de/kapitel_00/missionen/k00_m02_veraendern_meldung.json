@@ -1,0 +1,22 @@
+{
+	"id": "k00_m02_veraendern_meldung",
+	"kapitel": 0,
+	"titel": "Statusmeldung senden",
+	"primm_phase": "modify",
+	"typ": "veraendern",
+	"modus": "simulator",
+	"lernziel": "Texte in print verändern und eine weitere Zeile ergänzen",
+	"fehlvorstellung": "text_ohne_anfuehrungszeichen",
+	"auftrag": "1. Ändere die zweite Meldung so, dass dein Rufname darin vorkommt (z. B. \"Nova meldet sich zum Dienst.\").\n2. Füge darunter eine dritte Meldung hinzu: Bereit für Anweisungen.",
+	"bezeichner": {},
+	"startcode": "# Statusmeldung an ZEN\nprint(\"Hier spricht das Bordterminal.\")\nprint(\"Systemtechnik meldet sich zum Dienst.\")\n",
+	"musterloesung": "# Statusmeldung an ZEN\nprint(\"Hier spricht das Bordterminal.\")\nprint(\"Nova meldet sich zum Dienst.\")\nprint(\"Bereit für Anweisungen.\")\n",
+	"tests": "tests/k00_m02.py",
+	"bausteine": ["print()", "\"\""],
+	"hinweise": [
+		"Der Text zwischen den Anführungszeichen ist das, was auf dem Monitor erscheint. Du darfst ihn frei ändern.",
+		"Für die dritte Meldung brauchst du eine neue Zeile mit print(\"…\"). Achte auf beide Anführungszeichen und beide Klammern.",
+		"print(\"Hier spricht das Bordterminal.\")\nprint(\"Nova meldet sich zum Dienst.\")\nprint(\"Bereit für Anweisungen.\")"
+	],
+	"visualisierung": {"variablen": false}
+}

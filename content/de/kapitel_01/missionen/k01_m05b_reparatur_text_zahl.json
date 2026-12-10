@@ -1,0 +1,24 @@
+{
+	"id": "k01_m05b_reparatur_text_zahl",
+	"kapitel": 1,
+	"titel": "Wiederholung: Seltsame Summe",
+	"primm_phase": "modify",
+	"typ": "reparatur",
+	"modus": "simulator",
+	"lernziel": "Text und Zahl unterscheiden: Text wird aneinandergehängt, Zahlen werden addiert",
+	"fehlvorstellung": "text_und_zahl_gleich",
+	"auftrag": "Diesmal stürzt nichts ab, aber die Anzeige meldet 128 kW statt 20 kW. Repariere das Programm, sodass gesamt den Wert 20 hat.",
+	"bezeichner": {},
+	"startcode": "licht = \"12\"\nheizung = \"8\"\ngesamt = licht + heizung\nprint(\"Verbrauch:\", gesamt, \"kW\")\n",
+	"musterloesung": "licht = 12\nheizung = 8\ngesamt = licht + heizung\nprint(\"Verbrauch:\", gesamt, \"kW\")\n",
+	"tests": "tests/k01_m05b.py",
+	"hinweise": [
+		"Führe das Programm im Schrittmodus aus. Schau in der Variablenanzeige auf das Typsymbol: Aa steht für Text, # für ganze Zahlen.",
+		"Werden zwei Texte mit + verbunden, hängt Python sie aneinander: \"12\" + \"8\" ergibt \"128\".",
+		"licht = 12\nheizung = 8\ngesamt = licht + heizung\nprint(\"Verbrauch:\", gesamt, \"kW\")"
+	],
+	"visualisierung": {
+		"variablen": true
+	},
+	"ist_variante": true
+}

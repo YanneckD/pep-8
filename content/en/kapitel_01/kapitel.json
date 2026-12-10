@@ -1,0 +1,13 @@
+{
+	"nummer": 1,
+	"titel": "Emergency power",
+	"modul": "notstrom",
+	"modul_name": "Emergency power distribution",
+	"python": "variables, assignment, data types int/str",
+	"beschreibung": "English sample chapter: it shows that a new language only needs new content files, no code changes.",
+	"freigabe_noetig": 0,
+	"story_start": "k01_start",
+	"missionen": [
+		"k01_m05_repair_text_number"
+	]
+}

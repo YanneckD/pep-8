@@ -1,0 +1,240 @@
+# Content-Plan: Raumstation PEP-8
+
+Dieses Dokument plant alle Kapitel nach Kapitel 1. Umgesetzt sind bisher Kapitel 0 „Erwachen“ und Kapitel 1 „Notstrom“ (siehe `didaktik.md`, Abschnitt 13). Kapitel 2 bis 7 und das Finale sind als Stationsmodule bereits angelegt (`content/de/kapitel_02` … `finale`, jeweils `"geplant": true`). Sie erscheinen im Spiel als „in Planung“.
+
+Für jedes Kapitel sind festgehalten:
+- Story-Beitrag
+- Python-Inhalte
+- Missionsliste mit PRIMM-Phase, Typ, Lernziel und Mechanik
+- adressierte Fehlvorstellungen
+- neue Spielmechanik bzw. Maschine
+- die Freigabestufe, die das Kapitel voraussetzt
+
+Ganz unten folgen das Format für **Herausforderungsdateien** (Mitschülerinnen und Mitschüler fordern sich gegenseitig heraus) und eine **Kurzanleitung, wie Lehrkräfte selbst Missionen anlegen**.
+
+Grundsätze für alle Kapitel:
+- Jedes Kapitel durchläuft alle fünf PRIMM-Phasen und endet mit einem Live-Einsatz als Freigabeprüfung oder Abwehr-Einsatz.
+- 8 bis 12 Missionen pro Kapitel; mindestens eine Reparatur von Dr. Pips Code und eine Parsons-Aufgabe.
+- Zufallswerte in allen Code-Aufgaben. Randfälle passen zum Kapitel, z. B. 0, leere Liste, negative Werte, Grenzwerte bei Vergleichen.
+- Story: ein Logbuch von Dr. Pip, ein Funkspruch, ein Hinweis auf das Anaconda-Syndikat pro Kapitel. Überspringbar, geschlechtsneutral, Ansprache mit „du“ und Rufname.
+- ZEN zitiert höchstens ein bis zwei Leitsätze aus dem Zen of Python pro Kapitel, passend zur Situation.
+
+---
+
+## Kapitel 2: Radar · Freund-Feind-Erkennung (setzt Freigabe 1 voraus)
+
+**Story:** Das Radar meldet unbekannte Objekte. Sind es Rettungsshuttles oder Drohnen des Syndikats? Dr. Pips Erkennungscode ist manipuliert und lässt Drohnen mit einer bestimmten Kennung durch. Erster deutlicher Hinweis auf einen Insider.
+
+**Python:** `bool`, Vergleichsoperatoren, `if`/`elif`/`else`, `and`/`or`/`not`, Verschachtelung (sparsam)
+
+**Maschine:** *Radarschirm*. Objekte erscheinen mit Kennung, Geschwindigkeit und Signalstärke. Der Code entscheidet „Freund“, „Feind“ oder „unklar“. Die Einstufung wird farbig *und* mit Symbol angezeigt (◆ Freund, ▲ Feind, ? unklar). Der Schild schaltet je nach Bedrohungsstufe.
+
+| Nr. | Mission | PRIMM | Typ | Lernziel | Fehlvorstellung / Mechanik |
+|---|---|---|---|---|---|
+| 2.1 | Wahr oder falsch? | predict | Vorhersage (Auswahl) | Wert von Vergleichen vorhersagen (`5 > 3`, `"5" == 5`) | Vergleich liefert Zahl statt Wahrheitswert; `"5" == 5` |
+| 2.2 | Freund oder Feind | run | Vorhersage + Schrittmodus | `if`/`else` verfolgen; nur ein Zweig läuft | beide Zweige werden ausgeführt |
+| 2.3 | Welche Zeile läuft? | investigate | Zeile anklicken | Bei gegebener Kennung die ausgeführten Zeilen markieren | Einrückung bedeutungslos |
+| 2.4 | `=` oder `==`? | investigate | Reparatur | Zuweisung vs. Vergleich | `=` im `if` (Fehlererklärung `syntax_gleich_vergleich`) |
+| 2.5 | Manipulierter Filter | modify | Reparatur | Falscher Grenzwert (`>` statt `>=`), Randfall genau auf der Grenze | Grenzwerte; Randfall 50 bei „ab 50“ |
+| 2.6 | Drei Bedrohungsstufen | modify | Verändern | `elif` ergänzen | Reihenfolge der Bedingungen (die allgemeinere zuerst verschluckt die speziellere) |
+| 2.7 | Kennungen kombinieren | make | Parsons mit Ablenkern | `and`/`or` | „oder“ im Alltagssinn (exklusiv) |
+| 2.8 | Schildsteuerung | make | Schreiben | Schild je nach Bedrohung und Energie | verschachtelte Bedingungen vs. `and` |
+| 2.9 | Live: Radarwache | make | Live-Einsatz (Freigabe 2) | Zufällige Objektwellen korrekt einstufen | Randfälle auf Grenzwerten; hart kodierte Kennungen scheitern |
+
+---
+
+## Kapitel 3: Abwehrsysteme · Drohnenschwärme (Freigabe 2)
+
+**Story:** Erste Schwärme greifen an. Die Abwehr muss Welle für Welle reagieren und darf ihre Energie nicht überziehen. Ein Logbuch zeigt, dass Dr. Pip das Wartungsprotokoll untersucht hat, kurz bevor er verschwand.
+
+**Python:** `for` mit `range`, `while`, Zähler, Akkumulator (Summe), Abbruchbedingung
+
+**Maschine:** *Abwehrturm mit Energiespeicher*. Jede Welle wird als Animation abgespielt: Drohnen anfliegen lassen, Schuss oder Schild, Energieanzeige. Ein Schrittzähler zeigt die Effizienz (optionaler Bestwert).
+
+| Nr. | Mission | PRIMM | Typ | Lernziel | Fehlvorstellung / Mechanik |
+|---|---|---|---|---|---|
+| 3.1 | Wie oft feuert der Turm? | predict | Vorhersage (Freitext) | Anzahl der Durchläufe von `range(n)` | `range(5)` läuft bis 5 einschließlich (off by one) |
+| 3.2 | Welle für Welle | run | Schrittmodus | Schleifenvariable beobachten | Schleifenvariable „merkt“ sich alle Werte |
+| 3.3 | Summenzähler | investigate | Zeile anklicken | Wo wird der Akkumulator verändert? Wo initialisiert? | Initialisierung in der Schleife |
+| 3.4 | Endlose Abwehr | investigate | Reparatur | `while` ohne Änderung der Bedingung (Endlosschleife wird vom Spiel abgebrochen) | Bedingung wird „von selbst“ falsch |
+| 3.5 | Energie reicht nicht | modify | Reparatur | Akkumulator falsch initialisiert | Startwert 1 statt 0 |
+| 3.6 | Mehr Wellen | modify | Verändern | `range(start, ende, schritt)` | Grenzen von `range` |
+| 3.7 | Schildaufbau | make | Parsons | Schleife mit Bedingung im Rumpf, Einrückung | Einrückung entscheidet über Schleifenrumpf |
+| 3.8 | Energie über Zeit | make | Schreiben | `while` bis Energie verbraucht, Zähler | Abbruchbedingung um eins verschoben |
+| 3.9 | Live: Schwarmabwehr | make | Live-Einsatz (Freigabe 3) | Zufällige Wellenzahl und -stärke; Randfall 0 Wellen | Hart kodierte Wellenzahl scheitert |
+
+---
+
+## Kapitel 4: Angriffsmuster des Mutterschiffs (Freigabe 3)
+
+**Story:** Ein Drohnen-Mutterschiff erscheint. Es kündigt seine Angriffsfolge an, weil seine Programmierung arrogant ist, und das ist die Chance der Station. Funksprüche des Syndikats werden häufiger.
+
+**Python:** Listen: Index ab 0, negativer Index, `len`, `append`, `in`, Durchlaufen mit `for`, einfaches Slicing
+
+**Maschine:** *Bossgegner-Einsatz*. Die Angriffsliste wird bei jedem Durchlauf zufällig erzeugt, z. B. `angriffe = ["Laser", "Laser", "Rakete", "EMP"]`. Der Code baut eine Liste von Gegenmaßnahmen. Die Animation spielt Angriff und Abwehr paarweise ab. Listen werden als Regal mit Indizes angezeigt.
+
+| Nr. | Mission | PRIMM | Typ | Lernziel | Fehlvorstellung / Mechanik |
+|---|---|---|---|---|---|
+| 4.1 | Der erste Angriff | predict | Vorhersage (Auswahl) | `angriffe[0]`, `angriffe[1]`, `angriffe[-1]` | Index beginnt bei 1 |
+| 4.2 | Wie lang ist die Folge? | run | Schrittmodus | `len`, letzter Index = `len - 1` | IndexError beim Zugriff auf `angriffe[len(angriffe)]` |
+| 4.3 | Frachtliste | investigate | Zeile anklicken | Wo wird die Liste verändert (`append`) und wo nur gelesen? | `append` gibt eine neue Liste zurück |
+| 4.4 | Falscher Index | investigate | Reparatur | IndexError (Fehlererklärung `index_bereich`) | off by one |
+| 4.5 | Passender Schild | modify | Verändern | Durchlaufen, je Angriff Gegenmaßnahme anhängen | Liste wird beim Durchlaufen verändert |
+| 4.6 | Ist ein EMP dabei? | modify | Verändern | `in`, Zählen | Zählen ohne Akkumulator |
+| 4.7 | Abwehrplan | make | Parsons | Ergebnisliste aufbauen | Reihenfolge `append` / Schleife |
+| 4.8 | Vorausplanen | make | Schreiben | Muster erkennen (z. B. auf zwei Laser folgt eine Rakete), Slicing | Grenzen beim Slicing |
+| 4.9 | Live: Mutterschiff | make | Abwehr-Einsatz (Freigabe 4 vorbereitend) | Zufällige Angriffsfolgen, Randfall leere Liste | Hart kodierte Folge scheitert |
+
+---
+
+## Kapitel 5: Werkzeugkasten · Maschinen als Funktionen (Freigabe 3)
+
+**Story:** Dr. Pips Werkzeugkasten wird gefunden: eine Sammlung halbfertiger Funktionen. Die spielende Person führt sie weiter. Eigene Funktionen bleiben im Werkzeugkasten und lassen sich in späteren Kapiteln wiederverwenden. In einer Notiz steht Dr. Pips Verdacht gegen das Wartungsprotokoll.
+
+**Python:** `def`, Parameter, `return` vs. `print`, Wiederverwendung, lokaler Gültigkeitsbereich (Grundlagen)
+
+**Mechanik:** Ab hier ruft die **Station** die Funktion der Spielenden mit Daten auf. Nur der **Rückgabewert** wirkt auf die Maschine: Der Schild baut sich auf, das Paket fährt aufs Band. `print` erscheint nur auf dem Kontrollmonitor. Die Visualisierung zeigt den Funktionsaufruf als eigenen Arbeitsbereich. Der Rückgabewert fährt zur aufrufenden Stelle.
+
+| Nr. | Mission | PRIMM | Typ | Lernziel | Fehlvorstellung / Mechanik |
+|---|---|---|---|---|---|
+| 5.1 | Was kommt zurück? | predict | Vorhersage | Rückgabewert eines Aufrufs vorhersagen | Funktion läuft schon bei `def` |
+| 5.2 | Der Arbeitsbereich | run | Schrittmodus | Parameter, lokale Variablen, Rückkehr | Parameter sind global |
+| 5.3 | print oder return? | investigate | Vorhersage (Auswahl) | Maschine reagiert nur auf `return` | **`print` statt `return`** (Kernmission) |
+| 5.4 | Schild ohne Wirkung | investigate | Reparatur | `print` durch `return` ersetzen | dieselbe |
+| 5.5 | Fehlender Parameter | modify | Reparatur | TypeError bei falscher Argumentzahl | Parameter vs. Argument |
+| 5.6 | Werkzeug erweitern | modify | Verändern | Weiteren Parameter mit sinnvoller Bedeutung ergänzen | — |
+| 5.7 | Sortieranlage | make | Parsons | Funktion mit Schleife und `return` nach der Schleife | `return` in der Schleife bricht ab |
+| 5.8 | `def abwehr(angriffe)` | make | Schreiben | Liste von Gegenmaßnahmen zurückgeben | Rückgabe vs. Ausgabe |
+| 5.9 | Live: Werkzeugtest | make | Live-Einsatz (Freigabe 4) | Station ruft Funktion mit Zufallsdaten und Randfällen auf | — |
+
+---
+
+## Kapitel 6*: Daten-Forensik · dem Anaconda-Syndikat auf der Spur (Freigabe 4)
+
+*Nur umsetzen, wenn es sich natürlich einfügt.* Nach Kapitel 5 ist das der Fall: Die Werkzeuge aus Kapitel 5 werden zur Auswertung benutzt.
+
+**Story:** Höhepunkt des Rätsels. Logbücher, Funkprotokolle und Frachtlisten werden ausgewertet: Wer hat das Wartungsprotokoll eingespielt? Welche Drohne sendete zur Angriffszeit? Wo ist Dr. Pip?
+
+**Python:** String-Methoden (`split`, `lower`, `strip`, `count`, `startswith`, `replace`), Listen + Funktionen kombiniert, optional Dictionaries
+
+**Mechanik:** *Daten-Missionen*. Die Antwort ergibt sich aus Daten, nicht aus Raten. Tests prüfen mit zufällig erzeugten Protokollen, ob die Auswertung allgemein stimmt.
+
+| Nr. | Mission | PRIMM | Typ | Lernziel |
+|---|---|---|---|---|
+| 6.1 | Zeilen zerlegen | predict | Vorhersage | Ergebnis von `split` |
+| 6.2 | Groß oder klein? | investigate | Reparatur | `lower()` vor dem Vergleich; Strings sind unveränderlich |
+| 6.3 | Funkprotokoll filtern | modify | Verändern | Liste von Zeilen filtern |
+| 6.4 | Wer sendete um 03:12? | make | Schreiben | Zeitstempel suchen, Funktion wiederverwenden |
+| 6.5 | Verschlüsselte Nachricht | make | Schreiben | Einfache Ersetzungs-Chiffre entschlüsseln |
+| 6.6 | Frachtbilanz (optional mit dict) | make | Schreiben | Zählen pro Kategorie |
+| 6.7 | Live: Spurensicherung | make | Live-Einsatz | Zufällige Protokolle korrekt auswerten |
+
+## Kapitel 7*: Korrupte Sensordaten (Freigabe 4)
+
+**Story:** Das Syndikat stört die Sensoren mit kaputten Daten. Robuste Maschinen dürfen dadurch nicht abstürzen.
+
+**Python:** `try`/`except` (gezielt `ValueError`, `ZeroDivisionError`, `IndexError`), Eingaben prüfen, `isdigit`
+
+| Nr. | Mission | PRIMM | Typ | Lernziel |
+|---|---|---|---|---|
+| 7.1 | Was passiert bei „abc“? | predict | Vorhersage | `int("abc")` führt zu ValueError |
+| 7.2 | Absturz abfangen | investigate | Reparatur | `try`/`except ValueError` |
+| 7.3 | Zu breit gefangen | investigate | Untersuchen | Warum `except:` ohne Typ Fehler versteckt („Errors should never pass silently.“) |
+| 7.4 | Mittelwert ohne Daten | modify | Verändern | Division durch null vermeiden |
+| 7.5 | Robuster Sensorleser | make | Schreiben | Liste mit gemischten Werten verarbeiten |
+| 7.6 | Live: Störsignal | make | Live-Einsatz (Freigabe 5) | Randfälle: leere, kaputte und extreme Daten |
+
+## Finale: Angriff auf den Stationskern (Freigabe 5)
+
+**Story:** Das Syndikat greift den Stationskern direkt an. Dr. Pips Verbleib wird aufgeklärt (Vorschlag: Er hat sich in einem abgeschotteten Modul verschanzt und die Spuren gelegt, denen die Spielenden gefolgt sind). ZEN zitiert zum Abschluss „Now is better than never.“
+
+**Mechanik:** Mehrstufiger Abwehr-Einsatz. Jede Stufe benutzt Werkzeuge aus früheren Kapiteln: Radar-Einstufung, Wellen-Abwehr, Angriffsliste und robuste Sensorauswertung. Die Funktionen aus dem Werkzeugkasten dürfen wiederverwendet werden. Wertung wie im Live-Einsatz, mit einer Gesamtübersicht für die Lehrkraft.
+
+---
+
+## Herausforderungen unter Mitschülerinnen und Mitschülern (geplant)
+
+**Modus „Angriffssimulation entwerfen“** (ab Kapitel 4):
+1. Eine Person entwirft ein Angriffsmuster aus Liste und Regeln, schreibt dafür eine Referenzabwehr und mindestens drei eigene Testfälle.
+2. Das Spiel prüft, ob die Referenzabwehr die eigenen Testfälle besteht. Nur dann ist die Herausforderung gültig und kann exportiert werden.
+3. Andere Personen importieren die Datei und programmieren eine Abwehr. Ihre Lösung muss die Testfälle der Herausforderung bestehen.
+4. Lernwert: Wer gute Testfälle entwirft, muss das Problem durchdrungen haben (Randfälle!).
+
+**Dateiformat** (`.pep8h`, JSON, signiert wie die Abgabe):
+
+```json
+{
+  "format": "pep8-herausforderung",
+  "version": 1,
+  "payload": "<JSON-Text, siehe unten>",
+  "signatur": "<HMAC-SHA256 über payload mit dem persönlichen Geheimnis, leer ohne Schlüssel>"
+}
+```
+
+Payload:
+
+```json
+{
+  "autor": "ORION12",
+  "klasse": "9B",
+  "titel": "Doppelschlag",
+  "beschreibung": "Auf zwei gleiche Angriffe folgt immer ein EMP …",
+  "kapitel": 4,
+  "sprache": "de",
+  "funktion": "abwehr",
+  "parameter": ["angriffe"],
+  "generator": "def erzeuge(zufall):\n    …\n    return {'angriffe': liste}",
+  "faelle": [
+    {"art": "beispiel", "werte": {"angriffe": ["Laser", "Laser", "EMP"]}},
+    {"art": "rand", "werte": {"angriffe": []}}
+  ],
+  "regeln": "def pruefe(fall, ergebnis):\n    …\n    return None  # oder Rückmeldung",
+  "referenz_ok": true,
+  "erstellt": "2027-01-15T10:00:00"
+}
+```
+
+- `generator` und `regeln` sind Python-Code. Er läuft wie alle Tests im Worker und ist dort durch Schritt- und Zeitlimit begrenzt. Die Import-Sperre gilt auch hier.
+- Die Referenzlösung wird **nicht** mitgeliefert, nur `referenz_ok`. Die Lehrkraft kann die Herausforderung im Lehrkraft-Werkzeug erneut prüfen.
+- Umsetzung: neue Aktion `herausforderung_pruefen` in `python/pep8_runtime`, Import über den vorhandenen `SyncProvider` bzw. `LocalFileProvider`.
+
+---
+
+## Kurzanleitung: Eine Mission anlegen (für Lehrkräfte)
+
+Missionen sind Dateien, kein Programmcode des Spiels. Godot-Kenntnisse sind nicht nötig.
+
+1. Eine Datei `content/de/kapitel_XX/missionen/<id>.json` anlegen. Als Vorlage eignet sich eine vorhandene Mission desselben Typs.
+2. Die `id` in die Liste `missionen` der `kapitel.json` eintragen. Die Reihenfolge dort ist die Reihenfolge im Spiel.
+3. Bei Code-Aufgaben eine Testdatei `content/de/kapitel_XX/tests/<name>.py` anlegen. Sie braucht:
+   - `faelle(zufall)`: liefert eine Liste von `fall(art, werte, eingaben, titel)`.
+   - `pruefe(fall, lauf)`: gibt `None` zurück, wenn bestanden, sonst eine Rückmeldung in einfacher Sprache.
+   - optional `anzeige(fall, lauf)` für die Maschinen-Animation im Live-Einsatz.
+4. Prüfen mit `python tools/inhalte_pruefen.py`. Das Skript führt die Musterlösung mit vielen Zufallswerten aus und prüft unter anderem:
+   - Der Startcode besteht noch nicht.
+   - Genau eine Auswahloption einer Vorhersage ist richtig.
+   - Alle Story-Verweise existieren.
+5. Seite neu laden. Inhalte werden zur Laufzeit geladen, ein neuer Build ist nicht nötig.
+
+Wichtige Felder:
+
+| Feld | Bedeutung |
+|---|---|
+| `typ` | `vorhersage`, `zeile_anklicken`, `parsons`, `reparatur`, `veraendern`, `schreiben` |
+| `primm_phase` | `predict`, `run`, `investigate`, `modify`, `make` |
+| `modus` | `simulator` (Lernen) oder `live` (Leistung, Freigabeprüfung) |
+| `bezeichner` | Platzhalter für Variablennamen: `{"reserve": "reserve_energie"}`, im Text als `{{reserve}}`. Gilt für Startcode, Lösung, Hinweise, Tests und Visualisierung. |
+| `bereitgestellt` | Variablen, die die Station mit Zufallswerten vorgibt (Werte kommen aus den Testfällen) |
+| `hinweise` | Zwei oder drei Stufen: Denkanstoß, konkreter Tipp, Lösung |
+| `vorhersage` | `frage`, `art` (`auswahl`/`freitext`), `ziel` (`ausgabe` oder `variable:name`), `optionen` mit `rueckmeldung`, optional `code` (veränderte Fassung) und `schrittmodus` |
+| `zeile_anklicken` | `frage`, `richtige_zeilen`, `rueckmeldung_falsch`, `erklaerung` |
+| `parsons` | `zeilen` (richtige Reihenfolge), `ablenker`, `einrueckung` |
+| `visualisierung` | `variablen`, optional `maschine` mit `quelle` und `module` |
+| `variante` / `ist_variante` | Wiederholungsaufgabe, die nach aufgedeckter Lösung angeboten wird. Sie wird in `kapitel.json` unter `varianten` eingetragen. |
+| `fehlvorstellung` | Kennung der adressierten Fehlvorstellung (für Auswertung und Dokumentation) |
+
+**Neue Sprache:** Den Ordner `content/<code>/` mit diesen Dateien anlegen:
+- `sprache.json`, `oberflaeche.csv`, `fehler.json`, `pruefung.json`
+- die Kapitelordner
+
+Danach die Sprache in `content/index.json` eintragen. Codeänderungen sind nicht nötig. Den Nachweis liefert die englische Beispielmission `content/en/kapitel_01`. Fehlende UI-Texte zeigt `python tools/ui_texte_extrahieren.py --pruefen <code>`.

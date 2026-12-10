@@ -1,0 +1,11 @@
+{
+	"nummer": 3,
+	"titel": "Abwehr",
+	"modul": "abwehr",
+	"modul_name": "Abwehrsysteme",
+	"python": "for, range, while, Zähler und Summen",
+	"beschreibung": "Dieses Modul ist in Planung. Siehe docs/content_plan.md.",
+	"freigabe_noetig": 2,
+	"geplant": true,
+	"missionen": []
+}

@@ -1,0 +1,14 @@
+{
+	"_hinweis": "Wertungsregeln (Abschnitt 4.2). Zahlen dürfen angepasst werden.",
+	"simulator": {
+		"hinweis_kosten": [0, 0, 0],
+		"loesung_ab_versuchen": 2
+	},
+	"live": {
+		"hinweis_kosten": [10, 20, 30],
+		"fehlversuch_kosten": 10,
+		"startpunkte": 100,
+		"mindestpunkte": 20,
+		"loesung_ab_versuchen": 0
+	}
+}

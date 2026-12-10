@@ -1,0 +1,7 @@
+# Apache: richtige Dateitypen für Raumstation PEP-8
+# (ohne diese Zeilen starten Python bzw. das Spiel auf manchen Servern nicht)
+AddType application/wasm .wasm
+AddType text/javascript .mjs
+AddType application/octet-stream .pck
+AddType text/plain .py
+AddDefaultCharset utf-8

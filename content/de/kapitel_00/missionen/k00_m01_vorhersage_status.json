@@ -1,0 +1,40 @@
+{
+	"id": "k00_m01_vorhersage_status",
+	"kapitel": 0,
+	"titel": "Was meldet das Terminal?",
+	"primm_phase": "predict",
+	"typ": "vorhersage",
+	"modus": "simulator",
+	"lernziel": "Vorhersagen, was print ausgibt; Code läuft von oben nach unten; Kommentare werden nicht ausgeführt",
+	"fehlvorstellung": "kommentar_wird_ausgefuehrt",
+	"auftrag": "Das Terminal soll ein kleines Programm ausführen. Lies es genau, bevor du es startest: Was erscheint auf dem Kontrollmonitor?",
+	"bezeichner": {},
+	"startcode": "print(\"Notstrom: aktiv\")\nprint(\"Bordterminal: online\")\n# print(\"Hauptreaktor: online\")\nprint(\"Verbindung zu ZEN wird aufgebaut\")\n",
+	"vorhersage": {
+		"frage": "Welche Meldungen erscheinen auf dem Kontrollmonitor?",
+		"art": "auswahl",
+		"ziel": "ausgabe",
+		"optionen": [
+			{
+				"text": "Notstrom: aktiv\nBordterminal: online\nHauptreaktor: online\nVerbindung zu ZEN wird aufgebaut",
+				"rueckmeldung": "Zeile 3 beginnt mit #. Alles nach # ist ein Kommentar: eine Notiz für Menschen, die Python überspringt.",
+				"fehlvorstellung": "kommentar_wird_ausgefuehrt"
+			},
+			{
+				"text": "Notstrom: aktiv\nBordterminal: online\nVerbindung zu ZEN wird aufgebaut",
+				"rueckmeldung": "Genau: Python arbeitet die Zeilen von oben nach unten ab und überspringt den Kommentar."
+			},
+			{
+				"text": "Verbindung zu ZEN wird aufgebaut\nBordterminal: online\nNotstrom: aktiv",
+				"rueckmeldung": "Python führt die Zeilen immer von oben nach unten aus. Die erste print-Zeile erscheint zuerst.",
+				"fehlvorstellung": "reihenfolge"
+			}
+		]
+	},
+	"hinweise": [
+		"Gehe Zeile für Zeile von oben nach unten.",
+		"Achte auf Zeile 3. Was bedeutet das Zeichen # am Zeilenanfang?"
+	],
+	"visualisierung": {"variablen": false},
+	"story": {"nachher": "k00_m02_vorher"}
+}

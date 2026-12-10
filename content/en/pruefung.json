@@ -1,0 +1,5 @@
+{
+	"variable_fehlt": "The station is looking for the variable “{name}” but cannot find it. Did you rename or forget it?",
+	"fall_fehler": "In this case your code stopped with an error (line {zeile}).",
+	"testdatei_fehler": "The test file of this task contains an error. Please tell your teacher."
+}

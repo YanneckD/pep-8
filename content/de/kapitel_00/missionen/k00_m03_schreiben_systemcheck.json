@@ -1,0 +1,23 @@
+{
+	"id": "k00_m03_schreiben_systemcheck",
+	"kapitel": 0,
+	"titel": "Systemcheck",
+	"primm_phase": "make",
+	"typ": "schreiben",
+	"modus": "simulator",
+	"lernziel": "Ein kleines Programm mit mehreren print-Anweisungen und einem Kommentar selbst schreiben",
+	"fehlvorstellung": "reihenfolge",
+	"auftrag": "ZEN braucht einen Systemcheck. Schreibe ein Programm, das genau diese drei Zeilen in dieser Reihenfolge ausgibt:\nLebenserhaltung: OK\nKommunikation: GESTÖRT\nNavigation: OK\nSchreibe außerdem einen Kommentar (#) darüber, der erklärt, was das Programm tut.",
+	"bezeichner": {},
+	"startcode": "# Dein Systemcheck:\n",
+	"musterloesung": "# Systemcheck: meldet den Zustand der drei Hauptsysteme\nprint(\"Lebenserhaltung: OK\")\nprint(\"Kommunikation: GESTÖRT\")\nprint(\"Navigation: OK\")\n",
+	"tests": "tests/k00_m03.py",
+	"bausteine": ["print()", "\"\"", "#"],
+	"hinweise": [
+		"Jede Zeile auf dem Monitor braucht ein eigenes print(…).",
+		"Achte auf exakte Schreibweise: Doppelpunkt, Leerzeichen und Großbuchstaben müssen stimmen. Ein Kommentar beginnt mit #.",
+		"# Systemcheck: meldet den Zustand der drei Hauptsysteme\nprint(\"Lebenserhaltung: OK\")\nprint(\"Kommunikation: GESTÖRT\")\nprint(\"Navigation: OK\")"
+	],
+	"visualisierung": {"variablen": false},
+	"story": {"nachher": "k00_m03_nachher"}
+}

@@ -1,0 +1,47 @@
+{
+	"id": "k01_m04_vorhersage_reihenfolge",
+	"kapitel": 1,
+	"titel": "Vertauschte Befehle",
+	"primm_phase": "investigate",
+	"typ": "vorhersage",
+	"modus": "simulator",
+	"lernziel": "Verstehen, dass die Reihenfolge der Anweisungen das Ergebnis bestimmt",
+	"fehlvorstellung": "reihenfolge_egal",
+	"auftrag": "Dieses Programm zeigt 30 an. Ein Wartungsroboter hat Zeile 3 und Zeile 4 vertauscht. Was zeigt das Programm danach an?",
+	"bezeichner": {
+		"reserve": "reserve"
+	},
+	"startcode": "{{reserve}} = 30\nverbrauch = 5\nprint({{reserve}})\n{{reserve}} = {{reserve}} - verbrauch\n",
+	"vorhersage": {
+		"frage": "Zeile 3 und 4 sind vertauscht. Was steht jetzt auf dem Monitor?",
+		"art": "auswahl",
+		"ziel": "ausgabe",
+		"code": "{{reserve}} = 30\nverbrauch = 5\n{{reserve}} = {{reserve}} - verbrauch\nprint({{reserve}})\n",
+		"optionen": [
+			{
+				"text": "30",
+				"rueckmeldung": "Nach dem Tausch wird zuerst gerechnet und erst dann angezeigt. print sieht also schon den neuen Wert.",
+				"fehlvorstellung": "reihenfolge_egal"
+			},
+			{
+				"text": "25",
+				"rueckmeldung": "Genau: Jetzt wird zuerst 30 − 5 gespeichert, danach zeigt print den neuen Wert 25."
+			},
+			{
+				"text": "5",
+				"rueckmeldung": "print zeigt {{reserve}} an, nicht verbrauch."
+			},
+			{
+				"text": "Fehler",
+				"rueckmeldung": "Beide Reihenfolgen sind gültiges Python. Sie liefern nur unterschiedliche Ergebnisse."
+			}
+		]
+	},
+	"hinweise": [
+		"Schreibe dir das Programm in der neuen Reihenfolge auf: Was passiert zuerst?",
+		"In der neuen Reihenfolge wird zuerst gerechnet und gespeichert. Erst danach kommt print."
+	],
+	"visualisierung": {
+		"variablen": true
+	}
+}

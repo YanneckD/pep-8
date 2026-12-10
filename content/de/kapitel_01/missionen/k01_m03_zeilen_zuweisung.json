@@ -1,0 +1,34 @@
+{
+	"id": "k01_m03_zeilen_zuweisung",
+	"kapitel": 1,
+	"titel": "Wo ändert sich der Wert?",
+	"primm_phase": "investigate",
+	"typ": "zeile_anklicken",
+	"modus": "simulator",
+	"lernziel": "Zuweisungen erkennen: Nur eine Zeile mit = links von der Variable ändert ihren Wert",
+	"fehlvorstellung": "print_aendert_variable",
+	"auftrag": "Untersuche das Programm. In welchen Zeilen bekommt {{reserve}} einen neuen Wert? Tippe die Zeilennummern an und prüfe dann.",
+	"bezeichner": {
+		"reserve": "reserve"
+	},
+	"startcode": "{{reserve}} = 20\nprint({{reserve}})\nverbrauch = 5\nprint({{reserve}} - verbrauch)\n{{reserve}} = {{reserve}} - verbrauch\nprint({{reserve}})\n",
+	"zeile_anklicken": {
+		"frage": "In welchen Zeilen bekommt {{reserve}} einen neuen Wert? (Mehrere Zeilen möglich)",
+		"richtige_zeilen": [
+			1,
+			5
+		],
+		"rueckmeldung_falsch": "Noch nicht ganz. Ein neuer Wert entsteht nur, wenn {{reserve}} links von einem = steht. print zeigt Werte nur an, und eine Rechnung in print speichert nichts.",
+		"erklaerung": "Zeile 1 und Zeile 5 sind Zuweisungen. Zeile 4 rechnet zwar {{reserve}} − verbrauch, zeigt das Ergebnis aber nur an. {{reserve}} bleibt dabei 20."
+	},
+	"hinweise": [
+		"Suche nach Zeilen, in denen {{reserve}} links von einem = steht.",
+		"Zeile 4 rechnet und zeigt an, speichert aber nichts."
+	],
+	"visualisierung": {
+		"variablen": true
+	},
+	"story": {
+		"nachher": "k01_pip_log_1"
+	}
+}
