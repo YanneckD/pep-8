@@ -1,0 +1,35 @@
+{
+	"id": "k03_m04_reparatur_endlos",
+	"kapitel": 3,
+	"titel": "Endlose Abwehr",
+	"primm_phase": "investigate",
+	"typ": "reparatur",
+	"modus": "simulator",
+	"lernziel": "Eine Endlosschleife erkennen und beheben: Die Bedingung einer while-Schleife muss irgendwann falsch werden",
+	"fehlvorstellung": "bedingung_aendert_sich_selbst",
+	"auftrag": "Der Turm soll so lange schießen, wie die Energie reicht. Jeder Schuss kostet 10 kW. Das Programm hört aber nie auf: Der Bordcomputer musste es abbrechen. Repariere es, sodass schuesse am Ende die Anzahl der möglichen Schüsse enthält. Die Variable energie stellt die Station bereit.",
+	"bezeichner": {},
+	"startcode": "# energie wird von der Station bereitgestellt (kW)\nschuesse = 0\nwhile energie >= 10:\n    schuesse = schuesse + 1\nprint(\"Schüsse:\", schuesse)\n",
+	"musterloesung": "# energie wird von der Station bereitgestellt (kW)\nschuesse = 0\nwhile energie >= 10:\n    schuesse = schuesse + 1\n    energie = energie - 10\nprint(\"Schüsse:\", schuesse)\n",
+	"tests": "tests/k03_m04.py",
+	"bereitgestellt": [
+		{
+			"name": "energie",
+			"beschreibung": "Energie des Turms in kW (ganze Zahl, ändert sich)"
+		}
+	],
+	"bausteine": [
+		"energie = energie - 10"
+	],
+	"hinweise": [
+		"Führe das Programm im Schrittmodus aus und beobachte energie. Ändert sich der Wert?",
+		"Die Bedingung energie >= 10 wird nur falsch, wenn energie kleiner wird. Jeder Schuss muss also 10 kW abziehen.",
+		"while energie >= 10:\n    schuesse = schuesse + 1\n    energie = energie - 10"
+	],
+	"visualisierung": {
+		"variablen": true
+	},
+	"story": {
+		"vorher": "k03_zen_schleife"
+	}
+}

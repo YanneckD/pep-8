@@ -234,6 +234,24 @@ Kapitel 2 setzt die Freigabestufe 1 voraus und endet mit einem Live-Einsatz (Fre
 
 ---
 
+## 15. Kapitel 3 „Abwehr“: Missionen im Einzelnen
+
+Kapitel 3 setzt die Freigabestufe 2 voraus und endet mit dem Live-Einsatz „Schwarmabwehr“ (Freigabeprüfung 3). Es bringt `for` mit `range`, `while`, Zähler und Summen. Schleifen sind der Ort, an dem das Ausführungsmodell am meisten hilft: Der Schrittmodus zeigt jeden Durchlauf, die Schleifenvariable ändert sich sichtbar. Eine Endlosschleife bricht der Bordcomputer ab, ohne dass das Spiel hängt; sie wird in 3.4 bewusst zum Lerngegenstand.
+
+| Nr. | Mission | PRIMM | Typ | Lernziel | Adressierte Fehlvorstellung | Begründung der Mechanik |
+|---|---|---|---|---|---|---|
+| 3.1 | Wie oft feuert der Turm? | Vorhersagen | Vorhersage (Freitext) | Anzahl der Durchläufe von `range(n)` | `range(5)` schließe die 5 ein | Freitext statt Auswahl: Die Zahl muss selbst ermittelt werden. |
+| 3.2 | Welle für Welle | Ausführen | Vorhersage mit Schrittmodus | Schleifenvariable hat je Durchlauf einen Wert und behält den letzten | Variable merkt sich alle Werte; Endgrenze inklusive | Die Option „1, 2, 3“ greift die Vorstellung einer Variable als Sammelbehälter auf. |
+| 3.3 | Der Trefferzähler | Untersuchen | Zeile anklicken | Muster „Startwert vor, Erhöhen in der Schleife“ | Initialisierung gehört in die Schleife | Die Erklärung beschreibt ausdrücklich, was bei einer Initialisierung in der Schleife passieren würde. |
+| 3.4 | Endlose Abwehr | Untersuchen | Reparatur | Abbruchbedingung einer `while`-Schleife | Die Bedingung wird „von selbst“ falsch | Echte Endlosschleife, die der Bordcomputer abbricht (Schrittlimit). Der Hinweis lenkt den Blick im Schrittmodus auf die unveränderte Variable. |
+| 3.5 | Der Zähler lügt | Verändern | Reparatur | Startwert einer Summe | Startwert ist beliebig | Der Randfall „0 Wellen“ macht den falschen Startwert sofort sichtbar. Die Rückmeldung erkennt „genau eins zu viel“. |
+| 3.6 | Jeder zweite Sektor | Verändern | Verändern | `range(start, ende, schritt)` | Endgrenze inklusive (off by one) | Gerade und ungerade Endwerte im Zufall; die Rückmeldung erkennt den fehlenden letzten Sektor. |
+| 3.7 | Schildaufbau | Selbst schreiben (mit Gerüst) | Parsons mit Einrückung | Schleife mit Bedingung im Rumpf | Einrückung ohne Bedeutung | Zwei Einrückungsebenen. Ablenker: `< 50` (Grenzfall 50) und `range(anzahl + 1)` (liest einen Funkspruch zu viel). |
+| 3.8 | Energie über Zeit | Selbst schreiben | Schreiben | `while` mit Zähler und Abbruchbedingung | Abbruch um eins verschoben | Grenzfälle „geht genau auf“ und „reicht nicht einmal“. Der Test verlangt `while`, damit die Aufgabe nicht mit `//` umgangen wird. |
+| 3.9 | Live-Einsatz: Schwarmabwehr | Selbst schreiben | Schreiben, Live-Einsatz (Freigabeprüfung 3) | Summe über wachsende Wellen; Randfälle | Lösung gilt nur für das Beispiel | Zufällige Wellenzahl und Basis; Randfälle 0 Wellen, 1 Welle, 40 Wellen. Die Rückmeldung erkennt „nur eine Welle mal Anzahl“. |
+
+---
+
 ## Literatur
 
 - Aleven, V., Stahl, E., Schworm, S., Fischer, F., & Wallace, R. (2003). Help seeking and help design in interactive learning environments. *Review of Educational Research, 73*(3), 277–320.

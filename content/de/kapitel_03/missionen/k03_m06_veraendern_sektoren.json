@@ -1,0 +1,33 @@
+{
+	"id": "k03_m06_veraendern_sektoren",
+	"kapitel": 3,
+	"titel": "Jeder zweite Sektor",
+	"primm_phase": "modify",
+	"typ": "veraendern",
+	"modus": "simulator",
+	"lernziel": "range(start, ende, schritt) gezielt einsetzen; die Endgrenze richtig wählen",
+	"fehlvorstellung": "range_inklusive_ende",
+	"auftrag": "Bisher sichert der Turm die Sektoren 0 bis 4. Ab jetzt soll er nur die geraden Sektoren ab 2 sichern, bis einschließlich zum Sektor letzter. Ist letzter zum Beispiel 8, sind es die Sektoren 2, 4, 6 und 8. Ändere nur die Zeile mit range. Die Variable letzter stellt die Station bereit.",
+	"bezeichner": {},
+	"startcode": "# letzter wird von der Station bereitgestellt\nfor sektor in range(5):\n    print(\"Sektor\", sektor, \"gesichert\")\n",
+	"musterloesung": "# letzter wird von der Station bereitgestellt\nfor sektor in range(2, letzter + 1, 2):\n    print(\"Sektor\", sektor, \"gesichert\")\n",
+	"tests": "tests/k03_m06.py",
+	"bereitgestellt": [
+		{
+			"name": "letzter",
+			"beschreibung": "Nummer des letzten Sektors (ganze Zahl, ändert sich)"
+		}
+	],
+	"bausteine": [
+		"range(start, ende, schritt)",
+		"+ 1"
+	],
+	"hinweise": [
+		"range kann drei Zahlen bekommen: wo es beginnt, wo es aufhört und wie groß die Schritte sind.",
+		"range hört vor der Endgrenze auf. Damit letzter selbst noch drankommt, muss die Grenze letzter + 1 sein.",
+		"for sektor in range(2, letzter + 1, 2):"
+	],
+	"visualisierung": {
+		"variablen": true
+	}
+}

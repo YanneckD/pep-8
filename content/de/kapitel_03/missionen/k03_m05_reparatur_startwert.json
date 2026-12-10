@@ -1,0 +1,32 @@
+{
+	"id": "k03_m05_reparatur_startwert",
+	"kapitel": 3,
+	"titel": "Der Zähler lügt",
+	"primm_phase": "modify",
+	"typ": "reparatur",
+	"modus": "simulator",
+	"lernziel": "Den Startwert eines Akkumulators richtig wählen",
+	"fehlvorstellung": "startwert_beliebig",
+	"auftrag": "Das Programm soll zählen, wie viele Drohnen insgesamt angreifen. In Welle 1 sind es 3 Drohnen, in Welle 2 sind es 6, in Welle 3 sind es 9 und so weiter. Die Summe ist aber immer um eins zu groß. Repariere das Programm. Die Variable wellen stellt die Station bereit.",
+	"bezeichner": {},
+	"startcode": "# wellen wird von der Station bereitgestellt (Anzahl der Wellen)\ngesamt = 1\nfor welle in range(1, wellen + 1):\n    gesamt = gesamt + welle * 3\nprint(\"Drohnen gesamt:\", gesamt)\n",
+	"musterloesung": "# wellen wird von der Station bereitgestellt (Anzahl der Wellen)\ngesamt = 0\nfor welle in range(1, wellen + 1):\n    gesamt = gesamt + welle * 3\nprint(\"Drohnen gesamt:\", gesamt)\n",
+	"tests": "tests/k03_m05.py",
+	"bereitgestellt": [
+		{
+			"name": "wellen",
+			"beschreibung": "Anzahl der Angriffswellen (ganze Zahl, kann 0 sein)"
+		}
+	],
+	"bausteine": [
+		"gesamt = 0"
+	],
+	"hinweise": [
+		"Was müsste herauskommen, wenn es gar keine Welle gibt?",
+		"Vor der ersten Welle wurde noch keine Drohne gezählt. Der Startwert einer Summe ist deshalb 0.",
+		"gesamt = 0\nfor welle in range(1, wellen + 1):\n    gesamt = gesamt + welle * 3"
+	],
+	"visualisierung": {
+		"variablen": true
+	}
+}

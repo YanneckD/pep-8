@@ -1,0 +1,34 @@
+{
+	"id": "k03_m03_zeilen_summe",
+	"kapitel": 3,
+	"titel": "Der Trefferzähler",
+	"primm_phase": "investigate",
+	"typ": "zeile_anklicken",
+	"modus": "simulator",
+	"lernziel": "Das Muster „Summe in einer Schleife“ erkennen: Startwert vor der Schleife, Erhöhen in der Schleife",
+	"fehlvorstellung": "initialisierung_in_schleife",
+	"auftrag": "Untersuche das Programm. In welchen Zeilen bekommt {{summe}} einen neuen Wert? Tippe die Zeilennummern an und prüfe dann.",
+	"bezeichner": {
+		"summe": "summe"
+	},
+	"startcode": "{{summe}} = 0\nfor drohne in range(4):\n    treffer = 2\n    {{summe}} = {{summe}} + treffer\nprint(\"Treffer gesamt:\", {{summe}})\n",
+	"zeile_anklicken": {
+		"frage": "In welchen Zeilen bekommt {{summe}} einen neuen Wert? (Mehrere Zeilen möglich)",
+		"richtige_zeilen": [
+			1,
+			4
+		],
+		"rueckmeldung_falsch": "Noch nicht ganz. Gesucht sind Zeilen, in denen {{summe}} links von einem = steht. Eine davon steht vor der Schleife, eine in der Schleife.",
+		"erklaerung": "Zeile 1 setzt den Startwert 0, und zwar nur einmal, vor der Schleife. Zeile 4 läuft in jedem Durchlauf und erhöht {{summe}} um treffer. Stünde Zeile 1 in der Schleife, würde {{summe}} jedes Mal wieder auf 0 gesetzt."
+	},
+	"hinweise": [
+		"Suche nach Zeilen, in denen {{summe}} links von einem = steht.",
+		"Eine Zeile setzt den Startwert, die andere erhöht ihn in jedem Durchlauf."
+	],
+	"visualisierung": {
+		"variablen": true
+	},
+	"story": {
+		"nachher": "k03_pip_log_3"
+	}
+}

@@ -1,0 +1,38 @@
+{
+	"id": "k03_m08_schreiben_schild",
+	"kapitel": 3,
+	"titel": "Energie über Zeit",
+	"primm_phase": "make",
+	"typ": "schreiben",
+	"modus": "simulator",
+	"lernziel": "Selbst eine while-Schleife mit Zähler und passender Abbruchbedingung schreiben",
+	"fehlvorstellung": "abbruch_um_eins_verschoben",
+	"auftrag": "Der Schild verbraucht in jeder Runde verbrauch kW. Er hält eine Runde nur durch, wenn dafür noch genug Energie da ist. Schreibe eine while-Schleife, die zählt, wie viele Runden der Schild durchhält. Speichere die Anzahl in runden und gib sie aus. Die Station stellt energie und verbrauch bereit.",
+	"bezeichner": {},
+	"startcode": "# energie und verbrauch werden von der Station bereitgestellt (kW)\n",
+	"musterloesung": "# energie und verbrauch werden von der Station bereitgestellt (kW)\nrunden = 0\nwhile energie >= verbrauch:\n    energie = energie - verbrauch\n    runden = runden + 1\nprint(\"Runden:\", runden)\n",
+	"tests": "tests/k03_m08.py",
+	"bereitgestellt": [
+		{
+			"name": "energie",
+			"beschreibung": "Energie des Schilds zu Beginn in kW (ganze Zahl)"
+		},
+		{
+			"name": "verbrauch",
+			"beschreibung": "Verbrauch pro Runde in kW (ganze Zahl, größer als 0)"
+		}
+	],
+	"bausteine": [
+		"while",
+		">=",
+		"runden = 0"
+	],
+	"hinweise": [
+		"Du brauchst einen Zähler mit Startwert vor der Schleife und eine Bedingung: Reicht die Energie für eine weitere Runde?",
+		"In jeder Runde passiert zweierlei: Die Energie sinkt um verbrauch, und runden steigt um 1. Prüfe den Grenzfall, in dem die Energie genau für die letzte Runde reicht.",
+		"runden = 0\nwhile energie >= verbrauch:\n    energie = energie - verbrauch\n    runden = runden + 1\nprint(\"Runden:\", runden)"
+	],
+	"visualisierung": {
+		"variablen": true
+	}
+}

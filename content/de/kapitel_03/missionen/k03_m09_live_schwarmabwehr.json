@@ -1,0 +1,45 @@
+{
+	"id": "k03_m09_live_schwarmabwehr",
+	"kapitel": 3,
+	"titel": "Live-Einsatz: Schwarmabwehr",
+	"primm_phase": "make",
+	"typ": "schreiben",
+	"modus": "live",
+	"lernziel": "Mit einer Schleife Werte über mehrere Wellen aufsummieren; Randfälle wie 0 Wellen beachten",
+	"fehlvorstellung": "nur_beispielwert",
+	"auftrag": "Jetzt gilt es. Ein Schwarm greift in wellen Wellen an. Jede Welle ist größer als die vorige: Welle 1 hat basis Drohnen, Welle 2 hat 2 * basis, Welle 3 hat 3 * basis und so weiter. Berechne:\n1. gesamt: wie viele Drohnen insgesamt angreifen,\n2. letzte: wie viele Drohnen in der letzten Welle sind (0, wenn es keine Welle gibt),\n3. energie: wie viel Energie die Abwehr braucht. Jede Drohne kostet 4 kW.\nDie Station stellt wellen und basis bereit. Mit dem Probelauf testest du den ersten Schwarm gefahrlos. Erst „Einsatz starten“ zählt.",
+	"bezeichner": {},
+	"startcode": "# wellen und basis werden von der Station bereitgestellt\n",
+	"musterloesung": "# wellen und basis werden von der Station bereitgestellt\ngesamt = 0\nletzte = 0\nfor welle in range(1, wellen + 1):\n    letzte = welle * basis\n    gesamt = gesamt + letzte\nenergie = gesamt * 4\n",
+	"tests": "tests/k03_m09.py",
+	"schrittlimit": 3000,
+	"bereitgestellt": [
+		{
+			"name": "wellen",
+			"beschreibung": "Anzahl der Wellen (ganze Zahl, kann 0 sein)"
+		},
+		{
+			"name": "basis",
+			"beschreibung": "Drohnen in der ersten Welle (ganze Zahl)"
+		}
+	],
+	"bausteine": [
+		"for",
+		"range(1, wellen + 1)",
+		"gesamt = 0"
+	],
+	"hinweise": [
+		"Gehe mit einer for-Schleife durch die Wellen 1 bis wellen. Wie viele Drohnen hat Welle Nummer welle?",
+		"Startwerte vor der Schleife: gesamt = 0 und letzte = 0. In der Schleife rechnest du die Drohnen der aktuellen Welle aus und addierst sie. Die Energie berechnest du erst nach der Schleife.",
+		"gesamt = 0\nletzte = 0\nfor welle in range(1, wellen + 1):\n    letzte = welle * basis\n    gesamt = gesamt + letzte\nenergie = gesamt * 4"
+	],
+	"einsatz": {
+		"wellen": 8
+	},
+	"visualisierung": {
+		"variablen": true
+	},
+	"story": {
+		"vorher": "k03_einsatz_briefing"
+	}
+}

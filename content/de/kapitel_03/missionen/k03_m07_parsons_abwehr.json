@@ -1,0 +1,42 @@
+{
+	"id": "k03_m07_parsons_abwehr",
+	"kapitel": 3,
+	"titel": "Schildaufbau",
+	"primm_phase": "make",
+	"typ": "parsons",
+	"modus": "simulator",
+	"lernziel": "Eine Schleife mit einer Bedingung im Rumpf zusammensetzen; Einrückung bestimmt, was wiederholt wird",
+	"fehlvorstellung": "einrueckung_bedeutungslos",
+	"auftrag": "Setze das Abwehrprogramm zusammen: Es liest zuerst die Anzahl der Wellen. Dann liest es für jede Welle die Stärke und zählt, wie viele Wellen der Schild abwehren kann. Der Schild hält Wellen mit einer Stärke von höchstens 50. Am Ende zeigt es die Anzahl an. Rücke richtig ein. Zwei Bausteine sind manipuliert.",
+	"bezeichner": {},
+	"startcode": "",
+	"musterloesung": "anzahl = int(input(\"Wellen: \"))\nabgewehrt = 0\nfor welle in range(anzahl):\n    staerke = int(input(\"Stärke: \"))\n    if staerke <= 50:\n        abgewehrt = abgewehrt + 1\nprint(\"Abgewehrt:\", abgewehrt)\n",
+	"tests": "tests/k03_m07.py",
+	"parsons": {
+		"zeilen": [
+			"anzahl = int(input(\"Wellen: \"))",
+			"abgewehrt = 0",
+			"for welle in range(anzahl):",
+			"    staerke = int(input(\"Stärke: \"))",
+			"    if staerke <= 50:",
+			"        abgewehrt = abgewehrt + 1",
+			"print(\"Abgewehrt:\", abgewehrt)"
+		],
+		"ablenker": [
+			"    if staerke < 50:",
+			"for welle in range(anzahl + 1):"
+		],
+		"einrueckung": true
+	},
+	"hinweise": [
+		"Der Zähler bekommt seinen Startwert vor der Schleife. Was in jeder Welle passiert, gehört eingerückt in die Schleife.",
+		"„Höchstens 50“ heißt: 50 zählt noch mit. Und range(anzahl) läuft schon genau anzahl-mal.",
+		"anzahl = int(input(\"Wellen: \"))\nabgewehrt = 0\nfor welle in range(anzahl):\n    staerke = int(input(\"Stärke: \"))\n    if staerke <= 50:\n        abgewehrt = abgewehrt + 1\nprint(\"Abgewehrt:\", abgewehrt)"
+	],
+	"visualisierung": {
+		"variablen": true
+	},
+	"story": {
+		"nachher": "k03_syndikat"
+	}
+}

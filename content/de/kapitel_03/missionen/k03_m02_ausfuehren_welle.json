@@ -1,0 +1,48 @@
+{
+	"id": "k03_m02_ausfuehren_welle",
+	"kapitel": 3,
+	"titel": "Welle für Welle",
+	"primm_phase": "run",
+	"typ": "vorhersage",
+	"modus": "simulator",
+	"lernziel": "Die Schleifenvariable beobachten: Sie hat in jedem Durchlauf einen neuen Wert und behält nach der Schleife den letzten",
+	"fehlvorstellung": "schleifenvariable_merkt_alle",
+	"auftrag": "Der Turm meldet jede Welle. Welchen Wert hat {{welle}}, wenn die Schleife fertig ist? Danach läuft das Programm Schritt für Schritt ab: Beobachte, wie sich {{welle}} verändert.",
+	"bezeichner": {
+		"welle": "welle"
+	},
+	"startcode": "for {{welle}} in range(1, 4):\n    print(\"Welle\", {{welle}}, \"abgewehrt\")\nprint(\"Alle Wellen abgewehrt\")\n",
+	"vorhersage": {
+		"frage": "Welchen Wert hat {{welle}} nach der Schleife?",
+		"art": "auswahl",
+		"ziel": "variable:{{welle}}",
+		"schrittmodus": true,
+		"optionen": [
+			{
+				"text": "3",
+				"rueckmeldung": "Richtig: range(1, 4) liefert 1, 2 und 3. Nach dem letzten Durchlauf behält {{welle}} den Wert 3."
+			},
+			{
+				"text": "4",
+				"rueckmeldung": "Die 4 ist die Grenze, an der range aufhört. Sie selbst kommt nicht mehr dran.",
+				"fehlvorstellung": "range_inklusive_ende"
+			},
+			{
+				"text": "1, 2, 3",
+				"rueckmeldung": "Eine Variable hat immer genau einen Wert. In jedem Durchlauf wird der alte Wert ersetzt. Am Ende bleibt nur der letzte.",
+				"fehlvorstellung": "schleifenvariable_merkt_alle"
+			},
+			{
+				"text": "Fehler",
+				"rueckmeldung": "Die Schleifenvariable gibt es auch nach der Schleife noch. Sie behält ihren letzten Wert."
+			}
+		]
+	},
+	"hinweise": [
+		"Schreibe die Werte auf, die range(1, 4) liefert.",
+		"range(start, ende) beginnt bei start und hört vor ende auf."
+	],
+	"visualisierung": {
+		"variablen": true
+	}
+}

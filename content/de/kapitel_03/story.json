@@ -1,0 +1,98 @@
+{
+	"k03_start": {
+		"art": "szene",
+		"titel": "Der erste Schwarm",
+		"zeilen": [
+			{
+				"sprecher": "system",
+				"text": "ABWEHR · Drohnenschwarm im Anflug · 12 Wellen erkannt"
+			},
+			{
+				"sprecher": "zen",
+				"text": "Ein Schwarm greift nicht einmal an, sondern Welle für Welle. Wir können nicht für jede Welle eine eigene Zeile schreiben."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Dafür gibt es Schleifen: Code, der wiederholt wird, solange es nötig ist. Ein Leitsatz aus meinem Programm: „Einfach ist besser als komplex.“ Zwölf gleiche Zeilen sind nicht einfach, eine Schleife schon, {name}."
+			}
+		]
+	},
+	"k03_pip_log_3": {
+		"art": "logbuch",
+		"titel": "Logbuch Dr. Pip · Tag 219",
+		"zeilen": [
+			{
+				"sprecher": "pip",
+				"text": "Das Wartungsprotokoll enthält eine Schleife, die nachts läuft und jedes Mal ein paar Bytes an eine unbekannte Adresse funkt."
+			},
+			{
+				"sprecher": "pip",
+				"text": "Klein genug, dass es niemandem auffällt. Viele kleine Wiederholungen ergeben aber eine Menge Daten. Ich lösche das Protokoll morgen früh."
+			}
+		]
+	},
+	"k03_zen_schleife": {
+		"art": "szene",
+		"titel": "Abbruch",
+		"zeilen": [
+			{
+				"sprecher": "zen",
+				"text": "Der Bordcomputer hat das Abwehrprogramm angehalten: Es lief und lief und hörte nicht auf."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Eine Schleife endet nur, wenn ihre Bedingung irgendwann falsch wird. Dafür muss sich in der Schleife etwas ändern. Keine Sorge: Hier kann eine Endlosschleife nichts kaputt machen."
+			}
+		]
+	},
+	"k03_syndikat": {
+		"art": "funk",
+		"titel": "Abgefangener Funkspruch",
+		"zeilen": [
+			{
+				"sprecher": "syndikat",
+				"text": "… die Abwehr der Station lernt schneller als erwartet. Schickt das Mutterschiff. Es soll die Angriffsfolge selbst bestimmen …"
+			},
+			{
+				"sprecher": "zen",
+				"text": "Ein Mutterschiff. Wenn es seine Angriffe der Reihe nach plant, müssen wir diese Reihe lesen können."
+			}
+		]
+	},
+	"k03_einsatz_briefing": {
+		"art": "szene",
+		"titel": "Live-Einsatz",
+		"zeilen": [
+			{
+				"sprecher": "system",
+				"text": "LIVE-EINSATZ · Schwarmabwehr · Wellenzahl unbekannt"
+			},
+			{
+				"sprecher": "zen",
+				"text": "Niemand weiß, wie viele Wellen kommen. Manchmal ist es nur Fehlalarm, manchmal ein riesiger Schwarm. Dein Code muss mit allem zurechtkommen."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Hinweise kosten Freigabepunkte. Hält die Abwehr allen Schwärmen stand, erhältst du die Sicherheitsfreigabe Stufe 3."
+			}
+		]
+	},
+	"k03_ende": {
+		"art": "szene",
+		"titel": "Abwehr steht",
+		"zeilen": [
+			{
+				"sprecher": "system",
+				"text": "Abwehrsysteme · AUTOMATISCH · Schwarm abgewehrt"
+			},
+			{
+				"sprecher": "zen",
+				"text": "Der Schwarm ist zurückgeschlagen, {name}. Du hast Sicherheitsfreigabe Stufe 3."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Auf dem Radar erscheint etwas Großes. Das Mutterschiff. Um seine Angriffsfolge zu lesen, brauchen wir Listen."
+			}
+		]
+	}
+}

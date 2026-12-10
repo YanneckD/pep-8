@@ -3,9 +3,24 @@
 	"titel": "Abwehr",
 	"modul": "abwehr",
 	"modul_name": "Abwehrsysteme",
-	"python": "for, range, while, Zähler und Summen",
-	"beschreibung": "Dieses Modul ist in Planung. Siehe docs/content_plan.md.",
+	"python": "for-Schleifen mit range, while-Schleifen, Zähler und Summen",
+	"beschreibung": "Drohnenschwärme greifen Welle für Welle an. Die Abwehr muss Dinge wiederholen, ohne ihre Energie zu überziehen.",
 	"freigabe_noetig": 2,
-	"geplant": true,
-	"missionen": []
+	"freigabepruefung": {
+		"mission": "k03_m09_live_schwarmabwehr",
+		"stufe": 3
+	},
+	"story_start": "k03_start",
+	"story_ende": "k03_ende",
+	"missionen": [
+		"k03_m01_vorhersage_durchlaeufe",
+		"k03_m02_ausfuehren_welle",
+		"k03_m03_zeilen_summe",
+		"k03_m04_reparatur_endlos",
+		"k03_m05_reparatur_startwert",
+		"k03_m06_veraendern_sektoren",
+		"k03_m07_parsons_abwehr",
+		"k03_m08_schreiben_schild",
+		"k03_m09_live_schwarmabwehr"
+	]
 }

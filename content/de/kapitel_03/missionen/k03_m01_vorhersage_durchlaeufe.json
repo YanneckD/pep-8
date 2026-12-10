@@ -1,0 +1,27 @@
+{
+	"id": "k03_m01_vorhersage_durchlaeufe",
+	"kapitel": 3,
+	"titel": "Wie oft feuert der Turm?",
+	"primm_phase": "predict",
+	"typ": "vorhersage",
+	"modus": "simulator",
+	"lernziel": "Die Anzahl der Durchläufe einer for-Schleife mit range(n) vorhersagen",
+	"fehlvorstellung": "range_inklusive_ende",
+	"auftrag": "Der Abwehrturm zählt seine Schüsse. Lies das Programm und überlege, bevor du startest: Welchen Wert hat {{schuesse}} am Ende? Schreibe deine Vorhersage als Zahl.",
+	"bezeichner": {
+		"schuesse": "schuesse"
+	},
+	"startcode": "{{schuesse}} = 0\nfor welle in range(5):\n    {{schuesse}} = {{schuesse}} + 1\nprint({{schuesse}})\n",
+	"vorhersage": {
+		"frage": "Welchen Wert hat {{schuesse}} nach dem Programm?",
+		"art": "freitext",
+		"ziel": "variable:{{schuesse}}"
+	},
+	"hinweise": [
+		"range(5) liefert die Zahlen, die welle nacheinander annimmt. Wie viele sind es?",
+		"range(5) beginnt bei 0 und hört vor der 5 auf: 0, 1, 2, 3, 4."
+	],
+	"visualisierung": {
+		"variablen": true
+	}
+}

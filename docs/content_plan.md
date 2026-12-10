@@ -1,6 +1,6 @@
 # Content-Plan: Raumstation PEP-8
 
-Dieses Dokument plant alle Kapitel nach Kapitel 2. Umgesetzt sind bisher Kapitel 0 „Erwachen“, Kapitel 1 „Notstrom“ und Kapitel 2 „Radar“ (die tatsächlichen Missionen weichen im Detail vom Plan unten ab, siehe `didaktik.md`, Abschnitt 14) (siehe `didaktik.md`, Abschnitt 13). Kapitel 3 bis 7 und das Finale sind als Stationsmodule bereits angelegt (`content/de/kapitel_02` … `finale`, jeweils `"geplant": true`). Sie erscheinen im Spiel als „in Planung“.
+Dieses Dokument plant alle Kapitel nach Kapitel 3. Umgesetzt sind bisher Kapitel 0 „Erwachen“, Kapitel 1 „Notstrom“, Kapitel 2 „Radar“ und Kapitel 3 „Abwehr“ (die tatsächlichen Missionen weichen im Detail vom Plan unten ab, siehe `didaktik.md`, Abschnitte 14 und 15) (siehe `didaktik.md`, Abschnitt 13). Kapitel 4 bis 7 und das Finale sind als Stationsmodule bereits angelegt (`content/de/kapitel_02` … `finale`, jeweils `"geplant": true`). Sie erscheinen im Spiel als „in Planung“.
 
 Für jedes Kapitel sind festgehalten:
 - Story-Beitrag
@@ -43,7 +43,7 @@ Grundsätze für alle Kapitel:
 
 ---
 
-## Kapitel 3: Abwehrsysteme · Drohnenschwärme (Freigabe 2)
+## Kapitel 3: Abwehrsysteme · Drohnenschwärme (Freigabe 2) — umgesetzt
 
 **Story:** Erste Schwärme greifen an. Die Abwehr muss Welle für Welle reagieren und darf ihre Energie nicht überziehen. Ein Logbuch zeigt, dass Dr. Pip das Wartungsprotokoll untersucht hat, kurz bevor er verschwand.
 

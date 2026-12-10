@@ -1,4 +1,4 @@
-// Spieltests: Kapitel 0 bis 2 vollständig durchspielen, Fehlererklärungen,
+// Spieltests: Kapitel 0 bis 3 vollständig durchspielen, Fehlererklärungen,
 // Hinweise, Live-Einsatz, signierte Abgabe, Endlosschleife, Englisch, Layout.
 // Die Lösungen kommen aus den Inhaltsdateien (Musterlösungen), damit die Tests
 // mit den Inhalten synchron bleiben.
@@ -43,6 +43,8 @@ const VORHERSAGEN = {
 	k01_m04_vorhersage_reihenfolge: "25",
 	k02_m01_vorhersage_vergleich: "False",
 	k02_m02_ausfuehren_einstufung: "Shuttle",
+	k03_m01_vorhersage_durchlaeufe: "5",
+	k03_m02_ausfuehren_welle: "3",
 };
 
 async function loese(page, m) {
@@ -75,7 +77,7 @@ async function loese(page, m) {
 }
 
 test.describe("Raumstation PEP-8", () => {
-	test("Kapitel 0 bis 2 durchspielen, signierte Abgabe", async ({ page }, info) => {
+	test("Kapitel 0 bis 3 durchspielen, signierte Abgabe", async ({ page }, info) => {
 		test.setTimeout(300_000);
 		const { fehler, extern } = await spielLaden(page);
 		expect((await befehl(page, "zustand")).wert.bildschirm).toBe("ProfileScreen");
@@ -88,14 +90,14 @@ test.describe("Raumstation PEP-8", () => {
 		await befehl(page, "station");
 		await page.screenshot({ path: info.outputPath("station.png") });
 
-		for (const ordner of ["kapitel_00", "kapitel_01", "kapitel_02"]) {
+		for (const ordner of ["kapitel_00", "kapitel_01", "kapitel_02", "kapitel_03"]) {
 			await befehl(page, "kapitel", { ordner });
 			for (const m of ladeMissionen("de", ordner)) {
 				await loese(page, m);
 			}
 		}
 		const z = (await befehl(page, "zustand")).wert;
-		expect(z.freigabe).toBeGreaterThanOrEqual(2);
+		expect(z.freigabe).toBeGreaterThanOrEqual(3);
 		expect(z.abzeichen).toEqual(expect.arrayContaining(["freigabe_1", "modul_terminal", "modul_notstrom", "erste_vorhersage"]));
 		await page.screenshot({ path: info.outputPath("nach_kapitel_1.png") });
 
