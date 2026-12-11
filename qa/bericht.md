@@ -109,9 +109,9 @@ Keine. Keine Musterlösung scheitert (0 Fehlschläge bei 51 Code-/Parsons-Missio
 - `k02_m09` Live (+8 gegenüber k02_m08: vier Bedingungen, Tiefe 2 direkt nach einer Einzeiler-Aufgabe), `k04_m05` Modify (+8,5), `k06_m05` Modify (+9,5, neue Methode `startswith` plus Tiefe 3). Kurve und Werte: `qa/ergebnisse/didaktik.md`.
 - Vorschlag: Im Praxistest (praxistest.md) diese drei Missionen gezielt beobachten. Gegebenenfalls eine Zwischenaufgabe einfügen oder Bausteine und Startcode stärker vorgeben.
 
-**M-06 · 2.3 Dokumentation · `docs/didaktik.md` ist veraltet** — teilweise behoben
-- Im Kopf steht „erster Entwicklungsdurchgang (Kapitel 0 und 1 spielbar)“. In der Fehlvorstellungstabelle stehen Kapitel 3, 4 und 5 noch als „geplant“. 33 der 42 in den Missionen genannten Fehlvorstellungsschlüssel kommen in `didaktik.md` gar nicht vor (vollständige Zuordnung in `qa/ergebnisse/didaktik.md`).
-- Behebung: Kopfzeile und die drei „geplant“-Zeilen mit den echten Missionen aktualisiert. Die vollständige Tabelle aller 42 Fehlvorstellungen ist automatisch erzeugt und liegt in `qa/ergebnisse/didaktik.md` (offen: in `didaktik.md` übernehmen).
+**M-06 · 2.3 Dokumentation · `docs/didaktik.md` ist veraltet** — behoben
+- Im Kopf steht „erster Entwicklungsdurchgang (Kapitel 0 und 1 spielbar)“. In der Fehlvorstellungstabelle stehen Kapitel 3, 4 und 5 noch als „geplant“. Die Tabelle in §4 beschreibt nur 11 Fehlvorstellungen, und zwar die von Kapitel 0 und 1 sowie drei damals geplante. Die Missionen nennen aber 51 verschiedene Fehlvorstellungen (Feld `fehlvorstellung`), und eine Zuordnung dieser 51 Schlüssel gab es in `didaktik.md` nicht.
+- Behebung: Kopfzeile und die drei „geplant“-Zeilen mit den echten Missionen aktualisiert. In §4 steht zusätzlich die vollständige Tabelle aller 51 Schlüssel mit Missionsnummern und -titeln (automatisch aus den Inhalten erzeugt, Vorlage `qa/ergebnisse/didaktik.md`).
 
 **M-07 · 2.3 Quellen · Angaben in `docs/didaktik.md`** — teilweise behoben
 - KMK-EPA Informatik ohne Datum: richtig ist „Beschluss vom 1.12.1989 i. d. F. vom 5.2.2004“ (ergänzt).
@@ -200,7 +200,7 @@ Siehe `qa/ergebnisse/didaktik.md` (automatisch). Kurzfassung:
 
 ### 3.3 Fehlvorstellungen → Missionen
 
-Alle 11 Fehlvorstellungen aus `docs/didaktik.md` §4 werden von mindestens einer Mission adressiert. „print statt return“ (k05_m03, k05_m04), „Index ab 1“ (k04_m01, k04_m04) und „off by one“ (k03_m05, k03_m08) sind inzwischen gebaut und nicht mehr „geplant“. Jede Mission nennt eine Fehlvorstellung (42 verschiedene Schlüssel). Die vollständige Zuordnung steht in `qa/ergebnisse/didaktik.md`.
+Alle 11 Fehlvorstellungen aus `docs/didaktik.md` §4 werden von mindestens einer Mission adressiert. „print statt return“ (k05_m03, k05_m04), „Index ab 1“ (k04_m01, k04_m04) und „off by one“ (k03_m05, k03_m08) sind inzwischen gebaut und nicht mehr „geplant“. Jede Mission nennt eine Fehlvorstellung (51 verschiedene Schlüssel). Die vollständige Zuordnung steht in `qa/ergebnisse/didaktik.md`.
 
 ### 3.4 Schwierigkeitskurve
 

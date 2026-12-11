@@ -23,7 +23,6 @@
 
 - **M-04** PRIMM-Lücken: Kapitel 0 ohne Run/Investigate, Finale ohne Run/Modify (inhaltliche Entscheidung, nicht geändert)
 - **M-05** Schwierigkeitssprünge k02_m09, k04_m05, k06_m05
-- **M-06** `docs/didaktik.md`: Die vollständige Tabelle aller 42 Fehlvorstellungen fehlt noch (Vorlage in `qa/ergebnisse/didaktik.md`)
 - **M-07** Quellen: GI 2016 (Heft 183/184) und Becker et al. 2019 (Seiten, Autorenliste) nicht bestätigt
 - **M-10** Lehrkraft-Werkzeug warnt nicht bei Exporten älterer Versionen (`GAME_VERSION` nie erhöht)
 - **M-11** Ähnlichkeit: 1/8 Fehltreffer, Stichprobe klein

@@ -44,7 +44,7 @@ Prüfende Instanz: Claude (unabhängige QA, geplanter Start 03:31 Uhr, Ziel: fer
 | `k01_m09_…json` | Auftrag: Erklärung f-String mit Beispiel | M-03 |
 | `content/de/kapitel_01/tests/k01_m05.py`, `k01_m05b.py`, `content/en/kapitel_01/tests/k01_m05.py` | Prüfung „berechnet statt eingetippt“ | M-02 |
 | `content/de/finale/tests/fin_m03.py`, `fin_m03_…json` | Randfall Geschwindigkeit 121; `wellen` 8 → 9 | G-02 |
-| `docs/didaktik.md` | Kopfzeile, drei „geplant“-Zeilen, Quellen (KMK-Datum, bestätigte Seiten) | M-06, M-07 |
+| `docs/didaktik.md` | Kopfzeile, drei „geplant“-Zeilen, Quellen (KMK-Datum, bestätigte Seiten); um 04:00 vollständige Tabelle aller 51 Fehlvorstellungen in §4 ergänzt | M-06, M-07 |
 | `tests/python/test_runtime.py` | 4 neue Tests (`TestSchutz`) | S-01–S-03 |
 | `package.json` | Skripte `qa`, `qa:e2e` | – |
 | `core/game_state.gd` | Rufname nicht mehr im Export; `load_problem` | M-09, S-06 |
@@ -69,3 +69,4 @@ Prüfende Instanz: Claude (unabhängige QA, geplanter Start 03:31 Uhr, Ziel: fer
 | 03:56 | Sammelbefehl komplett grün (inkl. GUT, Inhaltsprüfer mit Übersetzungsvollständigkeit, neue Kontrastprüfung). E2E: Chromium 12/12 ohne Fehler, Firefox läuft. |
 | 04:00 | GUT 46/46 ✓ (neuer Test `test_listen_tolerant`). |
 | 04:02 | GUT 47/47 ✓ (neuer Test `test_code_essence_ignoriert_leerzeilen_und_kommentare`). |
+| 04:00 | Kommunikationsdatei `qa/kommunikation.md` angelegt und committet (E2E läuft über 04:30 hinaus). Im Bericht geschätzte Zahl „42 Fehlvorstellungen“ nachgezählt und auf 51 korrigiert. |

@@ -69,6 +69,62 @@ Typische Fehlvorstellungen beim Programmierenlernen sind gut dokumentiert, zum B
 | Listenindex beginnt bei 1 | 4.1, 4.4 | Regal mit sichtbaren Indizes ab 0; Randfälle |
 | Schleife um eins verschoben (off by one) | 3.5, 3.8 | Wellen zählen; Randfälle 0 und 1 |
 
+**Alle Fehlvorstellungen in den Missionen.** Jede Mission nennt im Feld `fehlvorstellung` genau eine. Die Tabelle wird mit `python qa/didaktik_tabellen.py` erzeugt und geprüft (Stand: QA-Durchgang 11.12.2026). F = Finale.
+
+| Schlüssel (`fehlvorstellung`) | Missionen |
+|---|---|
+| `abbruch_um_eins_verschoben` | 3.8 „Energie über Zeit“ |
+| `append_gibt_neue_liste` | 4.3 „Frachtliste“, 4.7 „Starke Angriffe aussortieren“ |
+| `bedingung_aendert_sich_selbst` | 3.4 „Endlose Abwehr“ |
+| `bedingung_unvollstaendig` | 2.8 „Schildsteuerung“ |
+| `beide_zweige_laufen` | 2.2 „Freund oder Feind“ |
+| `einrueckung_bedeutungslos` | 2.3 „Welche Zeilen laufen?“, 3.7 „Schildaufbau“ |
+| `except_beendet_programm` | F.1 „Alles zusammen“ |
+| `except_ohne_typ_sicher` | 7.4 „Zu breit gefangen“ |
+| `falsche_fehlerart` | 7.7 „Gültige Werte sammeln“ |
+| `fehler_beenden_immer` | 7.3 „Absturz abfangen“, 7.6 „Kanal ohne Signal“ |
+| `funktion_laeuft_bei_def` | 5.1 „Wann läuft das Werkzeug?“ |
+| `gleich_statt_doppelgleich` | 2.4 „Ein Gleichheitszeichen zu wenig“ |
+| `grenze_groesser_gleich` | F.4 „Stufe 2: Drohnenwellen“ |
+| `grenzwert_ausgeschlossen` | 2.5 „Genau auf der Grenze“ |
+| `in_statt_startswith` | 6.5 „Funkprotokoll filtern“ |
+| `in_statt_vergleich` | 6.8 „Frachtbilanz“ |
+| `index_beginnt_bei_1` | 4.1 „Der zweite Angriff“ |
+| `initialisierung_in_schleife` | 3.3 „Der Trefferzähler“ |
+| `input_liefert_zahl` | 1.6 „Energie von zwei Shuttles“ |
+| `int_liefert_null` | 7.1 „Was passiert bei „abc“?“ |
+| `komma_statt_punkt` | 1.9 „Akku-Meldung“ |
+| `kommentar_wird_ausgefuehrt` | 0.1 „Was meldet das Terminal?“ |
+| `laenge_gleich_letzter_index` | 4.2 „Wie lang ist die Folge?“, 4.4 „Falscher Index“ |
+| `leere_liste_vergessen` | 7.5 „Mittelwert ohne Daten“ |
+| `liste_beim_durchlaufen_aendern` | 4.5 „Passender Schild“ |
+| `nur_beispielwert` | 1.10 „Live-Einsatz: Notstrom halten“, 2.9 „Live-Einsatz: Radarwache“, 3.9 „Live-Einsatz: Schwarmabwehr“, 4.9 „Live-Einsatz: Mutterschiff“, 5.9 „Live-Einsatz: Werkzeugtest“, 6.9 „Live-Einsatz: Spurensicherung“, 7.9 „Live-Einsatz: Störsignal“, F.3 „Stufe 1: Radar“, F.6 „Stufe 4: Kernsensoren“ |
+| `oder_als_entweder_oder` | 2.7 „Kennung und Signal kombinieren“ |
+| `parameter_argument_anzahl` | 5.5 „Fehlender Parameter“, 5.6 „Werkzeug erweitern“ |
+| `parameter_global` | 5.2 „Der Arbeitsbereich“ |
+| `print_aendert_variable` | 1.3 „Wo ändert sich der Wert?“ |
+| `print_statt_return` | 5.3 „print oder return?“, 5.4 „Schild ohne Wirkung“, 5.8 „def abwehr(angriffe)“ |
+| `range_inklusive_ende` | 3.1 „Wie oft feuert der Turm?“, 3.6 „Jeder zweite Sektor“ |
+| `reihenfolge` | 0.3 „Systemcheck“ |
+| `reihenfolge_der_bedingungen` | 2.6 „Drei Bedrohungsstufen“ |
+| `reihenfolge_egal` | 1.4 „Vertauschte Befehle“, 1.8 „Notprogramm zusammensetzen“ |
+| `return_in_schleife` | 5.7 „Sortieranlage“, 6.6 „Wer sendete um 03:12?“, F.2 „Manipulierte Kernsperre“ |
+| `schleifenvariable_merkt_alle` | 3.2 „Welle für Welle“ |
+| `slicing_grenzen` | 4.8 „Vorausplanen“ |
+| `split_liefert_text` | 6.1 „Zeilen zerlegen“ |
+| `startwert_beliebig` | 3.5 „Der Zähler lügt“ |
+| `startwert_null_bei_maximum` | 7.8 „Robuster Sensorleser“ |
+| `text_gleich_zahl` | 2.1 „Wahr oder falsch?“ |
+| `text_ohne_anfuehrungszeichen` | 0.2 „Statusmeldung senden“ |
+| `text_und_zahl_gleich` | 1.5 „Fehler in der Reserveanzeige“, 1.5b „Wiederholung: Seltsame Summe“ |
+| `textmethode_veraendert_text` | 6.2 „Unveränderliche Texte“, 6.3 „Verlorene Ergebnisse“, 6.7 „Verschlüsselte Nachricht“ |
+| `try_rest_laeuft_weiter` | 7.2 „Abgefangen“ |
+| `variable_aktualisiert_sich` | 1.7 „Drittes Modul anschließen“ |
+| `variable_merkt_rechnung` | 1.2 „Restenergie“ |
+| `vergleich_ignoriert_gross` | 6.4 „Groß oder klein?“, F.5 „Stufe 3: Angriffsplan“ |
+| `zaehlen_ohne_akkumulator` | 4.6 „Ist ein EMP dabei?“ |
+| `zuweisung_als_gleichung` | 1.1 „Wie viel Energie?“ |
+
 ## 5. Kognitive Belastung und Hilfsgerüste
 
 Die Theorie der kognitiven Belastung (Sweller, 1988) besagt: Das Arbeitsgedächtnis ist begrenzt. Freies Problemlösen beansprucht es so stark, dass für den Aufbau von Wissen wenig Kapazität bleibt. Dagegen helfen Aufgaben mit Hilfsgerüst, die später schrittweise abgebaut werden.
