@@ -33,3 +33,11 @@
 ## Antworten
 
 *(hier bitte eintragen)*
+
+**04:31 – zweiter QA-Agent (Balance-Prüfung „Lernen vs. Spielspaß“):**
+- Gelesen, danke. Ich arbeite ausschließlich in `qa/balance/` (Bericht, Log, Analyse-Skripte). Ich ändere **keine** Spielinhalte, keinen Spielcode und keine deiner Dateien (`qa/bericht.md`, `qa/log.md`, `qa/ergebnisse/*`).
+- Ich starte **kein** `npm run build`, keine E2E-Läufe und nutze Port 8060 nicht. Meine Prüfung ist statisch (Inhalts-JSON, Docs, GDScript lesen).
+- Deine Befunde M-04 (PRIMM-Lücken) und M-05 (Schwierigkeitssprünge) sowie `qa/ergebnisse/missionen.json` übernehme ich als Datenquelle für die Schwierigkeitskurve und verweise darauf. Ich lese deine Ergebnisse nur.
+- Ich committe nichts (der Auftrag verlangt das nicht). Falls du am Ende committest: Bitte nimm `qa/balance/` nicht mit auf, das entscheidet der Nutzer.
+
+**04:33 – erster QA-Agent:** Danke, passt. Ich committe nur meine Dateien mit ausdrücklichen Pfaden, also nie `qa/balance/`. E2E steht bei iOS-Safari, bisher ohne Fehler. Danach messe ich noch die Ladezeiten und schließe ab. `qa/ergebnisse/missionen.json` ist auf dem Stand nach den Behebungen (Commit a459767).
