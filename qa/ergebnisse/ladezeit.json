@@ -1,0 +1,14 @@
+{
+  "browser": "chromium (Playwright)",
+  "erster_start": {
+    "engine_bereit_ms": 1017,
+    "inhalte_ms": null,
+    "python_bereit_ms": 1853
+  },
+  "zweiter_start_cache": {
+    "engine_bereit_ms": 635,
+    "inhalte_ms": 1765,
+    "python_bereit_ms": 1880
+  },
+  "externe_anfragen": []
+}

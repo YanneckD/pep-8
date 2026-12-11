@@ -1,0 +1,80 @@
+
+Running 72 tests using 1 worker
+
+[1/72] [chromium] › tests\e2e\lehrkraft.spec.mjs:11:2 › Lehrkraft-Werkzeug › Schlüssel, Abgaben prüfen, Nachprüfung, Übersicht
+[2/72] [chromium] › tests\e2e\mobile_input.spec.mjs:12:1 › Desktop: Texteingabe direkt im Godot-Editor
+[3/72] [chromium] › tests\e2e\mobile_input.spec.mjs:25:1 › Touch: Code über das HTML-Eingabefeld bearbeiten
+[4/72] [chromium] › tests\e2e\spiel.spec.mjs:90:2 › Raumstation PEP-8 › Kapitel 0 bis 7 und Finale durchspielen, signierte Abgabe
+[5/72] [chromium] › tests\e2e\spiel.spec.mjs:130:2 › Raumstation PEP-8 › Fehlererklärung, Hinweise und Lösungssperre
+[6/72] [chromium] › tests\e2e\spiel.spec.mjs:155:2 › Raumstation PEP-8 › Kapitel 5: Die Station ruft die Funktion auf
+[7/72] [chromium] › tests\e2e\spiel.spec.mjs:189:2 › Raumstation PEP-8 › Maschinen ab Kapitel 2 zeigen Variablen und Rückgabewerte
+[8/72] [chromium] › tests\e2e\spiel.spec.mjs:223:2 › Raumstation PEP-8 › Live-Einsatz: falscher Code verliert Wellen, kein Game Over
+[9/72] [chromium] › tests\e2e\spiel.spec.mjs:250:2 › Raumstation PEP-8 › Endlosschleife wird abgebrochen, Spiel bleibt bedienbar
+[10/72] [chromium] › tests\e2e\spiel.spec.mjs:263:2 › Raumstation PEP-8 › Englisch: neue Sprache ohne Codeänderung
+[11/72] [chromium] › tests\e2e\spiel.spec.mjs:282:2 › Raumstation PEP-8 › Layout passt sich an (Smartphone: Reiter)
+[12/72] [chromium] › tests\e2e\spike.spec.mjs:21:1 › Rundweg, Spur, Fehler und Endlosschleifen
+[13/72] [firefox] › tests\e2e\lehrkraft.spec.mjs:11:2 › Lehrkraft-Werkzeug › Schlüssel, Abgaben prüfen, Nachprüfung, Übersicht
+[14/72] [firefox] › tests\e2e\mobile_input.spec.mjs:12:1 › Desktop: Texteingabe direkt im Godot-Editor
+[15/72] [firefox] › tests\e2e\mobile_input.spec.mjs:25:1 › Touch: Code über das HTML-Eingabefeld bearbeiten
+[16/72] [firefox] › tests\e2e\spiel.spec.mjs:90:2 › Raumstation PEP-8 › Kapitel 0 bis 7 und Finale durchspielen, signierte Abgabe
+[17/72] [firefox] › tests\e2e\spiel.spec.mjs:130:2 › Raumstation PEP-8 › Fehlererklärung, Hinweise und Lösungssperre
+[18/72] [firefox] › tests\e2e\spiel.spec.mjs:155:2 › Raumstation PEP-8 › Kapitel 5: Die Station ruft die Funktion auf
+[19/72] [firefox] › tests\e2e\spiel.spec.mjs:189:2 › Raumstation PEP-8 › Maschinen ab Kapitel 2 zeigen Variablen und Rückgabewerte
+[20/72] [firefox] › tests\e2e\spiel.spec.mjs:223:2 › Raumstation PEP-8 › Live-Einsatz: falscher Code verliert Wellen, kein Game Over
+[21/72] [firefox] › tests\e2e\spiel.spec.mjs:250:2 › Raumstation PEP-8 › Endlosschleife wird abgebrochen, Spiel bleibt bedienbar
+[22/72] [firefox] › tests\e2e\spiel.spec.mjs:263:2 › Raumstation PEP-8 › Englisch: neue Sprache ohne Codeänderung
+[23/72] [firefox] › tests\e2e\spiel.spec.mjs:282:2 › Raumstation PEP-8 › Layout passt sich an (Smartphone: Reiter)
+[24/72] [firefox] › tests\e2e\spike.spec.mjs:21:1 › Rundweg, Spur, Fehler und Endlosschleifen
+[25/72] [webkit] › tests\e2e\lehrkraft.spec.mjs:11:2 › Lehrkraft-Werkzeug › Schlüssel, Abgaben prüfen, Nachprüfung, Übersicht
+[26/72] [webkit] › tests\e2e\mobile_input.spec.mjs:12:1 › Desktop: Texteingabe direkt im Godot-Editor
+[27/72] [webkit] › tests\e2e\mobile_input.spec.mjs:25:1 › Touch: Code über das HTML-Eingabefeld bearbeiten
+[28/72] [webkit] › tests\e2e\spiel.spec.mjs:90:2 › Raumstation PEP-8 › Kapitel 0 bis 7 und Finale durchspielen, signierte Abgabe
+[29/72] [webkit] › tests\e2e\spiel.spec.mjs:130:2 › Raumstation PEP-8 › Fehlererklärung, Hinweise und Lösungssperre
+[30/72] [webkit] › tests\e2e\spiel.spec.mjs:155:2 › Raumstation PEP-8 › Kapitel 5: Die Station ruft die Funktion auf
+[31/72] [webkit] › tests\e2e\spiel.spec.mjs:189:2 › Raumstation PEP-8 › Maschinen ab Kapitel 2 zeigen Variablen und Rückgabewerte
+[32/72] [webkit] › tests\e2e\spiel.spec.mjs:223:2 › Raumstation PEP-8 › Live-Einsatz: falscher Code verliert Wellen, kein Game Over
+[33/72] [webkit] › tests\e2e\spiel.spec.mjs:250:2 › Raumstation PEP-8 › Endlosschleife wird abgebrochen, Spiel bleibt bedienbar
+[34/72] [webkit] › tests\e2e\spiel.spec.mjs:263:2 › Raumstation PEP-8 › Englisch: neue Sprache ohne Codeänderung
+[35/72] [webkit] › tests\e2e\spiel.spec.mjs:282:2 › Raumstation PEP-8 › Layout passt sich an (Smartphone: Reiter)
+[36/72] [webkit] › tests\e2e\spike.spec.mjs:21:1 › Rundweg, Spur, Fehler und Endlosschleifen
+[37/72] [android-chrome] › tests\e2e\lehrkraft.spec.mjs:11:2 › Lehrkraft-Werkzeug › Schlüssel, Abgaben prüfen, Nachprüfung, Übersicht
+[38/72] [android-chrome] › tests\e2e\mobile_input.spec.mjs:12:1 › Desktop: Texteingabe direkt im Godot-Editor
+[39/72] [android-chrome] › tests\e2e\mobile_input.spec.mjs:25:1 › Touch: Code über das HTML-Eingabefeld bearbeiten
+[40/72] [android-chrome] › tests\e2e\spiel.spec.mjs:90:2 › Raumstation PEP-8 › Kapitel 0 bis 7 und Finale durchspielen, signierte Abgabe
+[41/72] [android-chrome] › tests\e2e\spiel.spec.mjs:130:2 › Raumstation PEP-8 › Fehlererklärung, Hinweise und Lösungssperre
+[42/72] [android-chrome] › tests\e2e\spiel.spec.mjs:155:2 › Raumstation PEP-8 › Kapitel 5: Die Station ruft die Funktion auf
+[43/72] [android-chrome] › tests\e2e\spiel.spec.mjs:189:2 › Raumstation PEP-8 › Maschinen ab Kapitel 2 zeigen Variablen und Rückgabewerte
+[44/72] [android-chrome] › tests\e2e\spiel.spec.mjs:223:2 › Raumstation PEP-8 › Live-Einsatz: falscher Code verliert Wellen, kein Game Over
+[45/72] [android-chrome] › tests\e2e\spiel.spec.mjs:250:2 › Raumstation PEP-8 › Endlosschleife wird abgebrochen, Spiel bleibt bedienbar
+[46/72] [android-chrome] › tests\e2e\spiel.spec.mjs:263:2 › Raumstation PEP-8 › Englisch: neue Sprache ohne Codeänderung
+[47/72] [android-chrome] › tests\e2e\spiel.spec.mjs:282:2 › Raumstation PEP-8 › Layout passt sich an (Smartphone: Reiter)
+[48/72] [android-chrome] › tests\e2e\spike.spec.mjs:21:1 › Rundweg, Spur, Fehler und Endlosschleifen
+[49/72] [ios-safari] › tests\e2e\lehrkraft.spec.mjs:11:2 › Lehrkraft-Werkzeug › Schlüssel, Abgaben prüfen, Nachprüfung, Übersicht
+[50/72] [ios-safari] › tests\e2e\mobile_input.spec.mjs:12:1 › Desktop: Texteingabe direkt im Godot-Editor
+[51/72] [ios-safari] › tests\e2e\mobile_input.spec.mjs:25:1 › Touch: Code über das HTML-Eingabefeld bearbeiten
+[52/72] [ios-safari] › tests\e2e\spiel.spec.mjs:90:2 › Raumstation PEP-8 › Kapitel 0 bis 7 und Finale durchspielen, signierte Abgabe
+[53/72] [ios-safari] › tests\e2e\spiel.spec.mjs:130:2 › Raumstation PEP-8 › Fehlererklärung, Hinweise und Lösungssperre
+[54/72] [ios-safari] › tests\e2e\spiel.spec.mjs:155:2 › Raumstation PEP-8 › Kapitel 5: Die Station ruft die Funktion auf
+[55/72] [ios-safari] › tests\e2e\spiel.spec.mjs:189:2 › Raumstation PEP-8 › Maschinen ab Kapitel 2 zeigen Variablen und Rückgabewerte
+[56/72] [ios-safari] › tests\e2e\spiel.spec.mjs:223:2 › Raumstation PEP-8 › Live-Einsatz: falscher Code verliert Wellen, kein Game Over
+[57/72] [ios-safari] › tests\e2e\spiel.spec.mjs:250:2 › Raumstation PEP-8 › Endlosschleife wird abgebrochen, Spiel bleibt bedienbar
+[58/72] [ios-safari] › tests\e2e\spiel.spec.mjs:263:2 › Raumstation PEP-8 › Englisch: neue Sprache ohne Codeänderung
+[59/72] [ios-safari] › tests\e2e\spiel.spec.mjs:282:2 › Raumstation PEP-8 › Layout passt sich an (Smartphone: Reiter)
+[60/72] [ios-safari] › tests\e2e\spike.spec.mjs:21:1 › Rundweg, Spur, Fehler und Endlosschleifen
+[61/72] [tablet] › tests\e2e\lehrkraft.spec.mjs:11:2 › Lehrkraft-Werkzeug › Schlüssel, Abgaben prüfen, Nachprüfung, Übersicht
+[62/72] [tablet] › tests\e2e\mobile_input.spec.mjs:12:1 › Desktop: Texteingabe direkt im Godot-Editor
+[63/72] [tablet] › tests\e2e\mobile_input.spec.mjs:25:1 › Touch: Code über das HTML-Eingabefeld bearbeiten
+[64/72] [tablet] › tests\e2e\spiel.spec.mjs:90:2 › Raumstation PEP-8 › Kapitel 0 bis 7 und Finale durchspielen, signierte Abgabe
+[65/72] [tablet] › tests\e2e\spiel.spec.mjs:130:2 › Raumstation PEP-8 › Fehlererklärung, Hinweise und Lösungssperre
+[66/72] [tablet] › tests\e2e\spiel.spec.mjs:155:2 › Raumstation PEP-8 › Kapitel 5: Die Station ruft die Funktion auf
+[67/72] [tablet] › tests\e2e\spiel.spec.mjs:189:2 › Raumstation PEP-8 › Maschinen ab Kapitel 2 zeigen Variablen und Rückgabewerte
+[68/72] [tablet] › tests\e2e\spiel.spec.mjs:223:2 › Raumstation PEP-8 › Live-Einsatz: falscher Code verliert Wellen, kein Game Over
+[69/72] [tablet] › tests\e2e\spiel.spec.mjs:250:2 › Raumstation PEP-8 › Endlosschleife wird abgebrochen, Spiel bleibt bedienbar
+[70/72] [tablet] › tests\e2e\spiel.spec.mjs:263:2 › Raumstation PEP-8 › Englisch: neue Sprache ohne Codeänderung
+[71/72] [tablet] › tests\e2e\spiel.spec.mjs:282:2 › Raumstation PEP-8 › Layout passt sich an (Smartphone: Reiter)
+[72/72] [tablet] › tests\e2e\spike.spec.mjs:21:1 › Rundweg, Spur, Fehler und Endlosschleifen
+  Slow test file: [android-chrome] › tests\e2e\spiel.spec.mjs (10.6m)
+  Slow test file: [chromium] › tests\e2e\spiel.spec.mjs (6.1m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  9 skipped
+  63 passed (36.4m)

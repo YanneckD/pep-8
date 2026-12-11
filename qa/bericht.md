@@ -16,7 +16,7 @@ python qa/alle_pruefungen.py --e2e    # zusätzlich Playwright auf 6 Browserprof
 **Ja, mit Einschränkungen.**
 Alle 75 Missionen sind inhaltlich tragfähig. Jede Musterlösung besteht 200 Seeds, jede automatisch umgebaute Alternativlösung wird akzeptiert, und in Live-Einsätzen scheitern fest eingetragene Werte überall. Vor dem Unterrichtseinsatz mussten aber zwei technische Lücken geschlossen werden: Schülercode konnte den Testrahmen umgehen (Punkte erschleichen, gesperrte Module erreichen), und ein nacktes `except:` um eine Endlosschleife ließ den Python-Kern hängen. Beide sind in Phase 3 behoben (Abschnitt 2, Status „behoben“). Offen bleiben didaktische Punkte (PRIMM-Lücken in Kapitel 0 und im Finale, drei Schwierigkeitssprünge) und der Praxistest mit echten Lernenden.
 
-Stand nach Phase 3: siehe Abschnitt 6 (Nachprüfung).
+Stand nach Phase 3 (Abschnitt 6): Alle Pflichtprüfungen sind grün. Die E2E-Tests laufen auf allen 6 Browserprofilen ohne Fehler (63 bestanden, 9 gewollt übersprungen). Es gibt 0 Anfragen an fremde Server, und der Python-Kern ist lokal nach etwa 2 s bereit. Es gibt keinen offenen Blocker und keinen offenen schweren Befund.
 
 ---
 
@@ -210,15 +210,15 @@ Siehe `qa/ergebnisse/didaktik.md` (Balken je Mission, markierte Sprünge und Pla
 
 | Profil | Art | Ergebnis |
 |---|---|---|
-| Chrome (Desktop) | Playwright Chromium | siehe Abschnitt 6 |
-| Firefox (Desktop) | Playwright Firefox | siehe Abschnitt 6 |
-| Safari (macOS) | **Emulation**: Playwright WebKit unter Windows | siehe Abschnitt 6 |
-| Chrome Android | **Emulation**: Chromium, Pixel 7 | siehe Abschnitt 6 |
-| Safari iOS | **Emulation**: WebKit, iPhone 15 | siehe Abschnitt 6 |
-| Tablet | **Emulation**: WebKit, iPad | siehe Abschnitt 6 |
+| Chrome (Desktop) | Playwright Chromium | ✓ 11 bestanden, 1 übersprungen, 0 Fehler |
+| Firefox (Desktop) | Playwright Firefox | ✓ 11 bestanden, 1 übersprungen, 0 Fehler |
+| Safari (macOS) | **Emulation**: Playwright WebKit unter Windows | ✓ 11 bestanden, 1 übersprungen, 0 Fehler |
+| Chrome Android | **Emulation**: Chromium, Pixel 7 | ✓ 10 bestanden, 2 übersprungen, 0 Fehler |
+| Safari iOS | **Emulation**: WebKit, iPhone 15 | ✓ 10 bestanden, 2 übersprungen, 0 Fehler |
+| Tablet | **Emulation**: WebKit, iPad | ✓ 10 bestanden, 2 übersprungen, 0 Fehler |
 | Edge | nicht getrennt geprüft (Chromium-Basis wie Chrome) | – |
 
-Die E2E-Suite blockiert keine Anfragen, zeichnet aber jede Anfrage an fremde Hosts auf und erwartet null (`tests/e2e/spiel.spec.mjs:126`). Sie sammelt außerdem `pageerror`-Ereignisse.
+Stand: Build 03:59:48 mit allen Behebungen. Übersprungen wird nur, was für das Gerät nicht gilt (siehe Abschnitt 6). Die E2E-Suite blockiert keine Anfragen, zeichnet aber jede Anfrage an fremde Hosts auf und erwartet null (`tests/e2e/spiel.spec.mjs:126`). Sie sammelt außerdem `pageerror`-Ereignisse.
 
 ### 3.6 Rückmeldung bei Anfängerfehlern
 
@@ -231,7 +231,7 @@ Die E2E-Suite blockiert keine Anfragen, zeichnet aber jede Anfrage an fremde Hos
 Der Prüfzeitraum war auf eine Stunde begrenzt. Dadurch blieb Folgendes offen:
 
 - **Echte Geräte:** kein Mac, kein iPhone, kein Android-Gerät. Nur Playwright-Emulation; WebKit unter Windows ist nicht identisch mit Safari.
-- **Ladezeiten** beim ersten und zweiten Start sowie Speicherverlauf über ein ganzes Kapitel im Browser: nicht gemessen. Der Speicher nach 20 Abbrüchen wurde nur in der Python-Laufzeit geprüft, ohne Browser. Messwerte gibt es nur, wenn `psutil` installiert ist.
+- **Ladezeiten:** nur lokal ohne Netzwerkdrosselung gemessen (Abschnitt 6). **Speicherverlauf** über ein ganzes Kapitel im Browser: nicht gemessen. Der Speicher nach 20 Abbrüchen wurde nur in der Python-Laufzeit geprüft, ohne Browser. Messwerte gibt es nur, wenn `psutil` installiert ist.
 - **Speicherstand:** Beschädigte Datei per Code-Durchsicht und neuem GUT-Test geprüft (S-06). Eine ältere Speicherversion wurde nur per Code-Durchsicht geprüft: `from_dict` ergänzt fehlende Felder mit Standardwerten. Falsche Typen (z. B. `missionen` als Liste) würden ungeprüft übernommen (Verdacht, nicht nachgestellt). Gelöschter Browserspeicher wurde nicht im Browser getestet.
 - **Lehrkraft-Werkzeug:** Die Bedienoberfläche wurde nur über die vorhandene E2E-Prüfung (`lehrkraft.spec.mjs`) getestet. „Gleiche Ergebnisse im Werkzeug wie im Spiel“ ist gegeben, weil beide dieselbe Python-Laufzeit mit demselben Seed nutzen (`lehrkraft.py` schickt eine normale Testanfrage). Ein eigener Vergleich über alle Musterlösungen im Browser wurde nicht gemacht.
 - **Pseudo-Sprache (+40 % Textlänge), Tastaturbedienung, Schriftskalierung, Bedienung auf dem kleinsten Bildschirm:** nicht geprüft. Nur die vorhandene E2E-Prüfung „Layout passt sich an (Smartphone: Reiter)“ und `mobile_input.spec.mjs` laufen mit. WCAG-Kontraste wurden nur rechnerisch aus der Farbpalette geprüft (G-06), nicht am gerenderten Bild.
@@ -265,8 +265,30 @@ Nach allen Behebungen erneut ausgeführt: `python qa/alle_pruefungen.py` am 11.1
 
 ### E2E im Browser
 
-E2E_PLATZHALTER
+`npm run build` (03:59:48, Exit 0, `qa/ergebnisse/build.log`) und danach Playwright auf allen 6 Profilen (`qa/ergebnisse/e2e.log`). Der Build enthält alle Behebungen: Keine Datei in `content/`, `python/`, `core/` oder `game/` ist jünger als `build/web/index.pck`.
+
+**Ergebnis: 63 bestanden, 0 fehlgeschlagen, 9 übersprungen (36,4 min).** Die 9 übersprungenen Tests sind laut Testcode gewollt: Das Lehrkraft-Werkzeug wird nur am Desktop geprüft, und Touch-Eingabe und Tastatur-Eingabe haben je einen eigenen Test für ihre Geräteart. Je Profil läuft dabei der komplette Durchlauf „Kapitel 0 bis 7 und Finale durchspielen, signierte Abgabe“, also die Musterlösungen aller Missionen im echten Browser. Außerdem laufen jeweils der Englisch-Test, das Layout, die Laufzeit-Prüfung (Rundweg, Spur, Fehler, Endlosschleifen) und null Anfragen an fremde Hosts.
+
+Zwei frühere Läufe wurden abgebrochen, weil danach noch Behebungen kamen. Bis zum Abbruch gab es keine Fehler (Logs `e2e_alter_build_abgebrochen.log`, `e2e_zwischenstand_abgebrochen.log`).
 
 ### Ladezeiten
 
-LADEZEIT_PLATZHALTER
+`node qa/ladezeit.mjs` gegen den lokalen Build (Chromium, Playwright, `qa/ergebnisse/ladezeit.json`):
+
+| | Engine bereit | Python-Kern bereit |
+|---|---|---|
+| erster Start (leerer Cache) | 1,0 s | 1,9 s |
+| zweiter Start (Cache) | 0,6 s | 1,9 s |
+
+Externe Anfragen: **0** (Pyodide und alle Inhalte kommen vom eigenen Server). Einschränkung: Gemessen wurde lokal ohne Netzwerkdrosselung. Über eine Schul-WLAN-Leitung dauert der erste Start wegen der Pyodide-Dateien (mehrere MB) deutlich länger, das wurde nicht simuliert. Die Marke „Inhalte geladen“ wurde beim ersten Start nicht erfasst (Wert leer), deshalb fehlt sie in der Tabelle.
+
+### Gesamtstand
+
+Nach Phase 3 gibt es keinen offenen Blocker und keinen offenen schweren Befund. Alle 6 schweren Befunde (S-01 bis S-06) sind behoben und durch Tests abgesichert. | Schwere | gesamt | behoben | offen |
+|---|---|---|---|
+| Blocker | 0 | – | – |
+| Schwer | 6 | 6 | 0 |
+| Mittel | 11 | 7 | 4: M-04, M-05, M-10, M-11 (Information); dazu M-07 teilweise behoben |
+| Gering | 7 | 3 | 2: G-06, G-07; G-03 Verdacht, G-05 kein Handlungsbedarf |
+
+Die offenen Punkte brauchen inhaltliche Entscheidungen (PRIMM-Abfolge, Schwierigkeit, Gestaltung) oder sind nur Hinweise.
