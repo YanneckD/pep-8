@@ -1,6 +1,6 @@
 # Texte: Satzlängen und Begriffe (automatisch erzeugt)
 
-Sätze gesamt: 901, Durchschnitt 7.1 Wörter, über 20 Wörter: 3
+Sätze gesamt: 912, Durchschnitt 7.1 Wörter, über 20 Wörter: 3
 
 ## Lange Sätze
 
@@ -16,6 +16,6 @@ Sätze gesamt: 901, Durchschnitt 7.1 Wörter, über 20 Wörter: 3
 |---|---|
 | Variable | `\bVariablen?\b`: 24, `\bSpeicher(platz|zelle)?\b`: 0, `\bKisten?\b`: 0 |
 | Funktion | `\bFunktion(en)?\b`: 20, `\bWerkzeug(e)?\b`: 27, `\bUnterprogramm\b`: 0 |
-| Rückgabewert | `\bRückgabewert`: 0, `\bzurückgeben|gibt .* zurück`: 22, `\bliefert\b`: 14 |
-| Liste | `\bListen?\b`: 52, `\bArray\b`: 0, `\bRegal\b`: 0 |
+| Rückgabewert | `\bRückgabewert`: 0, `\bzurückgeben|gibt .* zurück`: 21, `\bliefert\b`: 14 |
+| Liste | `\bListen?\b`: 53, `\bArray\b`: 0, `\bRegal\b`: 0 |
 | Text (str) | `\bText(e)?\b`: 35, `\bString(s)?\b`: 4, `\bZeichenkette`: 0 |

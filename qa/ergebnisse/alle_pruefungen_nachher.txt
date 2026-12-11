@@ -1,16 +1,16 @@
 
 === Python-Unittests ===
-...............................................
+.......................................................
 ----------------------------------------------------------------------
-Ran 47 tests in 0.404s
+Ran 55 tests in 0.370s
 
 OK
 
 === Inhaltsprüfer (Projekt) ===
-Missionen geprüft: 75, Probleme: 0
+Missionen geprüft: 86, Probleme: 0
 
 === Godot-Unittests (GUT) ===
-WARNING: Spielstand beschädigt, gesichert unter user://test_spielstand_beschaedigt_1796958164.json
+WARNING: Spielstand beschädigt, gesichert unter user://test_spielstand_beschaedigt_1796984341.json
    at: push_warning (core/variant/variant_utility.cpp:1033)
    GDScript backtrace (most recent call first):
        [0] load_file (res://core/save/save_service.gd:64)
@@ -24,18 +24,18 @@ WARNING: Spielstand beschädigt, gesichert unter user://test_spielstand_beschaed
        [8] _init (res://addons/gut/gut_cmdln.gd:39)
 
 === Missionen: Seeds/Mutanten/Alternativen ===
-de k07_m07_parsons_gueltig                  parsons          seeds:  0 mut:  8/9   alt:✓✓    schr:42/3000
-de k07_m08_schreiben_sensorleser            schreiben        seeds:  0 mut: 11/13  alt:✓✓    schr:49/3000
-de k07_m09_live_stoersignal                 schreiben        seeds:  0 mut: 31/32  alt:✓✓✓   schr:78/4000
+de k07_m03b_reparatur_absturz               reparatur        seeds:  0 mut:  5/7   alt:✓✓✓   schr:5/3000
 de fin_m01_vorhersage_kombiniert            vorhersage       seeds:  - mut:  0/0   alt:      schr:-/-
 de fin_m02_reparatur_kernzugang             reparatur        seeds:  0 mut: 14/14  alt:✓✓    schr:12/3000
 de fin_m03_live_stufe1_radar                schreiben        seeds:  0 mut: 24/24  alt:✓✓    schr:4/2000
 de fin_m04_live_stufe2_wellen               schreiben        seeds:  0 mut: 18/18  alt:✓✓    schr:35/3000
-de fin_m05_live_stufe3_angriffsplan         schreiben        seeds:  0 mut: 23/23  alt:✓✓    schr:73/4000
-de fin_m06_live_stufe4_kernsensoren         schreiben        seeds:  0 mut: 21/22  alt:✓✓    schr:72/4000
+de fin_m04p_vorhersage_funkpause            vorhersage       seeds:  - mut:  0/0   alt:      schr:-/-
+de fin_m05_live_stufe3_angriffsplan         schreiben        seeds:  0 mut: 30/30  alt:✓✓✓   schr:73/4000
+de fin_m06_live_stufe4_kernsensoren         schreiben        seeds:  0 mut: 24/26  alt:✓✓✓   schr:91/4000
+de fin_m02b_reparatur_kernzugang            reparatur        seeds:  0 mut:  9/9   alt:✓✓    schr:15/3000
 en k01_m05_repair_text_number               reparatur        seeds:  0 mut:  9/9   alt:✓     schr:4/3000
 
-Missionen: 75; Blocker/Schwer: 0
+Missionen: 86; Blocker/Schwer: 0
 
 === Parsons ===
 de k01_m08_parsons_reserve            lösbar:✓ ablenker:2 versehentlich richtig:- gültige Nachbartausche:1
@@ -62,10 +62,6 @@ Probleme: 0
 Fälle: 36, abweichend: 0
 
 === Sicherheit/Manipulation ===
-✓ gesperrt: f-String mit Dunder -> gesperrt
-✓ gesperrt: import sys -> import_gesperrt
-✓ gesperrt: import os -> import_gesperrt
-✓ gesperrt: from js import window -> import_gesperrt
 ✓ gesperrt: import pyodide -> import_gesperrt
 ✓ gesperrt: import urllib -> import_gesperrt
 ✓ Endlosschleife: except: um while True -> endlosschleife
@@ -73,17 +69,23 @@ Fälle: 36, abweichend: 0
 ✓ Endlosschleife: except (ValueError, BaseException) -> endlosschleife
 ✓ Endlosschleife: try/finally mit Schleife -> endlosschleife
 – 20 Abbrüche: Speichermessung nicht verfügbar (psutil fehlt)
+✓ Desktop-Speichergrenze: Text mit 1,5 GB -> speicher
+✓ Desktop-Speichergrenze: Liste mit 2,4 GB -> speicher
+✓ Desktop-Speichergrenze: Liste 10**10 -> speicher
+✓ Desktop mit Speichergrenze: 61/61 Musterlösungen bestehen []
 Verstöße: 0
 
 === Lehrkraft-Werkzeug: Ähnlichkeit/Signatur ===
-Abgeschrieben (umbenannt, Kommentare, Leerzeilen) erkannt: 43/43; nicht erkannt: []
-Unabhängige, anders gebaute Lösungen fälschlich als Abschreiben markiert: 1/8 = 12 %  [('k07_m05_veraendern_mittelwert', 0.941)]
+Abgeschrieben (umbenannt, Kommentare, Leerzeilen) erkannt: 53/53; nicht erkannt: []
+Abschreiben einer abweichenden Lösung als Verdacht gemeldet: 10/10; nicht gemeldet: []
+Unabhängige, anders gebaute Lösungen fälschlich als Abschreiben markiert: 0/79 = 0 %  []
 Signaturen:
   gültige Datei: gueltig
   Punktzahl in der Datei geändert: ungueltig
   Schüler-ID auf andere Person geändert: ungueltig
   Code ausgetauscht: ungueltig
   Signatur entfernt: unsigniert
+Spielversion: {'core/game_state.gd': '0.2.0', 'teacher/web/lehrkraft.js': '0.2.0', 'package.json': '0.2.0'}
 Verstöße: 0
 
 === Kontraste (WCAG AA) ===
@@ -97,35 +99,33 @@ typ_tuple             9.7         8.6         7.6         9.1
 typ_dict              8.2         7.2         6.4         7.7 
 typ_func              9.6         8.5         7.5         9.0 
 typ_obj               7.0         6.2         5.5         6.6 
-Rahmenfarbe c_border: kleinster Kontrast 1.5:1 (Grafik, Ziel 3:1) ✗
+Rahmenfarbe c_border: kleinster Kontrast 3.1:1 (Grafik, Ziel 3:1)
 Kombinationen unter 4,5:1: 0
 
 === Didaktik-Tabellen ===
-- ✗ Kapitel 0: fehlende PRIMM-Phasen ['investigate', 'run']
-- ✗ Kapitel 99: fehlende PRIMM-Phasen ['modify', 'run']
-- ✗ Kapitel 99: make vor modify
+- ✓ keine Verstöße
 geschrieben: qa\ergebnisse\didaktik.md
 
 === Texte (Satzlänge, Begriffe) ===
 # Texte: Satzlängen und Begriffe (automatisch erzeugt)
 
-Sätze gesamt: 782, Durchschnitt 7.1 Wörter, über 20 Wörter: 2
+Sätze gesamt: 912, Durchschnitt 7.1 Wörter, über 20 Wörter: 3
 |---|---|
-| Variable | `\bVariablen?\b`: 20, `\bSpeicher(platz|zelle)?\b`: 0, `\bKisten?\b`: 0 |
-| Funktion | `\bFunktion(en)?\b`: 16, `\bWerkzeug(e)?\b`: 19, `\bUnterprogramm\b`: 0 |
-| Rückgabewert | `\bRückgabewert`: 0, `\bzurückgeben|gibt .* zurück`: 19, `\bliefert\b`: 12 |
-| Liste | `\bListen?\b`: 45, `\bArray\b`: 0, `\bRegal\b`: 0 |
-| Text (str) | `\bText(e)?\b`: 34, `\bString(s)?\b`: 3, `\bZeichenkette`: 0 |
+| Variable | `\bVariablen?\b`: 24, `\bSpeicher(platz|zelle)?\b`: 0, `\bKisten?\b`: 0 |
+| Funktion | `\bFunktion(en)?\b`: 20, `\bWerkzeug(e)?\b`: 27, `\bUnterprogramm\b`: 0 |
+| Rückgabewert | `\bRückgabewert`: 0, `\bzurückgeben|gibt .* zurück`: 21, `\bliefert\b`: 14 |
+| Liste | `\bListen?\b`: 53, `\bArray\b`: 0, `\bRegal\b`: 0 |
+| Text (str) | `\bText(e)?\b`: 35, `\bString(s)?\b`: 4, `\bZeichenkette`: 0 |
 
 === Zusammenfassung ===
-✓ Python-Unittests (0.6 s)
-✓ Inhaltsprüfer (Projekt) (7.6 s)
-✓ Godot-Unittests (GUT) (3.0 s)
-✓ Missionen: Seeds/Mutanten/Alternativen (58.3 s)
-✓ Parsons (1.5 s)
-✓ Rückmeldung Anfängerfehler (0.4 s)
-✓ Sicherheit/Manipulation (11.5 s)
-✓ Lehrkraft-Werkzeug: Ähnlichkeit/Signatur (0.3 s)
-✓ Kontraste (WCAG AA) (0.1 s)
-! Didaktik-Tabellen (0.2 s)  [nur Bericht]
+✓ Python-Unittests (0.5 s)
+✓ Inhaltsprüfer (Projekt) (5.2 s)
+✓ Godot-Unittests (GUT) (2.1 s)
+✓ Missionen: Seeds/Mutanten/Alternativen (42.1 s)
+✓ Parsons (0.9 s)
+✓ Rückmeldung Anfängerfehler (0.2 s)
+✓ Sicherheit/Manipulation (7.6 s)
+✓ Lehrkraft-Werkzeug: Ähnlichkeit/Signatur (0.2 s)
+✓ Kontraste (WCAG AA) (0.0 s)
+✓ Didaktik-Tabellen (0.1 s)  [nur Bericht]
 ✓ Texte (Satzlänge, Begriffe) (0.1 s)  [nur Bericht]

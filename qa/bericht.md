@@ -1,6 +1,6 @@
 # QA-Bericht „Raumstation PEP-8“
 
-*Unabhängige Prüfung gegen den Auftrag (`Prompt_Raumstation_PEP-8`, `docs/`). Prüfstand: Commit `1fc46d9` (Finale), 11.12.2026, 03:31–04:30 Uhr. Alle Entscheidungen und Änderungen stehen in [log.md](log.md).*
+*Unabhängige Prüfung gegen den Auftrag (`Prompt_Raumstation_PEP-8`, `docs/`). Prüfstand: Commit `1fc46d9` (Finale), 11.12.2026, 03:31–04:38 Uhr; Runde 2 auf Commit `2764e4d` (nach der Balance-Prüfung), bis 11:35 Uhr. Alle Entscheidungen und Änderungen stehen in [log.md](log.md).*
 
 Alle automatischen Prüfungen startet **ein** Befehl:
 
@@ -14,9 +14,9 @@ python qa/alle_pruefungen.py --e2e    # zusätzlich Playwright auf 6 Browserprof
 ## 1. Kurzfazit
 
 **Ja, mit Einschränkungen.**
-Alle 75 Missionen sind inhaltlich tragfähig. Jede Musterlösung besteht 200 Seeds, jede automatisch umgebaute Alternativlösung wird akzeptiert, und in Live-Einsätzen scheitern fest eingetragene Werte überall. Vor dem Unterrichtseinsatz mussten aber zwei technische Lücken geschlossen werden: Schülercode konnte den Testrahmen umgehen (Punkte erschleichen, gesperrte Module erreichen), und ein nacktes `except:` um eine Endlosschleife ließ den Python-Kern hängen. Beide sind in Phase 3 behoben (Abschnitt 2, Status „behoben“). Offen bleiben didaktische Punkte (PRIMM-Lücken in Kapitel 0 und im Finale, drei Schwierigkeitssprünge) und der Praxistest mit echten Lernenden.
+Alle Missionen (75 in Runde 1, 86 in Runde 2) sind inhaltlich tragfähig. Jede Musterlösung besteht 200 Seeds, jede automatisch umgebaute Alternativlösung wird akzeptiert, und in Live-Einsätzen scheitern fest eingetragene Werte überall. Vor dem Unterrichtseinsatz mussten aber zwei technische Lücken geschlossen werden: Schülercode konnte den Testrahmen umgehen (Punkte erschleichen, gesperrte Module erreichen), und ein nacktes `except:` um eine Endlosschleife ließ den Python-Kern hängen. Beide sind in Phase 3 behoben (Abschnitt 2, Status „behoben“). Offen bleiben didaktische Punkte (PRIMM-Lücken in Kapitel 0 und im Finale, drei Schwierigkeitssprünge) und der Praxistest mit echten Lernenden.
 
-Stand nach Phase 3 (Abschnitt 6): Alle Pflichtprüfungen sind grün. Die E2E-Tests laufen auf allen 6 Browserprofilen ohne Fehler (63 bestanden, 9 gewollt übersprungen). Es gibt 0 Anfragen an fremde Server, und der Python-Kern ist lokal nach etwa 2 s bereit. Es gibt keinen offenen Blocker und keinen offenen schweren Befund.
+Stand nach Runde 2 (Abschnitt 6): Alle Pflichtprüfungen sind grün, ebenso E2E auf Chromium und Firefox (24 bestanden). Alle 25 Befunde sind behoben oder ohne Handlungsbedarf. Es bleiben der Praxistest und echte Geräte. Die erste Runde hatte alle 6 Browserprofile grün (63 bestanden); WebKit, Android, iOS und Tablet sind seit den späteren Änderungen nicht erneut geprüft.
 
 ---
 
@@ -100,12 +100,14 @@ Keine. Keine Musterlösung scheitert (0 Fehlschläge bei 51 Code-/Parsons-Missio
 - Ort: `k01_m09_schreiben_kuehlung`. Der Auftrag verlangt „mit einem f-String“, erklärt ihn aber nicht. Die Erklärung steht erst in Hinweis 2, und es ist die erste Stelle im Spiel, an der f-Strings vorkommen.
 - Behebung: Ein Satz mit Beispiel im Auftrag ergänzt.
 
-**M-04 · 2.3 PRIMM · Kapitel 0 und Finale durchlaufen nicht alle fünf Phasen** — offen
+**M-04 · 2.3 PRIMM · Kapitel 0 und Finale durchlaufen nicht alle fünf Phasen** — behoben (Runde 2: begründet und dokumentiert)
+- Behebung (Runde 2, Entscheidung des Nutzers: Regel anpassen, keine neuen Missionen): Jede Vorhersage-Mission führt den Code danach sichtbar Schritt für Schritt aus (`mission_screen.gd`, `_on_submit_prediction`). Run ist darin also enthalten. Kapitel 0 (Einstieg) und Finale (Abrufübung) sind in `docs/didaktik.md` §1 als begründete Ausnahmen beschrieben, ebenso in `qa/didaktik_tabellen.py` (`PRIMM_AUSNAHMEN`). Der falsche Satz „Jedes Kapitel durchläuft alle fünf Phasen“ ist korrigiert. Ergebnis: keine Regelverstöße mehr.
 - Kapitel 0: nur predict → modify → make (es fehlen run und investigate). Finale: predict → investigate → 4× make (es fehlen run und modify; „make“ kommt ohne vorheriges „modify“).
 - Bewertung: Für das Tutorial-Kapitel 0 und das Abschlusskapitel ist das vertretbar, widerspricht aber dem Auftrag („jedes Kapitel durchläuft alle fünf Phasen“) und `docs/didaktik.md` §1.
 - Vorschlag: In Kapitel 0 eine kurze Run-/Investigate-Mission ergänzen (z. B. „Zeile anklicken: Welche Zeile gibt nichts aus?“, Kommentar). Im Finale vor Stufe 1 eine Modify-Aufgabe einschieben, oder die Abweichung in `didaktik.md` ausdrücklich begründen. Inhaltliche Neuplanung ist Sache der Autorin bzw. des Autors, deshalb nicht geändert.
 
-**M-05 · 2.3 Schwierigkeitskurve · drei deutliche Sprünge** — offen
+**M-05 · 2.3 Schwierigkeitskurve · drei deutliche Sprünge** — behoben (Runde 2: abgefedert, im Praxistest beobachten)
+- Behebung (Runde 2, Entscheidung: mehr vorgeben): k02_m09 hat der Balance-Agent über ein erweitertes k02_m08 (elif, and) entschärft. k04_m05: Das `if angriff == "EMP":` steht im Startcode, Lernende ergänzen die append-Aufrufe und den else-Zweig. k06_m05: Der Startcode filtert mit `absender in zeile`, also genau der adressierten Fehlvorstellung. Lernende ersetzen nur die Bedingung, und `startswith()` wird im Auftrag mit zwei Beispielen erklärt. Neue Spalte „Eigenanteil“ in `qa/ergebnisse/didaktik.md`: Lernende schreiben in k04_m05 3 statt 4 Zeilen selbst, in k06_m05 1 statt 2. Die Sprungformel misst weiter die Musterlösung, sie wurde bewusst nicht angepasst. Ob der Sprung im Unterricht noch spürbar ist, zeigt erst der Praxistest.
 - `k02_m09` Live (+8 gegenüber k02_m08: vier Bedingungen, Tiefe 2 direkt nach einer Einzeiler-Aufgabe), `k04_m05` Modify (+8,5), `k06_m05` Modify (+9,5, neue Methode `startswith` plus Tiefe 3). Kurve und Werte: `qa/ergebnisse/didaktik.md`.
 - Vorschlag: Im Praxistest (praxistest.md) diese drei Missionen gezielt beobachten. Gegebenenfalls eine Zwischenaufgabe einfügen oder Bausteine und Startcode stärker vorgeben.
 
@@ -113,7 +115,8 @@ Keine. Keine Musterlösung scheitert (0 Fehlschläge bei 51 Code-/Parsons-Missio
 - Im Kopf steht „erster Entwicklungsdurchgang (Kapitel 0 und 1 spielbar)“. In der Fehlvorstellungstabelle stehen Kapitel 3, 4 und 5 noch als „geplant“. Die Tabelle in §4 beschreibt nur 11 Fehlvorstellungen, und zwar die von Kapitel 0 und 1 sowie drei damals geplante. Die Missionen nennen aber 51 verschiedene Fehlvorstellungen (Feld `fehlvorstellung`), und eine Zuordnung dieser 51 Schlüssel gab es in `didaktik.md` nicht.
 - Behebung: Kopfzeile und die drei „geplant“-Zeilen mit den echten Missionen aktualisiert. In §4 steht zusätzlich die vollständige Tabelle aller 51 Schlüssel mit Missionsnummern und -titeln (automatisch aus den Inhalten erzeugt, Vorlage `qa/ergebnisse/didaktik.md`).
 
-**M-07 · 2.3 Quellen · Angaben in `docs/didaktik.md`** — teilweise behoben
+**M-07 · 2.3 Quellen · Angaben in `docs/didaktik.md`** — behoben (Runde 2), ein Vermerk bleibt
+- Runde 2: Becker et al. (2019) mit allen 12 Autoren, S. 177–210 und DOI bestätigt und vollständig eingetragen. Bei GI (2016) war „Heft 183/184“ nicht belegbar; eingetragen ist die Angabe der GI Digital Library (LOG IN 36(1), Beilage, S. 1–88, Arbeitskreis „Bildungsstandards SII“). Bleibt: Sorva (2012), Lage des Fehlvorstellungskatalogs im Anhang nicht am Original geprüft.
 - KMK-EPA Informatik ohne Datum: richtig ist „Beschluss vom 1.12.1989 i. d. F. vom 5.2.2004“ (ergänzt).
 - Bestätigt per Websuche: Denny, Luxton-Reilly & Carpenter (2014), S. 273–278; Ericson, Margulieux & Rick (2017), S. 20–29; GI (2008), LOG IN 28 (150/151). Für diese drei wurde der Vermerk „zu prüfen“ entfernt.
 - Nicht bestätigt (Vermerk bleibt): GI (2016), Heftnummer 183/184. Gefunden wurde nur „LOG IN 36, Beilage, Beschluss vom 29.01.2016“. Becker et al. (2019), Seiten 177–210; die Autorenliste schwankt je nach Quelle zwischen 10 und 12 Personen. Sorva (2012), Anhang.
@@ -123,12 +126,14 @@ Keine. Keine Musterlösung scheitert (0 Fehlschläge bei 51 Code-/Parsons-Missio
 - Ort: `core/game_state.gd` (`export_payload`). Im freien Spiel ohne Schlüssel wählt man einen Rufnamen. Der Hinweis lautet nur „kein echter Name nötig“, er schließt einen echten Namen also nicht aus. Der Rufname landete in jeder Exportdatei für die Lehrkraft, obwohl das Konzept „nur Pseudonyme“ verlangt und das Lehrkraft-Werkzeug das Feld nirgends nutzt.
 - Behebung: Das Feld wird nicht mehr exportiert, lokal bleibt es für die Anrede. Der Hinweis lautet jetzt „Bitte nicht deinen echten Namen, sondern einen Fantasienamen“ (de/en).
 
-**M-10 · 2.6 Lehrkraft-Werkzeug · Exporte älterer Spielversionen fallen nicht auf** — offen
+**M-10 · 2.6 Lehrkraft-Werkzeug · Exporte älterer Spielversionen fallen nicht auf** — behoben (Runde 2)
+- Behebung (Entscheidung: nur Versionsnummer): `GAME_VERSION`, `package.json` und das Lehrkraft-Werkzeug (`SPIELVERSION`) stehen auf 0.2.0. Abgaben anderer Versionen tragen in der Liste die Marke „andere Spielversion (x)“. In den Details steht ein Satz dazu, dass die Nachprüfung die aktuellen Tests nutzt. `qa/lehrkraft_pruefen.py` meldet einen Verstoß, wenn die drei Angaben auseinanderlaufen. Pflege: Bei jeder Änderung an Missionen oder Tests muss die Version erhöht werden (Kommentar in `lehrkraft.js`).
 - Ort: `core/game_state.gd` (`GAME_VERSION = "0.1.0"`, seit Projektbeginn unverändert), `teacher/web/lehrkraft.js:520` (zeigt die Version nur als Text an).
 - Nachstellen: Ein Export von vor einer Inhaltsänderung (z. B. vor diesem QA-Durchgang mit den geänderten Tests von k01_m05) wird ohne Warnung angenommen. Die erneute Ausführung nutzt die **aktuellen** Tests, das Ergebnis kann also vom Spiel abweichen.
 - Vorschlag: Die Build-Kennung (`build/web/build.json`) oder einen Hash der Inhalte in den Export schreiben. Das Lehrkraft-Werkzeug warnt dann bei einer Abweichung.
 
-**M-11 · 2.6 Ähnlichkeit · Quote falscher Treffer** — offen (Information)
+**M-11 · 2.6 Ähnlichkeit · Quote falscher Treffer** — behoben (Runde 2)
+- Behebung: Ein Paar gilt jetzt auch dann als „durch die Musterlösung erklärt“, wenn die beiden einander nicht ähnlicher sind als jede einzelne der Musterlösung (`lehrkraft.py`, Spielraum 0,02). Die Prüfung ist erweitert (alle Fassungen gegeneinander, 79 Paare). Neu wird auch geprüft, ob die Kopie einer deutlich anderen Lösung Verdacht bleibt. Vorher 2/79 Fehltreffer, nachher **0/79**. Kopien werden weiter erkannt: 53/53 Musterlösungs-Kopien und 10/10 Kopien abweichender Lösungen als Verdacht. Zwei neue Unittests.
 - `python qa/lehrkraft_pruefen.py`: Abgeschriebener Code (umbenannte Variablen, andere Kommentare und Leerzeilen) wird bei Schwelle 90 % in **43/43** Missionen erkannt. Unabhängige, anders gebaute richtige Lösungen (while statt for, Zwischenvariable) werden in **1 von 8** Fällen (12 %) als ähnlich markiert, ohne den Vermerk „nahe Musterlösung“: k07_m05, Ähnlichkeit 0,94.
 - Bewertung: Die Stichprobe ist klein, und die Alternativen sind aus der Musterlösung abgeleitet, also eher zu ähnlich als echte Schülerlösungen. Bei kurzen Aufgaben ist hohe Ähnlichkeit normal. Das Werkzeug kennzeichnet sie deshalb mit „nahe Musterlösung“.
 - Vorschlag: Im Lehrkraft-Werkzeug einen Satz ergänzen: „Hohe Ähnlichkeit ist ein Anlass für ein Gespräch, kein Beweis.“ Echte Klassendaten im Praxistest auswerten.
@@ -146,17 +151,24 @@ Keine. Keine Musterlösung scheitert (0 Fehlschläge bei 51 Code-/Parsons-Missio
 **G-02 · 2.1 · fin_m03: Grenze Geschwindigkeit 121 ungetestet** — behoben
 - Mutant `geschwindigkeit <= 121` überlebt. Randfall „5000, Signal 60, Geschwindigkeit 121“ ergänzt.
 
-**G-03 · 2.5 · Desktop-Laufzeit ohne Speichergrenze** — Verdacht
+**G-03 · 2.5 · Desktop-Laufzeit ohne Speichergrenze** — bestätigt und behoben (Runde 2)
+- Nachgestellt über den echten Desktop-Einstieg `python/pep8_cli.py`: 1,5 GB Text wurden ohne Fehler angelegt. Behebung: Prozessgrenze 1 GB beim Start (Windows Job Object, sonst `RLIMIT_AS`; `PEP8_SPEICHER_MB`). Zu große Anforderungen enden mit der vorhandenen Erklärung „speicher“. `qa/sicherheit_pruefen.py` prüft 3 Speicherfälle sowie alle 61 Musterlösungen mit Tests über den begrenzten Einstieg (61/61 bestehen). Eine richtige Lösung bricht also nicht ab.
 - `x = "a" * (10**10)` legt lokal 10 GB an (1,2 s, kein Fehler). Im Browser begrenzt WebAssembly den Speicher (MemoryError → Erklärung `speicher`); das konnte nicht im Browser nachgestellt werden. Der Desktop-Runner ist laut Kopfkommentar nur für die Entwicklung gedacht.
 
 **G-04 · 2.1 Vorhersage · Freitext-Toleranz bei Listen** — behoben (vorsorglich)
 - `Prediction.matches` lehnte `[1,2]` gegenüber `[1, 2]` und `["a"]` gegenüber `['a']` ab. Zurzeit hat keine Freitext-Vorhersage ein Listenziel (k01_m02 und k03_m01 fragen nach Zahlen), heute also ohne Wirkung. Behoben: Bei Listen sind Leerzeichen an Kommas und Klammern sowie die Art der Anführungszeichen egal. Leerzeichen *in* Texten, die Reihenfolge und die Groß-/Kleinschreibung (`true` ≠ `True`) bleiben streng, weil das didaktisch gewollt ist (GUT-Test `test_listen_tolerant`).
 
-**G-06 · 2.8 Barrierearmut · Rahmenfarbe mit wenig Kontrast** — offen
+**G-06 · 2.8 Barrierearmut · Rahmenfarbe mit wenig Kontrast** — behoben (Runde 2)
+- Behebung: `c_border` #2d4268 → #4b6ead (gleicher Farbton): mindestens 3,05:1 gegenüber allen Hintergründen (WCAG 1.4.11). Die 15 anderen Verwendungen sind durchgesehen; keine liegt unter Text, alle gewinnen Kontrast.
 - `python qa/kontrast_pruefen.py`: Alle Textfarben (inkl. Typfarben der Variablen) erreichen auf allen Hintergründen mindestens 5,5:1 (WCAG AA: 4,5:1). Nur die Rahmenfarbe `c_border` (#2d4268) liegt auf den Panels bei 1,5:1. Wo der Rahmen allein ein Eingabefeld oder einen Knopf abgrenzt, verlangt WCAG 1.4.11 mindestens 3:1. Der Hochkontrastmodus (weiße Rahmen) behebt das. Vorschlag: Rahmen im Standarddesign aufhellen (z. B. #5a76a8). Typen werden nie nur über die Farbe gezeigt, es gibt immer ein Symbol (`#`, `Aa`, `✓✗` …).
 
-**G-07 · 2.7 Lokalisierung · drei feste deutsche Texte im Startbildschirm** — offen
+**G-07 · 2.7 Lokalisierung · drei feste deutsche Texte im Startbildschirm** — behoben (Runde 2)
+- Behebung: Die drei Texte sind zweisprachig (`_vor_laden` in `boot_screen.gd`). `Ui.t` geht dort nicht, weil die Übersetzungen erst mit den Inhalten geladen werden. Ohne gewählte Sprache entscheidet die Systemsprache.
 - `game/screens/boot_screen.gd:46–50`: „Lade Stationsdaten …“, „FEHLER: …“ und „Die Inhalte konnten nicht geladen werden …“ laufen nicht über das Übersetzungssystem. Das ist teilweise begründet, weil sie erscheinen, bevor die Sprache geladen ist. „Lade Stationsdaten“ könnte aber zweisprachig sein. Sonst wurden keine festen UI-Texte gefunden (Suche nach Textzuweisungen ohne `Ui.t`).
+
+**G-08 · 2.1 Vorgriff · `upper()` in der neuen Finale-Mission fin_m04p** — behoben (Runde 2)
+- Gefunden in Runde 2 an einer Mission, die der Balance-Agent neu angelegt hat: Die Vorhersage nutzt `teile[2].upper()`. `upper()` wird nirgends eingeführt, nur `lower()` in Kapitel 6; erklärt wird es erst in der Rückmeldung nach der Antwort. Nachweis: `qa/missionen_pruefen.py` meldet „vorgriff:1“.
+- Behebung: Tipp im Auftrag: „upper() funktioniert wie lower() aus Kapitel 6, schreibt einen Text aber in Großbuchstaben.“ Danach meldet die Prüfung keinen Vorgriff mehr.
 
 **G-05 · 2.1 Mutationstest · Ausgaben werden oft nicht geprüft** — kein Handlungsbedarf
 - In 14 Missionen überlebt das Weglassen der letzten `print`-Zeile. Die Aufträge verlangen dort aber Werte in Variablen, keine Ausgabe (geprüft je Auftragstext). Wo eine Ausgabe verlangt ist (k01_m05, k01_m09), prüfen die Tests sie.
@@ -282,13 +294,38 @@ Zwei frühere Läufe wurden abgebrochen, weil danach noch Behebungen kamen. Bis 
 
 Externe Anfragen: **0** (Pyodide und alle Inhalte kommen vom eigenen Server). Einschränkung: Gemessen wurde lokal ohne Netzwerkdrosselung. Über eine Schul-WLAN-Leitung dauert der erste Start wegen der Pyodide-Dateien (mehrere MB) deutlich länger, das wurde nicht simuliert. Die Marke „Inhalte geladen“ wurde beim ersten Start nicht erfasst (Wert leer), deshalb fehlt sie in der Tabelle.
 
+### Runde 2 (11.12.2026, nach Rückfragen an den Nutzer)
+
+Nach Phase 3 hat der Nutzer zu allen offenen Punkten entschieden (`qa/log.md`, „Nachtrag“). Zwischen den Runden hat der Balance-Agent Spielmechanik und Inhalte erweitert (bis Commit 2764e4d, 86 statt 75 Missionen). Runde 2 setzt auf diesem Stand auf. Geändert wurden M-04, M-05, M-07, M-10, M-11, G-03, G-06 und G-07; neu gefunden und behoben wurde G-08.
+
+Nachprüfung um 11:30 Uhr: `python qa/alle_pruefungen.py` (`qa/ergebnisse/alle_pruefungen_nachher.txt`) ist **grün, Exit-Code 0**. Erstmals melden auch die Didaktik-Tabellen keinen Verstoß.
+
+| Prüfung | Ergebnis Runde 2 |
+|---|---|
+| Python-Unittests | 55 OK |
+| GUT (Godot) | alle grün (56 Testfunktionen) |
+| Inhaltsprüfer | 86 Missionen, 0 Probleme |
+| Musterlösungen über 200 Seeds | 0 Fehlschläge |
+| Mutanten abgelehnt | 724 / 759 (95,4 %). Die übrigen lassen nur Ausgaben weg (G-05) oder sind gleichwertig. |
+| Alternativlösungen | 104 / 104 akzeptiert |
+| Vorgriffe | 0 (G-08 behoben) |
+| Rückmeldung Anfängerfehler | 36 / 36 |
+| Sicherheit | 0 Verstöße, neu mit Desktop-Speichergrenze: 3/3 Speicherfälle, 61/61 Musterlösungen bestehen |
+| Lehrkraft-Werkzeug | 0/79 Fehltreffer, 53/53 und 10/10 Kopien erkannt, 4/4 Signaturfälschungen erkannt, Spielversion einheitlich 0.2.0 |
+| Kontraste | Text ≥ 4,5:1, Rahmen 3,05:1 |
+| Didaktik-Tabellen | keine Verstöße (Kapitel 0 und Finale als begründete Ausnahme) |
+
+**E2E** (Build nach allen Änderungen, `qa/ergebnisse/build.log`, `qa/ergebnisse/e2e.log`): Laut Entscheidung des Nutzers liefen nur **Chromium und Firefox**: **24 bestanden, 0 fehlgeschlagen, 2 gewollt übersprungen** (11,4 min). Die vier anderen Profile (WebKit, Android, iOS, Tablet) wurden in Runde 2 nicht erneut geprüft. Ihr letzter Lauf (63/63) war vor den Änderungen des Balance-Agenten und vor Runde 2.
+
 ### Gesamtstand
 
-Nach Phase 3 gibt es keinen offenen Blocker und keinen offenen schweren Befund. Alle 6 schweren Befunde (S-01 bis S-06) sind behoben und durch Tests abgesichert. | Schwere | gesamt | behoben | offen |
+Es gibt keinen offenen Blocker und keinen offenen schweren Befund.
+
+| Schwere | gesamt | behoben | offen |
 |---|---|---|---|
 | Blocker | 0 | – | – |
 | Schwer | 6 | 6 | 0 |
-| Mittel | 11 | 7 | 4: M-04, M-05, M-10, M-11 (Information); dazu M-07 teilweise behoben |
-| Gering | 7 | 3 | 2: G-06, G-07; G-03 Verdacht, G-05 kein Handlungsbedarf |
+| Mittel | 11 | 11 | 0 (Restvermerk bei M-07: Sorva 2012) |
+| Gering | 8 | 7 | 0; G-05 kein Handlungsbedarf |
 
-Die offenen Punkte brauchen inhaltliche Entscheidungen (PRIMM-Abfolge, Schwierigkeit, Gestaltung) oder sind nur Hinweise.
+Offen bleiben nur Dinge, die keine Prüfung am Rechner klären kann: der Praxistest mit Lernenden (vor allem, ob k02_m09, k04_m05 und k06_m05 noch als Sprung erlebt werden), echte Geräte und die vier in Runde 2 nicht erneut geprüften Browserprofile.
