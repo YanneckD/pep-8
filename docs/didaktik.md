@@ -151,7 +151,7 @@ Black und Wiliam (1998) zeigen in ihrer Übersichtsarbeit, dass formative Beurte
 
 Testergebnisse werden **in einfacher Sprache** formuliert, zum Beispiel: „Bei 144 kW ist rest = 59. Das Labor wird noch nicht abgezogen.“ Eine Meldung wie „Test 3 failed“ gibt es nicht. Python-Fehlermeldungen werden ins Deutsche übertragen, die fehlerhafte Zeile wird markiert, und die Originalmeldung lässt sich aufklappen. So lernen die Jugendlichen auch, echte Fehlermeldungen zu lesen.
 
-Die Forschung zu „verbesserten“ Fehlermeldungen ist nicht eindeutig (Becker et al., 2019; Denny, Luxton-Reilly & Carpenter, 2014: Einzelheiten zu prüfen). Das Spiel ersetzt die Originalmeldung deshalb nicht, sondern ergänzt sie. Es nennt immer die Zeile und einen konkreten nächsten Schritt.
+Die Forschung zu „verbesserten“ Fehlermeldungen ist nicht eindeutig (Becker et al., 2019; Denny, Luxton-Reilly & Carpenter, 2014). Das Spiel ersetzt die Originalmeldung deshalb nicht, sondern ergänzt sie. Es nennt immer die Zeile und einen konkreten nächsten Schritt.
 
 ## 7. Hilfesuche
 
@@ -422,7 +422,7 @@ Das Finale setzt die Freigabestufe 5 voraus. Es führt keinen neuen Stoff ein, s
 ## Literatur
 
 - Aleven, V., Stahl, E., Schworm, S., Fischer, F., & Wallace, R. (2003). Help seeking and help design in interactive learning environments. *Review of Educational Research, 73*(3), 277–320.
-- Becker, B. A., Denny, P., Pettit, R., Bouchard, D., Bouvier, D. J., Harrington, B., … Prather, J. (2019). Compiler error messages considered unhelpful: The landscape of text-based programming error message research. In *Proceedings of the Working Group Reports on Innovation and Technology in Computer Science Education (ITiCSE-WGR '19)* (S. 177–210). ACM. *(Autorenliste und Seiten zu prüfen)*
+- Becker, B. A., Denny, P., Pettit, R., Bouchard, D., Bouvier, D. J., Harrington, B., Kamil, A., Karkare, A., McDonald, C., Osera, P.-M., Pearce, J. L., & Prather, J. (2019). Compiler error messages considered unhelpful: The landscape of text-based programming error message research. In *Proceedings of the Working Group Reports on Innovation and Technology in Computer Science Education (ITiCSE-WGR '19)* (S. 177–210). ACM. https://doi.org/10.1145/3344429.3372508
 - Black, P., & Wiliam, D. (1998). Assessment and classroom learning. *Assessment in Education: Principles, Policy & Practice, 5*(1), 7–74.
 - Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. *Psychological Bulletin, 132*(3), 354–380.
 - Deci, E. L., & Ryan, R. M. (2000). The “what” and “why” of goal pursuits: Human needs and the self-determination of behavior. *Psychological Inquiry, 11*(4), 227–268.
@@ -430,7 +430,7 @@ Das Finale setzt die Freigabestufe 5 voraus. Es führt keinen neuen Stoff ein, s
 - du Boulay, B. (1986). Some difficulties of learning to program. *Journal of Educational Computing Research, 2*(1), 57–73.
 - Ericson, B. J., Margulieux, L. E., & Rick, J. (2017). Solving Parsons problems versus fixing and writing code. In *Proceedings of the 17th Koli Calling International Conference on Computing Education Research* (S. 20–29). ACM.
 - Gesellschaft für Informatik (GI) (2008). *Grundsätze und Standards für die Informatik in der Schule. Bildungsstandards Informatik für die Sekundarstufe I.* Beilage zu LOG IN, 28(150/151).
-- Gesellschaft für Informatik (GI) (2016). *Bildungsstandards Informatik für die Sekundarstufe II.* Beilage zu LOG IN, 36. Beschluss vom 29.01.2016. *(Heftnummer 183/184 zu prüfen)*
+- Gesellschaft für Informatik (GI), Arbeitskreis „Bildungsstandards SII“ (2016). *Bildungsstandards Informatik für die Sekundarstufe II.* Beilage zu LOG IN, 36(1), S. 1–88. Berlin: LOG IN Verlag. Beschluss vom 29.01.2016.
 - Guo, P. J. (2013). Online Python Tutor: Embeddable web-based program visualization for CS education. In *Proceedings of the 44th ACM Technical Symposium on Computer Science Education (SIGCSE '13)* (S. 579–584). ACM.
 - Hattie, J., & Timperley, H. (2007). The power of feedback. *Review of Educational Research, 77*(1), 81–112.
 - Kapur, M. (2008). Productive failure. *Cognition and Instruction, 26*(3), 379–424.
