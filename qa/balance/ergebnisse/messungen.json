@@ -1,0 +1,5573 @@
+{
+ "zeitmodell": {
+  "lesen_wpm": 160,
+  "story_zeichen_pro_s": 90,
+  "story_klick": 1.0,
+  "code_zeile_lesen": 6.0,
+  "entscheidung": 15.0,
+  "parsons_block": 12.0,
+  "zeile_schreiben": 45.0,
+  "zeile_aendern": 40.0,
+  "lauf": 3.0,
+  "rueckmeldung_lesen": 10.0,
+  "laeufe_reparatur": 2,
+  "laeufe_veraendern": 2,
+  "laeufe_schreiben": 3,
+  "laeufe_parsons": 2,
+  "einsaetze_live": 2,
+  "welle_animation": 0.9,
+  "navigation_mission": 5.0,
+  "navigation_kapitel": 15.0,
+  "pyodide_start": 8.0
+ },
+ "kapitel": [
+  {
+   "nummer": 0,
+   "titel": "Erwachen",
+   "missionen": 3,
+   "simulator": 3,
+   "live": 0,
+   "w_story": 174,
+   "w_story_optional": 64,
+   "w_auftrag": 80,
+   "w_auftrag_max": 33,
+   "t_aktiv": 304,
+   "t_anleitung": 30,
+   "t_story": 75,
+   "t_animation": 0,
+   "t_navigation": 38,
+   "t_gesamt": 447,
+   "anteil_aktiv": 0.68,
+   "anteil_aktiv_plus_anleitung": 0.747,
+   "anteil_passiv": 0.253,
+   "anteil_story": 0.168,
+   "laengste_strecke_s": 43,
+   "laengste_strecke_ort": "k00_m01_vorhersage_status",
+   "typen": [
+    "vorhersage",
+    "veraendern",
+    "schreiben"
+   ],
+   "interaktion": [
+    "wählen",
+    "tippen",
+    "tippen"
+   ],
+   "laeufe_typ_ueber_3": [],
+   "laeufe_typ_ab_3": [],
+   "laeufe_tippen_ab_4": [],
+   "maschinen": [],
+   "story_eintraege": 5,
+   "story_optional": 1,
+   "freigabe_noetig": 0,
+   "freigabe_stufe": null
+  },
+  {
+   "nummer": 1,
+   "titel": "Notstrom",
+   "missionen": 10,
+   "simulator": 9,
+   "live": 1,
+   "w_story": 257,
+   "w_story_optional": 0,
+   "w_auftrag": 398,
+   "w_auftrag_max": 98,
+   "t_aktiv": 1025,
+   "t_anleitung": 149,
+   "t_story": 114,
+   "t_animation": 14,
+   "t_navigation": 65,
+   "t_gesamt": 1368,
+   "anteil_aktiv": 0.749,
+   "anteil_aktiv_plus_anleitung": 0.858,
+   "anteil_passiv": 0.142,
+   "anteil_story": 0.084,
+   "laengste_strecke_s": 51,
+   "laengste_strecke_ort": "k01_m08_parsons_reserve → k01_m09_schreiben_kuehlung",
+   "typen": [
+    "vorhersage",
+    "vorhersage",
+    "zeile_anklicken",
+    "vorhersage",
+    "reparatur",
+    "veraendern",
+    "veraendern",
+    "parsons",
+    "schreiben",
+    "schreiben"
+   ],
+   "interaktion": [
+    "wählen",
+    "wählen",
+    "wählen",
+    "wählen",
+    "tippen",
+    "tippen",
+    "tippen",
+    "ordnen",
+    "tippen",
+    "tippen"
+   ],
+   "laeufe_typ_ueber_3": [],
+   "laeufe_typ_ab_3": [],
+   "laeufe_tippen_ab_4": [
+    [
+     "wählen",
+     0,
+     4
+    ]
+   ],
+   "maschinen": [
+    "energieverteiler"
+   ],
+   "story_eintraege": 7,
+   "story_optional": 0,
+   "freigabe_noetig": 0,
+   "freigabe_stufe": 1
+  },
+  {
+   "nummer": 2,
+   "titel": "Radar",
+   "missionen": 9,
+   "simulator": 8,
+   "live": 1,
+   "w_story": 217,
+   "w_story_optional": 0,
+   "w_auftrag": 366,
+   "w_auftrag_max": 72,
+   "t_aktiv": 1090,
+   "t_anleitung": 137,
+   "t_story": 96,
+   "t_animation": 18,
+   "t_navigation": 60,
+   "t_gesamt": 1401,
+   "anteil_aktiv": 0.778,
+   "anteil_aktiv_plus_anleitung": 0.876,
+   "anteil_passiv": 0.124,
+   "anteil_story": 0.069,
+   "laengste_strecke_s": 44,
+   "laengste_strecke_ort": "k02_m09_live_radarwache",
+   "typen": [
+    "vorhersage",
+    "vorhersage",
+    "zeile_anklicken",
+    "reparatur",
+    "reparatur",
+    "veraendern",
+    "parsons",
+    "schreiben",
+    "schreiben"
+   ],
+   "interaktion": [
+    "wählen",
+    "wählen",
+    "wählen",
+    "tippen",
+    "tippen",
+    "tippen",
+    "ordnen",
+    "tippen",
+    "tippen"
+   ],
+   "laeufe_typ_ueber_3": [],
+   "laeufe_typ_ab_3": [],
+   "laeufe_tippen_ab_4": [],
+   "maschinen": [
+    "anzeige",
+    "radar"
+   ],
+   "story_eintraege": 5,
+   "story_optional": 0,
+   "freigabe_noetig": 1,
+   "freigabe_stufe": 2
+  },
+  {
+   "nummer": 3,
+   "titel": "Abwehr",
+   "missionen": 9,
+   "simulator": 8,
+   "live": 1,
+   "w_story": 242,
+   "w_story_optional": 0,
+   "w_auftrag": 408,
+   "w_auftrag_max": 92,
+   "t_aktiv": 1137,
+   "t_anleitung": 153,
+   "t_story": 106,
+   "t_animation": 14,
+   "t_navigation": 60,
+   "t_gesamt": 1470,
+   "anteil_aktiv": 0.773,
+   "anteil_aktiv_plus_anleitung": 0.877,
+   "anteil_passiv": 0.123,
+   "anteil_story": 0.072,
+   "laengste_strecke_s": 52,
+   "laengste_strecke_ort": "k03_m09_live_schwarmabwehr",
+   "typen": [
+    "vorhersage",
+    "vorhersage",
+    "zeile_anklicken",
+    "reparatur",
+    "reparatur",
+    "veraendern",
+    "parsons",
+    "schreiben",
+    "schreiben"
+   ],
+   "interaktion": [
+    "wählen",
+    "wählen",
+    "wählen",
+    "tippen",
+    "tippen",
+    "tippen",
+    "ordnen",
+    "tippen",
+    "tippen"
+   ],
+   "laeufe_typ_ueber_3": [],
+   "laeufe_typ_ab_3": [],
+   "laeufe_tippen_ab_4": [],
+   "maschinen": [
+    "anzeige"
+   ],
+   "story_eintraege": 6,
+   "story_optional": 0,
+   "freigabe_noetig": 2,
+   "freigabe_stufe": 3
+  },
+  {
+   "nummer": 4,
+   "titel": "Mutterschiff",
+   "missionen": 9,
+   "simulator": 8,
+   "live": 1,
+   "w_story": 232,
+   "w_story_optional": 0,
+   "w_auftrag": 358,
+   "w_auftrag_max": 78,
+   "t_aktiv": 1627,
+   "t_anleitung": 134,
+   "t_story": 103,
+   "t_animation": 14,
+   "t_navigation": 60,
+   "t_gesamt": 1938,
+   "anteil_aktiv": 0.839,
+   "anteil_aktiv_plus_anleitung": 0.908,
+   "anteil_passiv": 0.092,
+   "anteil_story": 0.053,
+   "laengste_strecke_s": 48,
+   "laengste_strecke_ort": "k04_m09_live_mutterschiff",
+   "typen": [
+    "vorhersage",
+    "vorhersage",
+    "zeile_anklicken",
+    "reparatur",
+    "veraendern",
+    "veraendern",
+    "parsons",
+    "schreiben",
+    "schreiben"
+   ],
+   "interaktion": [
+    "wählen",
+    "wählen",
+    "wählen",
+    "tippen",
+    "tippen",
+    "tippen",
+    "ordnen",
+    "tippen",
+    "tippen"
+   ],
+   "laeufe_typ_ueber_3": [],
+   "laeufe_typ_ab_3": [],
+   "laeufe_tippen_ab_4": [],
+   "maschinen": [
+    "band"
+   ],
+   "story_eintraege": 6,
+   "story_optional": 0,
+   "freigabe_noetig": 3,
+   "freigabe_stufe": 4
+  },
+  {
+   "nummer": 5,
+   "titel": "Werkzeugkasten",
+   "missionen": 9,
+   "simulator": 8,
+   "live": 1,
+   "w_story": 250,
+   "w_story_optional": 0,
+   "w_auftrag": 380,
+   "w_auftrag_max": 98,
+   "t_aktiv": 1246,
+   "t_anleitung": 143,
+   "t_story": 110,
+   "t_animation": 16,
+   "t_navigation": 60,
+   "t_gesamt": 1575,
+   "anteil_aktiv": 0.791,
+   "anteil_aktiv_plus_anleitung": 0.882,
+   "anteil_passiv": 0.118,
+   "anteil_story": 0.07,
+   "laengste_strecke_s": 57,
+   "laengste_strecke_ort": "k05_m09_live_werkzeugtest",
+   "typen": [
+    "vorhersage",
+    "vorhersage",
+    "vorhersage",
+    "reparatur",
+    "reparatur",
+    "veraendern",
+    "parsons",
+    "schreiben",
+    "schreiben"
+   ],
+   "interaktion": [
+    "wählen",
+    "wählen",
+    "wählen",
+    "tippen",
+    "tippen",
+    "tippen",
+    "ordnen",
+    "tippen",
+    "tippen"
+   ],
+   "laeufe_typ_ueber_3": [],
+   "laeufe_typ_ab_3": [
+    [
+     "vorhersage",
+     0,
+     3
+    ]
+   ],
+   "laeufe_tippen_ab_4": [],
+   "maschinen": [
+    "anzeige",
+    "band"
+   ],
+   "story_eintraege": 6,
+   "story_optional": 0,
+   "freigabe_noetig": 4,
+   "freigabe_stufe": 5
+  },
+  {
+   "nummer": 6,
+   "titel": "Daten-Forensik",
+   "missionen": 9,
+   "simulator": 8,
+   "live": 1,
+   "w_story": 231,
+   "w_story_optional": 0,
+   "w_auftrag": 474,
+   "w_auftrag_max": 113,
+   "t_aktiv": 1243,
+   "t_anleitung": 178,
+   "t_story": 103,
+   "t_animation": 14,
+   "t_navigation": 60,
+   "t_gesamt": 1598,
+   "anteil_aktiv": 0.778,
+   "anteil_aktiv_plus_anleitung": 0.889,
+   "anteil_passiv": 0.111,
+   "anteil_story": 0.064,
+   "laengste_strecke_s": 57,
+   "laengste_strecke_ort": "k06_m09_live_spurensicherung",
+   "typen": [
+    "vorhersage",
+    "vorhersage",
+    "zeile_anklicken",
+    "reparatur",
+    "veraendern",
+    "parsons",
+    "schreiben",
+    "schreiben",
+    "schreiben"
+   ],
+   "interaktion": [
+    "wählen",
+    "wählen",
+    "wählen",
+    "tippen",
+    "tippen",
+    "ordnen",
+    "tippen",
+    "tippen",
+    "tippen"
+   ],
+   "laeufe_typ_ueber_3": [],
+   "laeufe_typ_ab_3": [
+    [
+     "schreiben",
+     6,
+     3
+    ]
+   ],
+   "laeufe_tippen_ab_4": [],
+   "maschinen": [
+    "band"
+   ],
+   "story_eintraege": 6,
+   "story_optional": 0,
+   "freigabe_noetig": 5,
+   "freigabe_stufe": null
+  },
+  {
+   "nummer": 7,
+   "titel": "Sensordaten",
+   "missionen": 9,
+   "simulator": 8,
+   "live": 1,
+   "w_story": 237,
+   "w_story_optional": 0,
+   "w_auftrag": 407,
+   "w_auftrag_max": 89,
+   "t_aktiv": 1654,
+   "t_anleitung": 153,
+   "t_story": 104,
+   "t_animation": 14,
+   "t_navigation": 60,
+   "t_gesamt": 1985,
+   "anteil_aktiv": 0.833,
+   "anteil_aktiv_plus_anleitung": 0.91,
+   "anteil_passiv": 0.09,
+   "anteil_story": 0.052,
+   "laengste_strecke_s": 44,
+   "laengste_strecke_ort": "k07_m09_live_stoersignal",
+   "typen": [
+    "vorhersage",
+    "vorhersage",
+    "reparatur",
+    "zeile_anklicken",
+    "veraendern",
+    "veraendern",
+    "parsons",
+    "schreiben",
+    "schreiben"
+   ],
+   "interaktion": [
+    "wählen",
+    "wählen",
+    "tippen",
+    "wählen",
+    "tippen",
+    "tippen",
+    "ordnen",
+    "tippen",
+    "tippen"
+   ],
+   "laeufe_typ_ueber_3": [],
+   "laeufe_typ_ab_3": [],
+   "laeufe_tippen_ab_4": [],
+   "maschinen": [
+    "anzeige",
+    "band"
+   ],
+   "story_eintraege": 6,
+   "story_optional": 0,
+   "freigabe_noetig": 5,
+   "freigabe_stufe": null
+  },
+  {
+   "nummer": 99,
+   "titel": "Stationskern",
+   "missionen": 6,
+   "simulator": 2,
+   "live": 4,
+   "w_story": 296,
+   "w_story_optional": 0,
+   "w_auftrag": 401,
+   "w_auftrag_max": 101,
+   "t_aktiv": 1372,
+   "t_anleitung": 150,
+   "t_story": 131,
+   "t_animation": 59,
+   "t_navigation": 45,
+   "t_gesamt": 1758,
+   "anteil_aktiv": 0.781,
+   "anteil_aktiv_plus_anleitung": 0.866,
+   "anteil_passiv": 0.134,
+   "anteil_story": 0.075,
+   "laengste_strecke_s": 56,
+   "laengste_strecke_ort": "fin_m02_reparatur_kernzugang → fin_m03_live_stufe1_radar",
+   "typen": [
+    "vorhersage",
+    "reparatur",
+    "schreiben",
+    "schreiben",
+    "schreiben",
+    "schreiben"
+   ],
+   "interaktion": [
+    "wählen",
+    "tippen",
+    "tippen",
+    "tippen",
+    "tippen",
+    "tippen"
+   ],
+   "laeufe_typ_ueber_3": [
+    [
+     "schreiben",
+     2,
+     4
+    ]
+   ],
+   "laeufe_typ_ab_3": [
+    [
+     "schreiben",
+     2,
+     4
+    ]
+   ],
+   "laeufe_tippen_ab_4": [
+    [
+     "tippen",
+     1,
+     5
+    ]
+   ],
+   "maschinen": [
+    "anzeige",
+    "band",
+    "radar"
+   ],
+   "story_eintraege": 7,
+   "story_optional": 0,
+   "freigabe_noetig": 5,
+   "freigabe_stufe": null
+  }
+ ],
+ "missionen": [
+  {
+   "id": "k00_m01_vorhersage_status",
+   "titel": "Was meldet das Terminal?",
+   "typ": "vorhersage",
+   "modus": "simulator",
+   "primm": "predict",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 19,
+   "w_vorhersage": 35,
+   "w_rueckmeldung": 15,
+   "w_hinweise": 18,
+   "story_vorher": "",
+   "story_nachher": "k00_m02_vorher",
+   "w_story": 23,
+   "t_story": 9.625,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 3,
+   "zeilen_lesen": 3,
+   "zeilen_loesung": 0,
+   "konzepte": [
+    "Kommentar",
+    "print()"
+   ],
+   "konzepte_gelesen": [
+    "Kommentar",
+    "print()"
+   ],
+   "vh_art": "auswahl",
+   "vh_optionen": 3,
+   "vh_ratechance": 0.33,
+   "t_aktiv": 51.8,
+   "t_anleitung": 7.1,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 73.5,
+   "t_vor_erster_eingabe": 7.1,
+   "kapitel": 0
+  },
+  {
+   "id": "k00_m02_veraendern_meldung",
+   "titel": "Statusmeldung senden",
+   "typ": "veraendern",
+   "modus": "simulator",
+   "primm": "modify",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 28,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 35,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 2,
+   "zeilen_lesen": 2,
+   "zeilen_loesung": 3,
+   "konzepte": [
+    "Kommentar",
+    "print()"
+   ],
+   "konzepte_gelesen": [
+    "Kommentar",
+    "print()"
+   ],
+   "t_aktiv": 78.0,
+   "t_anleitung": 10.5,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 93.5,
+   "t_vor_erster_eingabe": 10.5,
+   "kapitel": 0
+  },
+  {
+   "id": "k00_m03_schreiben_systemcheck",
+   "titel": "Systemcheck",
+   "typ": "schreiben",
+   "modus": "simulator",
+   "primm": "make",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 33,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 23,
+   "story_vorher": "",
+   "story_nachher": "k00_m03_nachher",
+   "w_story": 34,
+   "t_story": 14.75,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 0,
+   "zeilen_lesen": 0,
+   "zeilen_loesung": 3,
+   "konzepte": [
+    "Kommentar",
+    "print()"
+   ],
+   "konzepte_gelesen": [
+    "Kommentar"
+   ],
+   "t_aktiv": 174.0,
+   "t_anleitung": 12.4,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 206.1,
+   "t_vor_erster_eingabe": 12.4,
+   "kapitel": 0
+  },
+  {
+   "id": "k01_m01_vorhersage_energie",
+   "titel": "Wie viel Energie?",
+   "typ": "vorhersage",
+   "modus": "simulator",
+   "primm": "predict",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 19,
+   "w_vorhersage": 11,
+   "w_rueckmeldung": 17,
+   "w_hinweise": 30,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 3,
+   "zeilen_lesen": 3,
+   "zeilen_loesung": 0,
+   "konzepte": [
+    "Akkumulator/Zähler",
+    "Rechnen",
+    "Zuweisung",
+    "print()"
+   ],
+   "konzepte_gelesen": [
+    "Akkumulator/Zähler",
+    "Rechnen",
+    "Zuweisung",
+    "print()"
+   ],
+   "vh_art": "auswahl",
+   "vh_optionen": 4,
+   "vh_ratechance": 0.25,
+   "t_aktiv": 43.5,
+   "t_anleitung": 7.1,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 55.6,
+   "t_vor_erster_eingabe": 7.1,
+   "kapitel": 1
+  },
+  {
+   "id": "k01_m02_ausfuehren_reserve",
+   "titel": "Restenergie",
+   "typ": "vorhersage",
+   "modus": "simulator",
+   "primm": "run",
+   "maschine": "energieverteiler",
+   "station_ruft": false,
+   "w_auftrag": 28,
+   "w_vorhersage": 6,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 16,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 5,
+   "zeilen_lesen": 5,
+   "zeilen_loesung": 0,
+   "konzepte": [
+    "Rechnen",
+    "Zuweisung",
+    "print()"
+   ],
+   "konzepte_gelesen": [
+    "Rechnen",
+    "Zuweisung",
+    "print()"
+   ],
+   "vh_art": "freitext",
+   "vh_optionen": 0,
+   "vh_ratechance": null,
+   "t_aktiv": 57.2,
+   "t_anleitung": 10.5,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 72.8,
+   "t_vor_erster_eingabe": 10.5,
+   "kapitel": 1
+  },
+  {
+   "id": "k01_m03_zeilen_zuweisung",
+   "titel": "Wo ändert sich der Wert?",
+   "typ": "zeile_anklicken",
+   "modus": "simulator",
+   "primm": "investigate",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 18,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 23,
+   "w_hinweise": 19,
+   "story_vorher": "",
+   "story_nachher": "k01_pip_log_1",
+   "w_story": 27,
+   "t_story": 12.125,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 6,
+   "zeilen_lesen": 6,
+   "zeilen_loesung": 0,
+   "konzepte": [
+    "Akkumulator/Zähler",
+    "Rechnen",
+    "Zuweisung",
+    "print()"
+   ],
+   "konzepte_gelesen": [
+    "Akkumulator/Zähler",
+    "Rechnen",
+    "Zuweisung",
+    "print()"
+   ],
+   "za_zeilen": 6,
+   "za_richtig": 2,
+   "za_kombinationen": 63,
+   "t_aktiv": 67.1,
+   "t_anleitung": 6.8,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 91.0,
+   "t_vor_erster_eingabe": 6.8,
+   "kapitel": 1
+  },
+  {
+   "id": "k01_m04_vorhersage_reihenfolge",
+   "titel": "Vertauschte Befehle",
+   "typ": "vorhersage",
+   "modus": "simulator",
+   "primm": "investigate",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 20,
+   "w_vorhersage": 16,
+   "w_rueckmeldung": 12,
+   "w_hinweise": 25,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 4,
+   "zeilen_lesen": 4,
+   "zeilen_loesung": 0,
+   "konzepte": [
+    "Akkumulator/Zähler",
+    "Rechnen",
+    "Zuweisung",
+    "print()"
+   ],
+   "konzepte_gelesen": [
+    "Akkumulator/Zähler",
+    "Rechnen",
+    "Zuweisung",
+    "print()"
+   ],
+   "vh_art": "auswahl",
+   "vh_optionen": 4,
+   "vh_ratechance": 0.25,
+   "t_aktiv": 49.5,
+   "t_anleitung": 7.5,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 62.0,
+   "t_vor_erster_eingabe": 7.5,
+   "kapitel": 1
+  },
+  {
+   "id": "k01_m05_reparatur_text_zahl",
+   "titel": "Fehler in der Reserveanzeige",
+   "typ": "reparatur",
+   "modus": "simulator",
+   "primm": "modify",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 20,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 27,
+   "story_vorher": "k01_zen_fehler",
+   "story_nachher": "",
+   "w_story": 28,
+   "t_story": 12.5,
+   "t_story_vorher": 12.5,
+   "zeilen_start": 4,
+   "zeilen_lesen": 4,
+   "zeilen_loesung": 4,
+   "konzepte": [
+    "Akkumulator/Zähler",
+    "Rechnen",
+    "Zuweisung",
+    "print()"
+   ],
+   "konzepte_gelesen": [
+    "Akkumulator/Zähler",
+    "Rechnen",
+    "Zuweisung",
+    "print()"
+   ],
+   "t_aktiv": 90.0,
+   "t_anleitung": 7.5,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 115.0,
+   "t_vor_erster_eingabe": 20.0,
+   "kapitel": 1
+  },
+  {
+   "id": "k01_m06_veraendern_shuttles",
+   "titel": "Energie von zwei Shuttles",
+   "typ": "veraendern",
+   "modus": "simulator",
+   "primm": "modify",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 47,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 24,
+   "story_vorher": "k01_funk_shuttles",
+   "story_nachher": "",
+   "w_story": 32,
+   "t_story": 14.0,
+   "t_story_vorher": 14.0,
+   "zeilen_start": 2,
+   "zeilen_lesen": 2,
+   "zeilen_loesung": 4,
+   "konzepte": [
+    "Rechnen",
+    "Zuweisung",
+    "input()",
+    "int()",
+    "print()"
+   ],
+   "konzepte_gelesen": [
+    "Zuweisung",
+    "input()",
+    "int()",
+    "print()"
+   ],
+   "t_aktiv": 118.0,
+   "t_anleitung": 17.6,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 154.6,
+   "t_vor_erster_eingabe": 31.6,
+   "kapitel": 1
+  },
+  {
+   "id": "k01_m07_veraendern_labor",
+   "titel": "Drittes Modul anschließen",
+   "typ": "veraendern",
+   "modus": "simulator",
+   "primm": "modify",
+   "maschine": "energieverteiler",
+   "station_ruft": false,
+   "w_auftrag": 46,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 28,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 4,
+   "zeilen_lesen": 4,
+   "zeilen_loesung": 5,
+   "konzepte": [
+    "Kommentar",
+    "Rechnen",
+    "Zuweisung",
+    "print()"
+   ],
+   "konzepte_gelesen": [
+    "Kommentar",
+    "Rechnen",
+    "Zuweisung",
+    "print()"
+   ],
+   "t_aktiv": 90.0,
+   "t_anleitung": 17.2,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 112.2,
+   "t_vor_erster_eingabe": 17.2,
+   "kapitel": 1
+  },
+  {
+   "id": "k01_m08_parsons_reserve",
+   "titel": "Notprogramm zusammensetzen",
+   "typ": "parsons",
+   "modus": "simulator",
+   "primm": "make",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 34,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 29,
+   "story_vorher": "",
+   "story_nachher": "k01_syndikat",
+   "w_story": 33,
+   "t_story": 14.375,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 0,
+   "zeilen_lesen": 0,
+   "zeilen_loesung": 4,
+   "konzepte": [
+    "Rechnen",
+    "Zuweisung",
+    "input()",
+    "int()",
+    "print()"
+   ],
+   "konzepte_gelesen": [],
+   "pa_bausteine": 4,
+   "pa_ablenker": 2,
+   "pa_einrueckung": false,
+   "t_aktiv": 98.0,
+   "t_anleitung": 12.8,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 130.1,
+   "t_vor_erster_eingabe": 12.8,
+   "kapitel": 1
+  },
+  {
+   "id": "k01_m09_schreiben_kuehlung",
+   "titel": "Akku-Meldung",
+   "typ": "schreiben",
+   "modus": "simulator",
+   "primm": "make",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 98,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 34,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 0,
+   "zeilen_lesen": 0,
+   "zeilen_loesung": 3,
+   "konzepte": [
+    "Kommentar",
+    "Rechnen",
+    "Zuweisung",
+    "f-String",
+    "print()",
+    "round()"
+   ],
+   "konzepte_gelesen": [
+    "Kommentar"
+   ],
+   "t_aktiv": 174.0,
+   "t_anleitung": 36.8,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 215.8,
+   "t_vor_erster_eingabe": 36.8,
+   "kapitel": 1
+  },
+  {
+   "id": "k01_m10_live_notstrom",
+   "titel": "Live-Einsatz: Notstrom halten",
+   "typ": "schreiben",
+   "modus": "live",
+   "primm": "make",
+   "maschine": "energieverteiler",
+   "station_ruft": false,
+   "w_auftrag": 68,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 36,
+   "story_vorher": "k01_einsatz_briefing",
+   "story_nachher": "",
+   "w_story": 43,
+   "t_story": 19.125,
+   "t_story_vorher": 19.125,
+   "zeilen_start": 1,
+   "zeilen_lesen": 1,
+   "zeilen_loesung": 5,
+   "konzepte": [
+    "Kommentar",
+    "Rechnen",
+    "Zuweisung"
+   ],
+   "konzepte_gelesen": [
+    "Kommentar",
+    "Zuweisung"
+   ],
+   "live_faelle": {
+    "beispiel": 1,
+    "zufall": 4,
+    "rand": 3
+   },
+   "live_faelle_n": 8,
+   "t_aktiv": 238.0,
+   "t_anleitung": 25.5,
+   "t_animation": 14.4,
+   "t_navigation": 5.0,
+   "t_gesamt": 302.0,
+   "t_vor_erster_eingabe": 44.6,
+   "kapitel": 1
+  },
+  {
+   "id": "k02_m01_vorhersage_vergleich",
+   "titel": "Wahr oder falsch?",
+   "typ": "vorhersage",
+   "modus": "simulator",
+   "primm": "predict",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 25,
+   "w_vorhersage": 9,
+   "w_rueckmeldung": 20,
+   "w_hinweise": 22,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 3,
+   "zeilen_lesen": 3,
+   "zeilen_loesung": 0,
+   "konzepte": [
+    "Vergleich",
+    "Zuweisung",
+    "print()"
+   ],
+   "konzepte_gelesen": [
+    "Vergleich",
+    "Zuweisung",
+    "print()"
+   ],
+   "vh_art": "auswahl",
+   "vh_optionen": 4,
+   "vh_ratechance": 0.25,
+   "t_aktiv": 43.9,
+   "t_anleitung": 9.4,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 58.2,
+   "t_vor_erster_eingabe": 9.4,
+   "kapitel": 2
+  },
+  {
+   "id": "k02_m02_ausfuehren_einstufung",
+   "titel": "Freund oder Feind",
+   "typ": "vorhersage",
+   "modus": "simulator",
+   "primm": "run",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 27,
+   "w_vorhersage": 11,
+   "w_rueckmeldung": 14,
+   "w_hinweise": 24,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 6,
+   "zeilen_lesen": 6,
+   "zeilen_loesung": 0,
+   "konzepte": [
+    "Vergleich",
+    "Zuweisung",
+    "else",
+    "if",
+    "print()"
+   ],
+   "konzepte_gelesen": [
+    "Vergleich",
+    "Zuweisung",
+    "else",
+    "if",
+    "print()"
+   ],
+   "vh_art": "auswahl",
+   "vh_optionen": 4,
+   "vh_ratechance": 0.25,
+   "t_aktiv": 72.4,
+   "t_anleitung": 10.1,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 87.5,
+   "t_vor_erster_eingabe": 10.1,
+   "kapitel": 2
+  },
+  {
+   "id": "k02_m03_zeilen_zweig",
+   "titel": "Welche Zeilen laufen?",
+   "typ": "zeile_anklicken",
+   "modus": "simulator",
+   "primm": "investigate",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 30,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 37,
+   "w_hinweise": 28,
+   "story_vorher": "k02_funk_objekte",
+   "story_nachher": "",
+   "w_story": 36,
+   "t_story": 15.5,
+   "t_story_vorher": 15.5,
+   "zeilen_start": 8,
+   "zeilen_lesen": 8,
+   "zeilen_loesung": 0,
+   "konzepte": [
+    "Vergleich",
+    "Zuweisung",
+    "else",
+    "if",
+    "print()"
+   ],
+   "konzepte_gelesen": [
+    "Vergleich",
+    "Zuweisung",
+    "else",
+    "if",
+    "print()"
+   ],
+   "za_zeilen": 8,
+   "za_richtig": 4,
+   "za_kombinationen": 255,
+   "t_aktiv": 84.4,
+   "t_anleitung": 11.2,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 116.1,
+   "t_vor_erster_eingabe": 26.8,
+   "kapitel": 2
+  },
+  {
+   "id": "k02_m04_reparatur_gleich",
+   "titel": "Ein Gleichheitszeichen zu wenig",
+   "typ": "reparatur",
+   "modus": "simulator",
+   "primm": "investigate",
+   "maschine": "radar",
+   "station_ruft": false,
+   "w_auftrag": 38,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 26,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 5,
+   "zeilen_lesen": 5,
+   "zeilen_loesung": 5,
+   "konzepte": [
+    "Kommentar",
+    "Vergleich",
+    "Zuweisung",
+    "else",
+    "if",
+    "print()"
+   ],
+   "konzepte_gelesen": [
+    "Kommentar"
+   ],
+   "t_aktiv": 96.0,
+   "t_anleitung": 14.2,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 115.2,
+   "t_vor_erster_eingabe": 14.2,
+   "kapitel": 2
+  },
+  {
+   "id": "k02_m05_reparatur_grenze",
+   "titel": "Genau auf der Grenze",
+   "typ": "reparatur",
+   "modus": "simulator",
+   "primm": "modify",
+   "maschine": "radar",
+   "station_ruft": false,
+   "w_auftrag": 35,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 24,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 5,
+   "zeilen_lesen": 5,
+   "zeilen_loesung": 5,
+   "konzepte": [
+    "Kommentar",
+    "Vergleich",
+    "Zuweisung",
+    "else",
+    "if",
+    "print()"
+   ],
+   "konzepte_gelesen": [
+    "Kommentar",
+    "Vergleich",
+    "Zuweisung",
+    "else",
+    "if",
+    "print()"
+   ],
+   "t_aktiv": 96.0,
+   "t_anleitung": 13.1,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 114.1,
+   "t_vor_erster_eingabe": 13.1,
+   "kapitel": 2
+  },
+  {
+   "id": "k02_m06_veraendern_stufen",
+   "titel": "Drei Bedrohungsstufen",
+   "typ": "veraendern",
+   "modus": "simulator",
+   "primm": "modify",
+   "maschine": "radar",
+   "station_ruft": false,
+   "w_auftrag": 36,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 38,
+   "story_vorher": "",
+   "story_nachher": "k02_pip_log_2",
+   "w_story": 36,
+   "t_story": 15.5,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 5,
+   "zeilen_lesen": 5,
+   "zeilen_loesung": 7,
+   "konzepte": [
+    "Kommentar",
+    "Vergleich",
+    "Zuweisung",
+    "elif",
+    "else",
+    "if",
+    "print()"
+   ],
+   "konzepte_gelesen": [
+    "Kommentar",
+    "Vergleich",
+    "Zuweisung",
+    "else",
+    "if",
+    "print()"
+   ],
+   "t_aktiv": 136.0,
+   "t_anleitung": 13.5,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 170.0,
+   "t_vor_erster_eingabe": 13.5,
+   "kapitel": 2
+  },
+  {
+   "id": "k02_m07_parsons_kennung",
+   "titel": "Kennung und Signal kombinieren",
+   "typ": "parsons",
+   "modus": "simulator",
+   "primm": "make",
+   "maschine": "radar",
+   "station_ruft": false,
+   "w_auftrag": 53,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 29,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 0,
+   "zeilen_lesen": 0,
+   "zeilen_loesung": 5,
+   "konzepte": [
+    "Vergleich",
+    "Zuweisung",
+    "and/or",
+    "else",
+    "if",
+    "print()"
+   ],
+   "konzepte_gelesen": [],
+   "pa_bausteine": 5,
+   "pa_ablenker": 2,
+   "pa_einrueckung": true,
+   "t_aktiv": 110.0,
+   "t_anleitung": 19.9,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 134.9,
+   "t_vor_erster_eingabe": 19.9,
+   "kapitel": 2
+  },
+  {
+   "id": "k02_m08_schreiben_schild",
+   "titel": "Schildsteuerung",
+   "typ": "schreiben",
+   "modus": "simulator",
+   "primm": "make",
+   "maschine": "anzeige",
+   "station_ruft": false,
+   "w_auftrag": 50,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 30,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 0,
+   "zeilen_lesen": 0,
+   "zeilen_loesung": 2,
+   "konzepte": [
+    "Kommentar",
+    "Vergleich",
+    "Zuweisung",
+    "and/or",
+    "print()"
+   ],
+   "konzepte_gelesen": [
+    "Kommentar"
+   ],
+   "t_aktiv": 129.0,
+   "t_anleitung": 18.8,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 152.8,
+   "t_vor_erster_eingabe": 18.8,
+   "kapitel": 2
+  },
+  {
+   "id": "k02_m09_live_radarwache",
+   "titel": "Live-Einsatz: Radarwache",
+   "typ": "schreiben",
+   "modus": "live",
+   "primm": "make",
+   "maschine": "radar",
+   "station_ruft": false,
+   "w_auftrag": 72,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 32,
+   "story_vorher": "k02_einsatz_briefing",
+   "story_nachher": "",
+   "w_story": 38,
+   "t_story": 17.25,
+   "t_story_vorher": 17.25,
+   "zeilen_start": 0,
+   "zeilen_lesen": 0,
+   "zeilen_loesung": 6,
+   "konzepte": [
+    "Kommentar",
+    "Vergleich",
+    "Zuweisung",
+    "and/or",
+    "elif",
+    "else",
+    "if"
+   ],
+   "konzepte_gelesen": [
+    "Kommentar"
+   ],
+   "live_faelle": {
+    "beispiel": 1,
+    "zufall": 4,
+    "rand": 5
+   },
+   "live_faelle_n": 10,
+   "t_aktiv": 322.0,
+   "t_anleitung": 27.0,
+   "t_animation": 18.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 389.2,
+   "t_vor_erster_eingabe": 44.2,
+   "kapitel": 2
+  },
+  {
+   "id": "k03_m01_vorhersage_durchlaeufe",
+   "titel": "Wie oft feuert der Turm?",
+   "typ": "vorhersage",
+   "modus": "simulator",
+   "primm": "predict",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 24,
+   "w_vorhersage": 7,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 29,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 4,
+   "zeilen_lesen": 4,
+   "zeilen_loesung": 0,
+   "konzepte": [
+    "Akkumulator/Zähler",
+    "Rechnen",
+    "Zuweisung",
+    "for",
+    "print()",
+    "range()"
+   ],
+   "konzepte_gelesen": [
+    "Akkumulator/Zähler",
+    "Rechnen",
+    "Zuweisung",
+    "for",
+    "print()",
+    "range()"
+   ],
+   "vh_art": "freitext",
+   "vh_optionen": 0,
+   "vh_ratechance": null,
+   "t_aktiv": 41.6,
+   "t_anleitung": 9.0,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 55.6,
+   "t_vor_erster_eingabe": 9.0,
+   "kapitel": 3
+  },
+  {
+   "id": "k03_m02_ausfuehren_welle",
+   "titel": "Welle für Welle",
+   "typ": "vorhersage",
+   "modus": "simulator",
+   "primm": "run",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 27,
+   "w_vorhersage": 13,
+   "w_rueckmeldung": 17,
+   "w_hinweise": 20,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 3,
+   "zeilen_lesen": 3,
+   "zeilen_loesung": 0,
+   "konzepte": [
+    "for",
+    "print()",
+    "range()"
+   ],
+   "konzepte_gelesen": [
+    "for",
+    "print()",
+    "range()"
+   ],
+   "vh_art": "auswahl",
+   "vh_optionen": 4,
+   "vh_ratechance": 0.25,
+   "t_aktiv": 50.2,
+   "t_anleitung": 10.1,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 65.4,
+   "t_vor_erster_eingabe": 10.1,
+   "kapitel": 3
+  },
+  {
+   "id": "k03_m03_zeilen_summe",
+   "titel": "Der Trefferzähler",
+   "typ": "zeile_anklicken",
+   "modus": "simulator",
+   "primm": "investigate",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 18,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 38,
+   "w_hinweise": 22,
+   "story_vorher": "",
+   "story_nachher": "k03_pip_log_3",
+   "w_story": 39,
+   "t_story": 16.625,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 5,
+   "zeilen_lesen": 5,
+   "zeilen_loesung": 0,
+   "konzepte": [
+    "Akkumulator/Zähler",
+    "Rechnen",
+    "Zuweisung",
+    "for",
+    "print()",
+    "range()"
+   ],
+   "konzepte_gelesen": [
+    "Akkumulator/Zähler",
+    "Rechnen",
+    "Zuweisung",
+    "for",
+    "print()",
+    "range()"
+   ],
+   "za_zeilen": 5,
+   "za_richtig": 2,
+   "za_kombinationen": 31,
+   "t_aktiv": 66.8,
+   "t_anleitung": 6.8,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 95.1,
+   "t_vor_erster_eingabe": 6.8,
+   "kapitel": 3
+  },
+  {
+   "id": "k03_m04_reparatur_endlos",
+   "titel": "Endlose Abwehr",
+   "typ": "reparatur",
+   "modus": "simulator",
+   "primm": "investigate",
+   "maschine": "anzeige",
+   "station_ruft": false,
+   "w_auftrag": 45,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 31,
+   "story_vorher": "k03_zen_schleife",
+   "story_nachher": "",
+   "w_story": 41,
+   "t_story": 17.375,
+   "t_story_vorher": 17.375,
+   "zeilen_start": 4,
+   "zeilen_lesen": 4,
+   "zeilen_loesung": 5,
+   "konzepte": [
+    "Akkumulator/Zähler",
+    "Kommentar",
+    "Rechnen",
+    "Vergleich",
+    "Zuweisung",
+    "print()",
+    "while"
+   ],
+   "konzepte_gelesen": [
+    "Akkumulator/Zähler",
+    "Kommentar",
+    "Rechnen",
+    "Vergleich",
+    "Zuweisung",
+    "print()",
+    "while"
+   ],
+   "t_aktiv": 90.0,
+   "t_anleitung": 16.9,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 129.2,
+   "t_vor_erster_eingabe": 34.2,
+   "kapitel": 3
+  },
+  {
+   "id": "k03_m05_reparatur_startwert",
+   "titel": "Der Zähler lügt",
+   "typ": "reparatur",
+   "modus": "simulator",
+   "primm": "modify",
+   "maschine": "anzeige",
+   "station_ruft": false,
+   "w_auftrag": 50,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 25,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 4,
+   "zeilen_lesen": 4,
+   "zeilen_loesung": 4,
+   "konzepte": [
+    "Akkumulator/Zähler",
+    "Kommentar",
+    "Rechnen",
+    "Zuweisung",
+    "for",
+    "print()",
+    "range()"
+   ],
+   "konzepte_gelesen": [
+    "Akkumulator/Zähler",
+    "Kommentar",
+    "Rechnen",
+    "Zuweisung",
+    "for",
+    "print()",
+    "range()"
+   ],
+   "t_aktiv": 90.0,
+   "t_anleitung": 18.8,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 113.8,
+   "t_vor_erster_eingabe": 18.8,
+   "kapitel": 3
+  },
+  {
+   "id": "k03_m06_veraendern_sektoren",
+   "titel": "Jeder zweite Sektor",
+   "typ": "veraendern",
+   "modus": "simulator",
+   "primm": "modify",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 52,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 34,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 2,
+   "zeilen_lesen": 2,
+   "zeilen_loesung": 2,
+   "konzepte": [
+    "Kommentar",
+    "Rechnen",
+    "for",
+    "print()",
+    "range()"
+   ],
+   "konzepte_gelesen": [
+    "Kommentar",
+    "for",
+    "print()",
+    "range()"
+   ],
+   "t_aktiv": 78.0,
+   "t_anleitung": 19.5,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 102.5,
+   "t_vor_erster_eingabe": 19.5,
+   "kapitel": 3
+  },
+  {
+   "id": "k03_m07_parsons_abwehr",
+   "titel": "Schildaufbau",
+   "typ": "parsons",
+   "modus": "simulator",
+   "primm": "make",
+   "maschine": "anzeige",
+   "station_ruft": false,
+   "w_auftrag": 52,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 32,
+   "story_vorher": "",
+   "story_nachher": "k03_syndikat",
+   "w_story": 33,
+   "t_story": 14.375,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 0,
+   "zeilen_lesen": 0,
+   "zeilen_loesung": 7,
+   "konzepte": [
+    "Akkumulator/Zähler",
+    "Rechnen",
+    "Vergleich",
+    "Zuweisung",
+    "for",
+    "if",
+    "input()",
+    "int()",
+    "print()",
+    "range()"
+   ],
+   "konzepte_gelesen": [],
+   "pa_bausteine": 7,
+   "pa_ablenker": 2,
+   "pa_einrueckung": true,
+   "t_aktiv": 134.0,
+   "t_anleitung": 19.5,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 172.9,
+   "t_vor_erster_eingabe": 19.5,
+   "kapitel": 3
+  },
+  {
+   "id": "k03_m08_schreiben_schild",
+   "titel": "Energie über Zeit",
+   "typ": "schreiben",
+   "modus": "simulator",
+   "primm": "make",
+   "maschine": "anzeige",
+   "station_ruft": false,
+   "w_auftrag": 48,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 47,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 0,
+   "zeilen_lesen": 0,
+   "zeilen_loesung": 5,
+   "konzepte": [
+    "Akkumulator/Zähler",
+    "Kommentar",
+    "Rechnen",
+    "Vergleich",
+    "Zuweisung",
+    "print()",
+    "while"
+   ],
+   "konzepte_gelesen": [
+    "Kommentar"
+   ],
+   "t_aktiv": 264.0,
+   "t_anleitung": 18.0,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 287.0,
+   "t_vor_erster_eingabe": 18.0,
+   "kapitel": 3
+  },
+  {
+   "id": "k03_m09_live_schwarmabwehr",
+   "titel": "Live-Einsatz: Schwarmabwehr",
+   "typ": "schreiben",
+   "modus": "live",
+   "primm": "make",
+   "maschine": "anzeige",
+   "station_ruft": false,
+   "w_auftrag": 92,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 48,
+   "story_vorher": "k03_einsatz_briefing",
+   "story_nachher": "",
+   "w_story": 40,
+   "t_story": 18.0,
+   "t_story_vorher": 18.0,
+   "zeilen_start": 0,
+   "zeilen_lesen": 0,
+   "zeilen_loesung": 6,
+   "konzepte": [
+    "Akkumulator/Zähler",
+    "Kommentar",
+    "Rechnen",
+    "Zuweisung",
+    "for",
+    "range()"
+   ],
+   "konzepte_gelesen": [
+    "Kommentar"
+   ],
+   "live_faelle": {
+    "beispiel": 1,
+    "zufall": 4,
+    "rand": 3
+   },
+   "live_faelle_n": 8,
+   "t_aktiv": 322.0,
+   "t_anleitung": 34.5,
+   "t_animation": 14.4,
+   "t_navigation": 5.0,
+   "t_gesamt": 393.9,
+   "t_vor_erster_eingabe": 52.5,
+   "kapitel": 3
+  },
+  {
+   "id": "k04_m01_vorhersage_index",
+   "titel": "Der zweite Angriff",
+   "typ": "vorhersage",
+   "modus": "simulator",
+   "primm": "predict",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 19,
+   "w_vorhersage": 10,
+   "w_rueckmeldung": 14,
+   "w_hinweise": 30,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 2,
+   "zeilen_lesen": 2,
+   "zeilen_loesung": 0,
+   "konzepte": [
+    "Index",
+    "Liste",
+    "Zuweisung",
+    "print()"
+   ],
+   "konzepte_gelesen": [
+    "Index",
+    "Liste",
+    "Zuweisung",
+    "print()"
+   ],
+   "vh_art": "auswahl",
+   "vh_optionen": 4,
+   "vh_ratechance": 0.25,
+   "t_aktiv": 36.0,
+   "t_anleitung": 7.1,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 48.1,
+   "t_vor_erster_eingabe": 7.1,
+   "kapitel": 4
+  },
+  {
+   "id": "k04_m02_ausfuehren_laenge",
+   "titel": "Wie lang ist die Folge?",
+   "typ": "vorhersage",
+   "modus": "simulator",
+   "primm": "run",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 25,
+   "w_vorhersage": 12,
+   "w_rueckmeldung": 14,
+   "w_hinweise": 20,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 3,
+   "zeilen_lesen": 3,
+   "zeilen_loesung": 0,
+   "konzepte": [
+    "Index",
+    "Liste",
+    "Zuweisung",
+    "len()",
+    "negativer Index",
+    "print()"
+   ],
+   "konzepte_gelesen": [
+    "Index",
+    "Liste",
+    "Zuweisung",
+    "len()",
+    "negativer Index",
+    "print()"
+   ],
+   "vh_art": "auswahl",
+   "vh_optionen": 4,
+   "vh_ratechance": 0.25,
+   "t_aktiv": 48.8,
+   "t_anleitung": 9.4,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 63.1,
+   "t_vor_erster_eingabe": 9.4,
+   "kapitel": 4
+  },
+  {
+   "id": "k04_m03_zeilen_fracht",
+   "titel": "Frachtliste",
+   "typ": "zeile_anklicken",
+   "modus": "simulator",
+   "primm": "investigate",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 18,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 38,
+   "w_hinweise": 30,
+   "story_vorher": "",
+   "story_nachher": "k04_pip_log_4",
+   "w_story": 39,
+   "t_story": 16.625,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 7,
+   "zeilen_lesen": 7,
+   "zeilen_loesung": 0,
+   "konzepte": [
+    ".append()",
+    "Index",
+    "Liste",
+    "Rechnen",
+    "Zuweisung",
+    "len()",
+    "print()"
+   ],
+   "konzepte_gelesen": [
+    ".append()",
+    "Index",
+    "Liste",
+    "Rechnen",
+    "Zuweisung",
+    "len()",
+    "print()"
+   ],
+   "za_zeilen": 7,
+   "za_richtig": 3,
+   "za_kombinationen": 127,
+   "t_aktiv": 78.8,
+   "t_anleitung": 6.8,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 107.1,
+   "t_vor_erster_eingabe": 6.8,
+   "kapitel": 4
+  },
+  {
+   "id": "k04_m04_reparatur_index",
+   "titel": "Falscher Index",
+   "typ": "reparatur",
+   "modus": "simulator",
+   "primm": "investigate",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 29,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 46,
+   "story_vorher": "k04_zen_index",
+   "story_nachher": "",
+   "w_story": 33,
+   "t_story": 14.375,
+   "t_story_vorher": 14.375,
+   "zeilen_start": 2,
+   "zeilen_lesen": 2,
+   "zeilen_loesung": 2,
+   "konzepte": [
+    "Index",
+    "Kommentar",
+    "Rechnen",
+    "Zuweisung",
+    "len()",
+    "print()"
+   ],
+   "konzepte_gelesen": [
+    "Index",
+    "Kommentar",
+    "Zuweisung",
+    "len()",
+    "print()"
+   ],
+   "t_aktiv": 78.0,
+   "t_anleitung": 10.9,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 108.2,
+   "t_vor_erster_eingabe": 25.2,
+   "kapitel": 4
+  },
+  {
+   "id": "k04_m05_veraendern_abwehrplan",
+   "titel": "Passender Schild",
+   "typ": "veraendern",
+   "modus": "simulator",
+   "primm": "modify",
+   "maschine": "band",
+   "station_ruft": false,
+   "w_auftrag": 38,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 29,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 4,
+   "zeilen_lesen": 4,
+   "zeilen_loesung": 8,
+   "konzepte": [
+    ".append()",
+    "Kommentar",
+    "Liste",
+    "Vergleich",
+    "Zuweisung",
+    "else",
+    "for",
+    "if",
+    "print()"
+   ],
+   "konzepte_gelesen": [
+    "Kommentar",
+    "Liste",
+    "Zuweisung",
+    "for",
+    "print()"
+   ],
+   "t_aktiv": 210.0,
+   "t_anleitung": 14.2,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 229.2,
+   "t_vor_erster_eingabe": 14.2,
+   "kapitel": 4
+  },
+  {
+   "id": "k04_m06_veraendern_emp",
+   "titel": "Ist ein EMP dabei?",
+   "typ": "veraendern",
+   "modus": "simulator",
+   "primm": "modify",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 45,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 26,
+   "story_vorher": "",
+   "story_nachher": "k04_funk_rettung",
+   "w_story": 31,
+   "t_story": 13.625,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 3,
+   "zeilen_lesen": 3,
+   "zeilen_loesung": 6,
+   "konzepte": [
+    "Akkumulator/Zähler",
+    "Kommentar",
+    "Rechnen",
+    "Vergleich",
+    "Zuweisung",
+    "for",
+    "if",
+    "in",
+    "print()"
+   ],
+   "konzepte_gelesen": [
+    "Kommentar",
+    "Zuweisung",
+    "print()"
+   ],
+   "t_aktiv": 164.0,
+   "t_anleitung": 16.9,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 199.5,
+   "t_vor_erster_eingabe": 16.9,
+   "kapitel": 4
+  },
+  {
+   "id": "k04_m07_parsons_filter",
+   "titel": "Starke Angriffe aussortieren",
+   "typ": "parsons",
+   "modus": "simulator",
+   "primm": "make",
+   "maschine": "band",
+   "station_ruft": false,
+   "w_auftrag": 41,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 29,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 0,
+   "zeilen_lesen": 0,
+   "zeilen_loesung": 5,
+   "konzepte": [
+    ".append()",
+    "Liste",
+    "Vergleich",
+    "Zuweisung",
+    "for",
+    "if",
+    "print()"
+   ],
+   "konzepte_gelesen": [],
+   "pa_bausteine": 5,
+   "pa_ablenker": 2,
+   "pa_einrueckung": true,
+   "t_aktiv": 110.0,
+   "t_anleitung": 15.4,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 130.4,
+   "t_vor_erster_eingabe": 15.4,
+   "kapitel": 4
+  },
+  {
+   "id": "k04_m08_schreiben_muster",
+   "titel": "Vorausplanen",
+   "typ": "schreiben",
+   "modus": "simulator",
+   "primm": "make",
+   "maschine": "band",
+   "station_ruft": false,
+   "w_auftrag": 65,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 44,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 0,
+   "zeilen_lesen": 0,
+   "zeilen_loesung": 6,
+   "konzepte": [
+    "Akkumulator/Zähler",
+    "Index",
+    "Kommentar",
+    "Rechnen",
+    "Slicing",
+    "Vergleich",
+    "Zuweisung",
+    "for",
+    "if",
+    "len()",
+    "print()",
+    "range()"
+   ],
+   "konzepte_gelesen": [
+    "Kommentar"
+   ],
+   "t_aktiv": 309.0,
+   "t_anleitung": 24.4,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 338.4,
+   "t_vor_erster_eingabe": 24.4,
+   "kapitel": 4
+  },
+  {
+   "id": "k04_m09_live_mutterschiff",
+   "titel": "Live-Einsatz: Mutterschiff",
+   "typ": "schreiben",
+   "modus": "live",
+   "primm": "make",
+   "maschine": "band",
+   "station_ruft": false,
+   "w_auftrag": 78,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 32,
+   "story_vorher": "k04_einsatz_briefing",
+   "story_nachher": "",
+   "w_story": 41,
+   "t_story": 18.375,
+   "t_story_vorher": 18.375,
+   "zeilen_start": 0,
+   "zeilen_lesen": 0,
+   "zeilen_loesung": 12,
+   "konzepte": [
+    ".append()",
+    "Akkumulator/Zähler",
+    "Kommentar",
+    "Liste",
+    "Rechnen",
+    "Vergleich",
+    "Zuweisung",
+    "elif",
+    "else",
+    "for",
+    "if"
+   ],
+   "konzepte_gelesen": [
+    "Kommentar"
+   ],
+   "live_faelle": {
+    "beispiel": 1,
+    "zufall": 4,
+    "rand": 3
+   },
+   "live_faelle_n": 8,
+   "t_aktiv": 592.0,
+   "t_anleitung": 29.2,
+   "t_animation": 14.4,
+   "t_navigation": 5.0,
+   "t_gesamt": 659.0,
+   "t_vor_erster_eingabe": 47.6,
+   "kapitel": 4
+  },
+  {
+   "id": "k05_m01_vorhersage_aufruf",
+   "titel": "Wann läuft das Werkzeug?",
+   "typ": "vorhersage",
+   "modus": "simulator",
+   "primm": "predict",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 25,
+   "w_vorhersage": 27,
+   "w_rueckmeldung": 18,
+   "w_hinweise": 25,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 6,
+   "zeilen_lesen": 6,
+   "zeilen_loesung": 0,
+   "konzepte": [
+    "Parameter",
+    "Rechnen",
+    "Zuweisung",
+    "def",
+    "print()",
+    "return"
+   ],
+   "konzepte_gelesen": [
+    "Parameter",
+    "Rechnen",
+    "Zuweisung",
+    "def",
+    "print()",
+    "return"
+   ],
+   "vh_art": "auswahl",
+   "vh_optionen": 4,
+   "vh_ratechance": 0.25,
+   "t_aktiv": 67.9,
+   "t_anleitung": 9.4,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 82.2,
+   "t_vor_erster_eingabe": 9.4,
+   "kapitel": 5
+  },
+  {
+   "id": "k05_m02_ausfuehren_arbeitsbereich",
+   "titel": "Der Arbeitsbereich",
+   "typ": "vorhersage",
+   "modus": "simulator",
+   "primm": "run",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 29,
+   "w_vorhersage": 12,
+   "w_rueckmeldung": 19,
+   "w_hinweise": 22,
+   "story_vorher": "",
+   "story_nachher": "k05_pip_notiz",
+   "w_story": 45,
+   "t_story": 18.875,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 6,
+   "zeilen_lesen": 6,
+   "zeilen_loesung": 0,
+   "konzepte": [
+    "Akkumulator/Zähler",
+    "Parameter",
+    "Rechnen",
+    "Zuweisung",
+    "def",
+    "print()",
+    "return"
+   ],
+   "konzepte_gelesen": [
+    "Akkumulator/Zähler",
+    "Parameter",
+    "Rechnen",
+    "Zuweisung",
+    "def",
+    "print()",
+    "return"
+   ],
+   "vh_art": "auswahl",
+   "vh_optionen": 4,
+   "vh_ratechance": 0.25,
+   "t_aktiv": 74.6,
+   "t_anleitung": 10.9,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 109.4,
+   "t_vor_erster_eingabe": 10.9,
+   "kapitel": 5
+  },
+  {
+   "id": "k05_m03_vorhersage_print_return",
+   "titel": "print oder return?",
+   "typ": "vorhersage",
+   "modus": "simulator",
+   "primm": "investigate",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 20,
+   "w_vorhersage": 33,
+   "w_rueckmeldung": 20,
+   "w_hinweise": 22,
+   "story_vorher": "",
+   "story_nachher": "k05_zen_return",
+   "w_story": 31,
+   "t_story": 13.625,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 8,
+   "zeilen_lesen": 8,
+   "zeilen_loesung": 0,
+   "konzepte": [
+    "Parameter",
+    "Rechnen",
+    "Zuweisung",
+    "def",
+    "print()",
+    "return"
+   ],
+   "konzepte_gelesen": [
+    "Parameter",
+    "Rechnen",
+    "Zuweisung",
+    "def",
+    "print()",
+    "return"
+   ],
+   "vh_art": "auswahl",
+   "vh_optionen": 4,
+   "vh_ratechance": 0.25,
+   "t_aktiv": 82.9,
+   "t_anleitung": 7.5,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 109.0,
+   "t_vor_erster_eingabe": 7.5,
+   "kapitel": 5
+  },
+  {
+   "id": "k05_m04_reparatur_return",
+   "titel": "Schild ohne Wirkung",
+   "typ": "reparatur",
+   "modus": "simulator",
+   "primm": "investigate",
+   "maschine": "anzeige",
+   "station_ruft": true,
+   "w_auftrag": 45,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 36,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 3,
+   "zeilen_lesen": 3,
+   "zeilen_loesung": 3,
+   "konzepte": [
+    "Parameter",
+    "Rechnen",
+    "Zuweisung",
+    "def",
+    "return"
+   ],
+   "konzepte_gelesen": [
+    "Parameter",
+    "Rechnen",
+    "Zuweisung",
+    "def",
+    "print()"
+   ],
+   "t_aktiv": 84.0,
+   "t_anleitung": 16.9,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 105.9,
+   "t_vor_erster_eingabe": 16.9,
+   "kapitel": 5
+  },
+  {
+   "id": "k05_m05_reparatur_parameter",
+   "titel": "Fehlender Parameter",
+   "typ": "reparatur",
+   "modus": "simulator",
+   "primm": "modify",
+   "maschine": "anzeige",
+   "station_ruft": true,
+   "w_auftrag": 42,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 43,
+   "story_vorher": "k05_funk_wartung",
+   "story_nachher": "",
+   "w_story": 29,
+   "t_story": 12.875,
+   "t_story_vorher": 12.875,
+   "zeilen_start": 3,
+   "zeilen_lesen": 3,
+   "zeilen_loesung": 3,
+   "konzepte": [
+    "Parameter",
+    "Rechnen",
+    "Zuweisung",
+    "def",
+    "return"
+   ],
+   "konzepte_gelesen": [
+    "Parameter",
+    "Rechnen",
+    "Zuweisung",
+    "def",
+    "return"
+   ],
+   "t_aktiv": 84.0,
+   "t_anleitung": 15.8,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 117.6,
+   "t_vor_erster_eingabe": 28.6,
+   "kapitel": 5
+  },
+  {
+   "id": "k05_m06_veraendern_werkzeug",
+   "titel": "Werkzeug erweitern",
+   "typ": "veraendern",
+   "modus": "simulator",
+   "primm": "modify",
+   "maschine": "anzeige",
+   "station_ruft": true,
+   "w_auftrag": 43,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 26,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 3,
+   "zeilen_lesen": 3,
+   "zeilen_loesung": 5,
+   "konzepte": [
+    "Akkumulator/Zähler",
+    "Parameter",
+    "Rechnen",
+    "Zuweisung",
+    "def",
+    "if",
+    "return"
+   ],
+   "konzepte_gelesen": [
+    "Parameter",
+    "Rechnen",
+    "Zuweisung",
+    "def",
+    "return"
+   ],
+   "t_aktiv": 124.0,
+   "t_anleitung": 16.1,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 145.1,
+   "t_vor_erster_eingabe": 16.1,
+   "kapitel": 5
+  },
+  {
+   "id": "k05_m07_parsons_sortieranlage",
+   "titel": "Sortieranlage",
+   "typ": "parsons",
+   "modus": "simulator",
+   "primm": "make",
+   "maschine": "band",
+   "station_ruft": true,
+   "w_auftrag": 28,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 43,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 0,
+   "zeilen_lesen": 0,
+   "zeilen_loesung": 6,
+   "konzepte": [
+    ".append()",
+    "Liste",
+    "Parameter",
+    "Vergleich",
+    "Zuweisung",
+    "def",
+    "for",
+    "if",
+    "return"
+   ],
+   "konzepte_gelesen": [],
+   "pa_bausteine": 6,
+   "pa_ablenker": 2,
+   "pa_einrueckung": true,
+   "t_aktiv": 122.0,
+   "t_anleitung": 10.5,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 137.5,
+   "t_vor_erster_eingabe": 10.5,
+   "kapitel": 5
+  },
+  {
+   "id": "k05_m08_schreiben_abwehr",
+   "titel": "def abwehr(angriffe)",
+   "typ": "schreiben",
+   "modus": "simulator",
+   "primm": "make",
+   "maschine": "band",
+   "station_ruft": true,
+   "w_auftrag": 50,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 34,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 8,
+   "zeilen_lesen": 8,
+   "zeilen_loesung": 13,
+   "konzepte": [
+    ".append()",
+    "Kommentar",
+    "Liste",
+    "Parameter",
+    "Vergleich",
+    "Zuweisung",
+    "def",
+    "for",
+    "if",
+    "return"
+   ],
+   "konzepte_gelesen": [
+    "Kommentar",
+    "Parameter",
+    "Vergleich",
+    "def",
+    "if",
+    "return"
+   ],
+   "t_aktiv": 312.0,
+   "t_anleitung": 18.8,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 335.8,
+   "t_vor_erster_eingabe": 18.8,
+   "kapitel": 5
+  },
+  {
+   "id": "k05_m09_live_werkzeugtest",
+   "titel": "Live-Einsatz: Werkzeugtest",
+   "typ": "schreiben",
+   "modus": "live",
+   "primm": "make",
+   "maschine": "band",
+   "station_ruft": true,
+   "w_auftrag": 98,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 43,
+   "story_vorher": "k05_einsatz_briefing",
+   "story_nachher": "",
+   "w_story": 45,
+   "t_story": 19.875,
+   "t_story_vorher": 19.875,
+   "zeilen_start": 3,
+   "zeilen_lesen": 3,
+   "zeilen_loesung": 8,
+   "konzepte": [
+    "Akkumulator/Zähler",
+    "Parameter",
+    "Rechnen",
+    "Vergleich",
+    "Zuweisung",
+    "def",
+    "for",
+    "if",
+    "return"
+   ],
+   "konzepte_gelesen": [
+    "Parameter",
+    "Zuweisung",
+    "def",
+    "return"
+   ],
+   "live_faelle": {
+    "beispiel": 1,
+    "zufall": 4,
+    "rand": 4
+   },
+   "live_faelle_n": 9,
+   "t_aktiv": 295.0,
+   "t_anleitung": 36.8,
+   "t_animation": 16.2,
+   "t_navigation": 5.0,
+   "t_gesamt": 372.8,
+   "t_vor_erster_eingabe": 56.6,
+   "kapitel": 5
+  },
+  {
+   "id": "k06_m01_vorhersage_split",
+   "titel": "Zeilen zerlegen",
+   "typ": "vorhersage",
+   "modus": "simulator",
+   "primm": "predict",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 28,
+   "w_vorhersage": 14,
+   "w_rueckmeldung": 16,
+   "w_hinweise": 21,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 3,
+   "zeilen_lesen": 3,
+   "zeilen_loesung": 0,
+   "konzepte": [
+    ".split()",
+    "Index",
+    "Zuweisung",
+    "len()",
+    "print()"
+   ],
+   "konzepte_gelesen": [
+    ".split()",
+    "Index",
+    "Zuweisung",
+    "len()",
+    "print()"
+   ],
+   "vh_art": "auswahl",
+   "vh_optionen": 4,
+   "vh_ratechance": 0.25,
+   "t_aktiv": 44.2,
+   "t_anleitung": 10.5,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 59.8,
+   "t_vor_erster_eingabe": 10.5,
+   "kapitel": 6
+  },
+  {
+   "id": "k06_m02_ausfuehren_strip",
+   "titel": "Unveränderliche Texte",
+   "typ": "vorhersage",
+   "modus": "simulator",
+   "primm": "run",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 31,
+   "w_vorhersage": 13,
+   "w_rueckmeldung": 19,
+   "w_hinweise": 23,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 4,
+   "zeilen_lesen": 4,
+   "zeilen_loesung": 0,
+   "konzepte": [
+    ".lower()",
+    ".strip()",
+    "Zuweisung",
+    "len()",
+    "print()"
+   ],
+   "konzepte_gelesen": [
+    ".lower()",
+    ".strip()",
+    "Zuweisung",
+    "len()",
+    "print()"
+   ],
+   "vh_art": "auswahl",
+   "vh_optionen": 4,
+   "vh_ratechance": 0.25,
+   "t_aktiv": 59.0,
+   "t_anleitung": 11.6,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 75.6,
+   "t_vor_erster_eingabe": 11.6,
+   "kapitel": 6
+  },
+  {
+   "id": "k06_m03_zeilen_ergebnis",
+   "titel": "Verlorene Ergebnisse",
+   "typ": "zeile_anklicken",
+   "modus": "simulator",
+   "primm": "investigate",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 24,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 43,
+   "w_hinweise": 22,
+   "story_vorher": "",
+   "story_nachher": "k06_pip_log_6",
+   "w_story": 33,
+   "t_story": 14.375,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 6,
+   "zeilen_lesen": 6,
+   "zeilen_loesung": 0,
+   "konzepte": [
+    ".lower()",
+    ".replace()",
+    "Zuweisung",
+    "print()"
+   ],
+   "konzepte_gelesen": [
+    ".lower()",
+    ".replace()",
+    "Zuweisung",
+    "print()"
+   ],
+   "za_zeilen": 6,
+   "za_richtig": 2,
+   "za_kombinationen": 63,
+   "t_aktiv": 74.6,
+   "t_anleitung": 9.0,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 103.0,
+   "t_vor_erster_eingabe": 9.0,
+   "kapitel": 6
+  },
+  {
+   "id": "k06_m04_reparatur_lower",
+   "titel": "Groß oder klein?",
+   "typ": "reparatur",
+   "modus": "simulator",
+   "primm": "investigate",
+   "maschine": "",
+   "station_ruft": true,
+   "w_auftrag": 43,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 28,
+   "story_vorher": "k06_zen_raten",
+   "story_nachher": "",
+   "w_story": 39,
+   "t_story": 16.625,
+   "t_story_vorher": 16.625,
+   "zeilen_start": 2,
+   "zeilen_lesen": 2,
+   "zeilen_loesung": 2,
+   "konzepte": [
+    ".lower()",
+    "Parameter",
+    "def",
+    "in",
+    "return"
+   ],
+   "konzepte_gelesen": [
+    "Parameter",
+    "def",
+    "in",
+    "return"
+   ],
+   "t_aktiv": 78.0,
+   "t_anleitung": 16.1,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 115.8,
+   "t_vor_erster_eingabe": 32.8,
+   "kapitel": 6
+  },
+  {
+   "id": "k06_m05_veraendern_filter",
+   "titel": "Funkprotokoll filtern",
+   "typ": "veraendern",
+   "modus": "simulator",
+   "primm": "modify",
+   "maschine": "band",
+   "station_ruft": true,
+   "w_auftrag": 55,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 43,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 5,
+   "zeilen_lesen": 5,
+   "zeilen_loesung": 6,
+   "konzepte": [
+    ".append()",
+    ".startswith()",
+    "Liste",
+    "Parameter",
+    "Rechnen",
+    "Zuweisung",
+    "def",
+    "for",
+    "if",
+    "return"
+   ],
+   "konzepte_gelesen": [
+    ".append()",
+    "Liste",
+    "Parameter",
+    "Zuweisung",
+    "def",
+    "for",
+    "return"
+   ],
+   "t_aktiv": 96.0,
+   "t_anleitung": 20.6,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 121.6,
+   "t_vor_erster_eingabe": 20.6,
+   "kapitel": 6
+  },
+  {
+   "id": "k06_m06_parsons_zeitstempel",
+   "titel": "Wer sendete um 03:12?",
+   "typ": "parsons",
+   "modus": "simulator",
+   "primm": "make",
+   "maschine": "",
+   "station_ruft": true,
+   "w_auftrag": 51,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 41,
+   "story_vorher": "",
+   "story_nachher": "k06_funk_abgefangen",
+   "w_story": 21,
+   "t_story": 9.875,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 0,
+   "zeilen_lesen": 0,
+   "zeilen_loesung": 6,
+   "konzepte": [
+    ".split()",
+    "Index",
+    "Parameter",
+    "Vergleich",
+    "Zuweisung",
+    "def",
+    "for",
+    "if",
+    "return"
+   ],
+   "konzepte_gelesen": [],
+   "pa_bausteine": 6,
+   "pa_ablenker": 2,
+   "pa_einrueckung": true,
+   "t_aktiv": 122.0,
+   "t_anleitung": 19.1,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 156.0,
+   "t_vor_erster_eingabe": 19.1,
+   "kapitel": 6
+  },
+  {
+   "id": "k06_m07_schreiben_chiffre",
+   "titel": "Verschlüsselte Nachricht",
+   "typ": "schreiben",
+   "modus": "simulator",
+   "primm": "make",
+   "maschine": "",
+   "station_ruft": true,
+   "w_auftrag": 55,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 36,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 3,
+   "zeilen_lesen": 3,
+   "zeilen_loesung": 8,
+   "konzepte": [
+    ".replace()",
+    "Parameter",
+    "Zuweisung",
+    "def",
+    "return"
+   ],
+   "konzepte_gelesen": [
+    "Parameter",
+    "Zuweisung",
+    "def",
+    "return"
+   ],
+   "t_aktiv": 282.0,
+   "t_anleitung": 20.6,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 307.6,
+   "t_vor_erster_eingabe": 20.6,
+   "kapitel": 6
+  },
+  {
+   "id": "k06_m08_schreiben_frachtbilanz",
+   "titel": "Frachtbilanz",
+   "typ": "schreiben",
+   "modus": "simulator",
+   "primm": "make",
+   "maschine": "",
+   "station_ruft": true,
+   "w_auftrag": 74,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 47,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 3,
+   "zeilen_lesen": 3,
+   "zeilen_loesung": 7,
+   "konzepte": [
+    ".lower()",
+    ".split()",
+    ".strip()",
+    "Akkumulator/Zähler",
+    "Index",
+    "Parameter",
+    "Rechnen",
+    "Vergleich",
+    "Zuweisung",
+    "def",
+    "for",
+    "if",
+    "int()",
+    "return"
+   ],
+   "konzepte_gelesen": [
+    "Parameter",
+    "Zuweisung",
+    "def",
+    "return"
+   ],
+   "t_aktiv": 237.0,
+   "t_anleitung": 27.8,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 269.8,
+   "t_vor_erster_eingabe": 27.8,
+   "kapitel": 6
+  },
+  {
+   "id": "k06_m09_live_spurensicherung",
+   "titel": "Live-Einsatz: Spurensicherung",
+   "typ": "schreiben",
+   "modus": "live",
+   "primm": "make",
+   "maschine": "band",
+   "station_ruft": true,
+   "w_auftrag": 113,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 38,
+   "story_vorher": "k06_einsatz_briefing",
+   "story_nachher": "",
+   "w_story": 32,
+   "t_story": 15.0,
+   "t_story_vorher": 15.0,
+   "zeilen_start": 3,
+   "zeilen_lesen": 3,
+   "zeilen_loesung": 7,
+   "konzepte": [
+    ".append()",
+    ".lower()",
+    ".split()",
+    "Index",
+    "Liste",
+    "Parameter",
+    "Zuweisung",
+    "and/or",
+    "def",
+    "for",
+    "if",
+    "in",
+    "return"
+   ],
+   "konzepte_gelesen": [
+    "Liste",
+    "Parameter",
+    "Zuweisung",
+    "def",
+    "return"
+   ],
+   "live_faelle": {
+    "beispiel": 1,
+    "zufall": 4,
+    "rand": 3
+   },
+   "live_faelle_n": 8,
+   "t_aktiv": 250.0,
+   "t_anleitung": 42.4,
+   "t_animation": 14.4,
+   "t_navigation": 5.0,
+   "t_gesamt": 326.8,
+   "t_vor_erster_eingabe": 57.4,
+   "kapitel": 6
+  },
+  {
+   "id": "k07_m01_vorhersage_abc",
+   "titel": "Was passiert bei „abc“?",
+   "typ": "vorhersage",
+   "modus": "simulator",
+   "primm": "predict",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 18,
+   "w_vorhersage": 9,
+   "w_rueckmeldung": 18,
+   "w_hinweise": 20,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 3,
+   "zeilen_lesen": 3,
+   "zeilen_loesung": 0,
+   "konzepte": [
+    "Rechnen",
+    "Zuweisung",
+    "int()",
+    "print()"
+   ],
+   "konzepte_gelesen": [
+    "Rechnen",
+    "Zuweisung",
+    "int()",
+    "print()"
+   ],
+   "vh_art": "auswahl",
+   "vh_optionen": 4,
+   "vh_ratechance": 0.25,
+   "t_aktiv": 43.1,
+   "t_anleitung": 6.8,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 54.9,
+   "t_vor_erster_eingabe": 6.8,
+   "kapitel": 7
+  },
+  {
+   "id": "k07_m02_ausfuehren_try",
+   "titel": "Abgefangen",
+   "typ": "vorhersage",
+   "modus": "simulator",
+   "primm": "run",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 27,
+   "w_vorhersage": 33,
+   "w_rueckmeldung": 19,
+   "w_hinweise": 28,
+   "story_vorher": "",
+   "story_nachher": "k07_pip_log_7",
+   "w_story": 43,
+   "t_story": 18.125,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 9,
+   "zeilen_lesen": 9,
+   "zeilen_loesung": 0,
+   "konzepte": [
+    "Akkumulator/Zähler",
+    "Liste",
+    "Rechnen",
+    "Zuweisung",
+    "for",
+    "int()",
+    "print()",
+    "try/except"
+   ],
+   "konzepte_gelesen": [
+    "Akkumulator/Zähler",
+    "Liste",
+    "Rechnen",
+    "Zuweisung",
+    "for",
+    "int()",
+    "print()",
+    "try/except"
+   ],
+   "vh_art": "auswahl",
+   "vh_optionen": 4,
+   "vh_ratechance": 0.25,
+   "t_aktiv": 106.5,
+   "t_anleitung": 10.1,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 139.8,
+   "t_vor_erster_eingabe": 10.1,
+   "kapitel": 7
+  },
+  {
+   "id": "k07_m03_reparatur_absturz",
+   "titel": "Absturz abfangen",
+   "typ": "reparatur",
+   "modus": "simulator",
+   "primm": "investigate",
+   "maschine": "anzeige",
+   "station_ruft": true,
+   "w_auftrag": 42,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 26,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 2,
+   "zeilen_lesen": 2,
+   "zeilen_loesung": 5,
+   "konzepte": [
+    "Parameter",
+    "def",
+    "int()",
+    "return",
+    "try/except"
+   ],
+   "konzepte_gelesen": [
+    "Parameter",
+    "def",
+    "int()",
+    "return"
+   ],
+   "t_aktiv": 78.0,
+   "t_anleitung": 15.8,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 98.8,
+   "t_vor_erster_eingabe": 15.8,
+   "kapitel": 7
+  },
+  {
+   "id": "k07_m04_zeilen_zu_breit",
+   "titel": "Zu breit gefangen",
+   "typ": "zeile_anklicken",
+   "modus": "simulator",
+   "primm": "investigate",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 36,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 48,
+   "w_hinweise": 22,
+   "story_vorher": "k07_zen_still",
+   "story_nachher": "k07_funk_modul9",
+   "w_story": 73,
+   "t_story": 31.375,
+   "t_story_vorher": 18.125,
+   "zeilen_start": 7,
+   "zeilen_lesen": 7,
+   "zeilen_loesung": 0,
+   "konzepte": [
+    "Parameter",
+    "Zuweisung",
+    "def",
+    "int()",
+    "print()",
+    "return",
+    "try/except"
+   ],
+   "konzepte_gelesen": [
+    "Parameter",
+    "Zuweisung",
+    "def",
+    "int()",
+    "print()",
+    "return",
+    "try/except"
+   ],
+   "za_zeilen": 7,
+   "za_richtig": 2,
+   "za_kombinationen": 127,
+   "t_aktiv": 82.5,
+   "t_anleitung": 13.5,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 132.4,
+   "t_vor_erster_eingabe": 31.6,
+   "kapitel": 7
+  },
+  {
+   "id": "k07_m05_veraendern_mittelwert",
+   "titel": "Mittelwert ohne Daten",
+   "typ": "veraendern",
+   "modus": "simulator",
+   "primm": "modify",
+   "maschine": "anzeige",
+   "station_ruft": true,
+   "w_auftrag": 41,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 29,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 5,
+   "zeilen_lesen": 5,
+   "zeilen_loesung": 7,
+   "konzepte": [
+    "Akkumulator/Zähler",
+    "Parameter",
+    "Rechnen",
+    "Vergleich",
+    "Zuweisung",
+    "def",
+    "for",
+    "if",
+    "len()",
+    "return"
+   ],
+   "konzepte_gelesen": [
+    "Akkumulator/Zähler",
+    "Parameter",
+    "Rechnen",
+    "Zuweisung",
+    "def",
+    "for",
+    "len()",
+    "return"
+   ],
+   "t_aktiv": 136.0,
+   "t_anleitung": 15.4,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 156.4,
+   "t_vor_erster_eingabe": 15.4,
+   "kapitel": 7
+  },
+  {
+   "id": "k07_m06_veraendern_kanal",
+   "titel": "Kanal ohne Signal",
+   "typ": "veraendern",
+   "modus": "simulator",
+   "primm": "modify",
+   "maschine": "",
+   "station_ruft": true,
+   "w_auftrag": 44,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 22,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 3,
+   "zeilen_lesen": 3,
+   "zeilen_loesung": 6,
+   "konzepte": [
+    "Index",
+    "Parameter",
+    "Zuweisung",
+    "def",
+    "return",
+    "try/except"
+   ],
+   "konzepte_gelesen": [
+    "Index",
+    "Parameter",
+    "Zuweisung",
+    "def",
+    "return"
+   ],
+   "t_aktiv": 164.0,
+   "t_anleitung": 16.5,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 185.5,
+   "t_vor_erster_eingabe": 16.5,
+   "kapitel": 7
+  },
+  {
+   "id": "k07_m07_parsons_gueltig",
+   "titel": "Gültige Werte sammeln",
+   "typ": "parsons",
+   "modus": "simulator",
+   "primm": "make",
+   "maschine": "band",
+   "station_ruft": true,
+   "w_auftrag": 38,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 31,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 0,
+   "zeilen_lesen": 0,
+   "zeilen_loesung": 8,
+   "konzepte": [
+    ".append()",
+    "Liste",
+    "Parameter",
+    "Zuweisung",
+    "def",
+    "for",
+    "int()",
+    "print()",
+    "return",
+    "try/except"
+   ],
+   "konzepte_gelesen": [],
+   "pa_bausteine": 8,
+   "pa_ablenker": 2,
+   "pa_einrueckung": true,
+   "t_aktiv": 146.0,
+   "t_anleitung": 14.2,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 165.2,
+   "t_vor_erster_eingabe": 14.2,
+   "kapitel": 7
+  },
+  {
+   "id": "k07_m08_schreiben_sensorleser",
+   "titel": "Robuster Sensorleser",
+   "typ": "schreiben",
+   "modus": "simulator",
+   "primm": "make",
+   "maschine": "anzeige",
+   "station_ruft": true,
+   "w_auftrag": 72,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 42,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 3,
+   "zeilen_lesen": 3,
+   "zeilen_loesung": 10,
+   "konzepte": [
+    "Parameter",
+    "Vergleich",
+    "Zuweisung",
+    "and/or",
+    "def",
+    "for",
+    "if",
+    "int()",
+    "is None",
+    "print()",
+    "return",
+    "try/except"
+   ],
+   "konzepte_gelesen": [
+    "Parameter",
+    "Zuweisung",
+    "def",
+    "return"
+   ],
+   "t_aktiv": 372.0,
+   "t_anleitung": 27.0,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 404.0,
+   "t_vor_erster_eingabe": 27.0,
+   "kapitel": 7
+  },
+  {
+   "id": "k07_m09_live_stoersignal",
+   "titel": "Live-Einsatz: Störsignal",
+   "typ": "schreiben",
+   "modus": "live",
+   "primm": "make",
+   "maschine": "anzeige",
+   "station_ruft": true,
+   "w_auftrag": 89,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 35,
+   "story_vorher": "k07_einsatz_briefing",
+   "story_nachher": "",
+   "w_story": 23,
+   "t_story": 10.625,
+   "t_story_vorher": 10.625,
+   "zeilen_start": 4,
+   "zeilen_lesen": 4,
+   "zeilen_loesung": 14,
+   "konzepte": [
+    "Akkumulator/Zähler",
+    "Parameter",
+    "Rechnen",
+    "Vergleich",
+    "Zuweisung",
+    "and/or",
+    "def",
+    "for",
+    "if",
+    "int()",
+    "print()",
+    "return",
+    "try/except"
+   ],
+   "konzepte_gelesen": [
+    "Parameter",
+    "Rechnen",
+    "Zuweisung",
+    "def",
+    "return"
+   ],
+   "live_faelle": {
+    "beispiel": 1,
+    "zufall": 4,
+    "rand": 3
+   },
+   "live_faelle_n": 8,
+   "t_aktiv": 526.0,
+   "t_anleitung": 33.4,
+   "t_animation": 14.4,
+   "t_navigation": 5.0,
+   "t_gesamt": 589.4,
+   "t_vor_erster_eingabe": 44.0,
+   "kapitel": 7
+  },
+  {
+   "id": "fin_m01_vorhersage_kombiniert",
+   "titel": "Alles zusammen",
+   "typ": "vorhersage",
+   "modus": "simulator",
+   "primm": "predict",
+   "maschine": "",
+   "station_ruft": false,
+   "w_auftrag": 27,
+   "w_vorhersage": 15,
+   "w_rueckmeldung": 18,
+   "w_hinweise": 21,
+   "story_vorher": "",
+   "story_nachher": "",
+   "w_story": 0,
+   "t_story": 0.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 12,
+   "zeilen_lesen": 12,
+   "zeilen_loesung": 0,
+   "konzepte": [
+    ".append()",
+    "Liste",
+    "Parameter",
+    "Vergleich",
+    "Zuweisung",
+    "def",
+    "for",
+    "if",
+    "int()",
+    "print()",
+    "return",
+    "try/except"
+   ],
+   "konzepte_gelesen": [
+    ".append()",
+    "Liste",
+    "Parameter",
+    "Vergleich",
+    "Zuweisung",
+    "def",
+    "for",
+    "if",
+    "int()",
+    "print()",
+    "return",
+    "try/except"
+   ],
+   "vh_art": "auswahl",
+   "vh_optionen": 4,
+   "vh_ratechance": 0.25,
+   "t_aktiv": 99.4,
+   "t_anleitung": 10.1,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 114.5,
+   "t_vor_erster_eingabe": 10.1,
+   "kapitel": 99
+  },
+  {
+   "id": "fin_m02_reparatur_kernzugang",
+   "titel": "Manipulierte Kernsperre",
+   "typ": "reparatur",
+   "modus": "simulator",
+   "primm": "investigate",
+   "maschine": "anzeige",
+   "station_ruft": true,
+   "w_auftrag": 47,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 46,
+   "story_vorher": "",
+   "story_nachher": "fin_pip_funk",
+   "w_story": 40,
+   "t_story": 17.0,
+   "t_story_vorher": 0.0,
+   "zeilen_start": 5,
+   "zeilen_lesen": 5,
+   "zeilen_loesung": 7,
+   "konzepte": [
+    "Parameter",
+    "Vergleich",
+    "def",
+    "for",
+    "if",
+    "in",
+    "len()",
+    "return"
+   ],
+   "konzepte_gelesen": [
+    "Parameter",
+    "def",
+    "for",
+    "if",
+    "in",
+    "return"
+   ],
+   "t_aktiv": 96.0,
+   "t_anleitung": 17.6,
+   "t_animation": 0.0,
+   "t_navigation": 5.0,
+   "t_gesamt": 135.6,
+   "t_vor_erster_eingabe": 17.6,
+   "kapitel": 99
+  },
+  {
+   "id": "fin_m03_live_stufe1_radar",
+   "titel": "Stufe 1: Radar",
+   "typ": "schreiben",
+   "modus": "live",
+   "primm": "make",
+   "maschine": "radar",
+   "station_ruft": true,
+   "w_auftrag": 79,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 29,
+   "story_vorher": "fin_stufe1",
+   "story_nachher": "",
+   "w_story": 19,
+   "t_story": 9.125,
+   "t_story_vorher": 9.125,
+   "zeilen_start": 2,
+   "zeilen_lesen": 2,
+   "zeilen_loesung": 6,
+   "konzepte": [
+    "Parameter",
+    "Vergleich",
+    "and/or",
+    "def",
+    "if",
+    "return"
+   ],
+   "konzepte_gelesen": [
+    "Parameter",
+    "def",
+    "return"
+   ],
+   "live_faelle": {
+    "beispiel": 1,
+    "zufall": 4,
+    "rand": 4
+   },
+   "live_faelle_n": 9,
+   "t_aktiv": 244.0,
+   "t_anleitung": 29.6,
+   "t_animation": 16.2,
+   "t_navigation": 5.0,
+   "t_gesamt": 303.9,
+   "t_vor_erster_eingabe": 38.8,
+   "kapitel": 99
+  },
+  {
+   "id": "fin_m04_live_stufe2_wellen",
+   "titel": "Stufe 2: Drohnenwellen",
+   "typ": "schreiben",
+   "modus": "live",
+   "primm": "make",
+   "maschine": "anzeige",
+   "station_ruft": true,
+   "w_auftrag": 84,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 33,
+   "story_vorher": "fin_stufe2",
+   "story_nachher": "",
+   "w_story": 21,
+   "t_story": 9.875,
+   "t_story_vorher": 9.875,
+   "zeilen_start": 3,
+   "zeilen_lesen": 3,
+   "zeilen_loesung": 7,
+   "konzepte": [
+    "Akkumulator/Zähler",
+    "Parameter",
+    "Rechnen",
+    "Vergleich",
+    "Zuweisung",
+    "def",
+    "for",
+    "if",
+    "return"
+   ],
+   "konzepte_gelesen": [
+    "Parameter",
+    "Zuweisung",
+    "def",
+    "return"
+   ],
+   "live_faelle": {
+    "beispiel": 1,
+    "zufall": 4,
+    "rand": 3
+   },
+   "live_faelle_n": 8,
+   "t_aktiv": 250.0,
+   "t_anleitung": 31.5,
+   "t_animation": 14.4,
+   "t_navigation": 5.0,
+   "t_gesamt": 310.8,
+   "t_vor_erster_eingabe": 41.4,
+   "kapitel": 99
+  },
+  {
+   "id": "fin_m05_live_stufe3_angriffsplan",
+   "titel": "Stufe 3: Angriffsplan",
+   "typ": "schreiben",
+   "modus": "live",
+   "primm": "make",
+   "maschine": "band",
+   "station_ruft": true,
+   "w_auftrag": 63,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 23,
+   "story_vorher": "fin_stufe3",
+   "story_nachher": "",
+   "w_story": 23,
+   "t_story": 10.625,
+   "t_story_vorher": 10.625,
+   "zeilen_start": 11,
+   "zeilen_lesen": 11,
+   "zeilen_loesung": 14,
+   "konzepte": [
+    ".append()",
+    ".lower()",
+    ".strip()",
+    "Kommentar",
+    "Liste",
+    "Parameter",
+    "Vergleich",
+    "Zuweisung",
+    "def",
+    "for",
+    "if",
+    "return"
+   ],
+   "konzepte_gelesen": [
+    "Kommentar",
+    "Liste",
+    "Parameter",
+    "Vergleich",
+    "Zuweisung",
+    "def",
+    "if",
+    "return"
+   ],
+   "live_faelle": {
+    "beispiel": 1,
+    "zufall": 4,
+    "rand": 3
+   },
+   "live_faelle_n": 8,
+   "t_aktiv": 253.0,
+   "t_anleitung": 23.6,
+   "t_animation": 14.4,
+   "t_navigation": 5.0,
+   "t_gesamt": 306.6,
+   "t_vor_erster_eingabe": 34.2,
+   "kapitel": 99
+  },
+  {
+   "id": "fin_m06_live_stufe4_kernsensoren",
+   "titel": "Stufe 4: Kernsensoren",
+   "typ": "schreiben",
+   "modus": "live",
+   "primm": "make",
+   "maschine": "band",
+   "station_ruft": true,
+   "w_auftrag": 101,
+   "w_vorhersage": 0,
+   "w_rueckmeldung": 0,
+   "w_hinweise": 42,
+   "story_vorher": "fin_stufe4",
+   "story_nachher": "",
+   "w_story": 29,
+   "t_story": 13.875,
+   "t_story_vorher": 13.875,
+   "zeilen_start": 3,
+   "zeilen_lesen": 3,
+   "zeilen_loesung": 11,
+   "konzepte": [
+    ".append()",
+    ".split()",
+    "Index",
+    "Liste",
+    "Parameter",
+    "Vergleich",
+    "Zuweisung",
+    "and/or",
+    "def",
+    "for",
+    "if",
+    "in",
+    "int()",
+    "print()",
+    "return",
+    "try/except"
+   ],
+   "konzepte_gelesen": [
+    "Liste",
+    "Parameter",
+    "Zuweisung",
+    "def",
+    "return"
+   ],
+   "live_faelle": {
+    "beispiel": 1,
+    "zufall": 4,
+    "rand": 3
+   },
+   "live_faelle_n": 8,
+   "t_aktiv": 430.0,
+   "t_anleitung": 37.9,
+   "t_animation": 14.4,
+   "t_navigation": 5.0,
+   "t_gesamt": 501.1,
+   "t_vor_erster_eingabe": 51.8,
+   "kapitel": 99
+  }
+ ],
+ "konzepte": [
+  {
+   "konzept": "Kommentar",
+   "missionen": 23,
+   "kapitel": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    99
+   ],
+   "aktiv_in_kapiteln": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    99
+   ],
+   "erstes_kapitel": 0,
+   "spaeter_aktiv": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    99
+   ],
+   "nur_einmal": false,
+   "rollen": {
+    "lesen": 1,
+    "ändern": 6,
+    "schreiben": 6,
+    "live": 5,
+    "reparieren": 5
+   }
+  },
+  {
+   "konzept": "print()",
+   "missionen": 50,
+   "kapitel": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    99
+   ],
+   "aktiv_in_kapiteln": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    7,
+    99
+   ],
+   "erstes_kapitel": 0,
+   "spaeter_aktiv": [
+    1,
+    2,
+    3,
+    4,
+    7,
+    99
+   ],
+   "nur_einmal": false,
+   "rollen": {
+    "lesen": 24,
+    "ändern": 7,
+    "schreiben": 6,
+    "reparieren": 6,
+    "ordnen": 5,
+    "live": 2
+   }
+  },
+  {
+   "konzept": "Akkumulator/Zähler",
+   "missionen": 22,
+   "kapitel": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    99
+   ],
+   "aktiv_in_kapiteln": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    99
+   ],
+   "erstes_kapitel": 1,
+   "spaeter_aktiv": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    99
+   ],
+   "nur_einmal": false,
+   "rollen": {
+    "lesen": 7,
+    "reparieren": 3,
+    "ordnen": 1,
+    "schreiben": 3,
+    "live": 5,
+    "ändern": 3
+   }
+  },
+  {
+   "konzept": "Rechnen",
+   "missionen": 37,
+   "kapitel": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    99
+   ],
+   "aktiv_in_kapiteln": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    99
+   ],
+   "erstes_kapitel": 1,
+   "spaeter_aktiv": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    99
+   ],
+   "nur_einmal": false,
+   "rollen": {
+    "lesen": 12,
+    "reparieren": 6,
+    "ändern": 7,
+    "ordnen": 2,
+    "schreiben": 4,
+    "live": 6
+   }
+  },
+  {
+   "konzept": "Zuweisung",
+   "missionen": 64,
+   "kapitel": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    99
+   ],
+   "aktiv_in_kapiteln": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    99
+   ],
+   "erstes_kapitel": 1,
+   "spaeter_aktiv": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    99
+   ],
+   "nur_einmal": false,
+   "rollen": {
+    "lesen": 22,
+    "reparieren": 8,
+    "ändern": 9,
+    "ordnen": 7,
+    "schreiben": 8,
+    "live": 10
+   }
+  },
+  {
+   "konzept": "f-String",
+   "missionen": 1,
+   "kapitel": [
+    1
+   ],
+   "aktiv_in_kapiteln": [
+    1
+   ],
+   "erstes_kapitel": 1,
+   "spaeter_aktiv": [],
+   "nur_einmal": true,
+   "rollen": {
+    "schreiben": 1
+   }
+  },
+  {
+   "konzept": "input()",
+   "missionen": 3,
+   "kapitel": [
+    1,
+    3
+   ],
+   "aktiv_in_kapiteln": [
+    1,
+    3
+   ],
+   "erstes_kapitel": 1,
+   "spaeter_aktiv": [
+    3
+   ],
+   "nur_einmal": false,
+   "rollen": {
+    "ändern": 1,
+    "ordnen": 2
+   }
+  },
+  {
+   "konzept": "int()",
+   "missionen": 13,
+   "kapitel": [
+    1,
+    3,
+    6,
+    7,
+    99
+   ],
+   "aktiv_in_kapiteln": [
+    1,
+    3,
+    6,
+    7,
+    99
+   ],
+   "erstes_kapitel": 1,
+   "spaeter_aktiv": [
+    3,
+    6,
+    7,
+    99
+   ],
+   "nur_einmal": false,
+   "rollen": {
+    "ändern": 1,
+    "ordnen": 3,
+    "schreiben": 2,
+    "lesen": 4,
+    "reparieren": 1,
+    "live": 2
+   }
+  },
+  {
+   "konzept": "round()",
+   "missionen": 1,
+   "kapitel": [
+    1
+   ],
+   "aktiv_in_kapiteln": [
+    1
+   ],
+   "erstes_kapitel": 1,
+   "spaeter_aktiv": [],
+   "nur_einmal": true,
+   "rollen": {
+    "schreiben": 1
+   }
+  },
+  {
+   "konzept": "Vergleich",
+   "missionen": 31,
+   "kapitel": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    99
+   ],
+   "aktiv_in_kapiteln": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    99
+   ],
+   "erstes_kapitel": 2,
+   "spaeter_aktiv": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    99
+   ],
+   "nur_einmal": false,
+   "rollen": {
+    "lesen": 4,
+    "reparieren": 4,
+    "ändern": 4,
+    "ordnen": 5,
+    "schreiben": 6,
+    "live": 8
+   }
+  },
+  {
+   "konzept": "and/or",
+   "missionen": 8,
+   "kapitel": [
+    2,
+    6,
+    7,
+    99
+   ],
+   "aktiv_in_kapiteln": [
+    2,
+    6,
+    7,
+    99
+   ],
+   "erstes_kapitel": 2,
+   "spaeter_aktiv": [
+    6,
+    7,
+    99
+   ],
+   "nur_einmal": false,
+   "rollen": {
+    "ordnen": 1,
+    "schreiben": 2,
+    "live": 5
+   }
+  },
+  {
+   "konzept": "elif",
+   "missionen": 3,
+   "kapitel": [
+    2,
+    4
+   ],
+   "aktiv_in_kapiteln": [
+    2,
+    4
+   ],
+   "erstes_kapitel": 2,
+   "spaeter_aktiv": [
+    4
+   ],
+   "nur_einmal": false,
+   "rollen": {
+    "ändern": 1,
+    "live": 2
+   }
+  },
+  {
+   "konzept": "else",
+   "missionen": 9,
+   "kapitel": [
+    2,
+    4
+   ],
+   "aktiv_in_kapiteln": [
+    2,
+    4
+   ],
+   "erstes_kapitel": 2,
+   "spaeter_aktiv": [
+    4
+   ],
+   "nur_einmal": false,
+   "rollen": {
+    "lesen": 2,
+    "reparieren": 2,
+    "ändern": 2,
+    "ordnen": 1,
+    "live": 2
+   }
+  },
+  {
+   "konzept": "if",
+   "missionen": 30,
+   "kapitel": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    99
+   ],
+   "aktiv_in_kapiteln": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    99
+   ],
+   "erstes_kapitel": 2,
+   "spaeter_aktiv": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    99
+   ],
+   "nur_einmal": false,
+   "rollen": {
+    "lesen": 3,
+    "reparieren": 3,
+    "ändern": 6,
+    "ordnen": 5,
+    "live": 9,
+    "schreiben": 4
+   }
+  },
+  {
+   "konzept": "for",
+   "missionen": 29,
+   "kapitel": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    99
+   ],
+   "aktiv_in_kapiteln": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    99
+   ],
+   "erstes_kapitel": 3,
+   "spaeter_aktiv": [
+    4,
+    5,
+    6,
+    7,
+    99
+   ],
+   "nur_einmal": false,
+   "rollen": {
+    "lesen": 5,
+    "reparieren": 2,
+    "ändern": 5,
+    "ordnen": 5,
+    "live": 8,
+    "schreiben": 4
+   }
+  },
+  {
+   "konzept": "range()",
+   "missionen": 8,
+   "kapitel": [
+    3,
+    4
+   ],
+   "aktiv_in_kapiteln": [
+    3,
+    4
+   ],
+   "erstes_kapitel": 3,
+   "spaeter_aktiv": [
+    4
+   ],
+   "nur_einmal": false,
+   "rollen": {
+    "lesen": 3,
+    "reparieren": 1,
+    "ändern": 1,
+    "ordnen": 1,
+    "live": 1,
+    "schreiben": 1
+   }
+  },
+  {
+   "konzept": "while",
+   "missionen": 2,
+   "kapitel": [
+    3
+   ],
+   "aktiv_in_kapiteln": [
+    3
+   ],
+   "erstes_kapitel": 3,
+   "spaeter_aktiv": [],
+   "nur_einmal": false,
+   "rollen": {
+    "reparieren": 1,
+    "schreiben": 1
+   }
+  },
+  {
+   "konzept": ".append()",
+   "missionen": 12,
+   "kapitel": [
+    4,
+    5,
+    6,
+    7,
+    99
+   ],
+   "aktiv_in_kapiteln": [
+    4,
+    5,
+    6,
+    7,
+    99
+   ],
+   "erstes_kapitel": 4,
+   "spaeter_aktiv": [
+    5,
+    6,
+    7,
+    99
+   ],
+   "nur_einmal": false,
+   "rollen": {
+    "lesen": 2,
+    "ändern": 2,
+    "ordnen": 3,
+    "live": 4,
+    "schreiben": 1
+   }
+  },
+  {
+   "konzept": "Index",
+   "missionen": 11,
+   "kapitel": [
+    4,
+    6,
+    7,
+    99
+   ],
+   "aktiv_in_kapiteln": [
+    4,
+    6,
+    7,
+    99
+   ],
+   "erstes_kapitel": 4,
+   "spaeter_aktiv": [
+    6,
+    7,
+    99
+   ],
+   "nur_einmal": false,
+   "rollen": {
+    "lesen": 4,
+    "reparieren": 1,
+    "schreiben": 2,
+    "ordnen": 1,
+    "live": 2,
+    "ändern": 1
+   }
+  },
+  {
+   "konzept": "Liste",
+   "missionen": 15,
+   "kapitel": [
+    4,
+    5,
+    6,
+    7,
+    99
+   ],
+   "aktiv_in_kapiteln": [
+    4,
+    5,
+    6,
+    7,
+    99
+   ],
+   "erstes_kapitel": 4,
+   "spaeter_aktiv": [
+    5,
+    6,
+    7,
+    99
+   ],
+   "nur_einmal": false,
+   "rollen": {
+    "lesen": 5,
+    "ändern": 2,
+    "ordnen": 3,
+    "live": 4,
+    "schreiben": 1
+   }
+  },
+  {
+   "konzept": "Slicing",
+   "missionen": 1,
+   "kapitel": [
+    4
+   ],
+   "aktiv_in_kapiteln": [
+    4
+   ],
+   "erstes_kapitel": 4,
+   "spaeter_aktiv": [],
+   "nur_einmal": true,
+   "rollen": {
+    "schreiben": 1
+   }
+  },
+  {
+   "konzept": "in",
+   "missionen": 5,
+   "kapitel": [
+    4,
+    6,
+    99
+   ],
+   "aktiv_in_kapiteln": [
+    4,
+    6,
+    99
+   ],
+   "erstes_kapitel": 4,
+   "spaeter_aktiv": [
+    6,
+    99
+   ],
+   "nur_einmal": false,
+   "rollen": {
+    "ändern": 1,
+    "reparieren": 2,
+    "live": 2
+   }
+  },
+  {
+   "konzept": "len()",
+   "missionen": 8,
+   "kapitel": [
+    4,
+    6,
+    7,
+    99
+   ],
+   "aktiv_in_kapiteln": [
+    4,
+    7,
+    99
+   ],
+   "erstes_kapitel": 4,
+   "spaeter_aktiv": [
+    7,
+    99
+   ],
+   "nur_einmal": false,
+   "rollen": {
+    "lesen": 4,
+    "reparieren": 2,
+    "schreiben": 1,
+    "ändern": 1
+   }
+  },
+  {
+   "konzept": "negativer Index",
+   "missionen": 1,
+   "kapitel": [
+    4
+   ],
+   "aktiv_in_kapiteln": [],
+   "erstes_kapitel": 4,
+   "spaeter_aktiv": [],
+   "nur_einmal": true,
+   "rollen": {
+    "lesen": 1
+   }
+  },
+  {
+   "konzept": "Parameter",
+   "missionen": 28,
+   "kapitel": [
+    5,
+    6,
+    7,
+    99
+   ],
+   "aktiv_in_kapiteln": [
+    5,
+    6,
+    7,
+    99
+   ],
+   "erstes_kapitel": 5,
+   "spaeter_aktiv": [
+    6,
+    7,
+    99
+   ],
+   "nur_einmal": false,
+   "rollen": {
+    "lesen": 5,
+    "reparieren": 5,
+    "ändern": 4,
+    "ordnen": 3,
+    "schreiben": 4,
+    "live": 7
+   }
+  },
+  {
+   "konzept": "def",
+   "missionen": 28,
+   "kapitel": [
+    5,
+    6,
+    7,
+    99
+   ],
+   "aktiv_in_kapiteln": [
+    5,
+    6,
+    7,
+    99
+   ],
+   "erstes_kapitel": 5,
+   "spaeter_aktiv": [
+    6,
+    7,
+    99
+   ],
+   "nur_einmal": false,
+   "rollen": {
+    "lesen": 5,
+    "reparieren": 5,
+    "ändern": 4,
+    "ordnen": 3,
+    "schreiben": 4,
+    "live": 7
+   }
+  },
+  {
+   "konzept": "return",
+   "missionen": 28,
+   "kapitel": [
+    5,
+    6,
+    7,
+    99
+   ],
+   "aktiv_in_kapiteln": [
+    5,
+    6,
+    7,
+    99
+   ],
+   "erstes_kapitel": 5,
+   "spaeter_aktiv": [
+    6,
+    7,
+    99
+   ],
+   "nur_einmal": false,
+   "rollen": {
+    "lesen": 5,
+    "reparieren": 5,
+    "ändern": 4,
+    "ordnen": 3,
+    "schreiben": 4,
+    "live": 7
+   }
+  },
+  {
+   "konzept": ".lower()",
+   "missionen": 6,
+   "kapitel": [
+    6,
+    99
+   ],
+   "aktiv_in_kapiteln": [
+    6,
+    99
+   ],
+   "erstes_kapitel": 6,
+   "spaeter_aktiv": [
+    99
+   ],
+   "nur_einmal": false,
+   "rollen": {
+    "lesen": 2,
+    "reparieren": 1,
+    "schreiben": 1,
+    "live": 2
+   }
+  },
+  {
+   "konzept": ".replace()",
+   "missionen": 2,
+   "kapitel": [
+    6
+   ],
+   "aktiv_in_kapiteln": [
+    6
+   ],
+   "erstes_kapitel": 6,
+   "spaeter_aktiv": [],
+   "nur_einmal": false,
+   "rollen": {
+    "lesen": 1,
+    "schreiben": 1
+   }
+  },
+  {
+   "konzept": ".split()",
+   "missionen": 5,
+   "kapitel": [
+    6,
+    99
+   ],
+   "aktiv_in_kapiteln": [
+    6,
+    99
+   ],
+   "erstes_kapitel": 6,
+   "spaeter_aktiv": [
+    99
+   ],
+   "nur_einmal": false,
+   "rollen": {
+    "lesen": 1,
+    "ordnen": 1,
+    "schreiben": 1,
+    "live": 2
+   }
+  },
+  {
+   "konzept": ".startswith()",
+   "missionen": 1,
+   "kapitel": [
+    6
+   ],
+   "aktiv_in_kapiteln": [
+    6
+   ],
+   "erstes_kapitel": 6,
+   "spaeter_aktiv": [],
+   "nur_einmal": true,
+   "rollen": {
+    "ändern": 1
+   }
+  },
+  {
+   "konzept": ".strip()",
+   "missionen": 3,
+   "kapitel": [
+    6,
+    99
+   ],
+   "aktiv_in_kapiteln": [
+    6,
+    99
+   ],
+   "erstes_kapitel": 6,
+   "spaeter_aktiv": [
+    99
+   ],
+   "nur_einmal": false,
+   "rollen": {
+    "lesen": 1,
+    "schreiben": 1,
+    "live": 1
+   }
+  },
+  {
+   "konzept": "is None",
+   "missionen": 1,
+   "kapitel": [
+    7
+   ],
+   "aktiv_in_kapiteln": [
+    7
+   ],
+   "erstes_kapitel": 7,
+   "spaeter_aktiv": [],
+   "nur_einmal": true,
+   "rollen": {
+    "schreiben": 1
+   }
+  },
+  {
+   "konzept": "try/except",
+   "missionen": 9,
+   "kapitel": [
+    7,
+    99
+   ],
+   "aktiv_in_kapiteln": [
+    7,
+    99
+   ],
+   "erstes_kapitel": 7,
+   "spaeter_aktiv": [
+    99
+   ],
+   "nur_einmal": false,
+   "rollen": {
+    "lesen": 3,
+    "reparieren": 1,
+    "ändern": 1,
+    "ordnen": 1,
+    "schreiben": 1,
+    "live": 2
+   }
+  }
+ ],
+ "uebung_vor_leistung": [
+  {
+   "live": "k01_m10_live_notstrom",
+   "kapitel": 1,
+   "konzepte": [
+    {
+     "konzept": "Kommentar",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 2,
+     "vorher_gesamt": 5
+    }
+   ]
+  },
+  {
+   "live": "k02_m09_live_radarwache",
+   "kapitel": 2,
+   "konzepte": [
+    {
+     "konzept": "Kommentar",
+     "sim_im_kapitel": 4,
+     "sim_im_kapitel_aktiv": 4,
+     "vorher_gesamt": 10
+    },
+    {
+     "konzept": "Vergleich",
+     "sim_im_kapitel": 8,
+     "sim_im_kapitel_aktiv": 5,
+     "vorher_gesamt": 8
+    },
+    {
+     "konzept": "and/or",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 2,
+     "vorher_gesamt": 2
+    },
+    {
+     "konzept": "elif",
+     "sim_im_kapitel": 1,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 1
+    },
+    {
+     "konzept": "else",
+     "sim_im_kapitel": 6,
+     "sim_im_kapitel_aktiv": 4,
+     "vorher_gesamt": 6
+    },
+    {
+     "konzept": "if",
+     "sim_im_kapitel": 6,
+     "sim_im_kapitel_aktiv": 4,
+     "vorher_gesamt": 6
+    }
+   ]
+  },
+  {
+   "live": "k03_m09_live_schwarmabwehr",
+   "kapitel": 3,
+   "konzepte": [
+    {
+     "konzept": "Akkumulator/Zähler",
+     "sim_im_kapitel": 6,
+     "sim_im_kapitel_aktiv": 4,
+     "vorher_gesamt": 10
+    },
+    {
+     "konzept": "Kommentar",
+     "sim_im_kapitel": 4,
+     "sim_im_kapitel_aktiv": 4,
+     "vorher_gesamt": 15
+    },
+    {
+     "konzept": "for",
+     "sim_im_kapitel": 6,
+     "sim_im_kapitel_aktiv": 3,
+     "vorher_gesamt": 6
+    },
+    {
+     "konzept": "range()",
+     "sim_im_kapitel": 6,
+     "sim_im_kapitel_aktiv": 3,
+     "vorher_gesamt": 6
+    }
+   ]
+  },
+  {
+   "live": "k04_m09_live_mutterschiff",
+   "kapitel": 4,
+   "konzepte": [
+    {
+     "konzept": ".append()",
+     "sim_im_kapitel": 3,
+     "sim_im_kapitel_aktiv": 2,
+     "vorher_gesamt": 3
+    },
+    {
+     "konzept": "Akkumulator/Zähler",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 2,
+     "vorher_gesamt": 13
+    },
+    {
+     "konzept": "Kommentar",
+     "sim_im_kapitel": 4,
+     "sim_im_kapitel_aktiv": 4,
+     "vorher_gesamt": 20
+    },
+    {
+     "konzept": "Liste",
+     "sim_im_kapitel": 5,
+     "sim_im_kapitel_aktiv": 2,
+     "vorher_gesamt": 5
+    },
+    {
+     "konzept": "Vergleich",
+     "sim_im_kapitel": 4,
+     "sim_im_kapitel_aktiv": 4,
+     "vorher_gesamt": 16
+    },
+    {
+     "konzept": "elif",
+     "sim_im_kapitel": 0,
+     "sim_im_kapitel_aktiv": 0,
+     "vorher_gesamt": 2
+    },
+    {
+     "konzept": "else",
+     "sim_im_kapitel": 1,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 8
+    },
+    {
+     "konzept": "for",
+     "sim_im_kapitel": 4,
+     "sim_im_kapitel_aktiv": 4,
+     "vorher_gesamt": 11
+    },
+    {
+     "konzept": "if",
+     "sim_im_kapitel": 4,
+     "sim_im_kapitel_aktiv": 4,
+     "vorher_gesamt": 12
+    }
+   ]
+  },
+  {
+   "live": "k05_m09_live_werkzeugtest",
+   "kapitel": 5,
+   "konzepte": [
+    {
+     "konzept": "Akkumulator/Zähler",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 16
+    },
+    {
+     "konzept": "Parameter",
+     "sim_im_kapitel": 8,
+     "sim_im_kapitel_aktiv": 5,
+     "vorher_gesamt": 8
+    },
+    {
+     "konzept": "Vergleich",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 2,
+     "vorher_gesamt": 19
+    },
+    {
+     "konzept": "def",
+     "sim_im_kapitel": 8,
+     "sim_im_kapitel_aktiv": 5,
+     "vorher_gesamt": 8
+    },
+    {
+     "konzept": "for",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 2,
+     "vorher_gesamt": 14
+    },
+    {
+     "konzept": "if",
+     "sim_im_kapitel": 3,
+     "sim_im_kapitel_aktiv": 3,
+     "vorher_gesamt": 16
+    },
+    {
+     "konzept": "return",
+     "sim_im_kapitel": 8,
+     "sim_im_kapitel_aktiv": 5,
+     "vorher_gesamt": 8
+    }
+   ]
+  },
+  {
+   "live": "k06_m09_live_spurensicherung",
+   "kapitel": 6,
+   "konzepte": [
+    {
+     "konzept": ".append()",
+     "sim_im_kapitel": 1,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 7
+    },
+    {
+     "konzept": ".lower()",
+     "sim_im_kapitel": 4,
+     "sim_im_kapitel_aktiv": 2,
+     "vorher_gesamt": 4
+    },
+    {
+     "konzept": ".split()",
+     "sim_im_kapitel": 3,
+     "sim_im_kapitel_aktiv": 2,
+     "vorher_gesamt": 3
+    },
+    {
+     "konzept": "Index",
+     "sim_im_kapitel": 3,
+     "sim_im_kapitel_aktiv": 2,
+     "vorher_gesamt": 8
+    },
+    {
+     "konzept": "Liste",
+     "sim_im_kapitel": 1,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 9
+    },
+    {
+     "konzept": "Parameter",
+     "sim_im_kapitel": 5,
+     "sim_im_kapitel_aktiv": 5,
+     "vorher_gesamt": 14
+    },
+    {
+     "konzept": "and/or",
+     "sim_im_kapitel": 0,
+     "sim_im_kapitel_aktiv": 0,
+     "vorher_gesamt": 3
+    },
+    {
+     "konzept": "def",
+     "sim_im_kapitel": 5,
+     "sim_im_kapitel_aktiv": 5,
+     "vorher_gesamt": 14
+    },
+    {
+     "konzept": "for",
+     "sim_im_kapitel": 3,
+     "sim_im_kapitel_aktiv": 3,
+     "vorher_gesamt": 18
+    },
+    {
+     "konzept": "if",
+     "sim_im_kapitel": 3,
+     "sim_im_kapitel_aktiv": 3,
+     "vorher_gesamt": 20
+    },
+    {
+     "konzept": "in",
+     "sim_im_kapitel": 1,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 2
+    },
+    {
+     "konzept": "return",
+     "sim_im_kapitel": 5,
+     "sim_im_kapitel_aktiv": 5,
+     "vorher_gesamt": 14
+    }
+   ]
+  },
+  {
+   "live": "k07_m09_live_stoersignal",
+   "kapitel": 7,
+   "konzepte": [
+    {
+     "konzept": "Akkumulator/Zähler",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 20
+    },
+    {
+     "konzept": "Parameter",
+     "sim_im_kapitel": 6,
+     "sim_im_kapitel_aktiv": 5,
+     "vorher_gesamt": 21
+    },
+    {
+     "konzept": "Vergleich",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 2,
+     "vorher_gesamt": 24
+    },
+    {
+     "konzept": "and/or",
+     "sim_im_kapitel": 1,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 5
+    },
+    {
+     "konzept": "def",
+     "sim_im_kapitel": 6,
+     "sim_im_kapitel_aktiv": 5,
+     "vorher_gesamt": 21
+    },
+    {
+     "konzept": "for",
+     "sim_im_kapitel": 4,
+     "sim_im_kapitel_aktiv": 3,
+     "vorher_gesamt": 23
+    },
+    {
+     "konzept": "if",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 2,
+     "vorher_gesamt": 23
+    },
+    {
+     "konzept": "int()",
+     "sim_im_kapitel": 6,
+     "sim_im_kapitel_aktiv": 3,
+     "vorher_gesamt": 10
+    },
+    {
+     "konzept": "return",
+     "sim_im_kapitel": 6,
+     "sim_im_kapitel_aktiv": 5,
+     "vorher_gesamt": 21
+    },
+    {
+     "konzept": "try/except",
+     "sim_im_kapitel": 6,
+     "sim_im_kapitel_aktiv": 4,
+     "vorher_gesamt": 6
+    }
+   ]
+  },
+  {
+   "live": "fin_m03_live_stufe1_radar",
+   "kapitel": 99,
+   "konzepte": [
+    {
+     "konzept": "Parameter",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 24
+    },
+    {
+     "konzept": "Vergleich",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 27
+    },
+    {
+     "konzept": "and/or",
+     "sim_im_kapitel": 0,
+     "sim_im_kapitel_aktiv": 0,
+     "vorher_gesamt": 6
+    },
+    {
+     "konzept": "def",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 24
+    },
+    {
+     "konzept": "if",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 26
+    },
+    {
+     "konzept": "return",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 24
+    }
+   ]
+  },
+  {
+   "live": "fin_m04_live_stufe2_wellen",
+   "kapitel": 99,
+   "konzepte": [
+    {
+     "konzept": "Akkumulator/Zähler",
+     "sim_im_kapitel": 0,
+     "sim_im_kapitel_aktiv": 0,
+     "vorher_gesamt": 21
+    },
+    {
+     "konzept": "Parameter",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 25
+    },
+    {
+     "konzept": "Vergleich",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 28
+    },
+    {
+     "konzept": "def",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 25
+    },
+    {
+     "konzept": "for",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 26
+    },
+    {
+     "konzept": "if",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 27
+    },
+    {
+     "konzept": "return",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 25
+    }
+   ]
+  },
+  {
+   "live": "fin_m05_live_stufe3_angriffsplan",
+   "kapitel": 99,
+   "konzepte": [
+    {
+     "konzept": ".append()",
+     "sim_im_kapitel": 1,
+     "sim_im_kapitel_aktiv": 0,
+     "vorher_gesamt": 10
+    },
+    {
+     "konzept": ".lower()",
+     "sim_im_kapitel": 0,
+     "sim_im_kapitel_aktiv": 0,
+     "vorher_gesamt": 5
+    },
+    {
+     "konzept": ".strip()",
+     "sim_im_kapitel": 0,
+     "sim_im_kapitel_aktiv": 0,
+     "vorher_gesamt": 2
+    },
+    {
+     "konzept": "Kommentar",
+     "sim_im_kapitel": 0,
+     "sim_im_kapitel_aktiv": 0,
+     "vorher_gesamt": 22
+    },
+    {
+     "konzept": "Liste",
+     "sim_im_kapitel": 1,
+     "sim_im_kapitel_aktiv": 0,
+     "vorher_gesamt": 13
+    },
+    {
+     "konzept": "Parameter",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 26
+    },
+    {
+     "konzept": "Vergleich",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 29
+    },
+    {
+     "konzept": "def",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 26
+    },
+    {
+     "konzept": "for",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 27
+    },
+    {
+     "konzept": "if",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 28
+    },
+    {
+     "konzept": "return",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 26
+    }
+   ]
+  },
+  {
+   "live": "fin_m06_live_stufe4_kernsensoren",
+   "kapitel": 99,
+   "konzepte": [
+    {
+     "konzept": ".append()",
+     "sim_im_kapitel": 1,
+     "sim_im_kapitel_aktiv": 0,
+     "vorher_gesamt": 11
+    },
+    {
+     "konzept": ".split()",
+     "sim_im_kapitel": 0,
+     "sim_im_kapitel_aktiv": 0,
+     "vorher_gesamt": 4
+    },
+    {
+     "konzept": "Index",
+     "sim_im_kapitel": 0,
+     "sim_im_kapitel_aktiv": 0,
+     "vorher_gesamt": 10
+    },
+    {
+     "konzept": "Liste",
+     "sim_im_kapitel": 1,
+     "sim_im_kapitel_aktiv": 0,
+     "vorher_gesamt": 14
+    },
+    {
+     "konzept": "Parameter",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 27
+    },
+    {
+     "konzept": "Vergleich",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 30
+    },
+    {
+     "konzept": "and/or",
+     "sim_im_kapitel": 0,
+     "sim_im_kapitel_aktiv": 0,
+     "vorher_gesamt": 7
+    },
+    {
+     "konzept": "def",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 27
+    },
+    {
+     "konzept": "for",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 28
+    },
+    {
+     "konzept": "if",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 29
+    },
+    {
+     "konzept": "in",
+     "sim_im_kapitel": 1,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 4
+    },
+    {
+     "konzept": "int()",
+     "sim_im_kapitel": 1,
+     "sim_im_kapitel_aktiv": 0,
+     "vorher_gesamt": 12
+    },
+    {
+     "konzept": "return",
+     "sim_im_kapitel": 2,
+     "sim_im_kapitel_aktiv": 1,
+     "vorher_gesamt": 27
+    },
+    {
+     "konzept": "try/except",
+     "sim_im_kapitel": 1,
+     "sim_im_kapitel_aktiv": 0,
+     "vorher_gesamt": 8
+    }
+   ]
+  }
+ ],
+ "ratbarkeit": [
+  {
+   "id": "k00_m01_vorhersage_status",
+   "typ": "vorhersage",
+   "optionen": 3,
+   "ratechance": 0.33,
+   "art": "auswahl",
+   "za_zeilen": null,
+   "za_richtig": null
+  },
+  {
+   "id": "k01_m01_vorhersage_energie",
+   "typ": "vorhersage",
+   "optionen": 4,
+   "ratechance": 0.25,
+   "art": "auswahl",
+   "za_zeilen": null,
+   "za_richtig": null
+  },
+  {
+   "id": "k01_m02_ausfuehren_reserve",
+   "typ": "vorhersage",
+   "optionen": 0,
+   "ratechance": null,
+   "art": "freitext",
+   "za_zeilen": null,
+   "za_richtig": null
+  },
+  {
+   "id": "k01_m03_zeilen_zuweisung",
+   "typ": "zeile_anklicken",
+   "optionen": null,
+   "ratechance": null,
+   "art": null,
+   "za_zeilen": 6,
+   "za_richtig": 2
+  },
+  {
+   "id": "k01_m04_vorhersage_reihenfolge",
+   "typ": "vorhersage",
+   "optionen": 4,
+   "ratechance": 0.25,
+   "art": "auswahl",
+   "za_zeilen": null,
+   "za_richtig": null
+  },
+  {
+   "id": "k02_m01_vorhersage_vergleich",
+   "typ": "vorhersage",
+   "optionen": 4,
+   "ratechance": 0.25,
+   "art": "auswahl",
+   "za_zeilen": null,
+   "za_richtig": null
+  },
+  {
+   "id": "k02_m02_ausfuehren_einstufung",
+   "typ": "vorhersage",
+   "optionen": 4,
+   "ratechance": 0.25,
+   "art": "auswahl",
+   "za_zeilen": null,
+   "za_richtig": null
+  },
+  {
+   "id": "k02_m03_zeilen_zweig",
+   "typ": "zeile_anklicken",
+   "optionen": null,
+   "ratechance": null,
+   "art": null,
+   "za_zeilen": 8,
+   "za_richtig": 4
+  },
+  {
+   "id": "k03_m01_vorhersage_durchlaeufe",
+   "typ": "vorhersage",
+   "optionen": 0,
+   "ratechance": null,
+   "art": "freitext",
+   "za_zeilen": null,
+   "za_richtig": null
+  },
+  {
+   "id": "k03_m02_ausfuehren_welle",
+   "typ": "vorhersage",
+   "optionen": 4,
+   "ratechance": 0.25,
+   "art": "auswahl",
+   "za_zeilen": null,
+   "za_richtig": null
+  },
+  {
+   "id": "k03_m03_zeilen_summe",
+   "typ": "zeile_anklicken",
+   "optionen": null,
+   "ratechance": null,
+   "art": null,
+   "za_zeilen": 5,
+   "za_richtig": 2
+  },
+  {
+   "id": "k04_m01_vorhersage_index",
+   "typ": "vorhersage",
+   "optionen": 4,
+   "ratechance": 0.25,
+   "art": "auswahl",
+   "za_zeilen": null,
+   "za_richtig": null
+  },
+  {
+   "id": "k04_m02_ausfuehren_laenge",
+   "typ": "vorhersage",
+   "optionen": 4,
+   "ratechance": 0.25,
+   "art": "auswahl",
+   "za_zeilen": null,
+   "za_richtig": null
+  },
+  {
+   "id": "k04_m03_zeilen_fracht",
+   "typ": "zeile_anklicken",
+   "optionen": null,
+   "ratechance": null,
+   "art": null,
+   "za_zeilen": 7,
+   "za_richtig": 3
+  },
+  {
+   "id": "k05_m01_vorhersage_aufruf",
+   "typ": "vorhersage",
+   "optionen": 4,
+   "ratechance": 0.25,
+   "art": "auswahl",
+   "za_zeilen": null,
+   "za_richtig": null
+  },
+  {
+   "id": "k05_m02_ausfuehren_arbeitsbereich",
+   "typ": "vorhersage",
+   "optionen": 4,
+   "ratechance": 0.25,
+   "art": "auswahl",
+   "za_zeilen": null,
+   "za_richtig": null
+  },
+  {
+   "id": "k05_m03_vorhersage_print_return",
+   "typ": "vorhersage",
+   "optionen": 4,
+   "ratechance": 0.25,
+   "art": "auswahl",
+   "za_zeilen": null,
+   "za_richtig": null
+  },
+  {
+   "id": "k06_m01_vorhersage_split",
+   "typ": "vorhersage",
+   "optionen": 4,
+   "ratechance": 0.25,
+   "art": "auswahl",
+   "za_zeilen": null,
+   "za_richtig": null
+  },
+  {
+   "id": "k06_m02_ausfuehren_strip",
+   "typ": "vorhersage",
+   "optionen": 4,
+   "ratechance": 0.25,
+   "art": "auswahl",
+   "za_zeilen": null,
+   "za_richtig": null
+  },
+  {
+   "id": "k06_m03_zeilen_ergebnis",
+   "typ": "zeile_anklicken",
+   "optionen": null,
+   "ratechance": null,
+   "art": null,
+   "za_zeilen": 6,
+   "za_richtig": 2
+  },
+  {
+   "id": "k07_m01_vorhersage_abc",
+   "typ": "vorhersage",
+   "optionen": 4,
+   "ratechance": 0.25,
+   "art": "auswahl",
+   "za_zeilen": null,
+   "za_richtig": null
+  },
+  {
+   "id": "k07_m02_ausfuehren_try",
+   "typ": "vorhersage",
+   "optionen": 4,
+   "ratechance": 0.25,
+   "art": "auswahl",
+   "za_zeilen": null,
+   "za_richtig": null
+  },
+  {
+   "id": "k07_m04_zeilen_zu_breit",
+   "typ": "zeile_anklicken",
+   "optionen": null,
+   "ratechance": null,
+   "art": null,
+   "za_zeilen": 7,
+   "za_richtig": 2
+  },
+  {
+   "id": "fin_m01_vorhersage_kombiniert",
+   "typ": "vorhersage",
+   "optionen": 4,
+   "ratechance": 0.25,
+   "art": "auswahl",
+   "za_zeilen": null,
+   "za_richtig": null
+  }
+ ]
+}

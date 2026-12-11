@@ -1,0 +1,51 @@
+# Log – Balance-Prüfung „Lernen vs. Spielspaß“
+
+Prüfer: zweiter QA-Agent (Rolle: unabhängige:r Game-Designer:in, Schwerpunkt Lernspiele). Auftrag: siehe Nutzerauftrag vom 11.12.2026 (Abschnitte 1–6).
+Grundregel: **nur analysieren**. Geschrieben wird ausschließlich in `qa/balance/`.
+
+## Ablauf und Entscheidungen
+
+| Zeit | Schritt / Entscheidung | Begründung |
+|---|---|---|
+| 02:16 | Start auf 04:00 geplant, auf Nutzerwunsch auf 04:30 verschoben | Nutzerauftrag |
+| 04:30 | Start. `qa/kommunikation.md` des ersten QA-Agenten gefunden: E2E-Lauf auf Port 8060 bis ca. 04:45 | – |
+| 04:31 | Antwort in `qa/kommunikation.md` eingetragen: arbeite nur in `qa/balance/`, kein Build, kein E2E, kein Commit | Parallelarbeit ohne Konflikte; Auftrag verlangt keinen Commit |
+| 04:31 | Prüfgrundlage = Arbeitsstand inkl. der Behebungen des ersten QA-Agenten (Commit a459767) | Inhalte haben sich vor meinem Start geändert; ich bewerte den aktuellen Stand |
+| 04:32 | Auftrag, `docs/content_plan.md`, Missions- und Story-Dateien gelesen. Spielcode (`game/`, `core/`) nur gelesen: Wertung, Abzeichen, Story-Ablauf, Maschinen, Lehrkraft-Werkzeug | Mechanik-Tabelle A1 braucht den *gebauten* Stand, nicht den geplanten |
+| 04:33 | Feststellung: Herausforderungen unter Mitschülern, Werkzeugkasten-Persistenz, Effizienz-Abzeichen und Ton fehlen (Code-Suche ohne Treffer bzw. Funktion ohne Aufruf) | in A1 als „nicht gebaut“ geführt statt bewertet |
+| 04:33 | Befund: Vorhersagen gelten auch bei falscher Antwort als gelöst und vergeben „Eigenständig gelöst“. „Zeile anklicken“ nennt falsche Zeilen. | aus `mission_session.gd` und `mission_screen.gd` abgelesen, später im Bericht mit Zeilennummern belegt |
+| 04:34 | Skript `messen.py` geschrieben: Wortzahlen, Typabfolgen, Konzepte (AST), Ratbarkeit, Live-Fallzahlen (Testdateien mit Stub ausgeführt), Zeitmodell | Auftrag 1.4: messen statt schätzen. Die Zeiten sind ausdrücklich als Modell gekennzeichnet, alle Parameter offen gelegt. |
+| 04:35 | `python -I` braucht `sys.stdout.reconfigure(encoding="utf-8")` (cp1252-Konsole) | technische Korrektur im eigenen Skript |
+| 04:35 | Seltene Konzepte (`while`, f-String, `elif`, Slicing) per `grep` gegengeprüft | AST-Zählung absichern |
+| 04:35 | Schwierigkeitskurve **nicht** neu erhoben, sondern aus `qa/ergebnisse/didaktik.md` übernommen | Auftrag erlaubt „aus der QA übernehmen“. Die Formel ist dokumentiert, eine zweite Kurve würde nur verwirren. |
+| 04:36 | Literatur per Websuche geprüft: Malone 1981, Habgood & Ainsworth 2011, Arnab et al. 2015, Ryan/Rigby/Przybylski 2006, Csikszentmihalyi 1990, alle bestätigt. Instrumente: PENS (lizenzpflichtig), GEQ (Faktorstruktur nicht bestätigt), KIM, miniPXI, EGameFlow | Auftrag Abschnitt 6 |
+| 04:36 | Entscheidung Fragebogen: KIM (6 Items) + miniPXI-Konstrukt Neugier + 3 eigene Items = 10. PENS und GEQ nicht verwendet. | KIM ist deutsch und an Schüler:innen geprüft; PENS nicht frei verfügbar; GEQ psychometrisch fragwürdig |
+| 04:36 | `sensitivitaet.py`: Anteil aktiver Codearbeit in 4 Szenarien (79 % / 75 % / 69 % / 65 %) | Robustheit der Modellaussage prüfen. Richtwert hält in allen Szenarien. |
+| 04:37 | Kapitel-Matrix als SVG (`matrix.py`), gerendert und angesehen. Beschriftungen überlappten, Positionen je Punkt festgelegt, erneut geprüft. | Diagramm-Leitfaden: rendern und ansehen |
+| 04:37 | Ladezeit aus `qa/ergebnisse/ladezeit.json` des ersten Agenten übernommen (Python bereit nach 1,9 s) | Das Zeitmodell nimmt vorsichtiger 8 s an, im Bericht vermerkt |
+| 04:37 | Code-Bestätigung: Die Ausführungsspur gibt es nur für den Beispielfall (`pruefung.py:162-178`) | Grundlage für Änderung 7 |
+| 04:38 | `qa/balance/bericht.md` geschrieben. Zwei Zahlen nachträglich korrigiert: Klick-/Vorhersage-Anteil 33 % statt 22 %, Bereich „K1–K6“ statt „K2–K7“. | Selbstprüfung gegen `messungen.md` |
+| 04:43 | `qa/balance/praxistest_spass.md` geschrieben. Testaufgaben A/B von Hand nachgerechnet. Hinweis ergänzt, dass Export-Zeitstempel in UTC sind. | Auftrag Abschnitt 6 |
+| 04:44 | Erster QA-Agent meldet „fertig“ (04:38). Keine Konflikte, keine gemeinsamen Dateien geändert. | – |
+| 09:44 | Auf Wunsch des Nutzers `qa/kommunikation.md` gelöscht. Neuer Auftrag: alle Vorschläge umsetzen, Zwischencommits und Push erlaubt. | Nutzerauftrag |
+
+**Hinweis zu Zeitangaben:** Meine Zwischenmeldungen im Chat nannten geschätzte Uhrzeiten (04:40, 04:50, 05:05). Sie waren zu spät angesetzt. Die Zeiten in dieser Tabelle stammen aus `date` und sind korrekt.
+
+## Was ich nicht geändert habe
+
+- **Keine** Spielinhalte, kein Spielcode, keine Dateien des ersten QA-Agenten. Einzige Ausnahme außerhalb von `qa/balance/`: die Antwort in `qa/kommunikation.md` (Abstimmung).
+- Kein Build, kein E2E, kein Commit.
+
+## Erzeugte Dateien
+
+| Datei | Inhalt |
+|---|---|
+| `bericht.md` | Bericht (Abschnitte 1–7 und Anhang A2, A3, B2, B3, C, Quellen) |
+| `praxistest_spass.md` | Plan für den Praxistest mit Fragebogen, Vor-/Nachtest, Beobachtungsbogen, Kriterien |
+| `kapitel_matrix.svg` | Diagramm der Kapitel-Matrix |
+| `messen.py` → `ergebnisse/messungen.md`, `ergebnisse/messungen.json` | Messgrößen |
+| `sensitivitaet.py` → `ergebnisse/sensitivitaet.md` | Empfindlichkeit des Zeitmodells |
+| `matrix.py` | erzeugt das Diagramm aus den Bewertungen |
+| `log.md` | dieses Protokoll |
+
+Neu erzeugen: `python qa/balance/messen.py && python qa/balance/sensitivitaet.py && python qa/balance/matrix.py` (unter Windows den Python-Pfad aus der README verwenden).

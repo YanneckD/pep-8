@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440" font-family="system-ui, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Kapitel-Matrix: Lerndichte und Spielreiz je Kapitel (Einschätzung 1–5)</title>
+<desc id="d">K0: Lerndichte 3.0, Spielreiz 3.0; K1: Lerndichte 4.0, Spielreiz 3.0; K2: Lerndichte 4.0, Spielreiz 3.5; K3: Lerndichte 4.0, Spielreiz 2.0; K4: Lerndichte 4.5, Spielreiz 3.5; K5: Lerndichte 5.0, Spielreiz 3.0; K6: Lerndichte 4.0, Spielreiz 4.0; K7: Lerndichte 4.5, Spielreiz 3.0; F: Lerndichte 4.0, Spielreiz 4.0</desc>
+<rect width="560" height="440" fill="#ffffff"/>
+<text x="70" y="24" font-size="16" font-weight="600" fill="#191919">Lerndichte und Spielreiz je Kapitel</text>
+<text x="70" y="42" font-size="12" fill="#666666">Begründete Einschätzung 1–5, keine Messung · Grundlage: bericht.md, Abschnitt 2</text>
+<line x1="70.0" y1="56" x2="70.0" y2="376" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="70" y1="376.0" x2="530" y2="376.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="70.0" y="394" font-size="12" fill="#666666" text-anchor="middle">1</text>
+<text x="60" y="380.0" font-size="12" fill="#666666" text-anchor="end">1</text>
+<line x1="185.0" y1="56" x2="185.0" y2="376" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="70" y1="296.0" x2="530" y2="296.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="185.0" y="394" font-size="12" fill="#666666" text-anchor="middle">2</text>
+<text x="60" y="300.0" font-size="12" fill="#666666" text-anchor="end">2</text>
+<line x1="300.0" y1="56" x2="300.0" y2="376" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="70" y1="216.0" x2="530" y2="216.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="300.0" y="394" font-size="12" fill="#666666" text-anchor="middle">3</text>
+<text x="60" y="220.0" font-size="12" fill="#666666" text-anchor="end">3</text>
+<line x1="415.0" y1="56" x2="415.0" y2="376" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="70" y1="136.0" x2="530" y2="136.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="415.0" y="394" font-size="12" fill="#666666" text-anchor="middle">4</text>
+<text x="60" y="140.0" font-size="12" fill="#666666" text-anchor="end">4</text>
+<line x1="530.0" y1="56" x2="530.0" y2="376" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="70" y1="56.0" x2="530" y2="56.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="530.0" y="394" font-size="12" fill="#666666" text-anchor="middle">5</text>
+<text x="60" y="60.0" font-size="12" fill="#666666" text-anchor="end">5</text>
+<line x1="70.0" y1="376.0" x2="530.0" y2="56.0" stroke="#666666" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="139.0" y="318.0" font-size="11" fill="#666666" transform="rotate(-38 139.0 318.0)">Gleichgewicht</text>
+<text x="300.0" y="422" font-size="13" fill="#191919" text-anchor="middle">Lerndichte →</text>
+<text x="18" y="216.0" font-size="13" fill="#191919" text-anchor="middle" transform="rotate(-90 18 216.0)">Spielreiz →</text>
+<circle cx="300.0" cy="216.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>K0: Lerndichte 3.0, Spielreiz 3.0</title></circle>
+<text x="312.0" y="220.0" font-size="12" fill="#191919" text-anchor="start">K0</text>
+<circle cx="415.0" cy="216.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>K1: Lerndichte 4.0, Spielreiz 3.0</title></circle>
+<text x="403.0" y="220.0" font-size="12" fill="#191919" text-anchor="end">K1</text>
+<circle cx="415.0" cy="176.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>K2: Lerndichte 4.0, Spielreiz 3.5</title></circle>
+<text x="403.0" y="180.0" font-size="12" fill="#191919" text-anchor="end">K2</text>
+<polygon points="415.0,287.0 424.0,303.0 406.0,303.0" fill="#fbb315" stroke="#191919" stroke-width="1.5"><title>K3: Lerndichte 4.0, Spielreiz 2.0 (Abstand ≥ 2)</title></polygon>
+<text x="427.0" y="300.0" font-size="12" fill="#191919" text-anchor="start">K3 ⚠ Abstand 2</text>
+<circle cx="472.5" cy="176.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>K4: Lerndichte 4.5, Spielreiz 3.5</title></circle>
+<text x="472.5" y="162.0" font-size="12" fill="#191919" text-anchor="middle">K4</text>
+<polygon points="530.0,207.0 539.0,223.0 521.0,223.0" fill="#fbb315" stroke="#191919" stroke-width="1.5"><title>K5: Lerndichte 5.0, Spielreiz 3.0 (Abstand ≥ 2)</title></polygon>
+<text x="538.0" y="242.0" font-size="12" fill="#191919" text-anchor="end">K5 ⚠ Abstand 2</text>
+<circle cx="415.0" cy="136.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>K6, F: Lerndichte 4.0, Spielreiz 4.0</title></circle>
+<text x="427.0" y="140.0" font-size="12" fill="#191919" text-anchor="start">K6, F</text>
+<circle cx="472.5" cy="216.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>K7: Lerndichte 4.5, Spielreiz 3.0</title></circle>
+<text x="472.5" y="202.0" font-size="12" fill="#191919" text-anchor="middle">K7</text>
+<circle cx="78" cy="66" r="6" fill="#257de0"/><text x="90" y="70" font-size="11" fill="#666666">Kapitel</text>
+<polygon points="78,79 86,93 70,93" fill="#fbb315" stroke="#191919" stroke-width="1.2"/><text x="90" y="92" font-size="11" fill="#666666">hervorgehoben (Abstand ≥ 2 oder unten links)</text>
+</svg>
