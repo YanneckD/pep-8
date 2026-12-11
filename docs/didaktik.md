@@ -248,7 +248,7 @@ Der jeweilige Landeslehrplan oder das Kerncurriculum kann in der Tabelle ergänz
     - Die Signatur ordnet die Abgabe einer Person zu.
     - Das Lehrkraft-Werkzeug führt den Code mit denselben Zufallswerten **erneut aus**. Gefälschte Ergebnisse fallen auf.
     - Ähnlichkeitsprüfung: Abgeschriebener Code mit umbenannten Variablen fällt auf.
-  - Ein Ähnlichkeitstreffer ist ein Gesprächsanlass, kein Beweis. Kurze Aufgaben haben zwangsläufig ähnliche Lösungen.
+  - Ein Ähnlichkeitstreffer ist ein Gesprächsanlass, kein Beweis. Kurze Aufgaben haben zwangsläufig ähnliche Lösungen. Deshalb gilt ein Paar als „durch die Musterlösung erklärt“, wenn sich die beiden Lösungen nicht ähnlicher sind als jede einzelne der Musterlösung. Abschreiben zeigt sich gerade darin, dass zwei Lösungen einander ähnlicher sind als der gemeinsamen Vorlage.
 - **Smartphone eingeschränkt:**
   - Vorhersage-, Untersuchungs- und Puzzle-Aufgaben funktionieren gut.
   - Freies Schreiben ist über ein eigenes Eingabefeld mit Bausteinleiste möglich, bleibt auf kleinen Bildschirmen aber mühsam.

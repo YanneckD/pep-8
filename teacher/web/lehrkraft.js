@@ -706,7 +706,7 @@
 		tbody.replaceChildren();
 		for (const p of r.paare || []) {
 			const meta = info.nachId[p.mission];
-			const bemerkung = p.nahe_muster ? "beide nahe der Musterlösung (unauffällig)" : p.identisch ? "zeichengleich" : p.tokens < 12 ? "sehr kurzer Code" : "";
+			const bemerkung = p.nahe_muster ? "durch die Musterlösung erklärt (unauffällig)" : p.identisch ? "zeichengleich" : p.tokens < 12 ? "sehr kurzer Code" : "";
 			tbody.append(el("tr", {},
 				el("td", {}, meta ? `${meta.kurz} ${meta.titel}` : p.mission),
 				el("td", {}, p.a), el("td", {}, p.b),

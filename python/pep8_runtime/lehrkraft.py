@@ -137,6 +137,9 @@ def quote(a: list[str], b: list[str]) -> float:
     return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
 
 
+NAHE_SPIELRAUM = 0.02
+
+
 def aehnlichkeit(abgaben: list, schwelle: float, referenzen: dict) -> dict:
     """abgaben: [{"wer", "mission", "code"}]. Liefert Paare je Mission mit
     Ähnlichkeit >= schwelle. "nahe_muster": beide sind der Musterlösung sehr
@@ -158,7 +161,13 @@ def aehnlichkeit(abgaben: list, schwelle: float, referenzen: dict) -> dict:
                 q = quote(tok_a, tok_b)
                 if q < schwelle:
                     continue
-                nahe = ref is not None and quote(tok_a, ref) >= 0.95 and quote(tok_b, ref) >= 0.95
+                # Unauffällig, wenn beide fast die Musterlösung sind, oder wenn sich die
+                # beiden nicht ähnlicher sind als jede einzelne der Musterlösung: Dann
+                # erklärt die gemeinsame Vorlage die Ähnlichkeit, nicht das Abschreiben.
+                nahe = False
+                if ref is not None:
+                    ra, rb = quote(tok_a, ref), quote(tok_b, ref)
+                    nahe = (ra >= 0.95 and rb >= 0.95) or q <= min(ra, rb) + NAHE_SPIELRAUM
                 paare.append({
                     "mission": mission,
                     "a": wer_a,

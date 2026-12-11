@@ -86,6 +86,26 @@ class Aehnlichkeit(unittest.TestCase):
         self.assertEqual({paare[0]["a"], paare[0]["b"]}, {"A", "B"})
         self.assertTrue(paare[0]["nahe_muster"])
 
+    def test_musterloesung_und_leichte_abwandlung_unauffaellig(self):
+        """QA M-11: Musterlösung gegen eine Fassung mit Zwischenvariable ist kein Verdacht."""
+        muster = ("def mittelwert(werte):\n    summe = 0\n    for w in werte:\n        summe = summe + w\n"
+                  "    if len(werte) == 0:\n        return None\n    return summe / len(werte)\n")
+        abgewandelt = muster.replace("        summe = summe + w\n", "        neu = summe + w\n        summe = neu\n")
+        r = ausfuehren({"aktion": "lehrkraft_aehnlichkeit", "schwelle": 0.9, "referenzen": {"m": muster},
+                        "abgaben": [{"wer": "A", "mission": "m", "code": muster},
+                                    {"wer": "B", "mission": "m", "code": abgewandelt}]})
+        self.assertTrue(all(p["nahe_muster"] for p in r["paare"]))
+
+    def test_kopie_einer_eigenen_loesung_bleibt_verdacht(self):
+        muster = "summe = 0\nfor w in werte:\n    summe = summe + w\nprint(summe)\n"
+        eigen = "i = 0\ngesamt = 0\nwhile i < len(werte):\n    gesamt += werte[i]\n    i += 1\nprint('Summe:', gesamt)\n"
+        kopie = "# selbst gemacht\nj = 0\ns = 0\nwhile j < len(werte):\n    s += werte[j]\n    j += 1\nprint('Summe:', s)\n"
+        r = ausfuehren({"aktion": "lehrkraft_aehnlichkeit", "schwelle": 0.9, "referenzen": {"m": muster},
+                        "abgaben": [{"wer": "A", "mission": "m", "code": eigen},
+                                    {"wer": "B", "mission": "m", "code": kopie}]})
+        self.assertEqual(len(r["paare"]), 1)
+        self.assertFalse(r["paare"][0]["nahe_muster"])
+
 
 class Wiederholen(unittest.TestCase):
     TESTS = (
