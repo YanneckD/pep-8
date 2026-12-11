@@ -1,0 +1,46 @@
+{
+	"id": "fin_m05_live_stufe3_angriffsplan",
+	"kapitel": 99,
+	"titel": "Stufe 3: Angriffsplan",
+	"primm_phase": "make",
+	"typ": "schreiben",
+	"modus": "live",
+	"lernziel": "Eine vorhandene Funktion wiederverwenden und Texte vorher bereinigen",
+	"fehlvorstellung": "vergleich_ignoriert_gross",
+	"auftrag": "Abwehrstufe 3. Das Mutterschiff funkt wieder seine Angriffsfolge, diesmal absichtlich unordentlich: „ Laser“, „EMP “, „RAKETE“. Die Station ruft gegenplan(angriffe) auf und erwartet die Liste der Gegenmaßnahmen in derselben Reihenfolge.\nVerwende Dr. Pips Werkzeug gegenmassnahme(angriff). Es erwartet die Namen klein geschrieben und ohne Leerzeichen. Unbekannte Angriffe bekommen von ihm „Schild“.\nMit dem Probelauf testest du die erste Welle gefahrlos. Erst „Einsatz starten“ zählt.",
+	"bezeichner": {},
+	"startcode": "# Aus Dr. Pips Werkzeugkasten (erwartet klein geschriebene Namen):\ndef gegenmassnahme(angriff):\n    if angriff == \"laser\":\n        return \"Spiegel\"\n    if angriff == \"rakete\":\n        return \"Abfangen\"\n    if angriff == \"emp\":\n        return \"Abschirmen\"\n    return \"Schild\"\n\ndef gegenplan(angriffe):\n    plan = []\n    \n    return plan\n",
+	"musterloesung": "# Aus Dr. Pips Werkzeugkasten (erwartet klein geschriebene Namen):\ndef gegenmassnahme(angriff):\n    if angriff == \"laser\":\n        return \"Spiegel\"\n    if angriff == \"rakete\":\n        return \"Abfangen\"\n    if angriff == \"emp\":\n        return \"Abschirmen\"\n    return \"Schild\"\n\ndef gegenplan(angriffe):\n    plan = []\n    for angriff in angriffe:\n        name = angriff.strip().lower()\n        plan.append(gegenmassnahme(name))\n    return plan\n",
+	"tests": "tests/fin_m05.py",
+	"schrittlimit": 4000,
+	"station_ruft": {
+		"signatur": "gegenplan(angriffe)",
+		"beschreibung": "Die Station erwartet eine Liste von Gegenmaßnahmen."
+	},
+	"bausteine": [
+		".strip()",
+		".lower()",
+		"gegenmassnahme()",
+		"append()"
+	],
+	"hinweise": [
+		"Durchlaufe die Angriffe und hänge für jeden eine Gegenmaßnahme an.",
+		"Bereinige jeden Namen vorher mit strip() und lower(), sonst erkennt gegenmassnahme() „ Laser“ nicht.",
+		"    for angriff in angriffe:\n        name = angriff.strip().lower()\n        plan.append(gegenmassnahme(name))"
+	],
+	"einsatz": {
+		"wellen": 8
+	},
+	"visualisierung": {
+		"variablen": true,
+		"maschine": "band",
+		"titel": "Stufe 3: Angriffsplan",
+		"eingang": "angriffe",
+		"ausgang": "rueckgabe",
+		"eingang_name": "Angriffe",
+		"ausgang_name": "Gegenplan (Rückgabe)"
+	},
+	"story": {
+		"vorher": "fin_stufe3"
+	}
+}

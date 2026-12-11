@@ -1,6 +1,6 @@
 # Content-Plan: Raumstation PEP-8
 
-Dieses Dokument plant alle Kapitel nach Kapitel 4. Umgesetzt sind bisher die Kapitel 0 bis 7 (die tatsächlichen Missionen weichen im Detail vom Plan unten ab, siehe `didaktik.md`, Abschnitte 14 bis 19) (siehe `didaktik.md`, Abschnitt 13). Das Finale ist als Stationsmodul bereits angelegt (`content/de/finale`, `"geplant": true`) und erscheint im Spiel als „in Planung“.
+Dieses Dokument enthält die Planung der Kapitel 2 bis 7 und des Finales. Umgesetzt sind alle Kapitel von 0 bis 7 und das Finale (die tatsächlichen Missionen weichen im Detail vom Plan unten ab, siehe `didaktik.md`, Abschnitte 13 bis 20).
 
 Für jedes Kapitel sind festgehalten:
 - Story-Beitrag
@@ -144,7 +144,7 @@ Grundsätze für alle Kapitel:
 | 7.5 | Robuster Sensorleser | make | Schreiben | Liste mit gemischten Werten verarbeiten |
 | 7.6 | Live: Störsignal | make | Live-Einsatz | Randfälle: leere, kaputte und extreme Daten |
 
-## Finale: Angriff auf den Stationskern (Freigabe 5)
+## Finale: Angriff auf den Stationskern (Freigabe 5) — umgesetzt
 
 **Story:** Das Syndikat greift den Stationskern direkt an. Dr. Pips Verbleib wird aufgeklärt (Vorschlag: Er hat sich in einem abgeschotteten Modul verschanzt und die Spuren gelegt, denen die Spielenden gefolgt sind). ZEN zitiert zum Abschluss „Now is better than never.“
 
@@ -228,6 +228,7 @@ Wichtige Felder:
 | `bereitgestellt` | Variablen, die die Station mit Zufallswerten vorgibt (Werte kommen aus den Testfällen) |
 | `hinweise` | Zwei oder drei Stufen: Denkanstoß, konkreter Tipp, Lösung |
 | `vorhersage` | `frage`, `art` (`auswahl`/`freitext`), `ziel` (`ausgabe`, `variable:name` oder `fehler` für die Fehlerart), `optionen` mit `rueckmeldung`, optional `code` (veränderte Fassung) und `schrittmodus` |
+| `visualisierung` | `variablen` (Variablenanzeige) und optional `maschine`: `energieverteiler` (Kapitel 1), `radar` (`einstufung`, `kennung`, `details`), `anzeige` (`wert`, `form` `balken`/`schild`, `max`, `einheit`, `texte`) oder `band` (`eingang`, `ausgang`); bei allen `titel` und `zusatz`. Der Name `rueckgabe` steht für den Rückgabewert an die Station. |
 | `zeile_anklicken` | `frage`, `richtige_zeilen`, `rueckmeldung_falsch`, `erklaerung` |
 | `parsons` | `zeilen` (richtige Reihenfolge), `ablenker`, `einrueckung` |
 | `visualisierung` | `variablen`, optional `maschine` mit `quelle` und `module` |

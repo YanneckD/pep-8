@@ -38,6 +38,12 @@
 		"starke = []\nfor wert in staerken:\n    if wert > 50:\n        starke.append(wert)\nprint(starke)"
 	],
 	"visualisierung": {
-		"variablen": true
+		"variablen": true,
+		"maschine": "band",
+		"titel": "Angriffsfilter",
+		"eingang": "staerken",
+		"ausgang": "starke",
+		"eingang_name": "Stärken",
+		"ausgang_name": "Starke Angriffe"
 	}
 }

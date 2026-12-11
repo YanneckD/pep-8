@@ -27,6 +27,12 @@
 		"def abwehr(angriffe):\n    plan = []\n    for angriff in angriffe:\n        plan.append(gegenmassnahme(angriff))\n    return plan"
 	],
 	"visualisierung": {
-		"variablen": true
+		"variablen": true,
+		"maschine": "band",
+		"titel": "Abwehr",
+		"eingang": "angriffe",
+		"ausgang": "rueckgabe",
+		"eingang_name": "Angriffe",
+		"ausgang_name": "Gegenmaßnahmen (Rückgabe)"
 	}
 }

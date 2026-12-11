@@ -26,7 +26,9 @@ func _ready() -> void:
 	head.add_theme_constant_override("h_separation", 10)
 	v.add_child(head)
 	head.add_child(Ui.button(Ui.t("kapitel.station", "◀ Station"), func() -> void: main.open_station()))
-	head.add_child(Ui.label("%s %d · %s" % [Ui.t("station.kapitel", "Kapitel"), chapter.number, chapter.title], 24, Ui.c_text, true))
+	var heading := "%s %d · %s" % [Ui.t("station.kapitel", "Kapitel"), chapter.number, chapter.title] if chapter.number < 90 \
+		else "%s · %s" % [Ui.t("station.finale", "Finale"), chapter.title]
+	head.add_child(Ui.label(heading, 24, Ui.c_text, true))
 	if not chapter.story_start.is_empty():
 		head.add_child(Ui.button(Ui.t("kapitel.story", "Briefing ansehen"), func() -> void: main.play_story([chapter.story_start])))
 	v.add_child(Ui.rich(FeedbackPanel._escape(chapter.description)))

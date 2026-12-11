@@ -29,6 +29,12 @@
 		"    if angriff == \"EMP\":\n        abwehr.append(\"Abschirmen\")\n    else:\n        abwehr.append(\"Schild\")"
 	],
 	"visualisierung": {
-		"variablen": true
+		"variablen": true,
+		"maschine": "band",
+		"titel": "Abwehrplan",
+		"eingang": "angriffe",
+		"ausgang": "abwehr",
+		"eingang_name": "Angriffe",
+		"ausgang_name": "Abwehr"
 	}
 }

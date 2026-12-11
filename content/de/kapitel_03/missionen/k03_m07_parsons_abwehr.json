@@ -34,7 +34,18 @@
 		"anzahl = int(input(\"Wellen: \"))\nabgewehrt = 0\nfor welle in range(anzahl):\n    staerke = int(input(\"Stärke: \"))\n    if staerke <= 50:\n        abgewehrt = abgewehrt + 1\nprint(\"Abgewehrt:\", abgewehrt)"
 	],
 	"visualisierung": {
-		"variablen": true
+		"variablen": true,
+		"maschine": "anzeige",
+		"titel": "Abwehrturm",
+		"wert": "abgewehrt",
+		"einheit": "abgewehrt",
+		"zusatz": [
+			{
+				"variable": "staerke",
+				"name": "Stärke",
+				"einheit": ""
+			}
+		]
 	},
 	"story": {
 		"nachher": "k03_syndikat"

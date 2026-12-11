@@ -1,0 +1,43 @@
+{
+	"id": "fin_m04_live_stufe2_wellen",
+	"kapitel": 99,
+	"titel": "Stufe 2: Drohnenwellen",
+	"primm_phase": "make",
+	"typ": "schreiben",
+	"modus": "live",
+	"lernziel": "Eine Liste durchlaufen und mit Bedingung im Schleifenrumpf aufsummieren",
+	"fehlvorstellung": "grenze_groesser_gleich",
+	"auftrag": "Abwehrstufe 2. Die Drohnen kommen in Wellen. Die Station ruft wellenenergie(wellen) auf. wellen ist eine Liste: Jede Zahl ist die Anzahl der Drohnen einer Welle.\nJede Drohne kostet 4 kW. Hat eine Welle mehr als 10 Drohnen, braucht der Turm für diese Welle zusätzlich 10 kW zum Nachladen.\nGib die gesamte Energie für alle Wellen zurück.\nBeispiel: wellenenergie([3, 12]) gibt 3 mal 4 + 12 mal 4 + 10 = 70 zurück.\nMit dem Probelauf testest du die erste Welle gefahrlos. Erst „Einsatz starten“ zählt.",
+	"bezeichner": {},
+	"startcode": "def wellenenergie(wellen):\n    energie = 0\n    \n    return energie\n",
+	"musterloesung": "def wellenenergie(wellen):\n    energie = 0\n    for drohnen in wellen:\n        energie = energie + drohnen * 4\n        if drohnen > 10:\n            energie = energie + 10\n    return energie\n",
+	"tests": "tests/fin_m04.py",
+	"schrittlimit": 3000,
+	"station_ruft": {
+		"signatur": "wellenenergie(wellen)",
+		"beschreibung": "Die Station erwartet die Energie in kW."
+	},
+	"bausteine": [
+		"for drohnen in wellen:",
+		"drohnen * 4",
+		"if drohnen > 10:"
+	],
+	"hinweise": [
+		"Durchlaufe die Wellen und addiere für jede Welle drohnen * 4.",
+		"Der Zuschlag gehört in die Schleife, weil er für jede große Welle einzeln anfällt. „Mehr als 10“ heißt: 10 selbst bekommt keinen Zuschlag.",
+		"    for drohnen in wellen:\n        energie = energie + drohnen * 4\n        if drohnen > 10:\n            energie = energie + 10"
+	],
+	"einsatz": {
+		"wellen": 8
+	},
+	"visualisierung": {
+		"variablen": true,
+		"maschine": "anzeige",
+		"titel": "Stufe 2: Energie für die Drohnenwellen",
+		"wert": "rueckgabe",
+		"einheit": "kW"
+	},
+	"story": {
+		"vorher": "fin_stufe2"
+	}
+}

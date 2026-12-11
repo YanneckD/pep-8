@@ -44,7 +44,15 @@
 		"wellen": 8
 	},
 	"visualisierung": {
-		"variablen": true
+		"variablen": true,
+		"maschine": "radar",
+		"titel": "Radarschirm",
+		"einstufung": "einstufung",
+		"kennung": "kennung",
+		"details": [
+			"signal",
+			"geschwindigkeit"
+		]
 	},
 	"story": {
 		"vorher": "k02_einsatz_briefing"

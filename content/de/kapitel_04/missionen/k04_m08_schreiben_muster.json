@@ -29,6 +29,19 @@
 		"erste_drei = angriffe[:3]\ndoppelt = 0\nfor i in range(1, len(angriffe)):\n    if angriffe[i] == angriffe[i - 1]:\n        doppelt = doppelt + 1"
 	],
 	"visualisierung": {
-		"variablen": true
+		"variablen": true,
+		"maschine": "band",
+		"titel": "Vorausplanung",
+		"eingang": "angriffe",
+		"ausgang": "erste_drei",
+		"eingang_name": "Angriffe",
+		"ausgang_name": "Erste drei",
+		"zusatz": [
+			{
+				"variable": "doppelt",
+				"name": "Wiederholungen",
+				"einheit": ""
+			}
+		]
 	}
 }

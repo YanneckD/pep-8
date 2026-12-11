@@ -20,7 +20,8 @@ var board: VariableBoard
 var console: OutputConsole
 var feedback: FeedbackPanel
 var controls: TraceControls
-var machine: EnergyDistributor
+var machine: Machine
+var _trace_result: Dictionary = {}
 var parsons: ParsonsBoard
 
 var _task_panel: PanelContainer
@@ -134,10 +135,15 @@ func _build() -> void:
 	_vis_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_vis_panel.add_theme_constant_override("separation", 6)
 	var vis_cfg := mission.visualization
-	if str(vis_cfg.get("maschine", "")) == "energieverteiler":
+	var machine_kind := str(vis_cfg.get("maschine", ""))
+	if machine_kind == "energieverteiler":
 		machine = EnergyDistributor.new()
-		machine.configure(vis_cfg)
 		machine.custom_minimum_size = Vector2(280, 200)
+	elif machine_kind in ["radar", "anzeige", "band"]:
+		machine = StationMachine.new()
+		machine.custom_minimum_size = Vector2(280, 170)
+	if machine != null:
+		machine.configure(vis_cfg)
 		_vis_panel.add_child(machine)
 	_vis_panel.add_child(Ui.label(Ui.t("vis.variablen", "Variablen"), 14, Ui.c_text_dim))
 	board = VariableBoard.new()
@@ -574,6 +580,9 @@ func _show_solved_once() -> void:
 
 func _load_trace(result: Dictionary, jump_to_end: bool) -> void:
 	_last_index = -1
+	_trace_result = result
+	if machine != null:
+		machine.reset()
 	board.clear()
 	board.set_provided(PackedStringArray(result.get("bereitgestellt", [])))
 	console.clear()
@@ -608,9 +617,27 @@ func _on_step(index: int, step: Dictionary) -> void:
 			inputs.append(str(s["in"]))
 	console.show_output(str(result.get("ausgabe", "")), int(step.get("o", 0)), inputs, bool(result.get("ausgabe_gekuerzt", false)))
 	if machine != null:
-		var frames: Array = step.get("st", [])
-		if not frames.is_empty():
-			machine.show_values(frames[0].get("v", {}), animate)
+		machine.show_values(_machine_values(step), animate)
+
+
+## Werte für die Maschine: alle Rahmen (Hauptprogramm, dann Arbeitsbereiche)
+## und der Rückgabewert, den die Station bekommt (ab Kapitel 5).
+func _machine_values(step: Dictionary) -> Dictionary:
+	var vars := {}
+	var frames: Array = step.get("st", [])
+	for f: Dictionary in frames:
+		vars.merge(f.get("v", {}), true)
+	var kind := str(step.get("e", ""))
+	if kind == "rueckgabe" and frames.size() == 2 and not mission.station_call.is_empty():
+		vars["rueckgabe"] = step.get("rw", {})
+	elif kind == "ende" or kind == "fehler":
+		var info: Variant = _trace_result.get("station")
+		if info is Dictionary:
+			if info.get("argumente") is Dictionary:
+				vars.merge(info["argumente"], false)
+			if bool(info.get("aufgerufen", false)):
+				vars["rueckgabe"] = info.get("rueckgabe", {})
+	return vars
 
 
 func _animate_waves(tests: Dictionary) -> void:
@@ -619,7 +646,10 @@ func _animate_waves(tests: Dictionary) -> void:
 	_set_busy(true)
 	_focus_tab(1)
 	for c: Dictionary in tests.get("faelle", []):
-		var shown: Dictionary = c.get("anzeige", {}) if c.get("anzeige") is Dictionary else {}
+		var shown: Dictionary = (c.get("anzeige", {}) as Dictionary).duplicate() if c.get("anzeige") is Dictionary else {}
+		if c.has("rueckgabe"):
+			shown["rueckgabe"] = c["rueckgabe"]
+		machine.reset()
 		machine.show_values(shown, true)
 		var title := str(c.get("titel", ""))
 		var ok: bool = c.get("bestanden", false)
@@ -736,6 +766,7 @@ func e2e_state() -> Dictionary:
 		"anzeige_anteil": _vis_panel.size.x / maxf(1.0, _body.size.x),
 		"parsons_untereinander": parsons != null and parsons.columns_stacked(),
 		"station": session.last_result.get("station", {}),
+		"maschine": (machine as StationMachine).values if machine is StationMachine else {},
 		"rahmen": (step.get("st", []) as Array).map(func(f: Dictionary) -> String: return str(f.get("name", ""))),
 		"ereignis": str(step.get("e", "")),
 		"station_anzeige": editor.provided_text(),

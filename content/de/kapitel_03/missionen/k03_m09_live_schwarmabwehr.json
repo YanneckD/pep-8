@@ -37,7 +37,23 @@
 		"wellen": 8
 	},
 	"visualisierung": {
-		"variablen": true
+		"variablen": true,
+		"maschine": "anzeige",
+		"titel": "Abwehrturm: Energiebedarf",
+		"wert": "energie",
+		"einheit": "kW",
+		"zusatz": [
+			{
+				"variable": "gesamt",
+				"name": "Drohnen",
+				"einheit": ""
+			},
+			{
+				"variable": "letzte",
+				"name": "Letzte Welle",
+				"einheit": ""
+			}
+		]
 	},
 	"story": {
 		"vorher": "k03_einsatz_briefing"

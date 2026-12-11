@@ -119,6 +119,7 @@ class Lauf:
         self.rueckgabe: object = None
         self._im_stationsaufruf = False
         self.fehler_im_aufruf = False
+        self.parameter: dict = {}
 
         self.ausgabe = Ausgabe()
         self.spur: list[dict] = []
@@ -302,6 +303,9 @@ class Lauf:
                 "parameter": {"fn": name, "aufruf": self.aufruf_text(), "vorschlag": vorschlaege[0] if vorschlaege else ""},
             })
         argumente = copy.deepcopy(list(self.aufruf.get("argumente", [])))
+        code = funktion.__code__
+        namen = code.co_varnames[: code.co_argcount]
+        self.parameter = {n: schnappschuss(a) for n, a in zip(namen, argumente)}
         self._im_stationsaufruf = True
         self.rueckgabe = funktion(*argumente)
         self._im_stationsaufruf = False
@@ -347,7 +351,8 @@ class Lauf:
             "eingaben_gelesen": self.gelesene_eingaben,
             "import_this": self.import_this,
             **({"station": {"aufruf": self.aufruf_text(), "aufgerufen": self.aufgerufen,
-                            "rueckgabe": schnappschuss(self.rueckgabe)}} if self.aufruf else {}),
+                            "rueckgabe": schnappschuss(self.rueckgabe),
+                            "argumente": self.parameter}} if self.aufruf else {}),
         }
 
 

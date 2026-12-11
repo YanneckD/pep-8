@@ -1,5 +1,5 @@
 class_name EnergyDistributor
-extends Control
+extends Machine
 ## Maschine „Energieverteiler“ (Kapitel 1): Ein Notstromreaktor speist
 ## mehrere Stationsmodule. Die Werte kommen aus den Variablen des aktuellen
 ## Spurschritts bzw. aus der Anzeige eines Testfalls (Live-Einsatz).
@@ -46,6 +46,11 @@ func show_values(vars: Dictionary, animate: bool = true) -> void:
 		if animate and (not values.has(k) or not is_equal_approx(float(values[k]), float(new_values[k]))):
 			_flash[k] = 0.6
 	values = new_values
+	queue_redraw()
+
+
+func reset() -> void:
+	values = {}
 	queue_redraw()
 
 

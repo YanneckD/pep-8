@@ -32,7 +32,13 @@
 		"wellen": 8
 	},
 	"visualisierung": {
-		"variablen": true
+		"variablen": true,
+		"maschine": "band",
+		"titel": "Spurensicherung",
+		"eingang": "protokoll",
+		"ausgang": "rueckgabe",
+		"eingang_name": "Protokoll",
+		"ausgang_name": "Verdächtige (Rückgabe)"
 	},
 	"story": {
 		"vorher": "k06_einsatz_briefing"

@@ -128,7 +128,7 @@ Die E2E-Tests:
 |---|---|
 | Neue Mission / neues Kapitel | JSON + Testdatei in `content/` (siehe `content_plan.md`, Kurzanleitung) |
 | Neue Sprache | Ordner `content/<code>/`, Eintrag in `content/index.json` |
-| Neue Maschine | Ein `Control` in `game/machines/` mit `configure(config)`, `show_values(variablen)` und `show_wave_result(ok, text)` (Vorbild: `energy_distributor.gd`). Gewählt wird es in `mission_screen.gd` über `visualisierung.maschine` der Mission. Im Live-Einsatz liefert `anzeige()` aus der Testdatei die Werte. |
+| Neue Maschine | Meist reicht eine Konfiguration der vorhandenen `StationMachine` (`game/machines/station_machine.gd`) in der Mission: `visualisierung.maschine` = `radar`, `anzeige` (Balken oder Schild) oder `band`, dazu die Variablennamen; `rueckgabe` steht für den Rückgabewert an die Station. Eine ganz neue Maschine erbt von `Machine` (`machine.gd`) und implementiert `configure`, `reset`, `show_values`, `show_wave_result`, `clear_status` (Vorbild: `energy_distributor.gd`), registriert in `mission_screen.gd`. Im Live-Einsatz liefert `anzeige()` aus der Testdatei die Werte, der Rückgabewert kommt automatisch dazu. |
 | Neuer Abgabeweg | Unterklasse von `SyncProvider` |
 | Neuer Fehlertyp | Schlüssel in `fehler.py` (`analysiere`) und Text in `content/<sprache>/fehler.json` |
 | Herausforderungen | Geplant, siehe `content_plan.md` |

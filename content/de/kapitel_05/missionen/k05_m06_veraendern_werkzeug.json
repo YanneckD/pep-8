@@ -27,6 +27,10 @@
 		"    if schild:\n        energie = energie + 25"
 	],
 	"visualisierung": {
-		"variablen": true
+		"variablen": true,
+		"maschine": "anzeige",
+		"titel": "Abwehrturm: Energie",
+		"wert": "rueckgabe",
+		"einheit": "kW"
 	}
 }

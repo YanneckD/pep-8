@@ -27,6 +27,11 @@
 		"    if len(werte) == 0:\n        return None"
 	],
 	"visualisierung": {
-		"variablen": true
+		"variablen": true,
+		"maschine": "anzeige",
+		"titel": "Temperatur (Mittelwert)",
+		"wert": "rueckgabe",
+		"max": 50,
+		"einheit": "°C"
 	}
 }

@@ -29,7 +29,13 @@
 		"if bedrohung > 70:\n    stufe = \"rot\"\nelif bedrohung > 40:\n    stufe = \"gelb\"\nelse:\n    stufe = \"gruen\"\nprint(stufe)"
 	],
 	"visualisierung": {
-		"variablen": true
+		"variablen": true,
+		"maschine": "radar",
+		"titel": "Bedrohungsanzeige",
+		"einstufung": "stufe",
+		"details": [
+			"bedrohung"
+		]
 	},
 	"story": {
 		"nachher": "k02_pip_log_2"

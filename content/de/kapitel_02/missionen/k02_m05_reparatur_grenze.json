@@ -30,6 +30,12 @@
 		"if signal >= 50:\n    status = \"Objekt\"\nelse:\n    status = \"Rauschen\"\nprint(status)"
 	],
 	"visualisierung": {
-		"variablen": true
+		"variablen": true,
+		"maschine": "radar",
+		"titel": "Radarschirm",
+		"einstufung": "status",
+		"details": [
+			"signal"
+		]
 	}
 }

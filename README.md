@@ -6,7 +6,7 @@ Die Raumstation PEP-8 wird von Drohnen des Anaconda-Syndikats angegriffen. Der C
 
 **Stand:**
 - Kapitel 0 „Erwachen“ (3 Missionen) und Kapitel 1 „Notstrom“ (Variablen, Datentypen, `input`, f-Strings; 10 Missionen + 1 Variante + Live-Einsatz) sind spielbar.
-- Kapitel 2 „Radar“ (Bedingungen), Kapitel 3 „Abwehr“ (Schleifen), Kapitel 4 „Mutterschiff“ (Listen), Kapitel 5 „Werkzeugkasten“ (Funktionen), Kapitel 6 „Daten-Forensik“ (Texte auswerten) und Kapitel 7 „Sensordaten“ (Fehler abfangen) sind spielbar, je 9 Missionen inkl. Live-Einsatz. Ab Kapitel 5 ruft die Station die Funktionen der Spielenden selbst auf. Das Finale ist geplant (`docs/content_plan.md`).
+- Kapitel 2 „Radar“ (Bedingungen), Kapitel 3 „Abwehr“ (Schleifen), Kapitel 4 „Mutterschiff“ (Listen), Kapitel 5 „Werkzeugkasten“ (Funktionen), Kapitel 6 „Daten-Forensik“ (Texte auswerten) und Kapitel 7 „Sensordaten“ (Fehler abfangen) sind spielbar, je 9 Missionen inkl. Live-Einsatz. Ab Kapitel 2 zeigen Maschinen (Radar, Schild, Anzeigen, Band) die Wirkung des Codes; ab Kapitel 5 ruft die Station die Funktionen der Spielenden selbst auf, und nur der Rückgabewert wirkt auf die Maschine. Das Finale „Stationskern“ verbindet alles in vier Abwehrstufen.
 - Ein Lehrkraft-Werkzeug ist enthalten.
 - Englisch ist als Beispiel für eine zweite Sprache angelegt.
 

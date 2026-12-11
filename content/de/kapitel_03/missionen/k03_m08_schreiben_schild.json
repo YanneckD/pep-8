@@ -33,6 +33,18 @@
 		"runden = 0\nwhile energie >= verbrauch:\n    energie = energie - verbrauch\n    runden = runden + 1\nprint(\"Runden:\", runden)"
 	],
 	"visualisierung": {
-		"variablen": true
+		"variablen": true,
+		"maschine": "anzeige",
+		"titel": "Schildgenerator: Energie",
+		"wert": "energie",
+		"form": "schild",
+		"einheit": "kW",
+		"zusatz": [
+			{
+				"variable": "runden",
+				"name": "Runden",
+				"einheit": ""
+			}
+		]
 	}
 }

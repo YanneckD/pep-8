@@ -39,6 +39,12 @@
 		"def gueltige_werte(texte):\n    werte = []\n    for text in texte:\n        try:\n            werte.append(int(text))\n        except ValueError:\n            print(\"Störung:\", text)\n    return werte"
 	],
 	"visualisierung": {
-		"variablen": true
+		"variablen": true,
+		"maschine": "band",
+		"titel": "Sensorfilter",
+		"eingang": "texte",
+		"ausgang": "rueckgabe",
+		"eingang_name": "Meldungen",
+		"ausgang_name": "Gültige Werte (Rückgabe)"
 	}
 }

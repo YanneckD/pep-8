@@ -25,6 +25,12 @@
 		"    return staerke"
 	],
 	"visualisierung": {
-		"variablen": true
+		"variablen": true,
+		"maschine": "anzeige",
+		"titel": "Schildgenerator",
+		"wert": "rueckgabe",
+		"form": "schild",
+		"max": 200,
+		"einheit": "kW"
 	}
 }

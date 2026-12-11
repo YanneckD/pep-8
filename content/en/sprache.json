@@ -4,11 +4,74 @@
 		"kapitel_01"
 	],
 	"abzeichen": {
-		"eigenstaendig": {"name": "Solved on your own", "beschreibung": "Solved a simulator task without hints."},
-		"erste_vorhersage": {"name": "Mind reader", "beschreibung": "Your first prediction matched the execution."},
-		"vorhersage_profi": {"name": "Execution model in your head", "beschreibung": "Five correct predictions."},
-		"zen": {"name": "Zen reader", "beschreibung": "Ran “import this” in the simulator and found the Zen of Python.", "geheim": true},
-		"freigabe_1": {"name": "Clearance level 1", "beschreibung": "Passed the clearance exam “Hold the emergency power”."},
-		"modul_notstrom": {"name": "Lights on", "beschreibung": "Chapter 1 complete: emergency power is stable."}
+		"eigenstaendig": {
+			"name": "Solved on your own",
+			"beschreibung": "Solved a simulator task without hints."
+		},
+		"erste_vorhersage": {
+			"name": "Mind reader",
+			"beschreibung": "Your first prediction matched the execution."
+		},
+		"vorhersage_profi": {
+			"name": "Execution model in your head",
+			"beschreibung": "Five correct predictions."
+		},
+		"zen": {
+			"name": "Zen reader",
+			"beschreibung": "Ran “import this” in the simulator and found the Zen of Python.",
+			"geheim": true
+		},
+		"freigabe_1": {
+			"name": "Clearance level 1",
+			"beschreibung": "Passed the clearance exam “Hold the emergency power”."
+		},
+		"modul_notstrom": {
+			"name": "Lights on",
+			"beschreibung": "Chapter 1 complete: emergency power is stable."
+		},
+		"freigabe_2": {
+			"name": "Clearance level 2",
+			"beschreibung": "Passed the clearance test “Radar watch”."
+		},
+		"freigabe_3": {
+			"name": "Clearance level 3",
+			"beschreibung": "Passed the clearance test “Swarm defence”."
+		},
+		"freigabe_4": {
+			"name": "Clearance level 4",
+			"beschreibung": "Passed the clearance test “Mothership”."
+		},
+		"freigabe_5": {
+			"name": "Clearance level 5",
+			"beschreibung": "Passed the clearance test “Tool test”. Highest level."
+		},
+		"modul_radar": {
+			"name": "Radar armed",
+			"beschreibung": "Chapter 2 completed."
+		},
+		"modul_abwehr": {
+			"name": "Swarm repelled",
+			"beschreibung": "Chapter 3 completed."
+		},
+		"modul_mutterschiff": {
+			"name": "Pattern recognised",
+			"beschreibung": "Chapter 4 completed."
+		},
+		"modul_werkzeug": {
+			"name": "Toolbox",
+			"beschreibung": "Chapter 5 completed."
+		},
+		"modul_forensik": {
+			"name": "Trail found",
+			"beschreibung": "Chapter 6 completed."
+		},
+		"modul_sensoren": {
+			"name": "Interference-proof",
+			"beschreibung": "Chapter 7 completed."
+		},
+		"modul_kern": {
+			"name": "The core holds",
+			"beschreibung": "Finale completed: station PEP-8 is saved."
+		}
 	}
 }

@@ -40,6 +40,50 @@
 		"modul_notstrom": {
 			"name": "Licht an",
 			"beschreibung": "Kapitel 1 abgeschlossen: Der Notstrom ist stabil."
+		},
+		"freigabe_2": {
+			"name": "Freigabestufe 2",
+			"beschreibung": "Die Freigabeprüfung „Radarwache“ bestanden."
+		},
+		"freigabe_3": {
+			"name": "Freigabestufe 3",
+			"beschreibung": "Die Freigabeprüfung „Schwarmabwehr“ bestanden."
+		},
+		"freigabe_4": {
+			"name": "Freigabestufe 4",
+			"beschreibung": "Die Freigabeprüfung „Mutterschiff“ bestanden."
+		},
+		"freigabe_5": {
+			"name": "Freigabestufe 5",
+			"beschreibung": "Die Freigabeprüfung „Werkzeugtest“ bestanden. Höchste Stufe."
+		},
+		"modul_radar": {
+			"name": "Radar scharf",
+			"beschreibung": "Kapitel 2 abgeschlossen: Freund und Feind werden sicher erkannt."
+		},
+		"modul_abwehr": {
+			"name": "Schwarm abgewehrt",
+			"beschreibung": "Kapitel 3 abgeschlossen: Die Abwehr hält Welle um Welle."
+		},
+		"modul_mutterschiff": {
+			"name": "Muster erkannt",
+			"beschreibung": "Kapitel 4 abgeschlossen: Das Mutterschiff hat sich zurückgezogen."
+		},
+		"modul_werkzeug": {
+			"name": "Werkzeugkasten",
+			"beschreibung": "Kapitel 5 abgeschlossen: Dr. Pips Werkzeuge funktionieren."
+		},
+		"modul_forensik": {
+			"name": "Spur gefunden",
+			"beschreibung": "Kapitel 6 abgeschlossen: Der Insider ist entlarvt."
+		},
+		"modul_sensoren": {
+			"name": "Störfest",
+			"beschreibung": "Kapitel 7 abgeschlossen: Kaputte Daten bringen die Sensoren nicht mehr aus dem Tritt."
+		},
+		"modul_kern": {
+			"name": "Der Kern hält",
+			"beschreibung": "Finale abgeschlossen: Die Station PEP-8 ist gerettet."
 		}
 	}
 }

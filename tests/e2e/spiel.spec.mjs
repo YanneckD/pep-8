@@ -1,4 +1,4 @@
-// Spieltests: Kapitel 0 bis 7 vollständig durchspielen, Fehlererklärungen,
+// Spieltests: Kapitel 0 bis 7 und Finale vollständig durchspielen, Fehlererklärungen,
 // Hinweise, Live-Einsatz, signierte Abgabe, Endlosschleife, Englisch, Layout.
 // Die Lösungen kommen aus den Inhaltsdateien (Musterlösungen), damit die Tests
 // mit den Inhalten synchron bleiben.
@@ -54,6 +54,7 @@ const VORHERSAGEN = {
 	k06_m02_ausfuehren_strip: "11 drohne-7",
 	k07_m01_vorhersage_abc: "ValueError",
 	k07_m02_ausfuehren_try: "ok 12\nkaputt x7\nok 30\n42",
+	fin_m01_vorhersage_kombiniert: "['Objekt', 'Störung', 'Rauschen']",
 };
 
 async function loese(page, m) {
@@ -86,8 +87,8 @@ async function loese(page, m) {
 }
 
 test.describe("Raumstation PEP-8", () => {
-	test("Kapitel 0 bis 7 durchspielen, signierte Abgabe", async ({ page }, info) => {
-		test.setTimeout(600_000);
+	test("Kapitel 0 bis 7 und Finale durchspielen, signierte Abgabe", async ({ page }, info) => {
+		test.setTimeout(900_000);
 		const { fehler, extern } = await spielLaden(page);
 		expect((await befehl(page, "zustand")).wert.bildschirm).toBe("ProfileScreen");
 
@@ -99,7 +100,7 @@ test.describe("Raumstation PEP-8", () => {
 		await befehl(page, "station");
 		await page.screenshot({ path: info.outputPath("station.png") });
 
-		for (const ordner of ["kapitel_00", "kapitel_01", "kapitel_02", "kapitel_03", "kapitel_04", "kapitel_05", "kapitel_06", "kapitel_07"]) {
+		for (const ordner of ["kapitel_00", "kapitel_01", "kapitel_02", "kapitel_03", "kapitel_04", "kapitel_05", "kapitel_06", "kapitel_07", "finale"]) {
 			await befehl(page, "kapitel", { ordner });
 			for (const m of ladeMissionen("de", ordner)) {
 				await loese(page, m);
@@ -107,7 +108,7 @@ test.describe("Raumstation PEP-8", () => {
 		}
 		const z = (await befehl(page, "zustand")).wert;
 		expect(z.freigabe).toBe(5);
-		expect(z.abzeichen).toEqual(expect.arrayContaining(["freigabe_1", "modul_terminal", "modul_notstrom", "erste_vorhersage"]));
+		expect(z.abzeichen).toEqual(expect.arrayContaining(["freigabe_1", "freigabe_5", "modul_terminal", "modul_notstrom", "modul_forensik", "modul_sensoren", "modul_kern", "erste_vorhersage"]));
 		await page.screenshot({ path: info.outputPath("nach_kapitel_1.png") });
 
 		// Signierte Abgabe: HMAC-SHA256 über den Payload-Text mit dem Geheimnis
@@ -183,6 +184,40 @@ test.describe("Raumstation PEP-8", () => {
 		expect(z.letztes.fehler_zeile).toBe(1);
 		expect(z.letztes.fehler_titel).toBe("Falsche Anzahl Parameter");
 		await page.screenshot({ path: info.outputPath("station_argumente.png") });
+	});
+
+	test("Maschinen ab Kapitel 2 zeigen Variablen und Rückgabewerte", async ({ page }, info) => {
+		test.setTimeout(180_000);
+		await spielLaden(page);
+		await befehl(page, "profil_frei", { name: "Nova" });
+		const faelle = [
+			["kapitel_02", "k02_m09_live_radarwache", (w) => expect(w.einstufung).toBe("Freund")],
+			["kapitel_04", "k04_m09_live_mutterschiff", (w) => expect(w.abwehr).toEqual(["Spiegel", "Abfangen", "Abschirmen", "Spiegel"])],
+			["kapitel_05", "k05_m07_parsons_sortieranlage", (w) => expect(w.rueckgabe).toEqual([120, 101])],
+			["kapitel_05", "k05_m09_live_werkzeugtest", (w) => expect(w.rueckgabe).toBe(2)],
+			["kapitel_07", "k07_m09_live_stoersignal", (w) => expect(w.rueckgabe).toBe(22)],
+		];
+		for (const [ordner, id, pruefe] of faelle) {
+			const m = ladeMissionen("de", ordner).find((x) => x.id === id);
+			await befehl(page, "oeffne_mission", { id });
+			if (m.typ === "parsons") {
+				await befehl(page, "parsons", { bloecke: m.parsons.zeilen.map((t) => ({ text: t.trim(), einrueckung: (t.length - t.trimStart().length) / 4 })) });
+				await befehl(page, "ausfuehren");
+			} else {
+				await befehl(page, "code", { text: m.musterloesung });
+				await befehl(page, m.modus === "live" ? "probelauf" : "ausfuehren");
+			}
+			const z = await mission(page);
+			pruefe(z.maschine);
+			await page.waitForTimeout(800);
+			await page.screenshot({ path: info.outputPath(`maschine_${id}.png`) });
+		}
+		// print statt return: Die Maschine zeigt „keine Wirkung“
+		await befehl(page, "oeffne_mission", { id: "k05_m04_reparatur_return" });
+		await befehl(page, "ausfuehren");
+		expect((await mission(page)).maschine.rueckgabe).toBeNull();
+		await page.waitForTimeout(500);
+		await page.screenshot({ path: info.outputPath("maschine_keine_wirkung.png") });
 	});
 
 	test("Live-Einsatz: falscher Code verliert Wellen, kein Game Over", async ({ page }, info) => {

@@ -32,7 +32,19 @@
 		"wellen": 8
 	},
 	"visualisierung": {
-		"variablen": true
+		"variablen": true,
+		"maschine": "band",
+		"titel": "Schildplan",
+		"eingang": "staerken",
+		"ausgang": "rueckgabe",
+		"eingang_name": "Angriffe (Stärke)",
+		"zusatz": [
+			{
+				"variable": "vorrat",
+				"name": "Vorrat",
+				"einheit": "kW"
+			}
+		]
 	},
 	"story": {
 		"vorher": "k05_einsatz_briefing"

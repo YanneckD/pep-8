@@ -25,7 +25,11 @@
 		"def energiebedarf(schilde, kosten):\n    gesamt = schilde * kosten"
 	],
 	"visualisierung": {
-		"variablen": true
+		"variablen": true,
+		"maschine": "anzeige",
+		"titel": "Energieanforderung",
+		"wert": "rueckgabe",
+		"einheit": "kW"
 	},
 	"story": {
 		"vorher": "k05_funk_wartung"

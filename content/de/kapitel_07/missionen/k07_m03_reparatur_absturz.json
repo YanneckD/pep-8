@@ -27,6 +27,16 @@
 		"    try:\n        return int(text)\n    except ValueError:\n        return None"
 	],
 	"visualisierung": {
-		"variablen": true
+		"variablen": true,
+		"maschine": "anzeige",
+		"titel": "Sensoranzeige",
+		"wert": "rueckgabe",
+		"zusatz": [
+			{
+				"variable": "text",
+				"name": "Meldung",
+				"einheit": ""
+			}
+		]
 	}
 }

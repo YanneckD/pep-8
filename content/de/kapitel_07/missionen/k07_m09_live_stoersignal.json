@@ -32,7 +32,12 @@
 		"wellen": 8
 	},
 	"visualisierung": {
-		"variablen": true
+		"variablen": true,
+		"maschine": "anzeige",
+		"titel": "Temperatur Modul 9",
+		"wert": "rueckgabe",
+		"max": 150,
+		"einheit": "°C"
 	},
 	"story": {
 		"vorher": "k07_einsatz_briefing"

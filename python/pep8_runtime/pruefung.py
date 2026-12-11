@@ -231,6 +231,8 @@ def pruefen(anfrage: dict) -> dict:
             "fehler": lauf.fehler,
             "anzeige": anzeige,
         })
+        if f.aufruf and lauf.aufgerufen:
+            eintrag["rueckgabe"] = schnappschuss(lauf.rueckgabe)
         if testfehler:
             eintrag["testfehler_details"] = testfehler
         auswertung.append(eintrag)

@@ -27,6 +27,17 @@
 		"gesamt = 0\nfor welle in range(1, wellen + 1):\n    gesamt = gesamt + welle * 3"
 	],
 	"visualisierung": {
-		"variablen": true
+		"variablen": true,
+		"maschine": "anzeige",
+		"titel": "Drohnenzähler",
+		"wert": "gesamt",
+		"einheit": "Drohnen",
+		"zusatz": [
+			{
+				"variable": "welle",
+				"name": "Welle",
+				"einheit": ""
+			}
+		]
 	}
 }

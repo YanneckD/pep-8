@@ -42,6 +42,13 @@
 		"if kennung == 4711 and signal >= 50:\n    status = \"Freund\"\nelse:\n    status = \"Unklar\"\nprint(status)"
 	],
 	"visualisierung": {
-		"variablen": true
+		"variablen": true,
+		"maschine": "radar",
+		"titel": "Radarschirm",
+		"einstufung": "status",
+		"kennung": "kennung",
+		"details": [
+			"signal"
+		]
 	}
 }

@@ -272,6 +272,8 @@ Kapitel 4 setzt die Freigabestufe 3 voraus und endet mit dem Live-Einsatz „Mut
 
 Kapitel 5 setzt die Freigabestufe 4 voraus und endet mit dem Live-Einsatz „Werkzeugtest“ (Freigabeprüfung 5, höchste Stufe). Es bringt Funktionen: `def`, Parameter, `return`, den eigenen Arbeitsbereich einer Funktion und das Wiederverwenden vorhandener Funktionen. Stufe 4 ist Voraussetzung, weil mehrere Missionen Listen übergeben oder zurückgeben.
 
+Ab Kapitel 2 zeigen Maschinen die Wirkung des Codes: ein Radarschirm (Einstufung farbig und mit Symbol), Anzeigen und ein Schildgenerator sowie ein Band, auf dem Listen als Pakete erscheinen. Ab Kapitel 5 speisen sie sich nur aus dem Rückgabewert; bei `None` zeigt die Maschine „keine Wirkung“.
+
 Neue Mechanik: Ab der Reparatur 5.4 ruft die **Station** die Funktion der Spielenden selbst auf (Feld `station_ruft` in der Mission, `aufruf=ruft(...)` in der Testdatei). Geprüft wird nur der Rückgabewert. Über dem Editor steht, welchen Aufruf die Station macht, und nach dem Lauf, was sie zurückbekommen hat. So wird die Kernfehlvorstellung „`print` statt `return`“ unmittelbar sichtbar: Auf dem Monitor steht die richtige Zahl, die Station bekommt aber `None`. Die Variablenanzeige zeigt das Hauptprogramm und darunter den Arbeitsbereich der Funktion mit Parametern und lokalen Variablen. Fehlt die Funktion oder passt die Zahl der Parameter nicht, erklärt das Spiel das mit eigenen Meldungen (`station_funktion_fehlt`, `station_argumente`).
 
 | Nr. | Mission | PRIMM | Typ | Lernziel | Adressierte Fehlvorstellung | Begründung der Mechanik |
@@ -317,6 +319,19 @@ Kapitel 7 setzt die Freigabestufe 5 voraus und hat wie Kapitel 6 keine Freigabep
 | 7.7 | Gültige Werte sammeln | Selbst schreiben (mit Gerüst) | Parsons mit Einrückung | `try` in der Schleife | Falsche Fehlerart | Ablenker `except TypeError:` und `append(text)` ohne Umwandlung. |
 | 7.8 | Robuster Sensorleser | Selbst schreiben | Schreiben | Maximum gültiger Werte | Startwert 0 beim Maximum | Randfall nur negative Werte entlarvt den Startwert 0. |
 | 7.9 | Live-Einsatz: Störsignal | Selbst schreiben | Schreiben, Live-Einsatz | Leere, kaputte und extreme Daten | Lösung gilt nur für das Beispiel | Grenzen -50 und 150 eingeschlossen; Messreihen ganz ohne gültigen Wert. |
+
+## 20. Finale „Stationskern“: Missionen im Einzelnen
+
+Das Finale setzt die Freigabestufe 5 voraus. Es führt keinen neuen Stoff ein, sondern wiederholt die Inhalte aller Kapitel in neuer Kombination (verteiltes Üben, vgl. Cepeda et al., 2006). Nach einer Vorhersage und einer Reparatur folgen vier Live-Einsätze als Abwehrstufen. Jede Stufe greift ein früheres Modul auf, jetzt immer als Funktion, die die Station aufruft. Die Wertung entspricht dem Live-Einsatz (Sterne, Punkte, Abzug für Hinweise). Im Lehrkraft-Werkzeug erscheinen die vier Stufen in der Übersicht und in der Rangliste der Live-Einsätze. Die Abschlussszene löst Dr. Pips Verbleib auf, zitiert „Now is better than never.“ und erklärt die Python-Anspielungen der Namen.
+
+| Nr. | Mission | PRIMM | Typ | Lernziel | Adressierte Fehlvorstellung | Begründung der Mechanik |
+|---|---|---|---|---|---|---|
+| F.1 | Alles zusammen | Vorhersagen | Vorhersage (Auswahl) | Funktion, Liste, Schleife, Bedingung und `try` im Zusammenspiel | `except` beende die Schleife | Kurzes Programm, das alle Bausteine verbindet. |
+| F.2 | Manipulierte Kernsperre | Untersuchen | Reparatur | Wann `return` in der Schleife richtig ist | `return` im `else` beendet nach dem ersten Element | Ein richtiger Code öffnet den Kern; Randfälle: falscher Code zuerst, keine Eingabe. |
+| F.3 | Stufe 1: Radar | Selbst schreiben | Live-Einsatz | Regeln aus Kapitel 2 als Funktion | Lösung gilt nur für das Beispiel | Zufallsobjekte für jeden Zweig, Grenzfälle wie in 2.9. |
+| F.4 | Stufe 2: Drohnenwellen | Selbst schreiben | Live-Einsatz | Summe mit Bedingung im Rumpf (Kapitel 3, 4) | `>` und `>=` verwechselt | Randfälle: genau 10 und 11 Drohnen, leere Wellen, keine Welle. |
+| F.5 | Stufe 3: Angriffsplan | Selbst schreiben | Live-Einsatz | Vorhandene Funktion wiederverwenden, Texte bereinigen (Kapitel 5, 6) | Python ignoriere Großschreibung und Leerzeichen | Dr. Pips `gegenmassnahme()` ist vorgegeben; unordentliche Namen. |
+| F.6 | Stufe 4: Kernsensoren | Selbst schreiben | Live-Einsatz | Zerlegen, robust umwandeln, Liste ohne Doppelte (Kapitel 6, 7) | Lösung gilt nur für das Beispiel | Randfälle: genau 90, nur Störungen, keine Meldungen. |
 
 ---
 

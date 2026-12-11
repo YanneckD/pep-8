@@ -1,0 +1,43 @@
+{
+	"id": "fin_m02_reparatur_kernzugang",
+	"kapitel": 99,
+	"titel": "Manipulierte Kernsperre",
+	"primm_phase": "investigate",
+	"typ": "reparatur",
+	"modus": "simulator",
+	"lernziel": "Einen manipulierten Algorithmus untersuchen: Wann darf eine Funktion in der Schleife zurückkehren und wann erst danach?",
+	"fehlvorstellung": "return_in_schleife",
+	"auftrag": "Die Kernsperre ruft zugang_erlaubt(codes, gueltige) auf. Zugang gibt es nur, wenn mindestens ein Code eingegeben wurde und jeder eingegebene Code in der Liste gueltige steht. Das Syndikat hat die Funktion manipuliert: Ein einziger richtiger Code öffnet jetzt den Kern. Repariere sie, bevor das Syndikat es merkt.",
+	"bezeichner": {},
+	"startcode": "def zugang_erlaubt(codes, gueltige):\n    for code in codes:\n        if code in gueltige:\n            return True\n        return False\n",
+	"musterloesung": "def zugang_erlaubt(codes, gueltige):\n    if len(codes) == 0:\n        return False\n    for code in codes:\n        if code not in gueltige:\n            return False\n    return True\n",
+	"tests": "tests/fin_m02.py",
+	"station_ruft": {
+		"signatur": "zugang_erlaubt(codes, gueltige)",
+		"beschreibung": "Die Kernsperre öffnet nur bei True."
+	},
+	"bausteine": [
+		"not in",
+		"return True",
+		"if len(codes) == 0:"
+	],
+	"hinweise": [
+		"Verfolge den Aufruf mit codes = [\"A1\", \"Z9\"] Schritt für Schritt. Wird Z9 überhaupt noch geprüft?",
+		"Ein falscher Code entscheidet sofort: return False in der Schleife ist richtig. „Alle Codes waren gültig“ steht aber erst fest, wenn die Schleife fertig ist. Denke auch an die leere Eingabe.",
+		"    for code in codes:\n        if code not in gueltige:\n            return False\n    return True"
+	],
+	"visualisierung": {
+		"variablen": true,
+		"maschine": "anzeige",
+		"titel": "Kernsperre",
+		"wert": "rueckgabe",
+		"form": "schild",
+		"texte": {
+			"true": "Zugang offen",
+			"false": "verriegelt"
+		}
+	},
+	"story": {
+		"nachher": "fin_pip_funk"
+	}
+}

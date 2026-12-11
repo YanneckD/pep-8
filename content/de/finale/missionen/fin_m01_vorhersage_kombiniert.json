@@ -1,0 +1,44 @@
+{
+	"id": "fin_m01_vorhersage_kombiniert",
+	"kapitel": 99,
+	"titel": "Alles zusammen",
+	"primm_phase": "predict",
+	"typ": "vorhersage",
+	"modus": "simulator",
+	"lernziel": "Ein Programm verfolgen, das Funktion, Liste, Schleife, Bedingung und Fehlerbehandlung verbindet",
+	"fehlvorstellung": "except_beendet_programm",
+	"auftrag": "Bevor der Angriff beginnt, prüft ZEN, ob du die Werkzeuge im Zusammenspiel lesen kannst. Lies das Programm und überlege, bevor du startest: Was steht auf dem Monitor?",
+	"bezeichner": {},
+	"startcode": "def einstufen(signal):\n    if signal < 20:\n        return \"Rauschen\"\n    return \"Objekt\"\n\nmeldungen = [\"35\", \"x\", \"12\"]\nergebnis = []\nfor meldung in meldungen:\n    try:\n        ergebnis.append(einstufen(int(meldung)))\n    except ValueError:\n        ergebnis.append(\"Störung\")\nprint(ergebnis)\n",
+	"vorhersage": {
+		"frage": "Was steht auf dem Monitor?",
+		"art": "auswahl",
+		"ziel": "ausgabe",
+		"optionen": [
+			{
+				"text": "['Objekt', 'Störung', 'Rauschen']",
+				"rueckmeldung": "Richtig: 35 ist ein Objekt, „x“ führt zum ValueError und wird als Störung eingetragen, 12 liegt unter 20. Die Schleife läuft nach dem except einfach weiter."
+			},
+			{
+				"text": "['Objekt', 'Rauschen']",
+				"rueckmeldung": "Auch der except-Block hängt etwas an: „Störung“. Es entsteht also für jede Meldung ein Eintrag."
+			},
+			{
+				"text": "['Objekt', 'Störung']",
+				"rueckmeldung": "Nach dem except-Block geht die Schleife mit der nächsten Meldung weiter. Auch 12 wird noch eingestuft.",
+				"fehlvorstellung": "except_beendet_programm"
+			},
+			{
+				"text": "['Rauschen', 'Störung', 'Objekt']",
+				"rueckmeldung": "Die Reihenfolge der Liste folgt den Meldungen. Und 35 ist nicht kleiner als 20, also ein Objekt."
+			}
+		]
+	},
+	"hinweise": [
+		"Gehe die drei Meldungen einzeln durch. Was macht int() aus jeder?",
+		"Bei einem ValueError läuft der except-Block, danach die nächste Meldung."
+	],
+	"visualisierung": {
+		"variablen": true
+	}
+}

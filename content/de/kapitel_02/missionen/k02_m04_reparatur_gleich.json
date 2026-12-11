@@ -30,6 +30,10 @@
 		"if kennung == 4711:\n    status = \"Freund\"\nelse:\n    status = \"Feind\"\nprint(status)"
 	],
 	"visualisierung": {
-		"variablen": true
+		"variablen": true,
+		"maschine": "radar",
+		"titel": "Radarschirm",
+		"einstufung": "status",
+		"kennung": "kennung"
 	}
 }

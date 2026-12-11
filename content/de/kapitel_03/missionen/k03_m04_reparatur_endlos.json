@@ -27,7 +27,18 @@
 		"while energie >= 10:\n    schuesse = schuesse + 1\n    energie = energie - 10"
 	],
 	"visualisierung": {
-		"variablen": true
+		"variablen": true,
+		"maschine": "anzeige",
+		"titel": "Abwehrturm: Energiespeicher",
+		"wert": "energie",
+		"einheit": "kW",
+		"zusatz": [
+			{
+				"variable": "schuesse",
+				"name": "Schüsse",
+				"einheit": ""
+			}
+		]
 	},
 	"story": {
 		"vorher": "k03_zen_schleife"

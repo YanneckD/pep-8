@@ -1,0 +1,124 @@
+{
+	"fin_start": {
+		"art": "szene",
+		"titel": "Angriff auf den Stationskern",
+		"zeilen": [
+			{
+				"sprecher": "system",
+				"text": "ALARM · Stationskern · Angriff auf allen Kanälen"
+			},
+			{
+				"sprecher": "syndikat",
+				"text": "Station PEP-8. Euer Kern gehört bald uns. Radar, Abwehr, Pläne, Sensoren: Wir greifen alles gleichzeitig an."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Dann verteidigen wir alles, {name}. Vier Abwehrstufen. Für jede hast du schon ein Werkzeug gebaut."
+			}
+		]
+	},
+	"fin_pip_funk": {
+		"art": "funk",
+		"titel": "Kanal Modul 9",
+		"zeilen": [
+			{
+				"sprecher": "pip",
+				"text": "Hier Dr. Pip, auf einem abgeschirmten Kanal. Die Kernsperre ist wieder dicht. Gute Arbeit, wer auch immer du bist."
+			},
+			{
+				"sprecher": "pip",
+				"text": "Ich komme hier erst raus, wenn das Syndikat die Verbindung zu W-12 verliert. Halte die vier Stufen, dann kappe ich sie."
+			}
+		]
+	},
+	"fin_stufe1": {
+		"art": "szene",
+		"titel": "Stufe 1: Radar",
+		"zeilen": [
+			{
+				"sprecher": "system",
+				"text": "ABWEHRSTUFE 1 · Objekte im Anflug · Einstufung erforderlich"
+			},
+			{
+				"sprecher": "zen",
+				"text": "Shuttles und Drohnen durcheinander. Dein Radarwissen aus Modul 2, jetzt als Funktion."
+			}
+		]
+	},
+	"fin_stufe2": {
+		"art": "szene",
+		"titel": "Stufe 2: Drohnenwellen",
+		"zeilen": [
+			{
+				"sprecher": "system",
+				"text": "ABWEHRSTUFE 2 · Drohnenwellen · Energieplanung erforderlich"
+			},
+			{
+				"sprecher": "zen",
+				"text": "Welle um Welle, wie in Modul 3. Der Turm muss wissen, wie viel Energie er braucht."
+			}
+		]
+	},
+	"fin_stufe3": {
+		"art": "szene",
+		"titel": "Stufe 3: Angriffsplan",
+		"zeilen": [
+			{
+				"sprecher": "system",
+				"text": "ABWEHRSTUFE 3 · Mutterschiff · Angriffsfolge empfangen (unformatiert)"
+			},
+			{
+				"sprecher": "zen",
+				"text": "Das Mutterschiff schreibt absichtlich unordentlich, um Dr. Pips Werkzeug zu verwirren. Du weißt, wie man Texte bereinigt."
+			}
+		]
+	},
+	"fin_stufe4": {
+		"art": "szene",
+		"titel": "Stufe 4: Kernsensoren",
+		"zeilen": [
+			{
+				"sprecher": "system",
+				"text": "ABWEHRSTUFE 4 · Kerntemperatur steigt · Sensoren gestört"
+			},
+			{
+				"sprecher": "syndikat",
+				"text": "Wenn wir den Kern nicht bekommen, bekommt ihn niemand."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Letzte Stufe. Finde die überhitzten Sensoren, trotz Störung. Dann können wir sie gezielt kühlen."
+			}
+		]
+	},
+	"fin_ende": {
+		"art": "szene",
+		"titel": "Der Kern hält",
+		"zeilen": [
+			{
+				"sprecher": "system",
+				"text": "Stationskern · stabil · Verbindung zu Wartungseinheit W-12 getrennt"
+			},
+			{
+				"sprecher": "pip",
+				"text": "Verbindung gekappt. Das Syndikat hat keinen Zugriff mehr auf die Station. Ich komme jetzt aus Modul 9 heraus."
+			},
+			{
+				"sprecher": "pip",
+				"text": "Ich habe mich dort eingeschlossen, als ich merkte, dass W-12 mir folgt. Die Logbücher, die Notizen, die halbfertigen Werkzeuge: Das war die Spur, die ich für dich gelegt habe."
+			},
+			{
+				"sprecher": "zen",
+				"text": "„Now is better than never.“ Jetzt ist besser als nie. Du hast nicht gewartet, bis alles perfekt war, {name}. Du hast angefangen, Fehler gemacht, sie verstanden und behoben."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Übrigens: Die Namen hier sind kein Zufall. PEP 8 ist die Stilrichtlinie für Python-Code. Mein Name stammt vom Zen of Python, das du mit import this lesen kannst. pip installiert Python-Pakete, und Anaconda ist eine bekannte Python-Distribution."
+			},
+			{
+				"sprecher": "system",
+				"text": "Station PEP-8 · alle Module in Betrieb · Danke, {name}."
+			}
+		]
+	}
+}

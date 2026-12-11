@@ -1,0 +1,48 @@
+{
+	"id": "fin_m03_live_stufe1_radar",
+	"kapitel": 99,
+	"titel": "Stufe 1: Radar",
+	"primm_phase": "make",
+	"typ": "schreiben",
+	"modus": "live",
+	"lernziel": "Die Freund-Feind-Erkennung aus Kapitel 2 als Funktion schreiben",
+	"fehlvorstellung": "nur_beispielwert",
+	"auftrag": "Abwehrstufe 1. Das Syndikat mischt seine Drohnen unter die Rettungsshuttles. Die Station ruft für jedes Objekt einstufen(kennung, signal, geschwindigkeit) auf und erwartet einen dieser Texte:\n1. Signalstärke unter 20: „Rauschen“\n2. Sonst „Freund“, wenn die Kennung 4711 ist ODER wenn die Kennung mindestens 5000 ist UND die Geschwindigkeit höchstens 120 beträgt.\n3. Alles andere: „Feind“.\nDie Regeln kennst du aus der Radarwache in Kapitel 2.\nMit dem Probelauf testest du die erste Welle gefahrlos. Erst „Einsatz starten“ zählt.",
+	"bezeichner": {},
+	"startcode": "def einstufen(kennung, signal, geschwindigkeit):\n    \n    return \"Feind\"\n",
+	"musterloesung": "def einstufen(kennung, signal, geschwindigkeit):\n    if signal < 20:\n        return \"Rauschen\"\n    if kennung == 4711 or (kennung >= 5000 and geschwindigkeit <= 120):\n        return \"Freund\"\n    return \"Feind\"\n",
+	"tests": "tests/fin_m03.py",
+	"schrittlimit": 2000,
+	"station_ruft": {
+		"signatur": "einstufen(kennung, signal, geschwindigkeit)",
+		"beschreibung": "Die Station erwartet \"Rauschen\", \"Freund\" oder \"Feind\"."
+	},
+	"bausteine": [
+		"if signal < 20:",
+		"or",
+		"and",
+		"return"
+	],
+	"hinweise": [
+		"Prüfe zuerst das Signal. Ist es zu schwach, steht das Ergebnis fest und du kannst sofort zurückgeben.",
+		"Für „Freund“ brauchst du or und and. Klammern machen klar, was zusammengehört.",
+		"    if signal < 20:\n        return \"Rauschen\"\n    if kennung == 4711 or (kennung >= 5000 and geschwindigkeit <= 120):\n        return \"Freund\""
+	],
+	"einsatz": {
+		"wellen": 8
+	},
+	"visualisierung": {
+		"variablen": true,
+		"maschine": "radar",
+		"titel": "Stufe 1: Radar",
+		"einstufung": "rueckgabe",
+		"kennung": "kennung",
+		"details": [
+			"signal",
+			"geschwindigkeit"
+		]
+	},
+	"story": {
+		"vorher": "fin_stufe1"
+	}
+}

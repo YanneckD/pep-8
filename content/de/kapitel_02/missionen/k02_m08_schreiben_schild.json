@@ -34,6 +34,26 @@
 		"schild_an = bedrohung > 50 and energie >= 20\nprint(schild_an)"
 	],
 	"visualisierung": {
-		"variablen": true
+		"variablen": true,
+		"maschine": "anzeige",
+		"titel": "Schildgenerator",
+		"wert": "schild_an",
+		"form": "schild",
+		"texte": {
+			"true": "Schild an",
+			"false": "Schild aus"
+		},
+		"zusatz": [
+			{
+				"variable": "bedrohung",
+				"name": "Bedrohung",
+				"einheit": ""
+			},
+			{
+				"variable": "energie",
+				"name": "Energie",
+				"einheit": "kW"
+			}
+		]
 	}
 }

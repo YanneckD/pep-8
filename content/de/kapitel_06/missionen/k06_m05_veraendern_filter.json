@@ -27,6 +27,12 @@
 		"        if zeile.startswith(absender + \":\"):\n            treffer.append(zeile)"
 	],
 	"visualisierung": {
-		"variablen": true
+		"variablen": true,
+		"maschine": "band",
+		"titel": "Funkfilter",
+		"eingang": "protokoll",
+		"ausgang": "rueckgabe",
+		"eingang_name": "Funkprotokoll",
+		"ausgang_name": "Treffer (Rückgabe)"
 	}
 }

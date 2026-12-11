@@ -37,6 +37,12 @@
 		"def schwere_pakete(gewichte):\n    schwere = []\n    for gewicht in gewichte:\n        if gewicht > 100:\n            schwere.append(gewicht)\n    return schwere"
 	],
 	"visualisierung": {
-		"variablen": true
+		"variablen": true,
+		"maschine": "band",
+		"titel": "Sortieranlage",
+		"eingang": "gewichte",
+		"ausgang": "rueckgabe",
+		"eingang_name": "Pakete (kg)",
+		"ausgang_name": "Schwerlastband (Rückgabe)"
 	}
 }

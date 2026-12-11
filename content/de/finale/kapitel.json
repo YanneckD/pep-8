@@ -3,9 +3,17 @@
 	"titel": "Stationskern",
 	"modul": "kern",
 	"modul_name": "Stationskern",
-	"python": "alles kombiniert",
-	"beschreibung": "Dieses Modul ist in Planung. Siehe docs/content_plan.md.",
+	"python": "alles kombiniert: Bedingungen, Schleifen, Listen, Funktionen, Texte und Fehlerbehandlung",
+	"beschreibung": "Das Anaconda-Syndikat greift den Stationskern an. Vier Abwehrstufen, jede mit einem Werkzeug aus den früheren Modulen.",
 	"freigabe_noetig": 5,
-	"geplant": true,
-	"missionen": []
+	"story_start": "fin_start",
+	"story_ende": "fin_ende",
+	"missionen": [
+		"fin_m01_vorhersage_kombiniert",
+		"fin_m02_reparatur_kernzugang",
+		"fin_m03_live_stufe1_radar",
+		"fin_m04_live_stufe2_wellen",
+		"fin_m05_live_stufe3_angriffsplan",
+		"fin_m06_live_stufe4_kernsensoren"
+	]
 }

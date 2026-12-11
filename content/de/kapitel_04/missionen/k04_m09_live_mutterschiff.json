@@ -34,7 +34,20 @@
 		"wellen": 8
 	},
 	"visualisierung": {
-		"variablen": true
+		"variablen": true,
+		"maschine": "band",
+		"titel": "Abwehrplan",
+		"eingang": "angriffe",
+		"ausgang": "abwehr",
+		"eingang_name": "Angriffe",
+		"ausgang_name": "Abwehr",
+		"zusatz": [
+			{
+				"variable": "energie",
+				"name": "Energie",
+				"einheit": "kW"
+			}
+		]
 	},
 	"story": {
 		"vorher": "k04_einsatz_briefing"

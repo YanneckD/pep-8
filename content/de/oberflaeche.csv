@@ -67,7 +67,11 @@ live.stern_robust,Robustheit: auch Randfälle
 logbuch.leer,Noch keine Einträge.
 logbuch.neu,(neu)
 logbuch.titel,Logbuch und Funksprüche
+maschine.gehalten,{n} von {von} gehalten
+maschine.keine_wirkung,Rückgabe None: keine Wirkung
+maschine.leer,(leer)
 maschine.offline,offline
+maschine.wartet,wartet auf Werte
 mission.ausfuehren,▶ Ausführen und prüfen
 mission.ausfuehren_tipp,Strg+Enter
 mission.bereits_geloest,Diese Mission hast du bereits gelöst. Du kannst sie beliebig wiederholen.
@@ -165,6 +169,7 @@ start.manipuliert,Warnung: Der Spielstand wurde außerhalb des Spiels verändert
 start.module,{n} Stationsmodule erkannt.
 station.abzeichen,Abzeichen ({n})
 station.einstellungen,Einstellungen
+station.finale,Finale
 station.freigabe,Freigabe {stufe}
 station.freigabestufe,Freigabestufe {stufe} von 5
 station.geplant,in Planung

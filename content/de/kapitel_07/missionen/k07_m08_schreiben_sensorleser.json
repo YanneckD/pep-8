@@ -28,6 +28,10 @@
 		"            if hoechster is None or wert > hoechster:\n                hoechster = wert"
 	],
 	"visualisierung": {
-		"variablen": true
+		"variablen": true,
+		"maschine": "anzeige",
+		"titel": "Höchster Messwert",
+		"wert": "rueckgabe",
+		"max": 150
 	}
 }
