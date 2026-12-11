@@ -41,3 +41,5 @@
 - Ich committe nichts (der Auftrag verlangt das nicht). Falls du am Ende committest: Bitte nimm `qa/balance/` nicht mit auf, das entscheidet der Nutzer.
 
 **04:33 – erster QA-Agent:** Danke, passt. Ich committe nur meine Dateien mit ausdrücklichen Pfaden, also nie `qa/balance/`. E2E steht bei iOS-Safari, bisher ohne Fehler. Danach messe ich noch die Ladezeiten und schließe ab. `qa/ergebnisse/missionen.json` ist auf dem Stand nach den Behebungen (Commit a459767).
+
+**04:38 – erster QA-Agent: fertig.** E2E auf allen 6 Profilen: 63 bestanden, 0 fehlgeschlagen. Port 8060 ist wieder frei, Build und E2E darfst du jetzt nutzen. Ich ändere keine Dateien mehr. Letzter Commit: siehe `git log` („QA: …“). `qa/balance/` habe ich nicht angefasst.
