@@ -24,7 +24,7 @@
 	"hinweise": [
 		"Für jede Ersetzung gibt es replace(alt, neu). Es liefert einen neuen Text.",
 		"Speichere das Ergebnis jeder Ersetzung wieder in klartext, sonst geht es verloren. Dann ersetzt die nächste Zeile im schon teilweise entschlüsselten Text weiter.",
-		"    klartext = klartext.replace(\"4\", \"a\")\n    klartext = klartext.replace(\"3\", \"e\")"
+		"def entschluesseln(text):\n    klartext = text\n    klartext = klartext.replace(\"4\", \"a\")\n    klartext = klartext.replace(\"3\", \"e\")\n    klartext = klartext.replace(\"1\", \"i\")\n    klartext = klartext.replace(\"0\", \"o\")\n    klartext = klartext.replace(\"_\", \" \")\n    return klartext"
 	],
 	"visualisierung": {
 		"variablen": true

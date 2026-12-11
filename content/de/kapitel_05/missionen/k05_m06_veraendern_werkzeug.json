@@ -24,7 +24,7 @@
 	"hinweise": [
 		"Die def-Zeile braucht einen zweiten Parameter mit dem Namen schild.",
 		"Prüfe mit if, ob schild True ist, und erhöhe dann die Energie, bevor sie zurückgegeben wird.",
-		"    if schild:\n        energie = energie + 25"
+		"def abwehr_energie(drohnen, schild):\n    energie = drohnen * 8\n    if schild:\n        energie = energie + 25\n    return energie"
 	],
 	"visualisierung": {
 		"variablen": true,

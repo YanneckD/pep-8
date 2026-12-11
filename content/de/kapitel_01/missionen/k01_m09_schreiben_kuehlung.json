@@ -7,7 +7,7 @@
 	"modus": "simulator",
 	"lernziel": "Selbst Berechnungen mit Kommazahlen und Prozent schreiben und das Ergebnis mit einem f-String melden",
 	"fehlvorstellung": "komma_statt_punkt",
-	"auftrag": "Die Shuttle-Akkus sollen die Station stützen. Die Steuerung braucht eine Meldung.\n1. Der Sensor misst die Akkutemperatur in Kelvin. Rechne sie um: temperatur_c = sensor_temperatur - 273.15\n2. Ein voller Akku (100 %) liefert 80 kW. Berechne leistung aus akku_stand (in Prozent).\n3. Melde beides mit einem f-String in dieser Form:\nAkku: 40.0 kW bei 21.5 °C\nTipp: round(wert, 1) rundet auf eine Nachkommastelle.\nsensor_temperatur und akku_stand stellt die Station bereit.",
+	"auftrag": "Die Shuttle-Akkus sollen die Station stützen. Die Steuerung braucht eine Meldung.\n1. Der Sensor misst die Akkutemperatur in Kelvin. Rechne sie um: temperatur_c = sensor_temperatur - 273.15\n2. Ein voller Akku (100 %) liefert 80 kW. Berechne leistung aus akku_stand (in Prozent).\n3. Melde beides mit einem f-String. Ein f-String ist ein Text mit f davor, in den Python Variablen einsetzt: f\"Leistung: {leistung} kW\" zeigt den Wert von leistung an. Die Meldung soll so aussehen:\nAkku: 40.0 kW bei 21.5 °C\nTipp: round(wert, 1) rundet auf eine Nachkommastelle.\nsensor_temperatur und akku_stand stellt die Station bereit.",
 	"bezeichner": {},
 	"startcode": "# sensor_temperatur (Kelvin) und akku_stand (Prozent) stellt die Station bereit\n",
 	"musterloesung": "# sensor_temperatur (Kelvin) und akku_stand (Prozent) stellt die Station bereit\ntemperatur_c = round(sensor_temperatur - 273.15, 1)\nleistung = 80 * akku_stand / 100\nprint(f\"Akku: {leistung} kW bei {temperatur_c} °C\")\n",

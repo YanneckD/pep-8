@@ -167,8 +167,18 @@
 	},
 	"attribut_fehlt": {
 		"titel": "Unbekannte Methode",
-		"text": "In Zeile {zeile} wird „{attribut}“ bei einem Wert vom Typ {typ} benutzt. Diesen Typ gibt es so nicht.",
-		"tipp": "Prüfe die Schreibweise und den Typ des Werts."
+		"text": "In Zeile {zeile} wird „{attribut}“ bei einem Wert vom Typ {typ} benutzt. Diese Methode gibt es für den Typ {typ} nicht.",
+		"tipp": "Prüfe die Schreibweise. Prüfe auch, ob der Wert den Typ hat, den du erwartest (zum Beispiel Text statt Zahl)."
+	},
+	"attribut_fehlt_vorschlag": {
+		"titel": "Unbekannte Methode",
+		"text": "In Zeile {zeile} wird „{attribut}“ bei einem Wert vom Typ {typ} benutzt. Diese Methode gibt es für den Typ {typ} nicht. Meintest du „{vorschlag}“?",
+		"tipp": "Methodennamen müssen genau stimmen, auch Groß- und Kleinschreibung."
+	},
+	"gesperrt": {
+		"titel": "Befehl gesperrt",
+		"text": "„{name}“ in Zeile {zeile} ist auf der Station gesperrt.",
+		"tipp": "Für die Aufgaben brauchst du diesen Befehl nicht. Namen mit doppeltem Unterstrich (__) sind für das Innenleben von Python reserviert."
 	},
 	"funk_leer": {
 		"titel": "Kein Funkspruch mehr",

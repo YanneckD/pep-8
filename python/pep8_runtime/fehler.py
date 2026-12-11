@@ -181,7 +181,14 @@ def analysiere(exc: BaseException, namensraum: dict | None = None) -> dict:
             schluessel = "attribut_fehlt"
             m = re.search(r"'(\w+)' object has no attribute '(\w+)'", text)
             if m:
-                parameter = {"typ": m.group(1), "attribut": m.group(2)}
+                parameter = {"typ": m.group(1), "attribut": m.group(2), "vorschlag": ""}
+                # Vorschlag wie bei Namen (QA-Befund S-03): ähnlichste öffentliche Methode
+                obj = getattr(exc, "obj", None)
+                kandidaten = [n for n in dir(obj) if not n.startswith("_")] if obj is not None else []
+                treffer = difflib.get_close_matches(m.group(2), kandidaten, n=1, cutoff=0.6)
+                if treffer:
+                    schluessel = "attribut_fehlt_vorschlag"
+                    parameter["vorschlag"] = treffer[0]
         elif isinstance(exc, EOFError):
             schluessel = "funk_leer"
         elif isinstance(exc, ImportError):
@@ -189,6 +196,10 @@ def analysiere(exc: BaseException, namensraum: dict | None = None) -> dict:
             parameter = {"modul": getattr(exc, "name", None) or "?"}
         elif isinstance(exc, RecursionError):
             schluessel = "rekursion"
+            # Markiere den Selbstaufruf (häufigste Zeile), nicht die def-Zeile (QA-Befund G-01)
+            zeilen = [f.lineno for f in traceback.extract_tb(exc.__traceback__) if f.filename == DATEINAME and f.lineno]
+            if zeilen:
+                zeile = max(set(zeilen), key=zeilen.count)
         elif isinstance(exc, OverflowError):
             schluessel = "ueberlauf"
         elif isinstance(exc, MemoryError):
@@ -201,6 +212,19 @@ def analysiere(exc: BaseException, namensraum: dict | None = None) -> dict:
         "meldung": str(exc) if not isinstance(exc, SyntaxError) else (exc.msg or ""),
         "original": original_meldung(exc),
         "parameter": parameter,
+    }
+
+
+def gesperrt(name: str, zeile: int) -> dict:
+    """Fehler-dict für gesperrte Namen (eval, getattr, __class__ …)."""
+    return {
+        "art": "Gesperrt",
+        "schluessel": "gesperrt",
+        "zeile": zeile or None,
+        "spalte": None,
+        "meldung": name,
+        "original": f"'{name}' ist auf der Station gesperrt.",
+        "parameter": {"name": name},
     }
 
 

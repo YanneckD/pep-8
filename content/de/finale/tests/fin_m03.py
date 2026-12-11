@@ -31,6 +31,7 @@ def faelle(zufall):
     liste.append(fall("rand", aufruf=ruft("einstufen", 4711, 19, 50), titel="4711, aber Signal 19"))
     liste.append(fall("rand", aufruf=ruft("einstufen", 5000, 20, 120), titel="Alles genau auf der Grenze"))
     liste.append(fall("rand", aufruf=ruft("einstufen", 4999, 60, 50), titel="Kennung 4999"))
+    liste.append(fall("rand", aufruf=ruft("einstufen", 5000, 60, 121), titel="Knapp zu schnell: 121"))
     return liste
 
 

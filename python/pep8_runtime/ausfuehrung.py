@@ -13,6 +13,7 @@ Schutz vor Endlosschleifen:
 
 from __future__ import annotations
 
+import ast
 import builtins
 import copy
 import linecache
@@ -33,6 +34,68 @@ ERLAUBTE_MODULE = {
     "collections", "itertools", "functools", "this", "decimal",
     "fractions", "copy", "json", "re", "textwrap", "operator",
 }
+
+# Namen, die Schülercode nicht verwenden darf. Über sie ließe sich der
+# Testrahmen erreichen (Punkte erschleichen) oder die Importsperre umgehen.
+# Keiner davon wird im Spiel gelehrt. (QA-Befund S-01)
+GESPERRTE_NAMEN = {
+    "eval", "exec", "compile", "getattr", "setattr", "delattr", "vars",
+    "globals", "locals", "open", "breakpoint", "memoryview", "help",
+}
+
+
+class _Vorbereiter(ast.NodeTransformer):
+    """Prüft und vereinfacht den Schülercode vor dem Ausführen.
+
+    * Gesperrte Namen und Attribute mit doppeltem Unterstrich -> Fehler
+      `gesperrt` (QA-Befund S-01).
+    * `except:` und `except BaseException` werden zu `except Exception`.
+      Sonst fängt Schülercode den Abbruch durch das Schrittlimit ab, Python
+      schaltet das Tracing ab, und der Lauf hängt (QA-Befund S-02).
+    """
+
+    def __init__(self) -> None:
+        self.verstoss: tuple[str, int] | None = None
+
+    def _melde(self, name: str, node: ast.AST) -> None:
+        if self.verstoss is None:
+            self.verstoss = (name, getattr(node, "lineno", 0) or 0)
+
+    def visit_Name(self, node: ast.Name) -> ast.AST:
+        if node.id in GESPERRTE_NAMEN or (node.id.startswith("__") and node.id != "__name__"):
+            self._melde(node.id, node)
+        return node
+
+    def visit_Attribute(self, node: ast.Attribute) -> ast.AST:
+        if node.attr.startswith("__") and node.attr.endswith("__"):
+            self._melde("." + node.attr, node)
+        return self.generic_visit(node)
+
+    def visit_ExceptHandler(self, node: ast.ExceptHandler) -> ast.AST:
+        self.generic_visit(node)
+        exception = ast.Name("Exception", ast.Load())
+        if node.type is None:
+            node.type = ast.copy_location(exception, node)
+        elif isinstance(node.type, ast.Name) and node.type.id == "BaseException":
+            node.type = ast.copy_location(exception, node.type)
+        elif isinstance(node.type, ast.Tuple):
+            node.type.elts = [ast.copy_location(ast.Name("Exception", ast.Load()), e)
+                              if isinstance(e, ast.Name) and e.id == "BaseException" else e
+                              for e in node.type.elts]
+        return node
+
+
+def vorbereiten(quelltext: str):
+    """Liefert (Codeobjekt, None) oder (None, Verstoß als (name, zeile)).
+    Syntaxfehler werden als SyntaxError weitergereicht."""
+    baum = ast.parse(quelltext, DATEINAME, "exec")
+    v = _Vorbereiter()
+    baum = v.visit(baum)
+    if v.verstoss:
+        return None, v.verstoss
+    ast.fix_missing_locations(baum)
+    return compile(baum, DATEINAME, "exec"), None
+
 
 AUSGABE_MAX_ZEICHEN = 20_000
 AUSGABE_MAX_ZEILEN = 500
@@ -224,12 +287,18 @@ class Lauf:
         quelltext = self.code if self.code.endswith("\n") else self.code + "\n"
         linecache.cache[DATEINAME] = (len(quelltext), None, quelltext.splitlines(True), DATEINAME)
         try:
-            code_obj = compile(quelltext, DATEINAME, "exec")
+            code_obj, verstoss = vorbereiten(quelltext)
         except SyntaxError as exc:
             self.fehler = fehlermodul.analysiere(exc)
             return self
+        except (ValueError, RecursionError, MemoryError) as exc:  # z. B. Nullbyte, extrem tiefe Verschachtelung
+            self.fehler = fehlermodul.analysiere(exc)
+            return self
+        if verstoss:
+            self.fehler = fehlermodul.gesperrt(verstoss[0], verstoss[1])
+            return self
 
-        eigene_builtins = dict(builtins.__dict__)
+        eigene_builtins = {n: w for n, w in builtins.__dict__.items() if n not in GESPERRTE_NAMEN}
         eigene_builtins["input"] = self._input
         eigene_builtins["__import__"] = self._import
         eigene_builtins["exit"] = self._beenden

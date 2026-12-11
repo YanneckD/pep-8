@@ -25,7 +25,7 @@
 	"hinweise": [
 		"Zerlege jeden Eintrag mit split(\";\"). teile[0] ist die Ware, teile[1] die Menge, beide noch als Text.",
 		"Vergleiche die bereinigte Ware (strip und lower) mit der gesuchten, ebenfalls klein geschrieben. Mit in würde auch Wasserfilter zählen. Die Menge wandelst du mit int() in eine Zahl um.",
-		"        teile = eintrag.split(\";\")\n        if teile[0].strip().lower() == ware.lower():\n            gesamt = gesamt + int(teile[1])"
+		"def menge_von(frachtliste, ware):\n    gesamt = 0\n    for eintrag in frachtliste:\n        teile = eintrag.split(\";\")\n        if teile[0].strip().lower() == ware.lower():\n            gesamt = gesamt + int(teile[1])\n    return gesamt"
 	],
 	"visualisierung": {
 		"variablen": true

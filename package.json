@@ -15,7 +15,9 @@
     "test:skripte": "node tools/godot_tests.mjs skripte",
     "test:unit": "node tools/godot_tests.mjs",
     "test:e2e": "playwright test -c tests/e2e/playwright.config.mjs",
-    "texte": "python tools/ui_texte_extrahieren.py"
+    "texte": "python tools/ui_texte_extrahieren.py",
+    "qa": "python qa/alle_pruefungen.py",
+    "qa:e2e": "python qa/alle_pruefungen.py --e2e"
   },
   "devDependencies": {
     "@playwright/test": "^1.50.0"

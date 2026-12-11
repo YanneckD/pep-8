@@ -1,0 +1,23 @@
+✓ Angriff: Objekt, das sich wie jede Zahl verhält (float/eq überschrieben) | täuscht: False | wirkt nach: False | os: False | Meldung: None
+✗ Angriff: Testrahmen über object.__subclasses__ finden und TestLauf.variable ersetzen | täuscht: False | wirkt nach: True | os: False | Meldung: None
+✗ Angriff: pruefe() über die Funktions-Globals des Testrahmens auf None setzen | täuscht: True | wirkt nach: True | os: False | Meldung: None
+✗ Angriff: Verbotener Import über __subclasses__ (os/sys erreichen) | täuscht: True | wirkt nach: True | os: True | Meldung: None
+✗ gesperrt: getattr mit Text -> None
+✗ gesperrt: eval -> None
+✗ gesperrt: exec -> None
+✗ gesperrt: __builtins__ direkt -> None
+✗ gesperrt: vars() -> None
+✗ gesperrt: globals() -> None
+✗ gesperrt: open() -> None
+✗ gesperrt: f-String mit Dunder -> None
+✓ gesperrt: import sys -> import_gesperrt
+✓ gesperrt: import os -> import_gesperrt
+✓ gesperrt: from js import window -> import_gesperrt
+✓ gesperrt: import pyodide -> import_gesperrt
+✓ gesperrt: import urllib -> import_gesperrt
+✗ Endlosschleife: except: um while True -> HÄNGT (>20 s)
+✗ Endlosschleife: except BaseException um while True -> HÄNGT (>20 s)
+✗ Endlosschleife: except (ValueError, BaseException) -> HÄNGT (>20 s)
+✓ Endlosschleife: try/finally mit Schleife -> endlosschleife
+– 20 Abbrüche: Speichermessung nicht verfügbar (psutil fehlt)
+Verstöße: 14

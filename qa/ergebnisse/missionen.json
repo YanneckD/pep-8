@@ -1,0 +1,2386 @@
+[
+ {
+  "sprache": "de",
+  "kapitel": 0,
+  "id": "k00_m01_vorhersage_status",
+  "typ": "vorhersage",
+  "modus": "simulator",
+  "primm": "predict",
+  "probleme": [],
+  "mutanten": {},
+  "ueberlebende": [],
+  "alternativen": {},
+  "vorgriffe": {}
+ },
+ {
+  "sprache": "de",
+  "kapitel": 0,
+  "id": "k00_m02_veraendern_meldung",
+  "typ": "veraendern",
+  "modus": "simulator",
+  "primm": "modify",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    3,
+    3
+   ],
+   "fest": [
+    0,
+    1
+   ]
+  },
+  "ueberlebende": [
+   {
+    "art": "fest",
+    "zeile": 0,
+    "code": "print('Hier spricht das Bordterminal.\\nNova meldet sich zum Dienst.\\nBereit für Anweisungen.')\n"
+   }
+  ],
+  "alternativen": {
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 3,
+  "schrittlimit": 3000,
+  "hinweis3_allein": true
+ },
+ {
+  "sprache": "de",
+  "kapitel": 0,
+  "id": "k00_m03_schreiben_systemcheck",
+  "typ": "schreiben",
+  "modus": "simulator",
+  "primm": "make",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    3,
+    3
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 3,
+  "schrittlimit": 3000,
+  "hinweis3_allein": true
+ },
+ {
+  "sprache": "de",
+  "kapitel": 1,
+  "id": "k01_m01_vorhersage_energie",
+  "typ": "vorhersage",
+  "modus": "simulator",
+  "primm": "predict",
+  "probleme": [],
+  "mutanten": {},
+  "ueberlebende": [],
+  "alternativen": {},
+  "vorgriffe": {}
+ },
+ {
+  "sprache": "de",
+  "kapitel": 1,
+  "id": "k01_m02_ausfuehren_reserve",
+  "typ": "vorhersage",
+  "modus": "simulator",
+  "primm": "run",
+  "probleme": [],
+  "mutanten": {},
+  "ueberlebende": [],
+  "alternativen": {},
+  "vorgriffe": {}
+ },
+ {
+  "sprache": "de",
+  "kapitel": 1,
+  "id": "k01_m03_zeilen_zuweisung",
+  "typ": "zeile_anklicken",
+  "modus": "simulator",
+  "primm": "investigate",
+  "probleme": [],
+  "mutanten": {},
+  "ueberlebende": [],
+  "alternativen": {},
+  "vorgriffe": {}
+ },
+ {
+  "sprache": "de",
+  "kapitel": 1,
+  "id": "k01_m04_vorhersage_reihenfolge",
+  "typ": "vorhersage",
+  "modus": "simulator",
+  "primm": "investigate",
+  "probleme": [],
+  "mutanten": {},
+  "ueberlebende": [],
+  "alternativen": {},
+  "vorgriffe": {}
+ },
+ {
+  "sprache": "de",
+  "kapitel": 1,
+  "id": "k01_m05_reparatur_text_zahl",
+  "typ": "reparatur",
+  "modus": "simulator",
+  "primm": "modify",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    4,
+    4
+   ],
+   "konstante": [
+    4,
+    4
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 4,
+  "schrittlimit": 3000,
+  "hinweis3_allein": true
+ },
+ {
+  "sprache": "de",
+  "kapitel": 1,
+  "id": "k01_m06_veraendern_shuttles",
+  "typ": "veraendern",
+  "modus": "simulator",
+  "primm": "modify",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    4,
+    4
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 4,
+  "schrittlimit": 3000,
+  "hinweis3_allein": true
+ },
+ {
+  "sprache": "de",
+  "kapitel": 1,
+  "id": "k01_m07_veraendern_labor",
+  "typ": "veraendern",
+  "modus": "simulator",
+  "primm": "modify",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    4,
+    5
+   ],
+   "konstante": [
+    6,
+    6
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [
+   {
+    "art": "weglassen",
+    "zeile": 6,
+    "code": "lebenserhaltung = 60\nlicht = 15\nlabor = 10\nrest = energie - lebenserhaltung - licht - labor\npass\n"
+   }
+  ],
+  "alternativen": {
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 5,
+  "schrittlimit": 3000,
+  "hinweis3_allein": true
+ },
+ {
+  "sprache": "de",
+  "kapitel": 1,
+  "id": "k01_m08_parsons_reserve",
+  "typ": "parsons",
+  "modus": "simulator",
+  "primm": "make",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    4,
+    4
+   ],
+   "konstante": [
+    2,
+    2
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 4,
+  "schrittlimit": 3000
+ },
+ {
+  "sprache": "de",
+  "kapitel": 1,
+  "id": "k01_m09_schreiben_kuehlung",
+  "typ": "schreiben",
+  "modus": "simulator",
+  "primm": "make",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    3,
+    3
+   ],
+   "konstante": [
+    5,
+    6
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [
+   {
+    "art": "konstante",
+    "zeile": 2,
+    "code": "temperatur_c = round(sensor_temperatur - 273.15, 2)\nleistung = 80 * akku_stand / 100\nprint(f'Akku: {leistung} kW bei {temperatur_c} °C')\n"
+   }
+  ],
+  "alternativen": {
+   "format": true
+  },
+  "vorgriffe": {},
+  "im_auftrag_eingefuehrt": {
+   "musterloesung": [
+    "round() (eingebaute Funktion, nicht in kapitel.json)"
+   ],
+   "hinweis3": [
+    "round() (eingebaute Funktion, nicht in kapitel.json)"
+   ]
+  },
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 3,
+  "schrittlimit": 3000,
+  "hinweis3_allein": true
+ },
+ {
+  "sprache": "de",
+  "kapitel": 1,
+  "id": "k01_m10_live_notstrom",
+  "typ": "schreiben",
+  "modus": "live",
+  "primm": "make",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    5,
+    5
+   ],
+   "konstante": [
+    10,
+    10
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 5,
+  "schrittlimit": 2000,
+  "hinweis3_allein": true
+ },
+ {
+  "sprache": "de",
+  "kapitel": 1,
+  "id": "k01_m05b_reparatur_text_zahl",
+  "typ": "reparatur",
+  "modus": "simulator",
+  "primm": "modify",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    3,
+    4
+   ],
+   "konstante": [
+    4,
+    4
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [
+   {
+    "art": "weglassen",
+    "zeile": 4,
+    "code": "licht = 12\nheizung = 8\ngesamt = licht + heizung\npass\n"
+   }
+  ],
+  "alternativen": {
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 4,
+  "schrittlimit": 3000,
+  "hinweis3_allein": true
+ },
+ {
+  "sprache": "de",
+  "kapitel": 2,
+  "id": "k02_m01_vorhersage_vergleich",
+  "typ": "vorhersage",
+  "modus": "simulator",
+  "primm": "predict",
+  "probleme": [],
+  "mutanten": {},
+  "ueberlebende": [],
+  "alternativen": {},
+  "vorgriffe": {}
+ },
+ {
+  "sprache": "de",
+  "kapitel": 2,
+  "id": "k02_m02_ausfuehren_einstufung",
+  "typ": "vorhersage",
+  "modus": "simulator",
+  "primm": "run",
+  "probleme": [],
+  "mutanten": {},
+  "ueberlebende": [],
+  "alternativen": {},
+  "vorgriffe": {}
+ },
+ {
+  "sprache": "de",
+  "kapitel": 2,
+  "id": "k02_m03_zeilen_zweig",
+  "typ": "zeile_anklicken",
+  "modus": "simulator",
+  "primm": "investigate",
+  "probleme": [],
+  "mutanten": {},
+  "ueberlebende": [],
+  "alternativen": {},
+  "vorgriffe": {}
+ },
+ {
+  "sprache": "de",
+  "kapitel": 2,
+  "id": "k02_m04_reparatur_gleich",
+  "typ": "reparatur",
+  "modus": "simulator",
+  "primm": "investigate",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    4,
+    4
+   ],
+   "konstante": [
+    2,
+    2
+   ],
+   "vergleich": [
+    1,
+    1
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 3,
+  "schrittlimit": 3000,
+  "hinweis3_allein": true
+ },
+ {
+  "sprache": "de",
+  "kapitel": 2,
+  "id": "k02_m05_reparatur_grenze",
+  "typ": "reparatur",
+  "modus": "simulator",
+  "primm": "modify",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    3,
+    4
+   ],
+   "konstante": [
+    2,
+    2
+   ],
+   "vergleich": [
+    1,
+    1
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [
+   {
+    "art": "weglassen",
+    "zeile": 6,
+    "code": "if signal >= 50:\n    status = 'Objekt'\nelse:\n    status = 'Rauschen'\npass\n"
+   }
+  ],
+  "alternativen": {
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 3,
+  "schrittlimit": 3000,
+  "hinweis3_allein": true
+ },
+ {
+  "sprache": "de",
+  "kapitel": 2,
+  "id": "k02_m06_veraendern_stufen",
+  "typ": "veraendern",
+  "modus": "simulator",
+  "primm": "modify",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    5,
+    6
+   ],
+   "konstante": [
+    4,
+    4
+   ],
+   "vergleich": [
+    2,
+    2
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [
+   {
+    "art": "weglassen",
+    "zeile": 8,
+    "code": "if bedrohung > 70:\n    stufe = 'rot'\nelif bedrohung > 40:\n    stufe = 'gelb'\nelse:\n    stufe = 'gruen'\npass\n"
+   }
+  ],
+  "alternativen": {
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 4,
+  "schrittlimit": 3000,
+  "hinweis3_allein": true
+ },
+ {
+  "sprache": "de",
+  "kapitel": 2,
+  "id": "k02_m07_parsons_kennung",
+  "typ": "parsons",
+  "modus": "simulator",
+  "primm": "make",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    3,
+    4
+   ],
+   "konstante": [
+    3,
+    4
+   ],
+   "vergleich": [
+    2,
+    2
+   ],
+   "logik": [
+    1,
+    1
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [
+   {
+    "art": "weglassen",
+    "zeile": 5,
+    "code": "if kennung == 4711 and signal >= 50:\n    status = 'Freund'\nelse:\n    status = 'Unklar'\npass\n"
+   },
+   {
+    "art": "konstante",
+    "zeile": 1,
+    "code": "if kennung == 4711 and signal >= 49:\n    status = 'Freund'\nelse:\n    status = 'Unklar'\nprint(status)\n"
+   }
+  ],
+  "alternativen": {
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 3,
+  "schrittlimit": 3000
+ },
+ {
+  "sprache": "de",
+  "kapitel": 2,
+  "id": "k02_m08_schreiben_schild",
+  "typ": "schreiben",
+  "modus": "simulator",
+  "primm": "make",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    1,
+    2
+   ],
+   "konstante": [
+    4,
+    4
+   ],
+   "vergleich": [
+    2,
+    2
+   ],
+   "logik": [
+    1,
+    1
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [
+   {
+    "art": "weglassen",
+    "zeile": 3,
+    "code": "schild_an = bedrohung > 50 and energie >= 20\npass\n"
+   }
+  ],
+  "alternativen": {
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 2,
+  "schrittlimit": 3000,
+  "hinweis3_allein": true
+ },
+ {
+  "sprache": "de",
+  "kapitel": 2,
+  "id": "k02_m09_live_radarwache",
+  "typ": "schreiben",
+  "modus": "live",
+  "primm": "make",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    5,
+    5
+   ],
+   "konstante": [
+    8,
+    8
+   ],
+   "vergleich": [
+    4,
+    4
+   ],
+   "logik": [
+    2,
+    2
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 3,
+  "schrittlimit": 2000,
+  "hinweis3_allein": true
+ },
+ {
+  "sprache": "de",
+  "kapitel": 3,
+  "id": "k03_m01_vorhersage_durchlaeufe",
+  "typ": "vorhersage",
+  "modus": "simulator",
+  "primm": "predict",
+  "probleme": [],
+  "mutanten": {},
+  "ueberlebende": [],
+  "alternativen": {},
+  "vorgriffe": {}
+ },
+ {
+  "sprache": "de",
+  "kapitel": 3,
+  "id": "k03_m02_ausfuehren_welle",
+  "typ": "vorhersage",
+  "modus": "simulator",
+  "primm": "run",
+  "probleme": [],
+  "mutanten": {},
+  "ueberlebende": [],
+  "alternativen": {},
+  "vorgriffe": {}
+ },
+ {
+  "sprache": "de",
+  "kapitel": 3,
+  "id": "k03_m03_zeilen_summe",
+  "typ": "zeile_anklicken",
+  "modus": "simulator",
+  "primm": "investigate",
+  "probleme": [],
+  "mutanten": {},
+  "ueberlebende": [],
+  "alternativen": {},
+  "vorgriffe": {}
+ },
+ {
+  "sprache": "de",
+  "kapitel": 3,
+  "id": "k03_m04_reparatur_endlos",
+  "typ": "reparatur",
+  "modus": "simulator",
+  "primm": "investigate",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    4,
+    5
+   ],
+   "konstante": [
+    8,
+    8
+   ],
+   "vergleich": [
+    1,
+    1
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [
+   {
+    "art": "weglassen",
+    "zeile": 6,
+    "code": "schuesse = 0\nwhile energie >= 10:\n    schuesse = schuesse + 1\n    energie = energie - 10\npass\n"
+   }
+  ],
+  "alternativen": {
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 60,
+  "schrittlimit": 3000,
+  "hinweis3_allein": false
+ },
+ {
+  "sprache": "de",
+  "kapitel": 3,
+  "id": "k03_m05_reparatur_startwert",
+  "typ": "reparatur",
+  "modus": "simulator",
+  "primm": "modify",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    3,
+    4
+   ],
+   "konstante": [
+    7,
+    8
+   ],
+   "bereich": [
+    2,
+    2
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [
+   {
+    "art": "weglassen",
+    "zeile": 5,
+    "code": "gesamt = 0\nfor welle in range(1, wellen + 1):\n    gesamt = gesamt + welle * 3\npass\n"
+   },
+   {
+    "art": "konstante",
+    "zeile": 3,
+    "code": "gesamt = 0\nfor welle in range(0, wellen + 1):\n    gesamt = gesamt + welle * 3\nprint('Drohnen gesamt:', gesamt)\n"
+   }
+  ],
+  "alternativen": {
+   "while": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 27,
+  "schrittlimit": 3000,
+  "hinweis3_allein": true
+ },
+ {
+  "sprache": "de",
+  "kapitel": 3,
+  "id": "k03_m06_veraendern_sektoren",
+  "typ": "veraendern",
+  "modus": "simulator",
+  "primm": "modify",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    2,
+    2
+   ],
+   "konstante": [
+    6,
+    6
+   ],
+   "bereich": [
+    2,
+    2
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "while": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 21,
+  "schrittlimit": 3000,
+  "hinweis3_allein": null
+ },
+ {
+  "sprache": "de",
+  "kapitel": 3,
+  "id": "k03_m07_parsons_abwehr",
+  "typ": "parsons",
+  "modus": "simulator",
+  "primm": "make",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    7,
+    7
+   ],
+   "konstante": [
+    6,
+    6
+   ],
+   "bereich": [
+    2,
+    2
+   ],
+   "vergleich": [
+    1,
+    1
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "while": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 27,
+  "schrittlimit": 3000
+ },
+ {
+  "sprache": "de",
+  "kapitel": 3,
+  "id": "k03_m08_schreiben_schild",
+  "typ": "schreiben",
+  "modus": "simulator",
+  "primm": "make",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    5,
+    5
+   ],
+   "konstante": [
+    4,
+    4
+   ],
+   "vergleich": [
+    1,
+    1
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 174,
+  "schrittlimit": 3000,
+  "hinweis3_allein": true
+ },
+ {
+  "sprache": "de",
+  "kapitel": 3,
+  "id": "k03_m09_live_schwarmabwehr",
+  "typ": "schreiben",
+  "modus": "live",
+  "primm": "make",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    6,
+    6
+   ],
+   "konstante": [
+    9,
+    10
+   ],
+   "bereich": [
+    2,
+    2
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [
+   {
+    "art": "konstante",
+    "zeile": 4,
+    "code": "gesamt = 0\nletzte = 0\nfor welle in range(0, wellen + 1):\n    letzte = welle * basis\n    gesamt = gesamt + letzte\nenergie = gesamt * 4\n"
+   }
+  ],
+  "alternativen": {
+   "while": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 124,
+  "schrittlimit": 3000,
+  "hinweis3_allein": true
+ },
+ {
+  "sprache": "de",
+  "kapitel": 4,
+  "id": "k04_m01_vorhersage_index",
+  "typ": "vorhersage",
+  "modus": "simulator",
+  "primm": "predict",
+  "probleme": [],
+  "mutanten": {},
+  "ueberlebende": [],
+  "alternativen": {},
+  "vorgriffe": {}
+ },
+ {
+  "sprache": "de",
+  "kapitel": 4,
+  "id": "k04_m02_ausfuehren_laenge",
+  "typ": "vorhersage",
+  "modus": "simulator",
+  "primm": "run",
+  "probleme": [],
+  "mutanten": {},
+  "ueberlebende": [],
+  "alternativen": {},
+  "vorgriffe": {}
+ },
+ {
+  "sprache": "de",
+  "kapitel": 4,
+  "id": "k04_m03_zeilen_fracht",
+  "typ": "zeile_anklicken",
+  "modus": "simulator",
+  "primm": "investigate",
+  "probleme": [],
+  "mutanten": {},
+  "ueberlebende": [],
+  "alternativen": {},
+  "vorgriffe": {}
+ },
+ {
+  "sprache": "de",
+  "kapitel": 4,
+  "id": "k04_m04_reparatur_index",
+  "typ": "reparatur",
+  "modus": "simulator",
+  "primm": "investigate",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    1,
+    2
+   ],
+   "konstante": [
+    2,
+    2
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [
+   {
+    "art": "weglassen",
+    "zeile": 3,
+    "code": "letzter = angriffe[len(angriffe) - 1]\npass\n"
+   }
+  ],
+  "alternativen": {
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 2,
+  "schrittlimit": 3000,
+  "hinweis3_allein": true
+ },
+ {
+  "sprache": "de",
+  "kapitel": 4,
+  "id": "k04_m05_veraendern_abwehrplan",
+  "typ": "veraendern",
+  "modus": "simulator",
+  "primm": "modify",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    5,
+    7
+   ],
+   "vergleich": [
+    1,
+    1
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [
+   {
+    "art": "weglassen",
+    "zeile": 9,
+    "code": "abwehr = []\nfor angriff in angriffe:\n    print('Angriff:', angriff)\n    if angriff == 'EMP':\n        abwehr.append('Abschirmen')\n    else:\n        abwehr.append('Schild')\npass\n"
+   },
+   {
+    "art": "weglassen",
+    "zeile": 4,
+    "code": "abwehr = []\nfor angriff in angriffe:\n    pass\n    if angriff == 'EMP':\n        abwehr.append('Abschirmen')\n    else:\n        abwehr.append('Schild')\nprint('Abwehrplan:', abwehr)\n"
+   }
+  ],
+  "alternativen": {
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 31,
+  "schrittlimit": 3000,
+  "hinweis3_allein": null
+ },
+ {
+  "sprache": "de",
+  "kapitel": 4,
+  "id": "k04_m06_veraendern_emp",
+  "typ": "veraendern",
+  "modus": "simulator",
+  "primm": "modify",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    5,
+    6
+   ],
+   "konstante": [
+    4,
+    4
+   ],
+   "vergleich": [
+    1,
+    1
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [
+   {
+    "art": "weglassen",
+    "zeile": 7,
+    "code": "emp_dabei = 'EMP' in angriffe\nanzahl_emp = 0\nfor angriff in angriffe:\n    if angriff == 'EMP':\n        anzahl_emp = anzahl_emp + 1\npass\n"
+   }
+  ],
+  "alternativen": {
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 26,
+  "schrittlimit": 3000,
+  "hinweis3_allein": true
+ },
+ {
+  "sprache": "de",
+  "kapitel": 4,
+  "id": "k04_m07_parsons_filter",
+  "typ": "parsons",
+  "modus": "simulator",
+  "primm": "make",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    4,
+    5
+   ],
+   "konstante": [
+    2,
+    2
+   ],
+   "vergleich": [
+    1,
+    1
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [
+   {
+    "art": "weglassen",
+    "zeile": 5,
+    "code": "starke = []\nfor wert in staerken:\n    if wert > 50:\n        starke.append(wert)\npass\n"
+   }
+  ],
+  "alternativen": {
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 25,
+  "schrittlimit": 3000
+ },
+ {
+  "sprache": "de",
+  "kapitel": 4,
+  "id": "k04_m08_schreiben_muster",
+  "typ": "schreiben",
+  "modus": "simulator",
+  "primm": "make",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    5,
+    6
+   ],
+   "konstante": [
+    10,
+    10
+   ],
+   "bereich": [
+    2,
+    2
+   ],
+   "vergleich": [
+    1,
+    1
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [
+   {
+    "art": "weglassen",
+    "zeile": 7,
+    "code": "erste_drei = angriffe[:3]\ndoppelt = 0\nfor i in range(1, len(angriffe)):\n    if angriffe[i] == angriffe[i - 1]:\n        doppelt = doppelt + 1\npass\n"
+   }
+  ],
+  "alternativen": {
+   "while": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 26,
+  "schrittlimit": 3000,
+  "hinweis3_allein": true
+ },
+ {
+  "sprache": "de",
+  "kapitel": 4,
+  "id": "k04_m09_live_mutterschiff",
+  "typ": "schreiben",
+  "modus": "live",
+  "primm": "make",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    11,
+    11
+   ],
+   "konstante": [
+    8,
+    8
+   ],
+   "vergleich": [
+    2,
+    2
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 78,
+  "schrittlimit": 3000,
+  "hinweis3_allein": true
+ },
+ {
+  "sprache": "de",
+  "kapitel": 5,
+  "id": "k05_m01_vorhersage_aufruf",
+  "typ": "vorhersage",
+  "modus": "simulator",
+  "primm": "predict",
+  "probleme": [],
+  "mutanten": {},
+  "ueberlebende": [],
+  "alternativen": {},
+  "vorgriffe": {}
+ },
+ {
+  "sprache": "de",
+  "kapitel": 5,
+  "id": "k05_m02_ausfuehren_arbeitsbereich",
+  "typ": "vorhersage",
+  "modus": "simulator",
+  "primm": "run",
+  "probleme": [],
+  "mutanten": {},
+  "ueberlebende": [],
+  "alternativen": {},
+  "vorgriffe": {}
+ },
+ {
+  "sprache": "de",
+  "kapitel": 5,
+  "id": "k05_m03_vorhersage_print_return",
+  "typ": "vorhersage",
+  "modus": "simulator",
+  "primm": "investigate",
+  "probleme": [],
+  "mutanten": {},
+  "ueberlebende": [],
+  "alternativen": {},
+  "vorgriffe": {}
+ },
+ {
+  "sprache": "de",
+  "kapitel": 5,
+  "id": "k05_m04_reparatur_return",
+  "typ": "reparatur",
+  "modus": "simulator",
+  "primm": "investigate",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    3,
+    3
+   ],
+   "konstante": [
+    4,
+    4
+   ],
+   "print": [
+    1,
+    1
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "umbenennen": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 3,
+  "schrittlimit": 3000,
+  "hinweis3_allein": null
+ },
+ {
+  "sprache": "de",
+  "kapitel": 5,
+  "id": "k05_m05_reparatur_parameter",
+  "typ": "reparatur",
+  "modus": "simulator",
+  "primm": "modify",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    3,
+    3
+   ],
+   "print": [
+    1,
+    1
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "umbenennen": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 3,
+  "schrittlimit": 3000,
+  "hinweis3_allein": false
+ },
+ {
+  "sprache": "de",
+  "kapitel": 5,
+  "id": "k05_m06_veraendern_werkzeug",
+  "typ": "veraendern",
+  "modus": "simulator",
+  "primm": "modify",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    5,
+    5
+   ],
+   "konstante": [
+    4,
+    4
+   ],
+   "print": [
+    1,
+    1
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "umbenennen": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 5,
+  "schrittlimit": 3000,
+  "hinweis3_allein": true
+ },
+ {
+  "sprache": "de",
+  "kapitel": 5,
+  "id": "k05_m07_parsons_sortieranlage",
+  "typ": "parsons",
+  "modus": "simulator",
+  "primm": "make",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    6,
+    6
+   ],
+   "konstante": [
+    2,
+    2
+   ],
+   "vergleich": [
+    1,
+    1
+   ],
+   "print": [
+    1,
+    1
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "umbenennen": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 27,
+  "schrittlimit": 3000
+ },
+ {
+  "sprache": "de",
+  "kapitel": 5,
+  "id": "k05_m08_schreiben_abwehr",
+  "typ": "schreiben",
+  "modus": "simulator",
+  "primm": "make",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    13,
+    13
+   ],
+   "vergleich": [
+    3,
+    3
+   ],
+   "print": [
+    5,
+    5
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "umbenennen": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 47,
+  "schrittlimit": 3000,
+  "hinweis3_allein": false
+ },
+ {
+  "sprache": "de",
+  "kapitel": 5,
+  "id": "k05_m09_live_werkzeugtest",
+  "typ": "schreiben",
+  "modus": "live",
+  "primm": "make",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    8,
+    8
+   ],
+   "konstante": [
+    4,
+    4
+   ],
+   "vergleich": [
+    1,
+    1
+   ],
+   "print": [
+    2,
+    2
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "umbenennen": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 52,
+  "schrittlimit": 3000,
+  "hinweis3_allein": null
+ },
+ {
+  "sprache": "de",
+  "kapitel": 6,
+  "id": "k06_m01_vorhersage_split",
+  "typ": "vorhersage",
+  "modus": "simulator",
+  "primm": "predict",
+  "probleme": [],
+  "mutanten": {},
+  "ueberlebende": [],
+  "alternativen": {},
+  "vorgriffe": {}
+ },
+ {
+  "sprache": "de",
+  "kapitel": 6,
+  "id": "k06_m02_ausfuehren_strip",
+  "typ": "vorhersage",
+  "modus": "simulator",
+  "primm": "run",
+  "probleme": [],
+  "mutanten": {},
+  "ueberlebende": [],
+  "alternativen": {},
+  "vorgriffe": {}
+ },
+ {
+  "sprache": "de",
+  "kapitel": 6,
+  "id": "k06_m03_zeilen_ergebnis",
+  "typ": "zeile_anklicken",
+  "modus": "simulator",
+  "primm": "investigate",
+  "probleme": [],
+  "mutanten": {},
+  "ueberlebende": [],
+  "alternativen": {},
+  "vorgriffe": {}
+ },
+ {
+  "sprache": "de",
+  "kapitel": 6,
+  "id": "k06_m04_reparatur_lower",
+  "typ": "reparatur",
+  "modus": "simulator",
+  "primm": "investigate",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    2,
+    2
+   ],
+   "print": [
+    1,
+    1
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "umbenennen": true,
+   "zwischen": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 2,
+  "schrittlimit": 3000,
+  "hinweis3_allein": null
+ },
+ {
+  "sprache": "de",
+  "kapitel": 6,
+  "id": "k06_m05_veraendern_filter",
+  "typ": "veraendern",
+  "modus": "simulator",
+  "primm": "modify",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    6,
+    6
+   ],
+   "print": [
+    1,
+    1
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "umbenennen": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 26,
+  "schrittlimit": 3000,
+  "hinweis3_allein": null
+ },
+ {
+  "sprache": "de",
+  "kapitel": 6,
+  "id": "k06_m06_parsons_zeitstempel",
+  "typ": "parsons",
+  "modus": "simulator",
+  "primm": "make",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    6,
+    6
+   ],
+   "konstante": [
+    4,
+    4
+   ],
+   "vergleich": [
+    1,
+    1
+   ],
+   "print": [
+    2,
+    2
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "umbenennen": true,
+   "zwischen": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 29,
+  "schrittlimit": 3000
+ },
+ {
+  "sprache": "de",
+  "kapitel": 6,
+  "id": "k06_m07_schreiben_chiffre",
+  "typ": "schreiben",
+  "modus": "simulator",
+  "primm": "make",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    8,
+    8
+   ],
+   "print": [
+    1,
+    1
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "umbenennen": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 8,
+  "schrittlimit": 3000,
+  "hinweis3_allein": true
+ },
+ {
+  "sprache": "de",
+  "kapitel": 6,
+  "id": "k06_m08_schreiben_frachtbilanz",
+  "typ": "schreiben",
+  "modus": "simulator",
+  "primm": "make",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    7,
+    7
+   ],
+   "konstante": [
+    6,
+    6
+   ],
+   "vergleich": [
+    1,
+    1
+   ],
+   "print": [
+    1,
+    1
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "umbenennen": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 37,
+  "schrittlimit": 3000,
+  "hinweis3_allein": true
+ },
+ {
+  "sprache": "de",
+  "kapitel": 6,
+  "id": "k06_m09_live_spurensicherung",
+  "typ": "schreiben",
+  "modus": "live",
+  "primm": "make",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    7,
+    7
+   ],
+   "konstante": [
+    6,
+    6
+   ],
+   "logik": [
+    1,
+    1
+   ],
+   "print": [
+    1,
+    1
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "umbenennen": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 52,
+  "schrittlimit": 4000,
+  "hinweis3_allein": null
+ },
+ {
+  "sprache": "de",
+  "kapitel": 7,
+  "id": "k07_m01_vorhersage_abc",
+  "typ": "vorhersage",
+  "modus": "simulator",
+  "primm": "predict",
+  "probleme": [],
+  "mutanten": {},
+  "ueberlebende": [],
+  "alternativen": {},
+  "vorgriffe": {}
+ },
+ {
+  "sprache": "de",
+  "kapitel": 7,
+  "id": "k07_m02_ausfuehren_try",
+  "typ": "vorhersage",
+  "modus": "simulator",
+  "primm": "run",
+  "probleme": [],
+  "mutanten": {},
+  "ueberlebende": [],
+  "alternativen": {},
+  "vorgriffe": {}
+ },
+ {
+  "sprache": "de",
+  "kapitel": 7,
+  "id": "k07_m03_reparatur_absturz",
+  "typ": "reparatur",
+  "modus": "simulator",
+  "primm": "investigate",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    3,
+    4
+   ],
+   "print": [
+    1,
+    2
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [
+   {
+    "art": "weglassen",
+    "zeile": 5,
+    "code": "def messwert(text):\n    try:\n        return int(text)\n    except ValueError:\n        pass\n"
+   },
+   {
+    "art": "print",
+    "zeile": 5,
+    "code": "def messwert(text):\n    try:\n        return int(text)\n    except ValueError:\n        print(None)\n"
+   }
+  ],
+  "alternativen": {
+   "umbenennen": true,
+   "zwischen": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 5,
+  "schrittlimit": 3000,
+  "hinweis3_allein": null
+ },
+ {
+  "sprache": "de",
+  "kapitel": 7,
+  "id": "k07_m04_zeilen_zu_breit",
+  "typ": "zeile_anklicken",
+  "modus": "simulator",
+  "primm": "investigate",
+  "probleme": [],
+  "mutanten": {},
+  "ueberlebende": [],
+  "alternativen": {},
+  "vorgriffe": {}
+ },
+ {
+  "sprache": "de",
+  "kapitel": 7,
+  "id": "k07_m05_veraendern_mittelwert",
+  "typ": "veraendern",
+  "modus": "simulator",
+  "primm": "modify",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    7,
+    7
+   ],
+   "konstante": [
+    4,
+    4
+   ],
+   "vergleich": [
+    1,
+    1
+   ],
+   "print": [
+    2,
+    2
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "umbenennen": true,
+   "zwischen": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 21,
+  "schrittlimit": 3000,
+  "hinweis3_allein": null
+ },
+ {
+  "sprache": "de",
+  "kapitel": 7,
+  "id": "k07_m06_veraendern_kanal",
+  "typ": "veraendern",
+  "modus": "simulator",
+  "primm": "modify",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    5,
+    5
+   ],
+   "print": [
+    2,
+    2
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "umbenennen": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 5,
+  "schrittlimit": 3000,
+  "hinweis3_allein": null
+ },
+ {
+  "sprache": "de",
+  "kapitel": 7,
+  "id": "k07_m07_parsons_gueltig",
+  "typ": "parsons",
+  "modus": "simulator",
+  "primm": "make",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    6,
+    7
+   ],
+   "print": [
+    1,
+    1
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [
+   {
+    "art": "weglassen",
+    "zeile": 7,
+    "code": "def gueltige_werte(texte):\n    werte = []\n    for text in texte:\n        try:\n            werte.append(int(text))\n        except ValueError:\n            pass\n    return werte\n"
+   }
+  ],
+  "alternativen": {
+   "umbenennen": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 42,
+  "schrittlimit": 3000
+ },
+ {
+  "sprache": "de",
+  "kapitel": 7,
+  "id": "k07_m08_schreiben_sensorleser",
+  "typ": "schreiben",
+  "modus": "simulator",
+  "primm": "make",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    8,
+    9
+   ],
+   "vergleich": [
+    0,
+    1
+   ],
+   "logik": [
+    1,
+    1
+   ],
+   "print": [
+    1,
+    1
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [
+   {
+    "art": "vergleich",
+    "zeile": 6,
+    "code": "def hoechster_wert(messungen):\n    hoechster = None\n    for text in messungen:\n        try:\n            wert = int(text)\n            if hoechster is None or wert >= hoechster:\n                hoechster = wert\n        except ValueError:\n            print('Störung:', text)\n    return hoechster\n"
+   },
+   {
+    "art": "weglassen",
+    "zeile": 9,
+    "code": "def hoechster_wert(messungen):\n    hoechster = None\n    for text in messungen:\n        try:\n            wert = int(text)\n            if hoechster is None or wert > hoechster:\n                hoechster = wert\n        except ValueError:\n            pass\n    return hoechster\n"
+   }
+  ],
+  "alternativen": {
+   "umbenennen": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "im_auftrag_eingefuehrt": {
+   "musterloesung": [
+    "is (nie eingeführt)"
+   ],
+   "hinweis3": [
+    "is (nie eingeführt)"
+   ]
+  },
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 49,
+  "schrittlimit": 3000,
+  "hinweis3_allein": true
+ },
+ {
+  "sprache": "de",
+  "kapitel": 7,
+  "id": "k07_m09_live_stoersignal",
+  "typ": "schreiben",
+  "modus": "live",
+  "primm": "make",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    12,
+    13
+   ],
+   "konstante": [
+    12,
+    12
+   ],
+   "vergleich": [
+    3,
+    3
+   ],
+   "logik": [
+    1,
+    1
+   ],
+   "print": [
+    2,
+    2
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [
+   {
+    "art": "weglassen",
+    "zeile": 11,
+    "code": "def temperatur(messungen):\n    summe = 0\n    anzahl = 0\n    for text in messungen:\n        try:\n            wert = int(text)\n            if wert >= -50 and wert <= 150:\n                summe = summe + wert\n                anzahl = anzahl + 1\n        except ValueError:\n            pass\n    if anzahl == 0:\n        return None\n    return summe / anzahl\n"
+   }
+  ],
+  "alternativen": {
+   "umbenennen": true,
+   "zwischen": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 78,
+  "schrittlimit": 4000,
+  "hinweis3_allein": null
+ },
+ {
+  "sprache": "de",
+  "kapitel": 99,
+  "id": "fin_m01_vorhersage_kombiniert",
+  "typ": "vorhersage",
+  "modus": "simulator",
+  "primm": "predict",
+  "probleme": [],
+  "mutanten": {},
+  "ueberlebende": [],
+  "alternativen": {},
+  "vorgriffe": {}
+ },
+ {
+  "sprache": "de",
+  "kapitel": 99,
+  "id": "fin_m02_reparatur_kernzugang",
+  "typ": "reparatur",
+  "modus": "simulator",
+  "primm": "investigate",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    7,
+    7
+   ],
+   "konstante": [
+    2,
+    2
+   ],
+   "vergleich": [
+    1,
+    1
+   ],
+   "print": [
+    3,
+    3
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "umbenennen": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 12,
+  "schrittlimit": 3000,
+  "hinweis3_allein": true
+ },
+ {
+  "sprache": "de",
+  "kapitel": 99,
+  "id": "fin_m03_live_stufe1_radar",
+  "typ": "schreiben",
+  "modus": "live",
+  "primm": "make",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    6,
+    6
+   ],
+   "konstante": [
+    8,
+    8
+   ],
+   "vergleich": [
+    4,
+    4
+   ],
+   "print": [
+    3,
+    3
+   ],
+   "logik": [
+    2,
+    2
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "umbenennen": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 4,
+  "schrittlimit": 2000,
+  "hinweis3_allein": null
+ },
+ {
+  "sprache": "de",
+  "kapitel": 99,
+  "id": "fin_m04_live_stufe2_wellen",
+  "typ": "schreiben",
+  "modus": "live",
+  "primm": "make",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    7,
+    7
+   ],
+   "konstante": [
+    8,
+    8
+   ],
+   "vergleich": [
+    1,
+    1
+   ],
+   "print": [
+    1,
+    1
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "umbenennen": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 35,
+  "schrittlimit": 3000,
+  "hinweis3_allein": null
+ },
+ {
+  "sprache": "de",
+  "kapitel": 99,
+  "id": "fin_m05_live_stufe3_angriffsplan",
+  "typ": "schreiben",
+  "modus": "live",
+  "primm": "make",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    14,
+    14
+   ],
+   "vergleich": [
+    3,
+    3
+   ],
+   "print": [
+    5,
+    5
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "umbenennen": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 73,
+  "schrittlimit": 4000,
+  "hinweis3_allein": null
+ },
+ {
+  "sprache": "de",
+  "kapitel": 99,
+  "id": "fin_m06_live_stufe4_kernsensoren",
+  "typ": "schreiben",
+  "modus": "live",
+  "primm": "make",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    9,
+    10
+   ],
+   "konstante": [
+    8,
+    8
+   ],
+   "vergleich": [
+    1,
+    1
+   ],
+   "logik": [
+    1,
+    1
+   ],
+   "print": [
+    1,
+    1
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [
+   {
+    "art": "weglassen",
+    "zeile": 10,
+    "code": "def ueberhitzt(meldungen):\n    sensoren = []\n    for meldung in meldungen:\n        teile = meldung.split(';')\n        try:\n            wert = int(teile[1])\n            if wert > 90 and teile[0] not in sensoren:\n                sensoren.append(teile[0])\n        except ValueError:\n            pass\n    return sensoren\n"
+   }
+  ],
+  "alternativen": {
+   "umbenennen": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 72,
+  "schrittlimit": 4000,
+  "hinweis3_allein": true
+ },
+ {
+  "sprache": "en",
+  "kapitel": 1,
+  "id": "k01_m05_repair_text_number",
+  "typ": "reparatur",
+  "modus": "simulator",
+  "primm": "modify",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    4,
+    4
+   ],
+   "konstante": [
+    4,
+    4
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 4,
+  "schrittlimit": 3000,
+  "hinweis3_allein": true
+ }
+]

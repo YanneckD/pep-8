@@ -1,6 +1,6 @@
 # Didaktische Begründung: Raumstation PEP-8
 
-*Für die Fachbereichsleitung Informatik. Stand: Dezember 2026, erster Entwicklungsdurchgang (Kapitel 0 und 1 spielbar).*
+*Für die Fachbereichsleitung Informatik. Stand: Dezember 2026, Kapitel 0 bis 7 und Finale spielbar. Eine automatisch erzeugte Zuordnung aller Missionen zu PRIMM-Phasen und Fehlvorstellungen steht in `qa/ergebnisse/didaktik.md`.*
 
 ## Kurzfassung
 
@@ -65,15 +65,15 @@ Typische Fehlvorstellungen beim Programmierenlernen sind gut dokumentiert, zum B
 | Text und Zahl sind dasselbe (`"50"` vs. `50`) | 1.5, 1.5b, 1.6 | TypeError beim Addieren (1.5). Stilles Aneinanderhängen `"12" + "8"` ergibt `"128"` (1.5b). `input()` liefert Text (1.6). |
 | Komma statt Punkt bei Kommazahlen | 1.9 | Hinweis und Fehlererklärung zu `273.15` |
 | Lösung gilt nur für das Beispiel (hart kodierte Werte) | 1.7, 1.10 | Zufällige Testwerte; fest eingetragene Zahlen scheitern an der nächsten Welle |
-| `print` statt `return` | Kapitel 5 (geplant) | Nur der Rückgabewert wirkt auf die Maschine. `print` erscheint nur auf dem Kontrollmonitor. |
-| Listenindex beginnt bei 1 | Kapitel 4 (geplant) | Regal mit sichtbaren Indizes ab 0; Randfälle |
-| Schleife um eins verschoben (off by one) | Kapitel 3 (geplant) | Wellen zählen; Randfälle 0 und 1 |
+| `print` statt `return` | 5.3, 5.4 | Nur der Rückgabewert wirkt auf die Maschine. `print` erscheint nur auf dem Kontrollmonitor. |
+| Listenindex beginnt bei 1 | 4.1, 4.4 | Regal mit sichtbaren Indizes ab 0; Randfälle |
+| Schleife um eins verschoben (off by one) | 3.5, 3.8 | Wellen zählen; Randfälle 0 und 1 |
 
 ## 5. Kognitive Belastung und Hilfsgerüste
 
 Die Theorie der kognitiven Belastung (Sweller, 1988) besagt: Das Arbeitsgedächtnis ist begrenzt. Freies Problemlösen beansprucht es so stark, dass für den Aufbau von Wissen wenig Kapazität bleibt. Dagegen helfen Aufgaben mit Hilfsgerüst, die später schrittweise abgebaut werden.
 
-- **Parsons-Aufgaben** (Parsons & Haden, 2006): Vorgegebene Codezeilen werden in die richtige Reihenfolge gebracht. Die Lernenden müssen sich auf Struktur und Ablauf konzentrieren, nicht auf die Schreibweise. Ericson, Margulieux und Rick (2017) fanden Hinweise, dass Parsons-Aufgaben bei ähnlichem Lernerfolg weniger Zeit brauchen als das Schreiben oder Korrigieren desselben Codes (Einzelheiten zu prüfen). Im Spiel gibt es auch falsche Bausteine („Ablenker“), die gezielt Fehlvorstellungen aufgreifen. In 1.8 sind das `input` ohne `int` und die Subtraktion in falscher Richtung.
+- **Parsons-Aufgaben** (Parsons & Haden, 2006): Vorgegebene Codezeilen werden in die richtige Reihenfolge gebracht. Die Lernenden müssen sich auf Struktur und Ablauf konzentrieren, nicht auf die Schreibweise. Ericson, Margulieux und Rick (2017) fanden Hinweise, dass Parsons-Aufgaben bei ähnlichem Lernerfolg weniger Zeit brauchen als das Schreiben oder Korrigieren desselben Codes. Im Spiel gibt es auch falsche Bausteine („Ablenker“), die gezielt Fehlvorstellungen aufgreifen. In 1.8 sind das `input` ohne `int` und die Subtraktion in falscher Richtung.
 - **Veränderungs- und Reparaturaufgaben** geben einen funktionierenden oder fast funktionierenden Rahmen vor.
 - **Abbau des Gerüsts** im Kapitel: Vorhersagen → Untersuchen → Reparieren → Verändern → Puzzle → Selbst schreiben → Live-Einsatz.
 - **Bausteinleiste** im Editor (`:`, `()`, `""`, Einrücken …) mit den Schlüsselwörtern der jeweiligen Aufgabe. Sie entlastet von Tippfehlern, besonders auf Tablets.
@@ -342,15 +342,15 @@ Das Finale setzt die Freigabestufe 5 voraus. Es führt keinen neuen Stoff ein, s
 - Black, P., & Wiliam, D. (1998). Assessment and classroom learning. *Assessment in Education: Principles, Policy & Practice, 5*(1), 7–74.
 - Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. *Psychological Bulletin, 132*(3), 354–380.
 - Deci, E. L., & Ryan, R. M. (2000). The “what” and “why” of goal pursuits: Human needs and the self-determination of behavior. *Psychological Inquiry, 11*(4), 227–268.
-- Denny, P., Luxton-Reilly, A., & Carpenter, D. (2014). Enhancing syntax error messages appears ineffectual. In *Proceedings of the 2014 Conference on Innovation & Technology in Computer Science Education (ITiCSE '14)* (S. 273–278). ACM. *(Seiten zu prüfen)*
+- Denny, P., Luxton-Reilly, A., & Carpenter, D. (2014). Enhancing syntax error messages appears ineffectual. In *Proceedings of the 2014 Conference on Innovation & Technology in Computer Science Education (ITiCSE '14)* (S. 273–278). ACM.
 - du Boulay, B. (1986). Some difficulties of learning to program. *Journal of Educational Computing Research, 2*(1), 57–73.
-- Ericson, B. J., Margulieux, L. E., & Rick, J. (2017). Solving Parsons problems versus fixing and writing code. In *Proceedings of the 17th Koli Calling International Conference on Computing Education Research* (S. 20–29). ACM. *(Seiten zu prüfen)*
-- Gesellschaft für Informatik (GI) (2008). *Grundsätze und Standards für die Informatik in der Schule. Bildungsstandards Informatik für die Sekundarstufe I.* Beilage zu LOG IN, 28(150/151). *(Heftangabe zu prüfen)*
-- Gesellschaft für Informatik (GI) (2016). *Bildungsstandards Informatik für die Sekundarstufe II.* Beilage zu LOG IN, 36(183/184). *(Heftangabe zu prüfen)*
+- Ericson, B. J., Margulieux, L. E., & Rick, J. (2017). Solving Parsons problems versus fixing and writing code. In *Proceedings of the 17th Koli Calling International Conference on Computing Education Research* (S. 20–29). ACM.
+- Gesellschaft für Informatik (GI) (2008). *Grundsätze und Standards für die Informatik in der Schule. Bildungsstandards Informatik für die Sekundarstufe I.* Beilage zu LOG IN, 28(150/151).
+- Gesellschaft für Informatik (GI) (2016). *Bildungsstandards Informatik für die Sekundarstufe II.* Beilage zu LOG IN, 36. Beschluss vom 29.01.2016. *(Heftnummer 183/184 zu prüfen)*
 - Guo, P. J. (2013). Online Python Tutor: Embeddable web-based program visualization for CS education. In *Proceedings of the 44th ACM Technical Symposium on Computer Science Education (SIGCSE '13)* (S. 579–584). ACM.
 - Hattie, J., & Timperley, H. (2007). The power of feedback. *Review of Educational Research, 77*(1), 81–112.
 - Kapur, M. (2008). Productive failure. *Cognition and Instruction, 26*(3), 379–424.
-- Kultusministerkonferenz (KMK). *Einheitliche Prüfungsanforderungen in der Abiturprüfung Informatik* (EPA). *(Beschlussdatum und aktuelle Fassung zu prüfen)*
+- Kultusministerkonferenz (KMK). (1989/2004). *Einheitliche Prüfungsanforderungen in der Abiturprüfung Informatik* (EPA). Beschluss vom 01.12.1989 i. d. F. vom 05.02.2004.
 - Lister, R., Adams, E. S., Fitzgerald, S., Fone, W., Hamer, J., Lindholm, M., McCartney, R., Moström, J. E., Sanders, K., Seppälä, O., Simon, B., & Thomas, L. (2004). A multi-national study of reading and tracing skills in novice programmers. *ACM SIGCSE Bulletin, 36*(4), 119–150.
 - Parsons, D., & Haden, P. (2006). Parson's programming puzzles: A fun and effective learning tool for first programming courses. In *Proceedings of the 8th Australasian Conference on Computing Education (ACE '06)* (S. 157–163).
 - Qian, Y., & Lehman, J. (2017). Students' misconceptions and other difficulties in introductory programming: A literature review. *ACM Transactions on Computing Education, 18*(1), Article 1.

@@ -256,6 +256,33 @@ class TestStationsaufruf(unittest.TestCase):
         self.assertTrue(e["tests"]["bestanden"])
 
 
+class TestSchutz(unittest.TestCase):
+    """QA-Befunde S-01 (Testrahmen manipulierbar) und S-02 (except: hebelt Schrittlimit aus)."""
+
+    def test_dunder_und_eval_gesperrt(self):
+        for code in ("x = (1).__class__\n", "x = eval('1')\n", "f = getattr(1, 'real')\n", "b = __builtins__\n"):
+            e = ausfuehren({"code": code, "spur": False})
+            self.assertEqual(e["fehler"]["schluessel"], "gesperrt", code)
+            self.assertEqual(e["fehler"]["zeile"], 1)
+
+    def test_nacktes_except_faengt_abbruch_nicht(self):
+        code = "while True:\n    try:\n        while True:\n            x = 1\n    except:\n        pass\n"
+        e = ausfuehren({"code": code, "spur": False, "schrittlimit": 500, "zeitlimit_s": 2})
+        self.assertEqual(e["fehler"]["schluessel"], "endlosschleife")
+
+    def test_except_wirkt_weiter_fuer_normale_fehler(self):
+        code = "try:\n    x = int('a')\nexcept:\n    x = -1\ntry:\n    y = 1 / 0\nexcept BaseException:\n    y = 0\n"
+        e = ausfuehren({"code": code, "spur": False})
+        self.assertIsNone(e["fehler"])
+        self.assertEqual(e["variablen"]["x"]["v"], -1)
+        self.assertEqual(e["variablen"]["y"]["v"], 0)
+
+    def test_methode_mit_vorschlag(self):
+        e = ausfuehren({"code": "t = 'a'\nt.uper()\n", "spur": False})
+        self.assertEqual(e["fehler"]["schluessel"], "attribut_fehlt_vorschlag")
+        self.assertEqual(e["fehler"]["parameter"]["vorschlag"], "upper")
+
+
 class TestJson(unittest.TestCase):
     def test_json_rundweg(self):
         text = ausfuehren_json(json.dumps({"id": 3, "code": "x = float('nan')\ny = 'ü'"}))

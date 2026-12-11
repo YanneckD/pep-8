@@ -7,7 +7,7 @@
 	"modus": "simulator",
 	"lernziel": "Eine Liste mit gemischten Werten robust verarbeiten und das Maximum bestimmen",
 	"fehlvorstellung": "startwert_null_bei_maximum",
-	"auftrag": "Die Station ruft hoechster_wert(messungen) auf. messungen ist eine Liste von Texten, manche davon gestört. Gib den größten Wert unter den gültigen ganzen Zahlen zurück. Gibt es keinen gültigen Wert, gib None zurück. Vorsicht: Die Werte können auch negativ sein.\nBeispiel: hoechster_wert([\"-3\", \"x\", \"-1\"]) gibt -1 zurück.",
+	"auftrag": "Die Station ruft hoechster_wert(messungen) auf. messungen ist eine Liste von Texten, manche davon gestört. Gib den größten Wert unter den gültigen ganzen Zahlen zurück. Gibt es keinen gültigen Wert, gib None zurück. Vorsicht: Die Werte können auch negativ sein.\nBeispiel: hoechster_wert([\"-3\", \"x\", \"-1\"]) gibt -1 zurück.\nTipp: Ob eine Variable noch None ist, prüfst du mit is None, zum Beispiel: if hoechster is None: (bei None schreibt man is statt ==).",
 	"bezeichner": {},
 	"startcode": "def hoechster_wert(messungen):\n    hoechster = None\n    \n    return hoechster\n",
 	"musterloesung": "def hoechster_wert(messungen):\n    hoechster = None\n    for text in messungen:\n        try:\n            wert = int(text)\n            if hoechster is None or wert > hoechster:\n                hoechster = wert\n        except ValueError:\n            print(\"Störung:\", text)\n    return hoechster\n",
@@ -25,7 +25,7 @@
 	"hinweise": [
 		"Gehe die Texte durch und wandle jeden in einem try-Block mit int() um.",
 		"Starte nicht mit 0, sonst gewinnt bei lauter negativen Werten die 0. Starte mit None und übernimm den ersten gültigen Wert immer: if hoechster is None or wert > hoechster.",
-		"            if hoechster is None or wert > hoechster:\n                hoechster = wert"
+		"def hoechster_wert(messungen):\n    hoechster = None\n    for text in messungen:\n        try:\n            wert = int(text)\n            if hoechster is None or wert > hoechster:\n                hoechster = wert\n        except ValueError:\n            print(\"Störung:\", text)\n    return hoechster"
 	],
 	"visualisierung": {
 		"variablen": true,

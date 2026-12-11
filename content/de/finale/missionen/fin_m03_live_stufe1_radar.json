@@ -29,7 +29,7 @@
 		"    if signal < 20:\n        return \"Rauschen\"\n    if kennung == 4711 or (kennung >= 5000 and geschwindigkeit <= 120):\n        return \"Freund\""
 	],
 	"einsatz": {
-		"wellen": 8
+		"wellen": 9
 	},
 	"visualisierung": {
 		"variablen": true,

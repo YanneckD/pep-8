@@ -24,7 +24,7 @@
 	"hinweise": [
 		"Verfolge den Aufruf mit codes = [\"A1\", \"Z9\"] Schritt für Schritt. Wird Z9 überhaupt noch geprüft?",
 		"Ein falscher Code entscheidet sofort: return False in der Schleife ist richtig. „Alle Codes waren gültig“ steht aber erst fest, wenn die Schleife fertig ist. Denke auch an die leere Eingabe.",
-		"    for code in codes:\n        if code not in gueltige:\n            return False\n    return True"
+		"def zugang_erlaubt(codes, gueltige):\n    if len(codes) == 0:\n        return False\n    for code in codes:\n        if code not in gueltige:\n            return False\n    return True"
 	],
 	"visualisierung": {
 		"variablen": true,

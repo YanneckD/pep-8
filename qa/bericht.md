@@ -1,0 +1,219 @@
+# QA-Bericht „Raumstation PEP-8“
+
+*Unabhängige Prüfung gegen den Auftrag (`Prompt_Raumstation_PEP-8`, `docs/`). Prüfstand: Commit `1fc46d9` (Finale), 11.12.2026, 03:31–04:30 Uhr. Alle Entscheidungen und Änderungen stehen in [log.md](log.md).*
+
+Alle automatischen Prüfungen startet **ein** Befehl:
+
+```
+python qa/alle_pruefungen.py          # oder: npm run qa   (ohne Browser, ca. 1 Minute)
+python qa/alle_pruefungen.py --e2e    # zusätzlich Playwright auf 6 Browserprofilen (vorher npm run build)
+```
+
+---
+
+## 1. Kurzfazit
+
+**Ja, mit Einschränkungen.**
+Alle 75 Missionen sind inhaltlich tragfähig. Jede Musterlösung besteht 200 Seeds, jede automatisch umgebaute Alternativlösung wird akzeptiert, und in Live-Einsätzen scheitern fest eingetragene Werte überall. Vor dem Unterrichtseinsatz mussten aber zwei technische Lücken geschlossen werden: Schülercode konnte den Testrahmen umgehen (Punkte erschleichen, gesperrte Module erreichen), und ein nacktes `except:` um eine Endlosschleife ließ den Python-Kern hängen. Beide sind in Phase 3 behoben (Abschnitt 2, Status „behoben“). Offen bleiben didaktische Punkte (PRIMM-Lücken in Kapitel 0 und im Finale, drei Schwierigkeitssprünge) und der Praxistest mit echten Lernenden.
+
+Stand nach Phase 3: siehe Abschnitt 6 (Nachprüfung).
+
+---
+
+## 2. Befundliste (nach Schwere)
+
+Legende Status: **behoben** (Phase 3, Nachprüfung grün) · **offen** (Empfehlung, bewusst nicht geändert) · **Verdacht** (nicht vollständig nachgestellt)
+
+### Blocker
+
+Keine. Keine Musterlösung scheitert (0 Fehlschläge bei 51 Code-/Parsons-Missionen × 200 Seeds), kein Datenverlust gefunden, kein Datenschutzproblem gefunden. Der Hänger aus S-02 wäre im Browser ein Blocker, wenn es den harten Wachhund in `web/pep8_bridge.js` nicht gäbe. So kostet er „nur“ einen Neustart des Python-Kerns.
+
+### Schwer
+
+**S-01 · 2.6 Manipulation · Testrahmen aus dem Schülercode heraus umgehbar** — behoben
+- Ort: `python/pep8_runtime/ausfuehrung.py` (`Lauf.starten`), betrifft jede Mission und das Lehrkraft-Werkzeug (gleiche Laufzeit).
+- Nachstellen: `python qa/sicherheit_pruefen.py` (Vorher-Stand: `qa/ergebnisse/sicherheit_vorher.txt`). Schülercode sucht über `type.__subclasses__(object)` die Klasse `TestLauf` und ersetzt über `__init__.__globals__` die Funktion `_testmodul`, sodass `pruefe()` immer `None` liefert.
+- Erwartet: Tests scheitern, gesperrte Module bleiben unerreichbar.
+- Tatsächlich: Ein Programm ohne jede Lösung besteht den Live-Einsatz k01_m10. Die Manipulation wirkt auf **alle folgenden Läufe** im selben Worker nach. Über `_wrap_close.__init__.__globals__` ist das Modul `os` erreichbar (gesperrter Import umgangen); `eval`, `exec`, `getattr` mit zusammengesetztem Namen, `globals()`, `vars()` und `open()` waren frei verfügbar. `open('x.txt', 'w')` legte beim Test tatsächlich eine Datei an.
+- Wie weit kommt man: volle Punktzahl im Live-Einsatz und gültige Signatur im Export, weil das Spiel selbst signiert. Bei der erneuten Ausführung im Lehrkraft-Werkzeug würde derselbe Trick ebenfalls greifen. Auffällig wäre nur der seltsame Code in der Codeansicht.
+- Behebung: Vor dem Ausführen prüft die Laufzeit den Code mit `ast`. Gesperrt sind Attribute und Namen mit doppeltem Unterstrich (außer `__name__`) sowie `eval`, `exec`, `compile`, `getattr`, `setattr`, `delattr`, `vars`, `globals`, `locals`, `open`, `breakpoint` und `memoryview`. Zusätzlich werden diese Namen aus den Schüler-Builtins entfernt. Neue Erklärung `gesperrt` in `fehler.json` (de/en). Keine Mission verwendet einen dieser Namen (geprüft: alle Missionen bestehen weiter).
+- Restrisiko: Eine Python-Sandbox innerhalb von Python ist nie vollständig dicht. Die Sperre hebt die Hürde von „ein Beitrag in einem Forum“ auf „echte Sicherheitsforschung“. Ehrlich bleibt: Wer seinen Zugangsschlüssel kennt, kann Exporte grundsätzlich selbst signieren (so auch dokumentiert in `core/export/export_service.gd`). Abhilfe dafür ist nur die erneute Ausführung plus Ähnlichkeitsprüfung im Lehrkraft-Werkzeug.
+
+**S-02 · 2.5 Endlosschleifen · nacktes `except:` hebelt den Schrittzähler aus** — behoben
+- Ort: `python/pep8_runtime/ausfuehrung.py` (`_lokal_trace`, `Abbruch`)
+- Nachstellen:
+  ```python
+  while True:
+      try:
+          while True:
+              x = 1
+      except:
+          pass
+  ```
+- Erwartet: nach 3000 Schritten Abbruch mit Erklärung „Endlosschleife“.
+- Tatsächlich: Der Lauf hängt unbegrenzt (lokal > 60 s). Grund: Wirft die Trace-Funktion den `Abbruch`, schaltet Python das Tracing ab. Das nackte `except:` fängt den `Abbruch` (eine `BaseException`) ab, und die äußere Schleife läuft ungezählt weiter. Im Browser greift erst der harte Wachhund: Der Worker wird beendet und Pyodide komplett neu geladen (mehrere Sekunden, alle Variablen weg), und die Meldung lautet „Zeitlimit“ statt „Endlosschleife“. Kapitel 7 lehrt `try/except`, der Fall ist also realistisch. Dasselbe gilt für `except BaseException:` und `except (…, BaseException):`.
+- Behebung: Vor dem Ausführen schreibt die Laufzeit per `ast` jedes nackte `except:` und jedes `BaseException` in `except` intern auf `Exception` um. Für Schülercode ändert sich dadurch nichts, aber `Abbruch` kommt immer durch. Die Zeilennummern bleiben erhalten.
+
+**S-03 · 2.2 Rückmeldung · falsche Fachaussage bei falsch geschriebener Methode** — behoben
+- Ort: `content/de/fehler.json` → `attribut_fehlt`, `python/pep8_runtime/fehler.py`
+- Nachstellen: `name = "Zen"` / `print(name.uper())`
+- Erwartet: „Die Methode uper gibt es für Texte (str) nicht. Meintest du upper?“
+- Tatsächlich: „In Zeile 2 wird „uper“ bei einem Wert vom Typ str benutzt. **Diesen Typ gibt es so nicht.**“ Das ist fachlich falsch: Der Typ existiert, nur die Methode nicht. Einen Vorschlag gibt es nicht, obwohl Python selbst „Did you mean: 'upper'?“ liefert.
+- Behebung: Text korrigiert (de/en), neuer Schlüssel `attribut_fehlt_vorschlag` mit „Meintest du …?“. Der Vorschlag wird per `difflib` aus den Attributen des Werts ermittelt.
+
+**S-04 · 2.1 Hinweise · Hinweisstufe 3 im Live-Einsatz fin_m06 ist kein lauffähiger Code** — behoben
+- Ort: `content/de/finale/missionen/fin_m06_live_stufe4_kernsensoren.json`
+- Nachstellen: Live-Einsatz öffnen, alle drei Hinweise kaufen (60 Freigabepunkte) und Stufe 3 in den Startcode einfügen.
+- Erwartet: Stufe 3 = Lösung, besteht die Tests.
+- Tatsächlich: Die `for`-Zeile fehlt, und der Hinweis endet mit `except ValueError:` ohne Rumpf. Eingefügt ergibt das einen Syntaxfehler. Die Person bezahlt also Punkte für Code, der nicht läuft.
+- Behebung: Stufe 3 enthält jetzt die vollständige Funktion.
+
+**S-05 · 2.1 Lernreihenfolge · `is None` wird verwendet, aber nie eingeführt** — behoben
+- Ort: `k07_m08_schreiben_sensorleser` (Musterlösung, Hinweis 2 und 3, Bausteinleiste `hoechster is None`)
+- Nachstellen: `python qa/missionen_pruefen.py --nur k07_m08`, Spalte „vorgriff“
+- Erwartet: Ein neuer Operator wird erklärt, bevor er gebraucht wird.
+- Tatsächlich: Weder Kapiteltext noch Auftrag erklären `is`. Der Operator taucht nur in Hinweis 2 als fertige Bedingung auf.
+- Behebung: Kurze Erklärung im Auftrag ergänzt („Ob eine Variable noch None ist, prüfst du mit is None …“).
+
+### Mittel
+
+**M-01 · 2.1 Hinweise · Stufe 3 ist bei fünf weiteren Missionen keine vollständige Lösung** — behoben
+- Orte: `fin_m02` (Fall „leere Liste“ fehlt: Stufe 3 eingesetzt liefert bei `[]` den Wert `True`, die Tests erwarten `False`), `k05_m06` (die `def`-Zeile mit dem zweiten Parameter fehlt), `k06_m07` (2 von 5 Ersetzungen), `k06_m08` (die `for`-Zeile fehlt), `k07_m08` (Schleife und `try` fehlen).
+- Nachstellen: Prüfung „Zeilen der Lösung weder im Startcode noch in Hinweis 3“ (`qa/log.md`, 03:37)
+- Erwartet laut Auftrag: „Hinweisstufe 3 (Lösung) besteht selbst alle Tests.“
+- Behebung: Stufe 3 ist in allen fünf Missionen jetzt der vollständige Lösungscode.
+
+**M-02 · 2.1 Mutationstest · abgeschriebene Ergebnisse bestehen in k01_m05, k01_m05b (und en/k01_m05)** — behoben
+- Nachstellen: Mutant „fest“ in `qa/missionen_pruefen.py`. In k01_m05b besteht z. B. `gesamt = 20` ohne jede Rechnung, in k01_m05 besteht `reserve_energie = 75` / `print('Reserve jetzt: 75')`.
+- Erwartet: Die Reparatur verlangt, den Typfehler zu beheben, und nicht, das Ergebnis einzutippen.
+- Bewertung: Beides sind Simulator-Aufgaben ohne Zufallsdaten, daher nur Mittel. Die Fehlvorstellung „Text und Zahl“ wird so aber umgangen.
+- Behebung: Die Tests verlangen jetzt, dass das Ergebnis aus den beiden Variablen berechnet wird, und geben sonst eine freundliche Meldung.
+
+**M-03 · 2.3 Didaktik · f-String wird nur in Hinweis 2 erklärt** — behoben
+- Ort: `k01_m09_schreiben_kuehlung`. Der Auftrag verlangt „mit einem f-String“, erklärt ihn aber nicht. Die Erklärung steht erst in Hinweis 2, und es ist die erste Stelle im Spiel, an der f-Strings vorkommen.
+- Behebung: Ein Satz mit Beispiel im Auftrag ergänzt.
+
+**M-04 · 2.3 PRIMM · Kapitel 0 und Finale durchlaufen nicht alle fünf Phasen** — offen
+- Kapitel 0: nur predict → modify → make (es fehlen run und investigate). Finale: predict → investigate → 4× make (es fehlen run und modify; „make“ kommt ohne vorheriges „modify“).
+- Bewertung: Für das Tutorial-Kapitel 0 und das Abschlusskapitel ist das vertretbar, widerspricht aber dem Auftrag („jedes Kapitel durchläuft alle fünf Phasen“) und `docs/didaktik.md` §1.
+- Vorschlag: In Kapitel 0 eine kurze Run-/Investigate-Mission ergänzen (z. B. „Zeile anklicken: Welche Zeile gibt nichts aus?“, Kommentar). Im Finale vor Stufe 1 eine Modify-Aufgabe einschieben, oder die Abweichung in `didaktik.md` ausdrücklich begründen. Inhaltliche Neuplanung ist Sache der Autorin bzw. des Autors, deshalb nicht geändert.
+
+**M-05 · 2.3 Schwierigkeitskurve · drei deutliche Sprünge** — offen
+- `k02_m09` Live (+8 gegenüber k02_m08: vier Bedingungen, Tiefe 2 direkt nach einer Einzeiler-Aufgabe), `k04_m05` Modify (+8,5), `k06_m05` Modify (+9,5, neue Methode `startswith` plus Tiefe 3). Kurve und Werte: `qa/ergebnisse/didaktik.md`.
+- Vorschlag: Im Praxistest (praxistest.md) diese drei Missionen gezielt beobachten. Gegebenenfalls eine Zwischenaufgabe einfügen oder Bausteine und Startcode stärker vorgeben.
+
+**M-06 · 2.3 Dokumentation · `docs/didaktik.md` ist veraltet** — teilweise behoben
+- Im Kopf steht „erster Entwicklungsdurchgang (Kapitel 0 und 1 spielbar)“. In der Fehlvorstellungstabelle stehen Kapitel 3, 4 und 5 noch als „geplant“. 33 der 42 in den Missionen genannten Fehlvorstellungsschlüssel kommen in `didaktik.md` gar nicht vor (vollständige Zuordnung in `qa/ergebnisse/didaktik.md`).
+- Behebung: Kopfzeile und die drei „geplant“-Zeilen mit den echten Missionen aktualisiert. Die vollständige Tabelle aller 42 Fehlvorstellungen ist automatisch erzeugt und liegt in `qa/ergebnisse/didaktik.md` (offen: in `didaktik.md` übernehmen).
+
+**M-07 · 2.3 Quellen · Angaben in `docs/didaktik.md`** — teilweise behoben
+- KMK-EPA Informatik ohne Datum: richtig ist „Beschluss vom 1.12.1989 i. d. F. vom 5.2.2004“ (ergänzt).
+- Bestätigt per Websuche: Denny, Luxton-Reilly & Carpenter (2014), S. 273–278; Ericson, Margulieux & Rick (2017), S. 20–29; GI (2008), LOG IN 28 (150/151). Für diese drei wurde der Vermerk „zu prüfen“ entfernt.
+- Nicht bestätigt (Vermerk bleibt): GI (2016), Heftnummer 183/184. Gefunden wurde nur „LOG IN 36, Beilage, Beschluss vom 29.01.2016“. Becker et al. (2019), Seiten 177–210; die Autorenliste schwankt je nach Quelle zwischen 10 und 12 Personen. Sorva (2012), Anhang.
+- Die übrigen 16 Angaben (u. a. Sentance et al. 2019; Lister et al. 2004; Sweller 1988; Hattie & Timperley 2007; Qian & Lehman 2017) stimmen nach meinem Kenntnisstand in Autoren, Jahr, Titel und Fundstelle. Einzeln per Websuche wurden sie aus Zeitgründen nicht geprüft.
+
+**M-08 · 2.3 Lernsituation · „zwei eigene Versuche“ lassen sich mit Leerzeilen erfüllen** — offen
+- Ort: `core/learning/mission_session.gd:100`. Als neuer Versuch zählt jeder Lauf mit anderem Code. Eine eingefügte Leerzeile in der Mitte reicht. So ist die Lösung (Stufe 3) nach zwei Klicks frei.
+- Vorschlag: Code vor dem Vergleich normalisieren (Leerzeilen und Kommentare entfernen) oder nur Läufe zählen, deren Code sich vom Startcode unterscheidet. Das ist eine Designentscheidung und wurde deshalb nicht geändert.
+
+### Gering
+
+**G-01 · 2.2 · Endlose Rekursion markiert die `def`-Zeile statt der Aufrufzeile** — behoben
+- `def f(n):` / `    return f(n + 1)` / `f(1)` → Zeile 1 statt 2. Jetzt wird die häufigste Zeile im Traceback markiert (der rekursive Aufruf).
+
+**G-02 · 2.1 · fin_m03: Grenze Geschwindigkeit 121 ungetestet** — behoben
+- Mutant `geschwindigkeit <= 121` überlebt. Randfall „5000, Signal 60, Geschwindigkeit 121“ ergänzt.
+
+**G-03 · 2.5 · Desktop-Laufzeit ohne Speichergrenze** — Verdacht
+- `x = "a" * (10**10)` legt lokal 10 GB an (1,2 s, kein Fehler). Im Browser begrenzt WebAssembly den Speicher (MemoryError → Erklärung `speicher`); das konnte nicht im Browser nachgestellt werden. Der Desktop-Runner ist laut Kopfkommentar nur für die Entwicklung gedacht.
+
+**G-04 · 2.1 Vorhersage · Freitext-Toleranz bei Listen und Wahrheitswerten** — Verdacht
+- `Prediction._normalize` entfernt keine Leerzeichen innerhalb von Listen (`[1,2]` ≠ `[1, 2]`) und unterscheidet `true`/`True`. Zurzeit hat keine Freitext-Vorhersage ein solches Ziel (k01_m02 und k03_m01 fragen nach Zahlen), daher heute ohne Wirkung.
+
+**G-05 · 2.1 Mutationstest · Ausgaben werden oft nicht geprüft** — kein Handlungsbedarf
+- In 14 Missionen überlebt das Weglassen der letzten `print`-Zeile. Die Aufträge verlangen dort aber Werte in Variablen, keine Ausgabe (geprüft je Auftragstext). Wo eine Ausgabe verlangt ist (k01_m05, k01_m09), prüfen die Tests sie.
+
+---
+
+## 3. Übersichtstabellen
+
+### 3.1 Seed- und Mutationstests je Mission
+
+Vollständige Rohdaten: `qa/ergebnisse/missionen.json`, Tabelle: `qa/ergebnisse/missionen_vorher.txt` / `missionen_nachher.txt`.
+
+| Kennzahl | Wert |
+|---|---|
+| Missionen gesamt (de + en) | 75 (24 Vorhersage-/Klickaufgaben, 51 Code-/Parsons-Aufgaben) |
+| Musterlösungen × 200 Seeds | 51 × 200 = 10 200 Läufe, **0 Fehlschläge** |
+| automatisch erzeugte Fehllösungen (Mutanten) | 648, davon 618 abgelehnt (95,4 %), je Mutant 4 Seeds |
+| überlebende Mutanten | 30 – davon 15 „Ausgabezeile weggelassen“ (G-05, Auftrag verlangt keine Ausgabe), 10 gleichwertig (z. B. `range(0, …)` bei Multiplikation, `>=` beim Maximum, `except: pass` statt `return None`, k00_m02 fester Text ist die Aufgabe), 4 echte Testlücken behoben (M-02 ×3, G-02), 1 in Parsons-Zeile (k02_m07, Zahl für Lernende nicht änderbar) |
+| „print statt return“ (ab Kapitel 5) | alle abgelehnt außer k07_m03 (gleichwertig: Funktion liefert dort ohnehin None) |
+| „fest eingetragen“ in **Live-Einsätzen** | 11/11 abgelehnt |
+| alternative richtige Lösungen (umbenannt, while statt for, Zwischenvariable, Kommentare) | 84 Varianten, je 20 Seeds, **alle akzeptiert** |
+| Schrittlimit | höchster Verbrauch 174 von 3000 (k03_m08); alle Musterlösungen < 6 % des Limits |
+| Parsons | 7/7 lösbar, 0 Ablenker versehentlich richtig (an jeder Position geprüft), gültige Nachbartausche werden über die Tests akzeptiert |
+| Vorhersagen | 19; bei allen Auswahlaufgaben passt genau eine Option zum echten Ergebnis (Projektprüfer, Code tatsächlich ausgeführt) |
+
+### 3.2 PRIMM-Abdeckung
+
+Siehe `qa/ergebnisse/didaktik.md` (automatisch). Kurzfassung:
+
+| Kapitel | P | R | I | Mo | Ma | Live | Befund |
+|---|---|---|---|---|---|---|---|
+| 0 Erwachen | ✓ | – | – | ✓ | ✓ | – | M-04 |
+| 1 Notstrom | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | |
+| 2 Radar | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | |
+| 3 Abwehr | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | |
+| 4 Mutterschiff | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | |
+| 5 Werkzeugkasten | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | |
+| 6 Daten-Forensik | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | |
+| 7 Sensordaten | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | |
+| Finale | ✓ | – | ✓ | – | ✓ | 4× | M-04 |
+
+### 3.3 Fehlvorstellungen → Missionen
+
+Alle 11 Fehlvorstellungen aus `docs/didaktik.md` §4 werden von mindestens einer Mission adressiert. „print statt return“ (k05_m03, k05_m04), „Index ab 1“ (k04_m01, k04_m04) und „off by one“ (k03_m05, k03_m08) sind inzwischen gebaut und nicht mehr „geplant“. Jede Mission nennt eine Fehlvorstellung (42 verschiedene Schlüssel). Die vollständige Zuordnung steht in `qa/ergebnisse/didaktik.md`.
+
+### 3.4 Schwierigkeitskurve
+
+Siehe `qa/ergebnisse/didaktik.md` (Balken je Mission, markierte Sprünge und Plateaus). Sprünge: k02_m09, k03_m07, k04_m05, k04_m09, k05_m08, k06_m05, k06_m08, k07_m07, k07_m08, fin_m05. Die drei größten (≥ +8) stehen in M-05. Die übrigen liegen an Live- und Make-Aufgaben am Kapitelende, wo ein Anstieg gewollt ist.
+
+### 3.5 Browser-Matrix
+
+| Profil | Art | Ergebnis |
+|---|---|---|
+| Chrome (Desktop) | Playwright Chromium | siehe Abschnitt 6 |
+| Firefox (Desktop) | Playwright Firefox | siehe Abschnitt 6 |
+| Safari (macOS) | **Emulation**: Playwright WebKit unter Windows | siehe Abschnitt 6 |
+| Chrome Android | **Emulation**: Chromium, Pixel 7 | siehe Abschnitt 6 |
+| Safari iOS | **Emulation**: WebKit, iPhone 15 | siehe Abschnitt 6 |
+| Tablet | **Emulation**: WebKit, iPad | siehe Abschnitt 6 |
+| Edge | nicht getrennt geprüft (Chromium-Basis wie Chrome) | – |
+
+Die E2E-Suite blockiert keine Anfragen, zeichnet aber jede Anfrage an fremde Hosts auf und erwartet null (`tests/e2e/spiel.spec.mjs:126`). Sie sammelt außerdem `pageerror`-Ereignisse.
+
+### 3.6 Rückmeldung bei Anfängerfehlern
+
+33 Fälle, Tabelle mit den echten deutschen Erklärungstexten: `qa/ergebnisse/rueckmeldung.md`. Vorher 30/33 korrekt (S-03, G-01, G-03), nachher siehe Abschnitt 6. Bewertung der Texte: Sie sind kurz, in Du-Form und nennen die Zeile. Fachbegriffe wie „Typ str“ setzen Kapitel 1 voraus. Keiner der Texte verrät die Lösung, sie geben nur die Richtung vor. „Meintest du …?“ kommt bei Tippfehlern in Variablen, bei Groß-/Kleinschreibung und jetzt auch bei Methoden.
+
+---
+
+## 4. Was nicht geprüft werden konnte (und warum)
+
+Der Prüfzeitraum war auf eine Stunde begrenzt. Dadurch blieb Folgendes offen:
+
+- **Echte Geräte:** kein Mac, kein iPhone, kein Android-Gerät. Nur Playwright-Emulation; WebKit unter Windows ist nicht identisch mit Safari.
+- **Ladezeiten** beim ersten und zweiten Start sowie Speicherverlauf über ein ganzes Kapitel im Browser: nicht gemessen. Der Speicher nach 20 Abbrüchen wurde nur in der Python-Laufzeit geprüft, ohne Browser. Messwerte gibt es nur, wenn `psutil` installiert ist.
+- **Speicherstand** (ältere Version, beschädigte Datei, gelöschter Browserspeicher): nur über die vorhandenen GUT-Tests `tests/unit/test_save.gd`, nicht zusätzlich von Hand.
+- **Lehrkraft-Werkzeug:** Signaturprüfung und Ähnlichkeit sind nur über die vorhandenen Unittests abgedeckt (gültig, manipuliert, falscher Schlüssel, umbenannt, hart kodiert). Nicht erstellt: eine Quote falscher Treffer bei der Ähnlichkeitsprüfung mit vielen unabhängigen Lösungen, ein Test mit Exporten älterer Spielversionen und ein Vergleich Spiel ↔ Werkzeug über alle Musterlösungen.
+- **Pseudo-Sprache (+40 % Textlänge), WCAG-Kontraste, Tastaturbedienung, Schriftskalierung:** nicht geprüft.
+- **Texte (Rechtschreibung, Verständlichkeit, gendergerechte Ansprache):** nur Stichproben. Die Namen von Story und Welt wurden per Skript auf Einheitlichkeit geprüft: PEP-8, ZEN, Dr. Pip, Anaconda-Syndikat, Freigabestufe, Simulator, Live-Einsatz, alle einheitlich. Die Zen-of-Python-Zitate stimmen wörtlich (5 Zitate).
+- **Story-Zeitlinie** und Überspringbarkeit: nicht systematisch geprüft.
+
+## 5. Praxistest
+
+Leitfaden: [praxistest.md](praxistest.md). Automatische Prüfungen ersetzen ihn nicht.
+
+## 6. Nachprüfung nach Phase 3
+
+*(wird nach den Behebungen ergänzt)*

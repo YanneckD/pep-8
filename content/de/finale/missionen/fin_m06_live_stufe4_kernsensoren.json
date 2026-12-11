@@ -26,7 +26,7 @@
 	"hinweise": [
 		"Zerlege jede Meldung mit split(\";\"). teile[0] ist der Sensor, teile[1] der Wert als Text.",
 		"Wandle den Wert in einem try-Block um. Hänge den Sensor nur an, wenn der Wert über 90 liegt und er noch nicht in der Liste steht.",
-		"        teile = meldung.split(\";\")\n        try:\n            wert = int(teile[1])\n            if wert > 90 and teile[0] not in sensoren:\n                sensoren.append(teile[0])\n        except ValueError:"
+		"def ueberhitzt(meldungen):\n    sensoren = []\n    for meldung in meldungen:\n        teile = meldung.split(\";\")\n        try:\n            wert = int(teile[1])\n            if wert > 90 and teile[0] not in sensoren:\n                sensoren.append(teile[0])\n        except ValueError:\n            print(\"Störung:\", meldung)\n    return sensoren"
 	],
 	"einsatz": {
 		"wellen": 8
