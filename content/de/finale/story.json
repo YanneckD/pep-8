@@ -59,6 +59,20 @@
 			}
 		]
 	},
+	"fin_funkpause": {
+		"art": "funk",
+		"titel": "Funkpause",
+		"zeilen": [
+			{
+				"sprecher": "system",
+				"text": "Angriffswelle abgewehrt · Nächste Welle in 90 Sekunden"
+			},
+			{
+				"sprecher": "zen",
+				"text": "Kurz durchatmen, {name}. Auf dem Kanal von Modul 9 kommt etwas herein. Lies mit, bevor der Bordcomputer es zeigt."
+			}
+		]
+	},
 	"fin_stufe3": {
 		"art": "szene",
 		"titel": "Stufe 3: Angriffsplan",

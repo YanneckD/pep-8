@@ -20,4 +20,10 @@ def pruefe(fall, lauf):
         return f"Bei {a} ist emp_dabei = {dabei!r}. Erwartet wird {'EMP' in a}."
     if anzahl != a.count("EMP"):
         return f"Bei {a} ist anzahl_emp = {anzahl}. Erwartet wird {a.count('EMP')}."
+    soll = f"{a.count('EMP')}/{len(a)}"
+    meldung = lauf.variable("meldung")
+    if meldung != soll:
+        if isinstance(meldung, str) and "{" in meldung:
+            return f"meldung ist {meldung!r}. Fehlt das f vor dem Text? Erst dann setzt Python die Werte ein."
+        return f"Bei {a} ist meldung = {meldung!r}. Erwartet wird {soll!r}."
     return None

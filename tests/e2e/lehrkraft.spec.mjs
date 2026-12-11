@@ -102,6 +102,7 @@ test.describe("Lehrkraft-Werkzeug", () => {
 		const csv = await (await download.createReadStream()).toArray();
 		const text = Buffer.concat(csv).toString("utf8");
 		expect(text).toContain("NOVA;9B;gueltig");
+		expect(text).toContain("Lagebeurteilung zutreffend;Lagebeurteilung gesamt;Effizient;Herausforderungen erstellt;Herausforderungen gelöst");
 		await page.screenshot({ path: info.outputPath("uebersicht.png"), fullPage: true });
 
 		// 6 Ähnlichkeit: beide Lösungen gleich -> Paar gefunden

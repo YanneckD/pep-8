@@ -99,10 +99,11 @@ Das Spiel läuft auf beiden. Unterschiede:
 
 | Daten | Ort | Wer sieht sie |
 |---|---|---|
-| Spielstand (Fortschritt, Code, Punkte) | im Browser des Geräts: IndexedDB unter der Adresse des Spiels (Godot `user://spielstand.json`) | nur dieses Gerät bzw. dieses Browser-Profil |
+| Spielstand (Fortschritt, Code, Sterne, Werkzeugkasten, geladene Herausforderungen) | im Browser des Geräts: IndexedDB unter der Adresse des Spiels (Godot `user://spielstand.json`) | nur dieses Gerät bzw. dieses Browser-Profil |
 | Sicherungskopie des Spielstands | Datei, die die Person selbst herunterlädt (Profil → Sicherung) | wer die Datei hat |
 | Abgabe für die Lehrkraft | Datei `pep8_<klasse>_<pseudonym>_<datum>.pep8`, die die Person herunterlädt und auf dem schulüblichen Weg abgibt (Lernplattform, Mail, USB) | Lehrkraft |
 | Klassenliste der Lehrkraft (Pseudonyme, Geheimnisse der Schlüssel) | im Browser der Lehrkraft: `localStorage` unter der Adresse des Lehrkraft-Werkzeugs; Sicherung als Datei `pep8_klasse_<name>.json` | nur die Lehrkraft |
+| Herausforderung (`herausforderung_<titel>.pep8h`) | Datei, die die Person selbst erzeugt und an Mitschülerinnen und Mitschüler weitergibt. Inhalt: Titel, Beschreibung, Testfälle, Spielname; **ohne** Referenzlösung | wer die Datei bekommt |
 | Eingelesene Abgaben im Lehrkraft-Werkzeug | im Speicher der geöffneten Seite und in `localStorage` | nur die Lehrkraft |
 
 - **Pseudonyme:** Schülerinnen und Schüler werden nur mit Pseudonymen geführt, z. B. „NOVA“ oder „VEGA12“. Die Zuordnung zu echten Namen führt die Lehrkraft außerhalb des Spiels, z. B. auf Papier oder in der Notenverwaltung.

@@ -17,7 +17,9 @@ func _ready() -> void:
 	var v := VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_theme_constant_override("separation", 10)
-	scroll.add_child(Ui.margin(v, 16))
+	var framed := Ui.margin(v, 16)
+	framed.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(framed)
 	var head := HBoxContainer.new()
 	v.add_child(head)
 	var back := Ui.button(Ui.t("mission.zurueck", "◀ Zurück"), func() -> void: main.open_station())

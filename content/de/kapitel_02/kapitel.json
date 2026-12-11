@@ -22,5 +22,9 @@
 		"k02_m07_parsons_kennung",
 		"k02_m08_schreiben_schild",
 		"k02_m09_live_radarwache"
+	],
+	"varianten": [
+		"k02_m04b_reparatur_gleich",
+		"k02_m05b_reparatur_grenze"
 	]
 }

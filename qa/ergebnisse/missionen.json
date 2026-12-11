@@ -603,40 +603,34 @@
   "probleme": [],
   "mutanten": {
    "weglassen": [
-    1,
-    2
+    5,
+    5
    ],
    "konstante": [
-    4,
-    4
+    6,
+    6
    ],
    "vergleich": [
-    2,
-    2
+    3,
+    3
    ],
    "logik": [
-    1,
-    1
+    2,
+    2
    ],
    "fest": [
     1,
     1
    ]
   },
-  "ueberlebende": [
-   {
-    "art": "weglassen",
-    "zeile": 3,
-    "code": "schild_an = bedrohung > 50 and energie >= 20\npass\n"
-   }
-  ],
+  "ueberlebende": [],
   "alternativen": {
    "format": true
   },
   "vorgriffe": {},
   "seeds": 200,
   "seed_fehler": 0,
-  "schritte_max": 2,
+  "schritte_max": 3,
   "schrittlimit": 3000,
   "hinweis3_allein": true
  },
@@ -679,6 +673,92 @@
   "seed_fehler": 0,
   "schritte_max": 3,
   "schrittlimit": 2000,
+  "hinweis3_allein": true
+ },
+ {
+  "sprache": "de",
+  "kapitel": 2,
+  "id": "k02_m04b_reparatur_gleich",
+  "typ": "reparatur",
+  "modus": "simulator",
+  "primm": "investigate",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    3,
+    4
+   ],
+   "konstante": [
+    2,
+    2
+   ],
+   "vergleich": [
+    1,
+    1
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [
+   {
+    "art": "weglassen",
+    "zeile": 6,
+    "code": "if andockcode == 2468:\n    tor = 'offen'\nelse:\n    tor = 'zu'\npass\n"
+   }
+  ],
+  "alternativen": {
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 3,
+  "schrittlimit": 3000,
+  "hinweis3_allein": true
+ },
+ {
+  "sprache": "de",
+  "kapitel": 2,
+  "id": "k02_m05b_reparatur_grenze",
+  "typ": "reparatur",
+  "modus": "simulator",
+  "primm": "modify",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    3,
+    4
+   ],
+   "konstante": [
+    2,
+    2
+   ],
+   "vergleich": [
+    1,
+    1
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [
+   {
+    "art": "weglassen",
+    "zeile": 6,
+    "code": "if temperatur >= 80:\n    kuehlung = 'an'\nelse:\n    kuehlung = 'aus'\npass\n"
+   }
+  ],
+  "alternativen": {
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 3,
+  "schrittlimit": 3000,
   "hinweis3_allein": true
  },
  {
@@ -974,6 +1054,93 @@
  },
  {
   "sprache": "de",
+  "kapitel": 3,
+  "id": "k03_m04b_reparatur_endlos",
+  "typ": "reparatur",
+  "modus": "simulator",
+  "primm": "investigate",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    4,
+    5
+   ],
+   "konstante": [
+    8,
+    8
+   ],
+   "vergleich": [
+    1,
+    1
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [
+   {
+    "art": "weglassen",
+    "zeile": 6,
+    "code": "ladungen = 0\nwhile akku < 100:\n    ladungen = ladungen + 1\n    akku = akku + 15\npass\n"
+   }
+  ],
+  "alternativen": {
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 24,
+  "schrittlimit": 3000,
+  "hinweis3_allein": null
+ },
+ {
+  "sprache": "de",
+  "kapitel": 3,
+  "id": "k03_m05b_reparatur_startwert",
+  "typ": "reparatur",
+  "modus": "simulator",
+  "primm": "modify",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    3,
+    4
+   ],
+   "konstante": [
+    4,
+    4
+   ],
+   "bereich": [
+    2,
+    2
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [
+   {
+    "art": "weglassen",
+    "zeile": 5,
+    "code": "signal = 1\nfor stufe in range(stufen):\n    signal = signal * 2\npass\n"
+   }
+  ],
+  "alternativen": {
+   "while": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 27,
+  "schrittlimit": 3000,
+  "hinweis3_allein": false
+ },
+ {
+  "sprache": "de",
   "kapitel": 4,
   "id": "k04_m01_vorhersage_index",
   "typ": "vorhersage",
@@ -1104,8 +1271,8 @@
   "probleme": [],
   "mutanten": {
    "weglassen": [
-    5,
-    6
+    6,
+    7
    ],
    "konstante": [
     4,
@@ -1123,8 +1290,8 @@
   "ueberlebende": [
    {
     "art": "weglassen",
-    "zeile": 7,
-    "code": "emp_dabei = 'EMP' in angriffe\nanzahl_emp = 0\nfor angriff in angriffe:\n    if angriff == 'EMP':\n        anzahl_emp = anzahl_emp + 1\npass\n"
+    "zeile": 8,
+    "code": "emp_dabei = 'EMP' in angriffe\nanzahl_emp = 0\nfor angriff in angriffe:\n    if angriff == 'EMP':\n        anzahl_emp = anzahl_emp + 1\nmeldung = f'{anzahl_emp}/{len(angriffe)}'\npass\n"
    }
   ],
   "alternativen": {
@@ -1133,7 +1300,7 @@
   "vorgriffe": {},
   "seeds": 200,
   "seed_fehler": 0,
-  "schritte_max": 26,
+  "schritte_max": 27,
   "schrittlimit": 3000,
   "hinweis3_allein": true
  },
@@ -1261,6 +1428,45 @@
   "seeds": 200,
   "seed_fehler": 0,
   "schritte_max": 78,
+  "schrittlimit": 3000,
+  "hinweis3_allein": true
+ },
+ {
+  "sprache": "de",
+  "kapitel": 4,
+  "id": "k04_m04b_reparatur_index",
+  "typ": "reparatur",
+  "modus": "simulator",
+  "primm": "investigate",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    2,
+    3
+   ],
+   "konstante": [
+    4,
+    4
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [
+   {
+    "art": "weglassen",
+    "zeile": 4,
+    "code": "erster = funksprueche[0]\nletzter = funksprueche[len(funksprueche) - 1]\npass\n"
+   }
+  ],
+  "alternativen": {
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 3,
   "schrittlimit": 3000,
   "hinweis3_allein": true
  },
@@ -1536,6 +1742,78 @@
  },
  {
   "sprache": "de",
+  "kapitel": 5,
+  "id": "k05_m04b_reparatur_return",
+  "typ": "reparatur",
+  "modus": "simulator",
+  "primm": "investigate",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    3,
+    3
+   ],
+   "konstante": [
+    4,
+    4
+   ],
+   "print": [
+    1,
+    1
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "umbenennen": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 3,
+  "schrittlimit": 3000,
+  "hinweis3_allein": null
+ },
+ {
+  "sprache": "de",
+  "kapitel": 5,
+  "id": "k05_m05b_reparatur_parameter",
+  "typ": "reparatur",
+  "modus": "simulator",
+  "primm": "modify",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    3,
+    3
+   ],
+   "print": [
+    1,
+    1
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "umbenennen": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 3,
+  "schrittlimit": 3000,
+  "hinweis3_allein": false
+ },
+ {
+  "sprache": "de",
   "kapitel": 6,
   "id": "k06_m01_vorhersage_split",
   "typ": "vorhersage",
@@ -1804,6 +2082,41 @@
  },
  {
   "sprache": "de",
+  "kapitel": 6,
+  "id": "k06_m04b_reparatur_lower",
+  "typ": "reparatur",
+  "modus": "simulator",
+  "primm": "investigate",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    2,
+    2
+   ],
+   "print": [
+    1,
+    1
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "umbenennen": true,
+   "zwischen": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 2,
+  "schrittlimit": 3000,
+  "hinweis3_allein": null
+ },
+ {
+  "sprache": "de",
   "kapitel": 7,
   "id": "k07_m01_vorhersage_abc",
   "typ": "vorhersage",
@@ -1940,8 +2253,16 @@
   "probleme": [],
   "mutanten": {
    "weglassen": [
-    5,
-    5
+    7,
+    7
+   ],
+   "konstante": [
+    3,
+    4
+   ],
+   "vergleich": [
+    1,
+    1
    ],
    "print": [
     2,
@@ -1952,7 +2273,13 @@
     1
    ]
   },
-  "ueberlebende": [],
+  "ueberlebende": [
+   {
+    "art": "konstante",
+    "zeile": 2,
+    "code": "def kanal(daten, nummer):\n    while nummer >= -1:\n        try:\n            wert = daten[nummer]\n            return wert\n        except IndexError:\n            nummer = nummer - 1\n    return 'kein Signal'\n"
+   }
+  ],
   "alternativen": {
    "umbenennen": true,
    "format": true
@@ -1960,9 +2287,9 @@
   "vorgriffe": {},
   "seeds": 200,
   "seed_fehler": 0,
-  "schritte_max": 5,
+  "schritte_max": 45,
   "schrittlimit": 3000,
-  "hinweis3_allein": null
+  "hinweis3_allein": true
  },
  {
   "sprache": "de",
@@ -2119,6 +2446,52 @@
  },
  {
   "sprache": "de",
+  "kapitel": 7,
+  "id": "k07_m03b_reparatur_absturz",
+  "typ": "reparatur",
+  "modus": "simulator",
+  "primm": "investigate",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    3,
+    4
+   ],
+   "print": [
+    1,
+    2
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [
+   {
+    "art": "weglassen",
+    "zeile": 5,
+    "code": "def druck(text):\n    try:\n        return float(text)\n    except ValueError:\n        pass\n"
+   },
+   {
+    "art": "print",
+    "zeile": 5,
+    "code": "def druck(text):\n    try:\n        return float(text)\n    except ValueError:\n        print(None)\n"
+   }
+  ],
+  "alternativen": {
+   "umbenennen": true,
+   "zwischen": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 5,
+  "schrittlimit": 3000,
+  "hinweis3_allein": null
+ },
+ {
+  "sprache": "de",
   "kapitel": 99,
   "id": "fin_m01_vorhersage_kombiniert",
   "typ": "vorhersage",
@@ -2263,6 +2636,23 @@
  {
   "sprache": "de",
   "kapitel": 99,
+  "id": "fin_m04p_vorhersage_funkpause",
+  "typ": "vorhersage",
+  "modus": "simulator",
+  "primm": "predict",
+  "probleme": [],
+  "mutanten": {},
+  "ueberlebende": [],
+  "alternativen": {},
+  "vorgriffe": {
+   "startcode": [
+    ".upper() (Methode, nicht in kapitel.json)"
+   ]
+  }
+ },
+ {
+  "sprache": "de",
+  "kapitel": 99,
   "id": "fin_m05_live_stufe3_angriffsplan",
   "typ": "schreiben",
   "modus": "live",
@@ -2270,16 +2660,125 @@
   "probleme": [],
   "mutanten": {
    "weglassen": [
-    14,
-    14
+    18,
+    18
    ],
    "vergleich": [
     3,
     3
    ],
    "print": [
+    6,
+    6
+   ],
+   "konstante": [
+    2,
+    2
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [],
+  "alternativen": {
+   "umbenennen": true,
+   "zwischen": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 73,
+  "schrittlimit": 4000,
+  "hinweis3_allein": false
+ },
+ {
+  "sprache": "de",
+  "kapitel": 99,
+  "id": "fin_m06_live_stufe4_kernsensoren",
+  "typ": "schreiben",
+  "modus": "live",
+  "primm": "make",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
+    11,
+    12
+   ],
+   "print": [
+    2,
+    3
+   ],
+   "konstante": [
+    8,
+    8
+   ],
+   "vergleich": [
+    1,
+    1
+   ],
+   "logik": [
+    1,
+    1
+   ],
+   "fest": [
+    1,
+    1
+   ]
+  },
+  "ueberlebende": [
+   {
+    "art": "weglassen",
+    "zeile": 6,
+    "code": "def messwert(text):\n    try:\n        return int(text)\n    except ValueError:\n        pass\n\ndef ueberhitzt(meldungen):\n    sensoren = []\n    for meldung in meldungen:\n        teile = meldung.split(';')\n        wert = messwert(teile[1])\n        if wert is not None and wert > 90 and (teile[0] not in sensoren):\n            sensoren.append(teile[0])\n    return sensoren\n"
+   },
+   {
+    "art": "print",
+    "zeile": 6,
+    "code": "def messwert(text):\n    try:\n        return int(text)\n    except ValueError:\n        print(None)\n\ndef ueberhitzt(meldungen):\n    sensoren = []\n    for meldung in meldungen:\n        teile = meldung.split(';')\n        wert = messwert(teile[1])\n        if wert is not None and wert > 90 and (teile[0] not in sensoren):\n            sensoren.append(teile[0])\n    return sensoren\n"
+   }
+  ],
+  "alternativen": {
+   "umbenennen": true,
+   "zwischen": true,
+   "format": true
+  },
+  "vorgriffe": {},
+  "im_auftrag_eingefuehrt": {
+   "musterloesung": [
+    "is (nie eingeführt)"
+   ],
+   "hinweis3": [
+    "is (nie eingeführt)"
+   ]
+  },
+  "seeds": 200,
+  "seed_fehler": 0,
+  "schritte_max": 91,
+  "schrittlimit": 4000,
+  "hinweis3_allein": false
+ },
+ {
+  "sprache": "de",
+  "kapitel": 99,
+  "id": "fin_m02b_reparatur_kernzugang",
+  "typ": "reparatur",
+  "modus": "simulator",
+  "primm": "investigate",
+  "probleme": [],
+  "mutanten": {
+   "weglassen": [
     5,
     5
+   ],
+   "vergleich": [
+    1,
+    1
+   ],
+   "print": [
+    2,
+    2
    ],
    "fest": [
     1,
@@ -2294,60 +2793,8 @@
   "vorgriffe": {},
   "seeds": 200,
   "seed_fehler": 0,
-  "schritte_max": 73,
-  "schrittlimit": 4000,
-  "hinweis3_allein": null
- },
- {
-  "sprache": "de",
-  "kapitel": 99,
-  "id": "fin_m06_live_stufe4_kernsensoren",
-  "typ": "schreiben",
-  "modus": "live",
-  "primm": "make",
-  "probleme": [],
-  "mutanten": {
-   "weglassen": [
-    9,
-    10
-   ],
-   "konstante": [
-    8,
-    8
-   ],
-   "vergleich": [
-    1,
-    1
-   ],
-   "logik": [
-    1,
-    1
-   ],
-   "print": [
-    1,
-    1
-   ],
-   "fest": [
-    1,
-    1
-   ]
-  },
-  "ueberlebende": [
-   {
-    "art": "weglassen",
-    "zeile": 10,
-    "code": "def ueberhitzt(meldungen):\n    sensoren = []\n    for meldung in meldungen:\n        teile = meldung.split(';')\n        try:\n            wert = int(teile[1])\n            if wert > 90 and teile[0] not in sensoren:\n                sensoren.append(teile[0])\n        except ValueError:\n            pass\n    return sensoren\n"
-   }
-  ],
-  "alternativen": {
-   "umbenennen": true,
-   "format": true
-  },
-  "vorgriffe": {},
-  "seeds": 200,
-  "seed_fehler": 0,
-  "schritte_max": 72,
-  "schrittlimit": 4000,
+  "schritte_max": 15,
+  "schrittlimit": 3000,
   "hinweis3_allein": true
  },
  {

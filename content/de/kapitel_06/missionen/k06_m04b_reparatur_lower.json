@@ -1,0 +1,31 @@
+{
+	"id": "k06_m04b_reparatur_lower",
+	"kapitel": 6,
+	"titel": "Wiederholung: Wartung, WARTUNG, wartung",
+	"primm_phase": "investigate",
+	"typ": "reparatur",
+	"modus": "simulator",
+	"lernziel": "Texte unabhängig von der Groß- und Kleinschreibung vergleichen",
+	"fehlvorstellung": "vergleich_ignoriert_gross",
+	"auftrag": "Dr. Pips Werkzeug von_wartung(zeile) soll melden, ob eine Protokollzeile mit dem Wort „wartung“ beginnt, egal ob groß oder klein geschrieben. Die Station ruft es für jede Zeile auf und erwartet True oder False. Viele Wartungszeilen rutschen durch. Repariere das Werkzeug.",
+	"bezeichner": {},
+	"startcode": "def von_wartung(zeile):\n    return zeile.startswith(\"wartung\")\n",
+	"musterloesung": "def von_wartung(zeile):\n    return zeile.lower().startswith(\"wartung\")\n",
+	"tests": "tests/k06_m04b.py",
+	"station_ruft": {
+		"signatur": "von_wartung(zeile)",
+		"beschreibung": "Die Station erwartet True oder False."
+	},
+	"bausteine": [
+		".lower()"
+	],
+	"hinweise": [
+		"Welche Zeilen rutschen durch? Achte auf den ersten Buchstaben.",
+		"Wandle die Zeile zuerst in Kleinbuchstaben um, dann passt das klein geschriebene Suchwort.",
+		"    return zeile.lower().startswith(\"wartung\")"
+	],
+	"visualisierung": {
+		"variablen": true
+	},
+	"ist_variante": true
+}

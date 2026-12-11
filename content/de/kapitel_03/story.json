@@ -90,6 +90,14 @@
 				"text": "Der Schwarm ist zurückgeschlagen, {name}. Du hast Sicherheitsfreigabe Stufe 3."
 			},
 			{
+				"sprecher": "system",
+				"text": "Funkprotokoll · 03:12 · Kurzes Signal an das Syndikat · Absender: INNERHALB der Station"
+			},
+			{
+				"sprecher": "zen",
+				"text": "Genau während des Angriffs hat jemand von der Station aus gefunkt, {name}. Außer dir ist hier niemand wach. Wer hat das Signal gesendet?"
+			},
+			{
 				"sprecher": "zen",
 				"text": "Auf dem Radar erscheint etwas Großes. Das Mutterschiff. Um seine Angriffsfolge zu lesen, brauchen wir Listen."
 			}

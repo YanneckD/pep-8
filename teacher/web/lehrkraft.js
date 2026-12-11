@@ -553,6 +553,9 @@
 			el("th", { scope: "col" }, "Pseudonym"),
 			el("th", { scope: "col" }, "Freigabe"),
 			el("th", { scope: "col" }, "Vorhersagen"),
+			el("th", { scope: "col", title: "Lagebeurteilung vor Live-Einsätzen: zutreffend / abgegeben" }, "Lage"),
+			el("th", { scope: "col", title: "Code-Aufgaben mit höchstens so vielen Schritten wie die Musterlösung" }, "Effizient"),
+			el("th", { scope: "col", title: "Herausforderungen für Mitschülerinnen und Mitschüler: erstellt / gelöst" }, "Herausf."),
 			...spalten.map((m) => el("th", { scope: "col", title: m.titel }, m.kurz))));
 		const tbody = $("uebersicht-tabelle").querySelector("tbody");
 		tbody.replaceChildren(...gueltige.sort((x, y) => x.pseudonym.localeCompare(y.pseudonym)).map((a) => {
@@ -561,17 +564,37 @@
 				el("th", { scope: "row" }, a.pseudonym, a.signatur !== "gueltig" ? " ⚠" : ""),
 				el("td", {}, String(a.payload.freigabe ?? 0)),
 				el("td", {}, vorhersageText(a)),
+				el("td", {}, zusatz(a).lageText),
+				el("td", {}, String(zusatz(a).effizient)),
+				el("td", {}, zusatz(a).herausforderungText),
 				...spalten.map((s) => {
 					const m = nachId[s.id];
 					return el("td", { title: m ? `${s.titel}: ${m.status}, ${m.versuche ?? 0} Versuche, ${m.hinweise ?? 0} Hinweise` : s.titel }, zelle(m));
 				}));
 		}));
-		if (!gueltige.length) tbody.append(el("tr", {}, el("td", { colspan: spalten.length + 3 }, "Noch keine Abgaben eingelesen (Bereich 2).")));
+		if (!gueltige.length) tbody.append(el("tr", {}, el("td", { colspan: spalten.length + 6 }, "Noch keine Abgaben eingelesen (Bereich 2).")));
 	}
 
 	function vorhersagen(a) {
 		const alle = (a.payload.missionen || []).flatMap((m) => (Array.isArray(m.vorhersagen) ? m.vorhersagen : []));
 		return { richtig: alle.filter((v) => v.richtig).length, gesamt: alle.length };
+	}
+
+	// Freiwillige Zusatzziele (Balance-Prüfung): Lagebeurteilung, Effizienz, Herausforderungen.
+	// Ältere Abgaben ohne diese Felder ergeben „–“ bzw. 0.
+	function zusatz(a) {
+		const ms = a.payload.missionen || [];
+		const lage = ms.reduce((s, m) => s + Number(m.lage_beurteilt || 0), 0);
+		const getroffen = ms.reduce((s, m) => s + Number(m.lage_getroffen || 0), 0);
+		const effizient = ms.filter((m) => m.effizient).length;
+		const h = a.payload.herausforderungen || null;
+		return {
+			lage, getroffen, effizient,
+			erstellt: h ? Number(h.erstellt || 0) : 0,
+			geloest: h ? Number(h.geloest || 0) : 0,
+			lageText: lage ? `${getroffen}/${lage}` : "–",
+			herausforderungText: h ? `${Number(h.erstellt || 0)}/${Number(h.geloest || 0)}` : "–",
+		};
 	}
 
 	function vorhersageText(a) {
@@ -621,13 +644,16 @@
 			const t = String(w ?? "");
 			return /[;"\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
 		};
-		const kopf = ["Pseudonym", "Klasse", "Signatur", "Spielstand verändert", "Freigabe", "Nachprüfung abweichend", "Vorhersagen richtig", "Vorhersagen gesamt"];
+		const kopf = ["Pseudonym", "Klasse", "Signatur", "Spielstand verändert", "Freigabe", "Nachprüfung abweichend", "Vorhersagen richtig", "Vorhersagen gesamt",
+			"Lagebeurteilung zutreffend", "Lagebeurteilung gesamt", "Effizient", "Herausforderungen erstellt", "Herausforderungen gelöst"];
 		for (const m of info.liste) kopf.push(`${m.kurz} Status`, `${m.kurz} Versuche`, `${m.kurz} Hinweise`, `${m.kurz} Sterne`);
 		const zeilen = [kopf];
 		for (const a of gueltige) {
 			const nachId = Object.fromEntries((a.payload.missionen || []).map((m) => [m.mission, m]));
 			const z = [a.pseudonym, a.klasse, a.signatur, a.payload.spielstand_manipuliert ? "ja" : "nein", a.payload.freigabe ?? 0,
 				Object.values(a.nachpruefung).filter((w) => w.status === "abweichend").length, vorhersagen(a).richtig, vorhersagen(a).gesamt];
+			const zs = zusatz(a);
+			z.push(zs.getroffen, zs.lage, zs.effizient, zs.erstellt, zs.geloest);
 			for (const m of info.liste) {
 				const e = nachId[m.id];
 				z.push(e?.status ?? "", e?.versuche ?? "", e?.hinweise ?? "", e?.sterne ?? "");

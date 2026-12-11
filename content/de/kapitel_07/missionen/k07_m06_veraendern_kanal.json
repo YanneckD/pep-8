@@ -5,26 +5,28 @@
 	"primm_phase": "modify",
 	"typ": "veraendern",
 	"modus": "simulator",
-	"lernziel": "Einen IndexError abfangen",
+	"lernziel": "Einen IndexError abfangen und mit einer while-Schleife einen Ausweichkanal suchen",
 	"fehlvorstellung": "fehler_beenden_immer",
-	"auftrag": "Die Station ruft kanal(daten, nummer) auf, um einen Sensorkanal abzufragen. Gibt es den Kanal nicht, weil das Syndikat Kanäle abgeschaltet hat, stürzt das Werkzeug ab. Ändere es so, dass es in diesem Fall den Text „kein Signal“ zurückgibt. Die Nummern sind nie negativ.",
+	"auftrag": "Die Station ruft kanal(daten, nummer) auf, um einen Sensorkanal abzufragen. Das Syndikat hat die hinteren Kanäle abgeschaltet: Gibt es den Kanal nicht, stürzt das Werkzeug ab.\nÄndere es so: Ist der Kanal abgeschaltet (IndexError), versuche den Kanal davor, also nummer - 1. Wiederhole das mit einer while-Schleife, solange nummer nicht kleiner als 0 ist. Gibt es gar keinen Kanal, gib den Text „kein Signal“ zurück. Die Nummern sind nie negativ.",
 	"bezeichner": {},
 	"startcode": "def kanal(daten, nummer):\n    wert = daten[nummer]\n    return wert\n",
-	"musterloesung": "def kanal(daten, nummer):\n    try:\n        wert = daten[nummer]\n    except IndexError:\n        return \"kein Signal\"\n    return wert\n",
+	"musterloesung": "def kanal(daten, nummer):\n    while nummer >= 0:\n        try:\n            wert = daten[nummer]\n            return wert\n        except IndexError:\n            nummer = nummer - 1\n    return \"kein Signal\"\n",
 	"tests": "tests/k07_m06.py",
 	"station_ruft": {
 		"signatur": "kanal(daten, nummer)",
 		"beschreibung": "Die Station erwartet den Wert des Kanals oder \"kein Signal\"."
 	},
 	"bausteine": [
+		"while nummer >= 0:",
 		"try:",
 		"except IndexError:",
+		"nummer = nummer - 1",
 		"return \"kein Signal\""
 	],
 	"hinweise": [
-		"Welcher Fehler tritt auf, wenn nummer zu groß ist?",
-		"Setze den Zugriff daten[nummer] in einen try-Block und fange den IndexError ab.",
-		"    try:\n        wert = daten[nummer]\n    except IndexError:\n        return \"kein Signal\""
+		"Welcher Fehler tritt auf, wenn nummer zu groß ist? Fange ihn mit try und except IndexError ab.",
+		"Im except-Zweig verkleinerst du nummer um 1. Die while-Schleife versucht es dann erneut. Vergiss das Verkleinern nicht, sonst läuft die Schleife endlos (wie in Kapitel 3).",
+		"def kanal(daten, nummer):\n    while nummer >= 0:\n        try:\n            wert = daten[nummer]\n            return wert\n        except IndexError:\n            nummer = nummer - 1\n    return \"kein Signal\""
 	],
 	"visualisierung": {
 		"variablen": true

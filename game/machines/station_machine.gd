@@ -7,7 +7,8 @@ extends Machine
 ##   "radar"    "einstufung", optional "kennung", "details": ["signal", ...]
 ##              Ein Objekt auf dem Radarschirm, farbig UND mit Symbol eingestuft.
 ##   "anzeige"  "wert", "form": "schild" | "balken", optional "max" (sonst
-##              automatisch), "einheit", "texte": {"true": .., "false": ..},
+##              automatisch), "einheit", "texte": {"true": .., "false": ..}
+##              bzw. {"<Text>": ..}, "stufen": {"<Text>": 0.0 bis 1.0},
 ##              "zusatz": [{"variable", "name", "einheit"}]
 ##   "band"     "eingang" (Liste), "ausgang" (Liste oder Anzahl der gehaltenen
 ##              Elemente), optional "eingang_name", "ausgang_name", "zusatz"
@@ -245,9 +246,11 @@ func _draw_gauge(area: Rect2) -> void:
 		active = float(v) > 0.0
 		label = "%s %s" % [Machine.fmt(v), unit]
 	elif v != null:
-		label = str(v)
-		active = true
-		frac = 1.0
+		# Textstufen, z. B. "stufen": {"voll": 1.0, "halb": 0.5, "aus": 0.0}
+		var levels: Dictionary = cfg.get("stufen", {})
+		label = str(texts.get(str(v), str(v)))
+		frac = float(levels.get(str(v), 1.0))
+		active = frac > 0.0
 	var has_value := _has(key) and v != null
 	if str(cfg.get("form", "balken")) == "schild":
 		var c := Vector2(area.get_center().x, area.end.y - 18)

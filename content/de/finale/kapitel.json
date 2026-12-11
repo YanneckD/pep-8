@@ -13,7 +13,11 @@
 		"fin_m02_reparatur_kernzugang",
 		"fin_m03_live_stufe1_radar",
 		"fin_m04_live_stufe2_wellen",
+		"fin_m04p_vorhersage_funkpause",
 		"fin_m05_live_stufe3_angriffsplan",
 		"fin_m06_live_stufe4_kernsensoren"
+	],
+	"varianten": [
+		"fin_m02b_reparatur_kernzugang"
 	]
 }

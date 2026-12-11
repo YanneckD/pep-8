@@ -1,0 +1,39 @@
+{
+	"id": "fin_m02b_reparatur_kernzugang",
+	"kapitel": 99,
+	"titel": "Wiederholung: Störungsmelder",
+	"primm_phase": "investigate",
+	"typ": "reparatur",
+	"modus": "simulator",
+	"lernziel": "Einen manipulierten Algorithmus untersuchen: Wann darf eine Funktion in der Schleife zurückkehren und wann erst danach?",
+	"fehlvorstellung": "return_in_schleife",
+	"auftrag": "Die Station ruft stoerung_gefunden(meldungen) auf. Die Funktion soll True zurückgeben, wenn irgendeine Meldung „Störung“ lautet, sonst False. Das Syndikat hat sie manipuliert: Sie schaut nur noch die erste Meldung an. Repariere sie.",
+	"bezeichner": {},
+	"startcode": "def stoerung_gefunden(meldungen):\n    for meldung in meldungen:\n        if meldung == \"Störung\":\n            return True\n        else:\n            return False\n",
+	"musterloesung": "def stoerung_gefunden(meldungen):\n    for meldung in meldungen:\n        if meldung == \"Störung\":\n            return True\n    return False\n",
+	"tests": "tests/fin_m02b.py",
+	"station_ruft": {
+		"signatur": "stoerung_gefunden(meldungen)",
+		"beschreibung": "Die Station erwartet True oder False."
+	},
+	"bausteine": [
+		"return False"
+	],
+	"hinweise": [
+		"Verfolge den Aufruf mit [\"ok\", \"Störung\"] Schritt für Schritt. Wird die zweite Meldung überhaupt angeschaut?",
+		"Eine Störung entscheidet sofort: return True in der Schleife ist richtig. „Keine Störung“ steht aber erst fest, wenn die Schleife fertig ist. Denke auch an die leere Liste.",
+		"def stoerung_gefunden(meldungen):\n    for meldung in meldungen:\n        if meldung == \"Störung\":\n            return True\n    return False"
+	],
+	"visualisierung": {
+		"variablen": true,
+		"maschine": "anzeige",
+		"titel": "Störungsmelder",
+		"wert": "rueckgabe",
+		"form": "schild",
+		"texte": {
+			"true": "Störung erkannt",
+			"false": "alles ruhig"
+		}
+	},
+	"ist_variante": true
+}

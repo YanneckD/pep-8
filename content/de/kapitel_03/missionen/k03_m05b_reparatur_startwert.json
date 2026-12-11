@@ -1,0 +1,43 @@
+{
+	"id": "k03_m05b_reparatur_startwert",
+	"kapitel": 3,
+	"titel": "Wiederholung: Der Verstärker schweigt",
+	"primm_phase": "modify",
+	"typ": "reparatur",
+	"modus": "simulator",
+	"lernziel": "Den Startwert eines Akkumulators richtig wählen",
+	"fehlvorstellung": "startwert_beliebig",
+	"auftrag": "Ein Funksignal der Stärke 1 durchläuft stufen Verstärkerstufen. Jede Stufe verdoppelt das Signal. Das Programm meldet aber immer 0. Repariere es, sodass signal am Ende die richtige Stärke hat. Die Variable stufen stellt die Station bereit.",
+	"bezeichner": {},
+	"startcode": "# stufen wird von der Station bereitgestellt\nsignal = 0\nfor stufe in range(stufen):\n    signal = signal * 2\nprint(\"Signal:\", signal)\n",
+	"musterloesung": "# stufen wird von der Station bereitgestellt\nsignal = 1\nfor stufe in range(stufen):\n    signal = signal * 2\nprint(\"Signal:\", signal)\n",
+	"tests": "tests/k03_m05b.py",
+	"bereitgestellt": [
+		{
+			"name": "stufen",
+			"beschreibung": "Anzahl der Verstärkerstufen (ganze Zahl, kann 0 sein)"
+		}
+	],
+	"bausteine": [
+		"signal = 1"
+	],
+	"hinweise": [
+		"Was müsste herauskommen, wenn es gar keine Stufe gibt?",
+		"Vor der ersten Stufe hat das Signal die Stärke 1. Beim Malnehmen ist der Startwert deshalb 1, nicht 0: 0 mal 2 bleibt 0.",
+		"signal = 1"
+	],
+	"visualisierung": {
+		"variablen": true,
+		"maschine": "anzeige",
+		"titel": "Signalverstärker",
+		"wert": "signal",
+		"zusatz": [
+			{
+				"variable": "stufe",
+				"name": "Stufe",
+				"einheit": ""
+			}
+		]
+	},
+	"ist_variante": true
+}

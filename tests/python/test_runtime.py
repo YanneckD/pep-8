@@ -320,5 +320,37 @@ class TestJson(unittest.TestCase):
         self.assertIn("interner_fehler", json.loads(ausfuehren_json("{kaputt")))
 
 
+class TestHerausforderung(unittest.TestCase):
+    REF = "def abwehr(angriffe):\n    plan = []\n    for a in angriffe:\n        plan.append('Schild' if a == 'Laser' else 'Netz')\n    return plan\n"
+
+    def pruefe(self, code, faelle):
+        return ausfuehren({"aktion": "herausforderung_pruefen", "code": code, "faelle": faelle})
+
+    def test_gueltig(self):
+        e = self.pruefe(self.REF, ['["Laser"]', '[]', '["EMP", "Laser"]'])
+        self.assertTrue(e["ok"])
+        self.assertEqual([f["erwartet"] for f in e["faelle"]], [["Schild"], [], ["Netz", "Schild"]])
+        self.assertEqual(e["faelle"][2]["angriffe"], ["EMP", "Laser"])
+        self.assertEqual(json.loads(e["faelle_json"])[0]["erwartet_text"], "['Schild']")
+
+    def test_zu_wenige_und_ungueltige_faelle(self):
+        self.assertEqual(self.pruefe(self.REF, ['["Laser"]', "[]"])["problem"], "zu_wenige_faelle")
+        e = self.pruefe(self.REF, ['["Laser"]', "[]", "Laser"])
+        self.assertEqual((e["problem"], e["zeile"]), ("fall_ungueltig", 3))
+        self.assertEqual(self.pruefe(self.REF, ['["Laser"]', "[]", "5"])["problem"], "fall_keine_liste")
+        self.assertEqual(self.pruefe(self.REF, ['["Laser"]', "[]", '["Laser"]'])["problem"], "fall_doppelt")
+        # Kein Code in Fällen: literal_eval führt nichts aus
+        self.assertEqual(self.pruefe(self.REF, ['["Laser"]', "[]", "__import__('os').getcwd()"])["problem"], "fall_ungueltig")
+
+    def test_referenz_probleme(self):
+        e = self.pruefe("def abwehr(angriffe):\n    return angriffe[0]\n", ['["Laser"]', "[]", '["EMP"]'])
+        self.assertEqual((e["problem"], e["zeile"]), ("referenz_fehler", 2))
+        self.assertEqual(e["fehler"]["art"], "IndexError")
+        self.assertEqual(self.pruefe("def abwehr(angriffe):\n    print(angriffe)\n", ['[1]', "[]", "[2]"])["problem"], "rueckgabe_none")
+        self.assertEqual(self.pruefe("def abwehr(angriffe):\n    return abwehr\n", ['[1]', "[]", "[2]"])["problem"], "rueckgabe_ungueltig")
+        self.assertEqual(self.pruefe("def abwehr(angriffe):\n    while True:\n        pass\n", ['[1]', "[]", "[2]"])["problem"], "referenz_fehler")
+        self.assertEqual(self.pruefe("import os\ndef abwehr(angriffe):\n    return 1\n", ['[1]', "[]", "[2]"])["problem"], "referenz_fehler")
+
+
 if __name__ == "__main__":
     unittest.main()

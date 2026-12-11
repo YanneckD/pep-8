@@ -38,7 +38,7 @@ Grundsätze für alle Kapitel:
 | 2.5 | Manipulierter Filter | modify | Reparatur | Falscher Grenzwert (`>` statt `>=`), Randfall genau auf der Grenze | Grenzwerte; Randfall 50 bei „ab 50“ |
 | 2.6 | Drei Bedrohungsstufen | modify | Verändern | `elif` ergänzen | Reihenfolge der Bedingungen (die allgemeinere zuerst verschluckt die speziellere) |
 | 2.7 | Kennungen kombinieren | make | Parsons mit Ablenkern | `and`/`or` | „oder“ im Alltagssinn (exklusiv) |
-| 2.8 | Schildsteuerung | make | Schreiben | Schild je nach Bedrohung und Energie | verschachtelte Bedingungen vs. `and` |
+| 2.8 | Schildsteuerung | make | Schreiben | Schild „voll“/„halb“/„aus“ je nach Alarm, Bedrohung und Energie | `or` und `and` in einer `if`-`elif`-Kette |
 | 2.9 | Live: Radarwache | make | Live-Einsatz (Freigabe 2) | Zufällige Objektwellen korrekt einstufen | Randfälle auf Grenzwerten; hart kodierte Kennungen scheitern |
 
 ---
@@ -152,13 +152,14 @@ Grundsätze für alle Kapitel:
 
 ---
 
-## Herausforderungen unter Mitschülerinnen und Mitschülern (geplant)
+## Herausforderungen unter Mitschülerinnen und Mitschülern
 
-**Modus „Angriffssimulation entwerfen“** (ab Kapitel 4):
-1. Eine Person entwirft ein Angriffsmuster aus Liste und Regeln, schreibt dafür eine Referenzabwehr und mindestens drei eigene Testfälle.
-2. Das Spiel prüft, ob die Referenzabwehr die eigenen Testfälle besteht. Nur dann ist die Herausforderung gültig und kann exportiert werden.
-3. Andere Personen importieren die Datei und programmieren eine Abwehr. Ihre Lösung muss die Testfälle der Herausforderung bestehen.
-4. Lernwert: Wer gute Testfälle entwirft, muss das Problem durchdrungen haben (Randfälle!).
+**Modus „Angriffssimulation entwerfen“** (Bildschirm „Herausforderungen“ im Stationsmenü, ab Freigabestufe 5, also nach dem Live-Einsatz in Kapitel 5):
+1. Eine Person denkt sich eine Regel für `abwehr(angriffe)` aus, schreibt dafür eine Referenzlösung und mindestens drei Angriffsfolgen (je Zeile eine Python-Liste, höchstens 12).
+2. Das Spiel führt die Referenz in der Python-Laufzeit auf jeder Folge aus (Aktion `herausforderung_pruefen`, gleiche Schritt- und Zeitgrenzen und Import-Sperre wie Schülercode). Nur wenn sie überall einen einfachen Wert zurückgibt (Zahl, Text, True/False, Listen davon), ist die Herausforderung gültig und kann als Datei gespeichert werden.
+3. Andere Personen laden die Datei und schreiben `abwehr(angriffe)` selbst. Gespielt wird sie als Schreib-Mission im Simulator, ohne Hinweise und ohne Musterlösung. Bestanden ist sie, wenn die Rückgabe bei allen Folgen mit der Referenz übereinstimmt (Kommazahlen mit Toleranz, Tupel gelten als Listen).
+4. Lernwert: Wer gute Folgen auswählt, muss die eigene Regel durchdrungen haben (Randfälle!). Wer löst, erschließt eine Regel aus Beispielen und Gegenbeispielen.
+5. Kein Vergleich: Es gibt weder Punkte noch eine Rangliste, nur „gelöst“. Gelöste Herausforderungen geben keine Abzeichen und keine Freigabe. Die Abgabe für die Lehrkraft enthält nur zwei Zahlen (`herausforderungen: {erstellt, geloest}`).
 
 **Dateiformat** (`.pep8h`, JSON, signiert wie die Abgabe):
 
@@ -176,27 +177,22 @@ Payload:
 ```json
 {
   "autor": "ORION12",
-  "klasse": "9B",
   "titel": "Doppelschlag",
   "beschreibung": "Auf zwei gleiche Angriffe folgt immer ein EMP …",
-  "kapitel": 4,
-  "sprache": "de",
   "funktion": "abwehr",
   "parameter": ["angriffe"],
-  "generator": "def erzeuge(zufall):\n    …\n    return {'angriffe': liste}",
-  "faelle": [
-    {"art": "beispiel", "werte": {"angriffe": ["Laser", "Laser", "EMP"]}},
-    {"art": "rand", "werte": {"angriffe": []}}
-  ],
-  "regeln": "def pruefe(fall, ergebnis):\n    …\n    return None  # oder Rückmeldung",
+  "faelle": "[{\"angriffe\": [\"Laser\", \"Laser\"], \"erwartet\": [\"Spiegel\", \"EMP\"], \"titel\": \"['Laser', 'Laser']\", \"erwartet_text\": \"['Spiegel', 'EMP']\"}, …]",
   "referenz_ok": true,
+  "sprache": "de",
+  "spielversion": "0.1.0",
   "erstellt": "2027-01-15T10:00:00"
 }
 ```
 
-- `generator` und `regeln` sind Python-Code. Er läuft wie alle Tests im Worker und ist dort durch Schritt- und Zeitlimit begrenzt. Die Import-Sperre gilt auch hier.
-- Die Referenzlösung wird **nicht** mitgeliefert, nur `referenz_ok`. Die Lehrkraft kann die Herausforderung im Lehrkraft-Werkzeug erneut prüfen.
-- Umsetzung: neue Aktion `herausforderung_pruefen` in `python/pep8_runtime`, Import über den vorhandenen `SyncProvider` bzw. `LocalFileProvider`.
+- `faelle` ist ein JSON-Text, kein Array: Godot liest jede JSON-Zahl als Kommazahl, der Text bewahrt `1` gegenüber `1.0`. Die erzeugte Testdatei liest ihn mit `json.loads`.
+- Die Referenzlösung steht **nicht** in der Datei.
+- **Abweichung vom ursprünglichen Plan:** Die Datei enthält keinen Zufallsgenerator (`generator`) und keinen eigenen Prüfcode (`regeln`), sondern nur Daten. Eine fremde Datei kann so keinen Code ins Spiel bringen, und die Prüfung bleibt für 13-Jährige durchschaubar („gleiche Rückgabe wie die Referenz“). Zufallsfälle ließen sich später ergänzen, indem die Referenz beim Laden erneut läuft; dafür müsste sie aber mitgeliefert werden.
+- Umsetzung: `python/pep8_runtime/herausforderung.py`, `core/learning/challenge.gd`, `game/screens/challenge_screen.gd`. Die Signatur ordnet eine Datei für die Lehrkraft einer Person zu. Im Spiel wird sie nur als „signiert/unsigniert“ angezeigt, weil fremde Geheimnisse nicht bekannt sind.
 
 ---
 

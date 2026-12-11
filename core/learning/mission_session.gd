@@ -42,7 +42,7 @@ func mode() -> String:
 
 func initial_code() -> String:
 	var saved := str(progress.get("letzter_code", ""))
-	return saved if not saved.is_empty() else mission.start_code
+	return saved if not saved.is_empty() else mission.code_with_tools(Game.toolbox)
 
 
 func save_code(code: String) -> void:
@@ -164,6 +164,10 @@ func _evaluate(code: String, result: Dictionary, counts: bool) -> Dictionary:
 				Game.award_badge("effizient_" + mission.id)
 	if counts:
 		Game.record_submission(mission.id, _submission(code, result, tests, passed))
+	if passed and not mission.tool_name.is_empty():
+		# Werkzeugkasten: die eigene Funktion für später aufbewahren
+		outcome["werkzeug_neu"] = Game.store_tool(mission, code)
+		outcome["werkzeug"] = mission.tool_name
 	if passed:
 		outcome["geloest"] = true
 		Game.mark_solved(mission)

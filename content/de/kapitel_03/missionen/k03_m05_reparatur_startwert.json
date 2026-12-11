@@ -43,5 +43,6 @@
 			"variable": "gesamt",
 			"name": "Drohnen"
 		}
-	}
+	},
+	"variante": "k03_m05b_reparatur_startwert"
 }

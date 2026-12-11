@@ -18,5 +18,8 @@
 		"k07_m07_parsons_gueltig",
 		"k07_m08_schreiben_sensorleser",
 		"k07_m09_live_stoersignal"
+	],
+	"varianten": [
+		"k07_m03b_reparatur_absturz"
 	]
 }

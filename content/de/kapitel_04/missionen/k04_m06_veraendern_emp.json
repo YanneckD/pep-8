@@ -5,12 +5,12 @@
 	"primm_phase": "modify",
 	"typ": "veraendern",
 	"modus": "simulator",
-	"lernziel": "Mit in prüfen, ob ein Element vorkommt, und Vorkommen in einer Schleife zählen",
+	"lernziel": "Mit in prüfen, ob ein Element vorkommt, Vorkommen in einer Schleife zählen und das Ergebnis mit einem f-String melden",
 	"fehlvorstellung": "zaehlen_ohne_akkumulator",
-	"auftrag": "Die Station muss wissen, ob ein EMP-Angriff kommt und wie viele es sind.\n1. Setze emp_dabei auf True, wenn „EMP“ in der Liste vorkommt, sonst auf False. Nutze dafür in.\n2. Zähle in anzahl_emp, wie oft „EMP“ vorkommt.\nDie Liste angriffe stellt das Radar bereit.",
+	"auftrag": "Die Station muss wissen, ob ein EMP-Angriff kommt und wie viele es sind.\n1. Setze emp_dabei auf True, wenn „EMP“ in der Liste vorkommt, sonst auf False. Nutze dafür in.\n2. Zähle in anzahl_emp, wie oft „EMP“ vorkommt.\n3. Speichere in meldung mit einem f-String den Anteil im Format 2/5 (EMP-Angriffe/alle Angriffe). Wie in Kapitel 1: f\"{a}/{b}\" setzt beide Werte ein.\nDie Liste angriffe stellt das Radar bereit.",
 	"bezeichner": {},
-	"startcode": "# angriffe wird vom Radar bereitgestellt (Liste)\nemp_dabei = False\nanzahl_emp = 0\nprint(\"EMP erwartet:\", emp_dabei, \"Anzahl:\", anzahl_emp)\n",
-	"musterloesung": "# angriffe wird vom Radar bereitgestellt (Liste)\nemp_dabei = \"EMP\" in angriffe\nanzahl_emp = 0\nfor angriff in angriffe:\n    if angriff == \"EMP\":\n        anzahl_emp = anzahl_emp + 1\nprint(\"EMP erwartet:\", emp_dabei, \"Anzahl:\", anzahl_emp)\n",
+	"startcode": "# angriffe wird vom Radar bereitgestellt (Liste)\nemp_dabei = False\nanzahl_emp = 0\nmeldung = \"\"\nprint(\"EMP erwartet:\", emp_dabei, \"Anteil:\", meldung)\n",
+	"musterloesung": "# angriffe wird vom Radar bereitgestellt (Liste)\nemp_dabei = \"EMP\" in angriffe\nanzahl_emp = 0\nfor angriff in angriffe:\n    if angriff == \"EMP\":\n        anzahl_emp = anzahl_emp + 1\nmeldung = f\"{anzahl_emp}/{len(angriffe)}\"\nprint(\"EMP erwartet:\", emp_dabei, \"Anteil:\", meldung)\n",
 	"tests": "tests/k04_m06.py",
 	"bereitgestellt": [
 		{
@@ -21,12 +21,15 @@
 	"bausteine": [
 		"in",
 		"for",
-		"+ 1"
+		"+ 1",
+		"f\"\"",
+		"{}",
+		"len()"
 	],
 	"hinweise": [
 		"\"EMP\" in angriffe ist selbst schon True oder False.",
-		"Zum Zählen brauchst du die Schleife: Für jeden Angriff, der \"EMP\" ist, erhöhst du anzahl_emp um 1.",
-		"emp_dabei = \"EMP\" in angriffe\nanzahl_emp = 0\nfor angriff in angriffe:\n    if angriff == \"EMP\":\n        anzahl_emp = anzahl_emp + 1"
+		"Zum Zählen brauchst du die Schleife: Für jeden Angriff, der \"EMP\" ist, erhöhst du anzahl_emp um 1. Die Meldung baust du erst nach der Schleife, wenn die Zahl feststeht: f\"{anzahl_emp}/{len(angriffe)}\".",
+		"emp_dabei = \"EMP\" in angriffe\nanzahl_emp = 0\nfor angriff in angriffe:\n    if angriff == \"EMP\":\n        anzahl_emp = anzahl_emp + 1\nmeldung = f\"{anzahl_emp}/{len(angriffe)}\""
 	],
 	"visualisierung": {
 		"variablen": true

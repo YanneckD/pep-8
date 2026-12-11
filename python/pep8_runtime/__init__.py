@@ -15,6 +15,7 @@ Anfrage (JSON):
     tests           str | None    Quelltext der Testdatei
     texte           {schluessel: text}  übersetzte Meldungen des Testrahmens
     aktion          "ausfuehren" (Standard) | "lehrkraft_*" (siehe lehrkraft.py)
+                    | "herausforderung_pruefen" (siehe herausforderung.py)
 """
 
 from __future__ import annotations
@@ -33,6 +34,10 @@ def ausfuehren(anfrage: dict) -> dict:
         from . import lehrkraft
 
         ergebnis = lehrkraft.bearbeiten(anfrage)
+    elif aktion == "herausforderung_pruefen":
+        from .herausforderung import pruefen as herausforderung_pruefen
+
+        ergebnis = herausforderung_pruefen(anfrage)
     elif anfrage.get("tests"):
         from .pruefung import pruefen
 

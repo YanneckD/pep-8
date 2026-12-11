@@ -162,7 +162,7 @@ Aleven et al. (2003) zeigen in ihrer Übersicht, dass Lernende in interaktiven L
 - Wer ohne Hinweis löst, erhält das Abzeichen „Eigenständig gelöst“. Das ist ein Bonus statt einer Strafe. Im Live-Einsatz ist der erste Hinweis (Denkanstoß) frei und kostet den Stern nicht, damit die vermiedene Hilfesuche nicht in der Leistungssituation zurückkehrt.
 - Bei Vorhersagen gibt es das Abzeichen nur für eine **richtige** Vorhersage. Eine falsche Vorhersage gilt als „abgeglichen“: Die Mission ist erledigt, weil der Abgleich mit der Ausführung das Lernziel ist, aber das Spiel lobt sie nicht als Erfolg.
 - Bei „Zeile anklicken“ nennt das Spiel in den ersten beiden Versuchen nur, **wie viele** der gewählten Zeilen nicht passen. Die Zeilennummern erscheinen erst ab dem dritten Versuch. Sonst ließe sich die Lösung durch Ausschluss erraten, ohne den Code zu lesen.
-- Wer die Lösung aufgedeckt hat, bekommt später eine **Variante** derselben Aufgabe angeboten (in Kapitel 1: 1.5b). Diese Wiederholung ist eine Gelegenheit zum verteilten Üben (vgl. Cepeda et al., 2006), kein Strafpunkt.
+- Wer die Lösung aufgedeckt hat, bekommt später eine **Variante** derselben Aufgabe angeboten. Seit der Balance-Prüfung gibt es zu jeder Reparaturmission eine Variante (1.5b, 2.4b, 2.5b, 3.4b, 3.5b, 4.4b, 5.4b, 5.5b, 6.4b, 7.3b, F.2b): dasselbe Konzept in neuem Zusammenhang, etwa der Startwert 1 beim Malnehmen statt 0 beim Addieren (3.5b) oder „irgendeiner“ statt „alle“ bei `return` in der Schleife (F.2b). Diese Wiederholung ist eine Gelegenheit zum verteilten Üben (vgl. Cepeda et al., 2006), kein Strafpunkt.
 
 ## 8. Verallgemeinerung durch Zufallsdaten
 
@@ -179,6 +179,8 @@ Der Seed jedes Durchlaufs wird gespeichert. Das Lehrkraft-Werkzeug kann jeden La
 
 **Bonusziel Effizienz:** Nach dem Lösen einer Code-Aufgabe vergleicht das Spiel die Ausführungsschritte des eigenen Programms mit denen der Musterlösung auf demselben Beispielfall. Wer höchstens so viele Schritte braucht, erhält das Abzeichen „Effizient“. Das Ziel ist freiwillig und erscheint erst nach dem Lösen, damit es das Lernziel nicht überlagert; es gibt Fortgeschrittenen aber einen Grund, eine gelöste Aufgabe noch einmal umzubauen (Balance-Prüfung, Änderung 3). Gemessen werden Schritte, nie die Zeichenzahl.
 
+**Lagebeurteilung vor dem Live-Einsatz:** Vor dem Start kann man freiwillig tippen, wie viele Wellen der eigene Code hält („alle“, „fast alle“ = 1–2 verloren, „mehr verloren“). Ein Treffer gibt ein ◆ und zählt für das Abzeichen „Lageoffizier“ (ab 5 Treffern); ein falscher Tipp kostet nichts. Die Wette verlangt, vor dem Ausführen über Randfälle nachzudenken: eine Form der Selbsteinschätzung und des Testdenkens, das sonst erst nach dem Scheitern einsetzt. Sie macht zugleich die Vorhersage, das „P“ aus PRIMM, zum Teil des Einsatzes (Balance-Prüfung, Änderung 6).
+
 ## 9. Motivation ohne Ablenkung
 
 Alle Spielelemente sind direkt an Lernhandlungen gekoppelt:
@@ -191,8 +193,14 @@ Es gibt keine Spielinhalte, die man ohne Programmieren erledigen kann: kein Ball
 
 Bezug zur Selbstbestimmungstheorie (Deci & Ryan, 2000; Ryan & Deci, 2000):
 - **Kompetenzerleben:** Die Wirkung des eigenen Codes ist sichtbar, zum Beispiel wenn ein Modul Strom bekommt oder eine Welle gehalten wird. Fortschritt zeigt sich an Freigabestufen und Abzeichen.
-- **Autonomie:** Eigene Lösungswege sind möglich, weil die Tests das Ergebnis prüfen und nicht die Schreibweise. Dazu kommen optionale Inhalte (Logbuch, geheimes Abzeichen für `import this`) und Bestwerte bei den Ausführungsschritten. Optimiert wird nie nach Zeichenzahl, weil das unleserlichen Code belohnen würde.
-- **Soziale Eingebundenheit:** Das Klassenziel zeigt im Lehrkraft-Werkzeug, wie viele Personen ein Ziel gemeinsam erreicht haben. Die Wochen-Simulation gibt allen dieselben Angriffswellen und zeigt ein gemeinsames Klassenergebnis („Die Klasse hat 87 % aller Wellen gehalten“). Eine Rangliste gibt es bewusst nicht; verglichen wird höchstens die Effizienz (Ausführungsschritte). Herausforderungen unter Mitschülerinnen und Mitschülern sind geplant (siehe `content_plan.md`).
+- **Autonomie:** Eigene Lösungswege sind möglich, weil die Tests das Ergebnis prüfen und nicht die Schreibweise. Dazu kommen optionale Ziele: das Bonusziel Effizienz (Ausführungsschritte, nie Zeichenzahl, weil das unleserlichen Code belohnen würde), die Lagebeurteilung, Varianten, das Logbuch und ein geheimes Abzeichen für `import this`.
+- **Eigenes wirkt weiter (Werkzeugkasten):** Die Funktionen `abwehr` (Kapitel 5) und `messwert` (Kapitel 7) werden nach dem Bestehen im Spielstand aufbewahrt. Im Finale stehen sie mit dem Kommentar „Dein Werkzeug aus Kapitel …“ im Startcode statt Dr. Pips Fassung. Das ist der eigentliche Sinn von Funktionen: einmal schreiben, später wiederverwenden. In den Werkzeugkasten kommt nur eine Fassung, die die Tests ihrer Mission bestanden hat; wer die Mission noch nicht bestanden hat, bekommt Pips Fassung. Ein unfertiger früherer Code kann das Finale also nicht blockieren (Balance-Prüfung, Änderung 10).
+- **Soziale Eingebundenheit:** Das Klassenziel zeigt im Lehrkraft-Werkzeug, wie viele Personen ein Ziel gemeinsam erreicht haben. Die Wochen-Simulation gibt allen dieselben Angriffswellen und zeigt ein gemeinsames Klassenergebnis („Die Klasse hat 87 % aller Wellen gehalten“). Eine Rangliste gibt es bewusst nicht; verglichen wird höchstens die Effizienz (Ausführungsschritte).
+- **Herausforderungen unter Mitschülerinnen und Mitschülern** (ab Freigabestufe 5): Wer eine Herausforderung entwirft, denkt sich eine Regel für `abwehr(angriffe)` aus, schreibt eine Referenzlösung und wählt mindestens drei Angriffsfolgen. Die Station berechnet daraus die erwarteten Rückgaben. Wer sie löst, erschließt die Regel aus Beispielen und Gegenbeispielen. Der Lernwert liegt vor allem beim Entwerfen: Gute Fälle auswählen heißt Randfälle suchen, also Testdenken. Damit kein Rangdruck entsteht, gibt es nur „gelöst“, keine Punkte, keine Abzeichen und keinen Vergleich; die Lehrkraft sieht in der Abgabe nur, wie viele Herausforderungen jemand erstellt und gelöst hat. Format und Abweichungen vom Plan stehen in `content_plan.md`.
+
+**Ton:** Kurze, im Code erzeugte Signale für Erfolg, gehaltene und verlorene Wellen, Abzeichen, Hinweise und Funksprüche (abschaltbar, Standard an). Sie sind lernneutral, geben einer gehaltenen Welle aber eine spürbare Rückmeldung. Absichtlich gibt es keine Musik und keine Dauergeräusche, weil sie im Klassenraum stören und das Arbeitsgedächtnis belasten würden.
+
+**Rhythmus:** Die Kapitel 2 bis 7 folgen bewusst demselben PRIMM-Ablauf (vorhersagen, ausführen, reparieren, verändern, selbst schreiben, Live-Einsatz). Die Balance-Prüfung hat empfohlen, ihn aufzubrechen, etwa durch eine eingeschobene Parsons- oder Klick-Aufgabe. Umgesetzt ist das nicht durch eine andere Reihenfolge, sondern durch neue Elemente innerhalb des Ablaufs: Drohnen und Vorhersage-Marker in den Maschinen, die Lagebeurteilung vor dem Einsatz, Varianten, den Werkzeugkasten, einen Funkspruch-Vorhersage-Auftrag im Finale (F.4p) und offene Fragen an den Kapitelenden. Die gleichbleibende Struktur ist eine Stärke für schwächere Lernende (sie wissen, was als Nächstes kommt); die Abwechslung kommt aus dem Inhalt, nicht aus dem Ablauf.
 
 ## 10. Bezug zu Bildungsstandards
 
@@ -202,11 +210,11 @@ Die Kapitel lassen sich den Bildungsstandards Informatik der Gesellschaft für I
 |---|---|---|
 | 0 Erwachen | Algorithmen (Sequenz) | Modellieren und Implementieren; Darstellen und Interpretieren |
 | 1 Notstrom | Information und Daten (Datentypen); Algorithmen | Modellieren und Implementieren; Darstellen und Interpretieren |
-| 2 Radar (geplant) | Algorithmen (Verzweigung); Information und Daten (Wahrheitswerte) | Modellieren und Implementieren; Begründen und Bewerten |
-| 3 Abwehr (geplant) | Algorithmen (Wiederholung) | Modellieren und Implementieren |
-| 4 Angriffsmuster (geplant) | Information und Daten (Listen); Algorithmen | Modellieren und Implementieren; Strukturieren und Vernetzen |
-| 5 Werkzeugkasten (geplant) | Algorithmen (Unterprogramme) | Strukturieren und Vernetzen; Modellieren und Implementieren |
-| 6/7 (geplant) | Information und Daten; Informatik, Mensch und Gesellschaft (Datenauswertung, Angriffe) | Begründen und Bewerten |
+| 2 Radar | Algorithmen (Verzweigung); Information und Daten (Wahrheitswerte) | Modellieren und Implementieren; Begründen und Bewerten |
+| 3 Abwehr | Algorithmen (Wiederholung) | Modellieren und Implementieren |
+| 4 Mutterschiff | Information und Daten (Listen); Algorithmen | Modellieren und Implementieren; Strukturieren und Vernetzen |
+| 5 Werkzeugkasten | Algorithmen (Unterprogramme) | Strukturieren und Vernetzen; Modellieren und Implementieren |
+| 6 Daten-Forensik, 7 Sensordaten | Information und Daten; Informatik, Mensch und Gesellschaft (Datenauswertung, Angriffe) | Begründen und Bewerten |
 
 Die Bezeichnungen der Bereiche entsprechen den GI-Empfehlungen. Die genaue Zuordnung zu einzelnen Kompetenzformulierungen ist **zu prüfen**.
 
@@ -290,10 +298,12 @@ Kapitel 2 setzt die Freigabestufe 1 voraus und endet mit einem Live-Einsatz (Fre
 | 2.2 | Freund oder Feind | Ausführen | Vorhersage mit Schrittmodus | Nur ein Zweig von `if`/`else` läuft | beide Zweige laufen | Im Schrittmodus springt die Markierung sichtbar über den nicht gewählten Zweig. |
 | 2.3 | Welche Zeilen laufen? | Untersuchen | Zeile anklicken | Ausgeführte Zeilen bei gegebenem Wert bestimmen | Einrückung ist bedeutungslos | Der Auftrag nennt ausdrücklich, dass `if`/`else`-Zeilen nicht zählen. So misst die Aufgabe das Zweigverständnis und nicht die Kenntnis der Spur. |
 | 2.4 | Ein Gleichheitszeichen zu wenig | Untersuchen | Reparatur | `=` (Zuweisung) von `==` (Vergleich) unterscheiden | `=` im `if` | Echter Syntaxfehler mit deutscher Erklärung (`syntax_gleich_vergleich`). Die Fehlermeldung ist hier der Lerngegenstand. |
+| 2.4b | Wiederholung: Andockschleuse | Untersuchen | Reparatur (Variante) | `=` von `==` unterscheiden | dieselbe | Nur nach aufgedeckter Lösung bei 2.4. Neuer Zusammenhang (Andockcode), dieselbe Fehlerstelle. |
 | 2.5 | Genau auf der Grenze | Verändern | Reparatur | `>` und `>=` unterscheiden | Grenzwert gehört nicht dazu | Der Fehler tritt nur bei genau 50 auf. Die Randfälle 49, 50 und 51 sind fester Bestandteil der Tests. |
+| 2.5b | Wiederholung: Kühlung ab 80 Grad | Verändern | Reparatur (Variante) | `>` und `>=` unterscheiden | dieselbe | Grenze 80 °C statt Signal 50. |
 | 2.6 | Drei Bedrohungsstufen | Verändern | Verändern | Mehrfachauswahl mit `elif` | Reihenfolge der Bedingungen egal | Grenzfälle 40/41 und 70/71. Die Rückmeldung erkennt die vertauschte Reihenfolge und benennt sie. |
 | 2.7 | Kennung und Signal kombinieren | Selbst schreiben (mit Gerüst) | Parsons mit Ablenkern und Einrückung | `and` einsetzen, Block einrücken | `or` im Alltagssinn („entweder oder“) | Erste Parsons-Aufgabe mit Einrückung. Der `or`-Ablenker scheitert an Fall „richtige Kennung, schwaches Signal“. |
-| 2.8 | Schildsteuerung | Selbst schreiben | Schreiben | Zusammengesetzte Bedingung als `bool` speichern | Vergleich nur in `if` verwendbar | Geprüft wird auch der Typ: `schild_an` muss `True` oder `False` sein. |
+| 2.8 | Schildsteuerung | Selbst schreiben | Schreiben | Zusammengesetzte Bedingung mit `or` und `and` in einer `if`-`elif`-`else`-Kette | Bedingung unvollständig, `or`/`and` falsch verbunden | Drei Stufen „voll“/„halb“/„aus“ mit dem bereitgestellten Wahrheitswert `alarm`. Der Randfall „Alarm ohne Energie“ entlarvt `(alarm or bedrohung > 50) and energie >= 20`. Vorher wurde nur ein `bool` gespeichert; die Balance-Prüfung (Änderung 5) fand das zu nah an 2.6 und zu weit weg von 2.9. Die Mission ist jetzt die Rampe zum Live-Einsatz. |
 | 2.9 | Live-Einsatz: Radarwache | Selbst schreiben | Schreiben, Live-Einsatz (Freigabeprüfung 2) | Mehrstufige Einstufung mit `and`/`or` und Grenzfällen | Lösung gilt nur für das Beispiel | Zufallsobjekte decken jeden Zweig ab, dazu Grenzfälle (Signal 19/20, 120/121 m/s, Kennung 4999/5000). Fest eingetragene Kennungen scheitern. |
 
 ---
@@ -308,7 +318,9 @@ Kapitel 3 setzt die Freigabestufe 2 voraus und endet mit dem Live-Einsatz „Sch
 | 3.2 | Welle für Welle | Ausführen | Vorhersage mit Schrittmodus | Schleifenvariable hat je Durchlauf einen Wert und behält den letzten | Variable merkt sich alle Werte; Endgrenze inklusive | Die Option „1, 2, 3“ greift die Vorstellung einer Variable als Sammelbehälter auf. |
 | 3.3 | Der Trefferzähler | Untersuchen | Zeile anklicken | Muster „Startwert vor, Erhöhen in der Schleife“ | Initialisierung gehört in die Schleife | Die Erklärung beschreibt ausdrücklich, was bei einer Initialisierung in der Schleife passieren würde. |
 | 3.4 | Endlose Abwehr | Untersuchen | Reparatur | Abbruchbedingung einer `while`-Schleife | Die Bedingung wird „von selbst“ falsch | Echte Endlosschleife, die der Bordcomputer abbricht (Schrittlimit). Der Hinweis lenkt den Blick im Schrittmodus auf die unveränderte Variable. |
+| 3.4b | Wiederholung: Endloses Aufladen | Untersuchen | Reparatur (Variante) | Abbruchbedingung einer `while`-Schleife | dieselbe | Hier fehlt die Änderung der Bedingungsvariable ganz (`akku` wächst nicht). |
 | 3.5 | Der Zähler lügt | Verändern | Reparatur | Startwert einer Summe | Startwert ist beliebig | Der Randfall „0 Wellen“ macht den falschen Startwert sofort sichtbar. Die Rückmeldung erkennt „genau eins zu viel“. |
+| 3.5b | Wiederholung: Der Verstärker schweigt | Verändern | Reparatur (Variante) | Startwert eines Akkumulators | dieselbe | Beim Malnehmen ist der Startwert 1: Überträgt, statt eine Regel („immer 0“) auswendig zu lernen. |
 | 3.6 | Jeder zweite Sektor | Verändern | Verändern | `range(start, ende, schritt)` | Endgrenze inklusive (off by one) | Gerade und ungerade Endwerte im Zufall; die Rückmeldung erkennt den fehlenden letzten Sektor. |
 | 3.7 | Schildaufbau | Selbst schreiben (mit Gerüst) | Parsons mit Einrückung | Schleife mit Bedingung im Rumpf | Einrückung ohne Bedeutung | Zwei Einrückungsebenen. Ablenker: `< 50` (Grenzfall 50) und `range(anzahl + 1)` (liest einen Funkspruch zu viel). |
 | 3.8 | Energie über Zeit | Selbst schreiben | Schreiben | `while` mit Zähler und Abbruchbedingung | Abbruch um eins verschoben | Grenzfälle „geht genau auf“ und „reicht nicht einmal“. Der Test verlangt `while`, damit die Aufgabe nicht mit `//` umgangen wird. |
@@ -326,8 +338,9 @@ Kapitel 4 setzt die Freigabestufe 3 voraus und endet mit dem Live-Einsatz „Mut
 | 4.2 | Wie lang ist die Folge? | Ausführen | Vorhersage mit Schrittmodus | `len` und `[-1]` | Länge gleich letzter Index; negativer Index unzulässig | Die Option „3 EMP“ verwechselt Länge und letzten Index. |
 | 4.3 | Frachtliste | Untersuchen | Zeile anklicken | Verändern vs. Lesen einer Liste | `+` verändere die Liste; Lesen verändere sie | Die Falle `neu = fracht + [...]` baut eine neue Liste. Im Schrittmodus bleibt `fracht` dabei sichtbar unverändert. |
 | 4.4 | Falscher Index | Untersuchen | Reparatur | IndexError beheben | Letzter Index ist `len(...)` | Echter IndexError mit deutscher Erklärung; Listen zufälliger Länge, Randfall mit nur einem Element. |
+| 4.4b | Wiederholung: Erster und letzter Funkspruch | Untersuchen | Reparatur (Variante) | Erster und letzter Index | dieselbe | Zwei Fehler: `[1]` statt `[0]` und `len()` statt `len() - 1`. |
 | 4.5 | Passender Schild | Verändern | Verändern | Ergebnisliste mit `append` aufbauen | Liste beim Durchlaufen verändern | Der Test prüft auch, dass `angriffe` unverändert bleibt. Randfall: leere Liste. |
-| 4.6 | Ist ein EMP dabei? | Verändern | Verändern | `in`; Vorkommen zählen | Zählen ohne Akkumulator | Randfälle „kein EMP“ und „leere Folge“. |
+| 4.6 | Ist ein EMP dabei? | Verändern | Verändern | `in`; Vorkommen zählen; Anteil als f-String „2/5“ | Zählen ohne Akkumulator | Randfälle „kein EMP“ und „leere Folge“. Der f-String aus 1.9 kommt hier wieder (verteiltes Üben, Balance-Prüfung Änderung 9); ein vergessenes `f` erkennt die Rückmeldung an den geschweiften Klammern. |
 | 4.7 | Starke Angriffe aussortieren | Selbst schreiben (mit Gerüst) | Parsons mit Einrückung | Filtern in eine neue Liste | `append` gebe eine neue Liste zurück | Ablenker `starke = starke.append(wert)` (führt zu `None`) und `range(staerken)`. |
 | 4.8 | Vorausplanen | Selbst schreiben | Schreiben | Slicing; Nachbarn über Indizes vergleichen | Slicing über das Ende hinaus sei ein Fehler | Randfälle: kürzer als drei, leer, gleiche Werte nicht benachbart. |
 | 4.9 | Live-Einsatz: Mutterschiff | Selbst schreiben | Schreiben, Live-Einsatz (Freigabeprüfung 4) | Liste durchlaufen, Ergebnisliste und Summe | Lösung gilt nur für das Beispiel | Zufällige Folgen; Randfälle leere Folge, einzelner EMP, 15 gleiche Angriffe. |
@@ -346,7 +359,9 @@ Neue Mechanik: Ab der Reparatur 5.4 ruft die **Station** die Funktion der Spiele
 | 5.2 | Der Arbeitsbereich | Ausführen | Vorhersage mit Schrittmodus | Parameter und lokale Variablen | Parameter sind global | Parameter und Variable im Hauptprogramm heißen gleich. Im Schrittmodus stehen beide getrennt nebeneinander. |
 | 5.3 | print oder return? | Untersuchen | Vorhersage (Auswahl) | `print` zeigt an, `return` gibt zurück | `print` statt `return` | Zwei Fassungen desselben Werkzeugs; jede falsche Option entspricht einer Verwechslung. |
 | 5.4 | Schild ohne Wirkung | Untersuchen | Reparatur | `print` durch `return` ersetzen | `print` statt `return` | Die Station ruft auf und bekommt `None`; die Rückmeldung nennt den Wert auf dem Monitor. |
+| 5.4b | Wiederholung: Kühlung ohne Wirkung | Untersuchen | Reparatur (Variante) | `print` durch `return` ersetzen | dieselbe | Neue Rechnung, dieselbe Fehlerstelle. |
 | 5.5 | Fehlender Parameter | Verändern | Reparatur | Parameter und Argumente zuordnen | Anzahl der Argumente egal | Die Station übergibt zwei Werte. Der Fehler wird an der def-Zeile erklärt. Zufällige Kosten entlarven die fest eingetragenen 15 kW. |
+| 5.5b | Wiederholung: Flugzeit | Verändern | Reparatur (Variante) | Parameter und Argumente zuordnen | dieselbe | Division statt Multiplikation; die Rückmeldung erkennt die alte feste 2. |
 | 5.6 | Werkzeug erweitern | Verändern | Verändern | Weiteren Parameter auswerten | — | Wahrheitswert als Parameter; Randfälle 0 Drohnen mit und ohne Schild. |
 | 5.7 | Sortieranlage | Selbst schreiben (mit Gerüst) | Parsons mit Einrückung | Funktion mit Schleife, `return` danach | `return` in der Schleife | Die Einrückung von `return` entscheidet. Ablenker `print(schwere)` und `def` ohne Parameter. |
 | 5.8 | def abwehr(angriffe) | Selbst schreiben | Schreiben | Liste zurückgeben, Funktion wiederverwenden | Rückgabe vs. Ausgabe | Dr. Pips `gegenmassnahme()` ist vorgegeben und wird in der eigenen Funktion aufgerufen. Randfälle: leere Folge, unbekannter Angriff. |
@@ -362,6 +377,7 @@ Kapitel 6 setzt die Freigabestufe 5 voraus. Eine höhere Stufe gibt es nicht, de
 | 6.2 | Unveränderliche Texte | Ausführen | Vorhersage mit Schrittmodus | Text-Methoden liefern neue Texte | Methode verändere den Text | Zeile 2 wirft ihr Ergebnis weg; im Schrittmodus bleibt `kennung` sichtbar gleich. |
 | 6.3 | Verlorene Ergebnisse | Untersuchen | Zeile anklicken | Gespeicherte vs. verlorene Ergebnisse | dieselbe | Die Ausgabe „Warnung in Sektor 4“ zeigt, dass die 4 nie ersetzt wurde. |
 | 6.4 | Groß oder klein? | Untersuchen | Reparatur | Vergleich ohne Groß-/Kleinschreibung | Python ignoriere Großschreibung | Dr. Pips Werkzeug; Zufallszeilen mit gemischter Schreibweise, Randfall leere Zeile. |
+| 6.4b | Wiederholung: Wartung, WARTUNG, wartung | Untersuchen | Reparatur (Variante) | Vergleich ohne Groß-/Kleinschreibung | dieselbe | Mit `startswith` statt `in`; Randfall „Wartung“ nicht am Anfang. |
 | 6.5 | Funkprotokoll filtern | Verändern | Verändern | Filtern mit `startswith` | `in` prüfe den Anfang | Fallen: Absender wird im Text anderer erwähnt; `Drohne-71` beginnt wie `Drohne-7`. |
 | 6.6 | Wer sendete um 03:12? | Selbst schreiben (mit Gerüst) | Parsons mit Einrückung | Treffer sofort zurückgeben, Standardwert danach | `return` des Standardwerts in der Schleife; `split()` ohne Trennzeichen | Ablenker `split()` und `print(teile[1])`. |
 | 6.7 | Verschlüsselte Nachricht | Selbst schreiben | Schreiben | Mehrere `replace` nacheinander | Ergebnis von `replace` nicht gespeichert | Zufällige Nachrichten aus einer Wortliste; Rückmeldung erkennt den unveränderten Text. |
@@ -377,24 +393,27 @@ Kapitel 7 setzt die Freigabestufe 5 voraus und hat wie Kapitel 6 keine Freigabep
 | 7.1 | Was passiert bei „abc“? | Vorhersagen | Vorhersage (Fehlerart) | `int("abc")` führt zu `ValueError` | `int` liefere 0; Verwechslung mit `TypeError` | Die Optionen trennen Typ- und Wertfehler. |
 | 7.2 | Abgefangen | Ausführen | Vorhersage mit Schrittmodus | Ablauf von `try`/`except` | Rest des `try`-Blocks laufe weiter; `except` beende das Programm | Im Schrittmodus sieht man den Sprung aus Zeile 5 in den `except`-Block. |
 | 7.3 | Absturz abfangen | Untersuchen | Reparatur | `try`/`except ValueError` | Fehler beenden immer das Programm | Station ruft mit gestörten Meldungen auf; Randfälle: leere Meldung, Leerzeichen, negative Zahl. |
+| 7.3b | Wiederholung: Kommazahlen-Sensor | Untersuchen | Reparatur (Variante) | `try`/`except ValueError` | dieselbe | Mit `float()`; Randfall „1,5“ (Komma statt Punkt) ist eine Störung. |
 | 7.4 | Zu breit gefangen | Untersuchen | Zeile anklicken | `except` ohne Fehlerart versteckt Tippfehler | `except:` sei sicherer | Ein `NameError` (txt statt text) wird stillschweigend zu `None`. |
 | 7.5 | Mittelwert ohne Daten | Verändern | Verändern | Division durch null vermeiden | Leere Liste vergessen | Prüfung vorher oder `except ZeroDivisionError` sind beide richtig. |
-| 7.6 | Kanal ohne Signal | Verändern | Verändern | `IndexError` abfangen | dieselbe wie 7.3 | Randfälle: Index direkt hinter dem Ende, leere Liste, Kanal mit Wert 0. |
+| 7.6 | Kanal ohne Signal | Verändern | Verändern | `IndexError` abfangen; mit `while` einen Ausweichkanal suchen | dieselbe wie 7.3 | Randfälle: Index direkt hinter dem Ende, leere Liste, Kanal mit Wert 0, Ausweichen über mehrere Kanäle. Die `while`-Schleife aus Kapitel 3 kommt hier wieder, samt der Gefahr einer Endlosschleife, wenn `nummer` nicht verkleinert wird (verteiltes Üben). |
 | 7.7 | Gültige Werte sammeln | Selbst schreiben (mit Gerüst) | Parsons mit Einrückung | `try` in der Schleife | Falsche Fehlerart | Ablenker `except TypeError:` und `append(text)` ohne Umwandlung. |
 | 7.8 | Robuster Sensorleser | Selbst schreiben | Schreiben | Maximum gültiger Werte | Startwert 0 beim Maximum | Randfall nur negative Werte entlarvt den Startwert 0. |
 | 7.9 | Live-Einsatz: Störsignal | Selbst schreiben | Schreiben, Live-Einsatz | Leere, kaputte und extreme Daten | Lösung gilt nur für das Beispiel | Grenzen -50 und 150 eingeschlossen; Messreihen ganz ohne gültigen Wert. |
 
 ## 20. Finale „Stationskern“: Missionen im Einzelnen
 
-Das Finale setzt die Freigabestufe 5 voraus. Es führt keinen neuen Stoff ein, sondern wiederholt die Inhalte aller Kapitel in neuer Kombination (verteiltes Üben, vgl. Cepeda et al., 2006). Nach einer Vorhersage und einer Reparatur folgen vier Live-Einsätze als Abwehrstufen. Jede Stufe greift ein früheres Modul auf, jetzt immer als Funktion, die die Station aufruft. Die Wertung entspricht dem Live-Einsatz (Sterne). Im Lehrkraft-Werkzeug erscheinen die vier Stufen in der Übersicht und im Klassenergebnis der Wochen-Simulation. Die Abschlussszene löst Dr. Pips Verbleib auf, zitiert „Now is better than never.“ und erklärt die Python-Anspielungen der Namen.
+Das Finale setzt die Freigabestufe 5 voraus. Es führt keinen neuen Stoff ein, sondern wiederholt die Inhalte aller Kapitel in neuer Kombination (verteiltes Üben, vgl. Cepeda et al., 2006). Nach einer Vorhersage und einer Reparatur folgen vier Live-Einsätze als Abwehrstufen; zwischen Stufe 2 und 3 liegt eine kurze Vorhersage als Atempause. Jede Stufe greift ein früheres Modul auf, jetzt immer als Funktion, die die Station aufruft. Die Wertung entspricht dem Live-Einsatz (Sterne). Im Lehrkraft-Werkzeug erscheinen die vier Stufen in der Übersicht und im Klassenergebnis der Wochen-Simulation. Die Abschlussszene löst Dr. Pips Verbleib auf, zitiert „Now is better than never.“ und erklärt die Python-Anspielungen der Namen.
 
 | Nr. | Mission | PRIMM | Typ | Lernziel | Adressierte Fehlvorstellung | Begründung der Mechanik |
 |---|---|---|---|---|---|---|
 | F.1 | Alles zusammen | Vorhersagen | Vorhersage (Auswahl) | Funktion, Liste, Schleife, Bedingung und `try` im Zusammenspiel | `except` beende die Schleife | Kurzes Programm, das alle Bausteine verbindet. |
 | F.2 | Manipulierte Kernsperre | Untersuchen | Reparatur | Wann `return` in der Schleife richtig ist | `return` im `else` beendet nach dem ersten Element | Ein richtiger Code öffnet den Kern; Randfälle: falscher Code zuerst, keine Eingabe. |
+| F.2b | Wiederholung: Störungsmelder | Untersuchen | Reparatur (Variante) | Wann `return` in der Schleife richtig ist | dieselbe | Gegenstück zu F.2: „irgendeine Meldung“ statt „alle Codes“. |
 | F.3 | Stufe 1: Radar | Selbst schreiben | Live-Einsatz | Regeln aus Kapitel 2 als Funktion | Lösung gilt nur für das Beispiel | Zufallsobjekte für jeden Zweig, Grenzfälle wie in 2.9. |
 | F.4 | Stufe 2: Drohnenwellen | Selbst schreiben | Live-Einsatz | Summe mit Bedingung im Rumpf (Kapitel 3, 4) | `>` und `>=` verwechselt | Randfälle: genau 10 und 11 Drohnen, leere Wellen, keine Welle. |
-| F.5 | Stufe 3: Angriffsplan | Selbst schreiben | Live-Einsatz | Vorhandene Funktion wiederverwenden, Texte bereinigen (Kapitel 5, 6) | Python ignoriere Großschreibung und Leerzeichen | Dr. Pips `gegenmassnahme()` ist vorgegeben; unordentliche Namen. |
+| F.4p | Funkpause | Vorhersagen | Vorhersage (Auswahl) | `split`, Index und `upper()` verfolgen (Kapitel 4, 6) | `split` liefere Text | Kurze Atempause zwischen zwei Live-Einsätzen mit einer Nachricht von Dr. Pip (Balance-Prüfung, Spannung C6). |
+| F.5 | Stufe 3: Angriffsplan | Selbst schreiben | Live-Einsatz | Vorhandene Funktion wiederverwenden, Texte bereinigen, mit Slicing auf 8 Angriffe begrenzen (Kapitel 4, 5, 6) | Python ignoriere Großschreibung und Leerzeichen | Dr. Pips `gegenmassnahme()` ist vorgegeben; unordentliche Namen. Slicing kam vorher nur in 4.8 vor; der Randfall mit elf Angriffen verlangt `angriffe[:8]`. |
 | F.6 | Stufe 4: Kernsensoren | Selbst schreiben | Live-Einsatz | Zerlegen, robust umwandeln, Liste ohne Doppelte (Kapitel 6, 7) | Lösung gilt nur für das Beispiel | Randfälle: genau 90, nur Störungen, keine Meldungen. |
 
 ---

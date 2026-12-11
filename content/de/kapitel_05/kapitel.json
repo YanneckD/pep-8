@@ -22,5 +22,9 @@
 		"k05_m07_parsons_sortieranlage",
 		"k05_m08_schreiben_abwehr",
 		"k05_m09_live_werkzeugtest"
+	],
+	"varianten": [
+		"k05_m04b_reparatur_return",
+		"k05_m05b_reparatur_parameter"
 	]
 }

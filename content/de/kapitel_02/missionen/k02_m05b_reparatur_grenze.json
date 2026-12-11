@@ -1,0 +1,55 @@
+{
+	"id": "k02_m05b_reparatur_grenze",
+	"kapitel": 2,
+	"titel": "Wiederholung: Kühlung ab 80 Grad",
+	"primm_phase": "modify",
+	"typ": "reparatur",
+	"modus": "simulator",
+	"lernziel": "Randfälle bei Vergleichen: Unterschied zwischen > und >=",
+	"fehlvorstellung": "grenzwert_ausgeschlossen",
+	"auftrag": "Die Kühlung soll ab einer Temperatur von 80 °C anspringen. Bei genau 80 °C bleibt sie aber aus. Finde den Fehler und repariere ihn. Die Variable temperatur (in °C) stellt der Sensor bereit.",
+	"bezeichner": {},
+	"startcode": "# temperatur wird vom Sensor bereitgestellt (in °C)\nif temperatur > 80:\n    kuehlung = \"an\"\nelse:\n    kuehlung = \"aus\"\nprint(kuehlung)\n",
+	"musterloesung": "# temperatur wird vom Sensor bereitgestellt (in °C)\nif temperatur >= 80:\n    kuehlung = \"an\"\nelse:\n    kuehlung = \"aus\"\nprint(kuehlung)\n",
+	"tests": "tests/k02_m05b.py",
+	"bereitgestellt": [
+		{
+			"name": "temperatur",
+			"beschreibung": "Temperatur in °C (ganze Zahl)"
+		}
+	],
+	"bausteine": [
+		">",
+		">=",
+		"<",
+		"<="
+	],
+	"hinweise": [
+		"Probiere die Randwerte aus: 79, 80 und 81.",
+		"„Ab 80“ heißt: 80 gehört dazu. > schließt die Grenze aus, >= schließt sie ein.",
+		"if temperatur >= 80:\n    kuehlung = \"an\"\nelse:\n    kuehlung = \"aus\""
+	],
+	"visualisierung": {
+		"variablen": true,
+		"maschine": "anzeige",
+		"titel": "Kühlung",
+		"wert": "kuehlung",
+		"form": "balken",
+		"stufen": {
+			"an": 1.0,
+			"aus": 0.0
+		},
+		"texte": {
+			"an": "Kühlung an",
+			"aus": "Kühlung aus"
+		},
+		"zusatz": [
+			{
+				"variable": "temperatur",
+				"name": "Temperatur",
+				"einheit": "°C"
+			}
+		]
+	},
+	"ist_variante": true
+}

@@ -1,0 +1,35 @@
+{
+	"id": "k04_m04b_reparatur_index",
+	"kapitel": 4,
+	"titel": "Wiederholung: Erster und letzter Funkspruch",
+	"primm_phase": "investigate",
+	"typ": "reparatur",
+	"modus": "simulator",
+	"lernziel": "Einen IndexError verstehen und das letzte Element richtig ansprechen",
+	"fehlvorstellung": "laenge_gleich_letzter_index",
+	"auftrag": "Die Anzeige soll den ersten und den letzten Funkspruch zeigen. Sie zeigt aber den falschen ersten und stürzt beim letzten ab. Repariere beide Zeilen. Die Liste funksprueche stellt die Station bereit, ihre Länge ändert sich.",
+	"bezeichner": {},
+	"startcode": "# funksprueche wird von der Station bereitgestellt (Liste)\nerster = funksprueche[1]\nletzter = funksprueche[len(funksprueche)]\nprint(erster, \"…\", letzter)\n",
+	"musterloesung": "# funksprueche wird von der Station bereitgestellt (Liste)\nerster = funksprueche[0]\nletzter = funksprueche[len(funksprueche) - 1]\nprint(erster, \"…\", letzter)\n",
+	"tests": "tests/k04_m04b.py",
+	"bereitgestellt": [
+		{
+			"name": "funksprueche",
+			"beschreibung": "Funksprüche der Nacht (Liste von Texten, mindestens ein Element)"
+		}
+	],
+	"bausteine": [
+		"[0]",
+		"- 1",
+		"[-1]"
+	],
+	"hinweise": [
+		"Welchen Index hat das erste Element einer Liste? Und welchen das letzte?",
+		"Python zählt ab 0. Bei 4 Funksprüchen gibt es die Indizes 0 bis 3, der letzte ist len(funksprueche) - 1 oder kurz [-1].",
+		"erster = funksprueche[0]\nletzter = funksprueche[len(funksprueche) - 1]"
+	],
+	"visualisierung": {
+		"variablen": true
+	},
+	"ist_variante": true
+}

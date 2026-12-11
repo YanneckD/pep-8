@@ -108,6 +108,14 @@
 				"text": "Der Notstrom hält, {name}. Lebenserhaltung gesichert. Du hast Sicherheitsfreigabe Stufe 1."
 			},
 			{
+				"sprecher": "system",
+				"text": "Notbeleuchtung Modul 9 · Wartungsluke OFFEN · Letzte Öffnung laut Protokoll: nie"
+			},
+			{
+				"sprecher": "zen",
+				"text": "Merkwürdig, {name}. Modul 9 ist seit Wochen verschlossen, und das Protokoll behauptet, die Luke sei nie geöffnet worden. Wer war dort?"
+			},
+			{
 				"sprecher": "zen",
 				"text": "Als Nächstes muss die Station selbst entscheiden können: Ist genug Energie da oder nicht? Dafür brauchen wir Bedingungen."
 			}

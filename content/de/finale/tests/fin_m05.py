@@ -18,17 +18,18 @@ def unordentlich(zufall, name):
 
 
 def soll(a):
-    return [PLAN.get(x.strip().lower(), "Schild") for x in a]
+    return [PLAN.get(x.strip().lower(), "Schild") for x in a[:8]]
 
 
 def faelle(zufall):
     liste = [fall("beispiel", aufruf=ruft("gegenplan", [" Laser", "EMP ", "RAKETE"]), titel="Folge 1: 3 Angriffe")]
     for i in range(4):
-        n = zufall.randint(3, 10)
+        n = zufall.randint(3, 12)
         liste.append(fall("zufall", aufruf=ruft("gegenplan", [unordentlich(zufall, zufall.choice(NAMEN)) for _ in range(n)]), titel=f"Folge {i + 2}: {n} Angriffe"))
     liste.append(fall("rand", aufruf=ruft("gegenplan", []), titel="Täuschung: keine Angriffe"))
     liste.append(fall("rand", aufruf=ruft("gegenplan", ["  plasma  "]), titel="Unbekannter Angriff"))
     liste.append(fall("rand", aufruf=ruft("gegenplan", ["emp"] * 6), titel="Sechs EMP"))
+    liste.append(fall("rand", aufruf=ruft("gegenplan", ["Laser"] * 8 + [" RAKETE"] * 3), titel="Elf Angriffe: nur acht planen"))
     return liste
 
 
@@ -41,8 +42,10 @@ def pruefe(fall, lauf):
     if not isinstance(r, list):
         return f"gegenplan() gibt {r!r} zurück. Die Station erwartet eine Liste."
     if r != s:
-        if len(r) != len(a):
-            return f"Für {len(a)} Angriffe gibt gegenplan() {len(r)} Gegenmaßnahmen zurück. Für jeden Angriff gehört genau eine hinein."
+        if len(r) != len(s):
+            if len(a) > 8 and len(r) == len(a):
+                return f"Für {len(a)} Angriffe gibt gegenplan() {len(r)} Gegenmaßnahmen zurück. Die Station schafft aber höchstens 8: Plane nur angriffe[:8]."
+            return f"Für {len(a)} Angriffe gibt gegenplan() {len(r)} Gegenmaßnahmen zurück. Erwartet werden {len(s)}, für jeden der ersten 8 Angriffe genau eine."
         if "Schild" in r and r.count("Schild") > s.count("Schild"):
             return f"Bei {a} gibt gegenplan() {r} zurück. Zu oft „Schild“: Werden die Namen vor dem Aufruf mit strip() und lower() bereinigt?"
         return f"Bei {a} gibt gegenplan() {r} zurück. Erwartet wird {s}."

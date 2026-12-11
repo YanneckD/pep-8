@@ -39,6 +39,7 @@ Leitideen:
 | `Python` | `core/python/python_service.gd` | Wählt den `PythonRunner`: `PyodideRunner` (Web) oder `LocalPythonRunner` (Desktop, Entwicklung). Startet früh, meldet den Status. |
 | `Content` | `core/content/content_loader.gd` | Lädt `content/index.json`, Sprache, Kapitel, Missionen, Story, Tests, Fehlertexte; ersetzt Platzhalter `{{name}}` |
 | `Game` | `core/game_state.gd` | Profil, Fortschritt, Sterne, Abzeichen, Freigabestufen, Einstellungen, Wochen-Code; speichert über `SaveService` |
+| `Sfx` | `game/ui/sound_service.gd` | Kurze Töne (Erfolg, Welle gehalten/verloren, Abzeichen, Hinweis, Funkspruch), im Code als `AudioStreamWAV` erzeugt, keine Audiodateien. Abschaltbar (`Game.settings.ton`). |
 | `E2E` | `game/e2e_hooks.gd` | Testschnittstelle, nur aktiv mit `?e2e=1` |
 
 ### `core/`: Logik ohne Darstellung (per GUT getestet)
@@ -49,6 +50,7 @@ Leitideen:
 | `learning/mission_session.gd` | Ablauf einer Mission: Seed, Versuche, Hinweise, Vorhersagen, Lösung aufdecken, Ergebnis in den Fortschritt |
 | `learning/scoring.gd` | Sterne im Live-Einsatz und Eigenständigkeit (Regeln aus `content/regeln.json`) |
 | `learning/prediction.gd` | Auswertung von Vorhersagen (Auswahl/Freitext, Ziel Ausgabe oder Variable) |
+| `learning/challenge.gd` | Herausforderungen: Datei `.pep8h` bauen und lesen, Entwurf über die Python-Aktion `herausforderung_pruefen` prüfen, daraus Testdatei und spielbare `Mission` (`is_challenge`) erzeugen |
 | `learning/error_explainer.gd` | Fehlerschlüssel aus Python → Text aus `content/<sprache>/fehler.json` |
 | `python/python_runner.gd` | Schnittstelle `run(anfrage, hart_ms)`; Implementierungen Pyodide und lokal |
 | `save/save_service.gd` | Spielstand als JSON mit Prüfsumme (SHA-256 über kanonisches JSON) |
@@ -60,7 +62,7 @@ Leitideen:
 ### `game/`: Darstellung
 
 - `main.gd`: Bildschirmwechsel, Story-Einblendungen, Meldungen, URL-Parameter (`?sprache=`, `?szene=systemcheck`, `?e2e=1`, dazu für Tests `&speichern=0`)
-- `screens/`: Start, Profil, Station, Kapitel, Logbuch, Abzeichen, Einstellungen
+- `screens/`: Start, Profil, Station, Kapitel, Logbuch, Abzeichen, Einstellungen, Werkzeugkasten, Herausforderungen
 - `station/station_view.gd`: Stationskarte mit Modulen (prozedural gezeichnet)
 - `mission/mission_screen.gd`: Missionsbildschirm. Bei weniger als 900 px Breite gibt es Reiter (Auftrag, Anzeige, Rückmeldung). Weitere Dateien: `feedback_panel.gd`, `parsons_board.gd`.
 - `editor/`: CodeEdit mit Hervorhebung. Auf Touch-Geräten öffnet sich ein HTML-Textfeld (`web/mobile_editor.js`), weil die Bildschirmtastatur in Godot-Web-Exporten unzuverlässig ist.
@@ -73,11 +75,12 @@ Dieselbe Laufzeit läuft im Browser (Pyodide) und am Desktop (`python/pep8_cli.p
 
 | Modul | Aufgabe |
 |---|---|
-| `__init__.py` | Verteilt Anfragen: normales Ausführen, Prüfen mit Tests, `lehrkraft_*` |
+| `__init__.py` | Verteilt Anfragen: normales Ausführen, Prüfen mit Tests, `lehrkraft_*`, `herausforderung_pruefen` |
 | `ausfuehrung.py` | Kompilieren, Ausführen in eigenem Namensraum, Spur über `sys.settrace`, Schritt- und Zeitlimit, `input()` aus Funksprüchen, Import-Sperre (nur `ERLAUBTE_MODULE`), Begrenzung der Ausgabe |
 | `fehler.py` | Fehler → Schlüssel + Werte (z. B. `name_unbekannt` mit Vorschlägen, `typ_text_plus_zahl`), Zeile im Schülercode |
 | `werte.py` | Darstellbare Schnappschüsse von Werten (gekürzt, sicher) |
 | `pruefung.py` | Testrahmen: `faelle(zufall)`, `pruefe(fall, lauf)`, `anzeige(fall, lauf)`, `TestLauf`, `ungefaehr`, `ruft(...)` für Aufrufe durch die Station |
+| `herausforderung.py` | Aktion `herausforderung_pruefen`: Fälle mit `ast.literal_eval` lesen (nie ausführen), Referenzlösung je Fall unter denselben Grenzen ausführen, erwartete Rückgaben als JSON-Text liefern |
 | `lehrkraft.py` | Signaturen der Abgaben prüfen, Ähnlichkeit von Code (normalisierte Token, `difflib`) |
 
 ## Datenfluss einer Code-Mission

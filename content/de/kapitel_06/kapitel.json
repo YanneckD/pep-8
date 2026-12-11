@@ -18,5 +18,8 @@
 		"k06_m07_schreiben_chiffre",
 		"k06_m08_schreiben_frachtbilanz",
 		"k06_m09_live_spurensicherung"
+	],
+	"varianten": [
+		"k06_m04b_reparatur_lower"
 	]
 }

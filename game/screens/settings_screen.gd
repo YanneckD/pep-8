@@ -64,6 +64,15 @@ func _ready() -> void:
 		Game.save_game())
 	v.add_child(story)
 
+	var sound := CheckBox.new()
+	sound.text = Ui.t("einstellungen.ton", "Töne")
+	sound.button_pressed = bool(Game.settings.get("ton", true))
+	sound.toggled.connect(func(on: bool) -> void:
+		Game.settings["ton"] = on
+		Game.save_game()
+		Sfx.play("welle_ok"))
+	v.add_child(sound)
+
 	# Sprache
 	if Content.languages.size() > 1:
 		v.add_child(Ui.label(Ui.t("einstellungen.sprache", "Sprache"), 0, Ui.c_text, true))

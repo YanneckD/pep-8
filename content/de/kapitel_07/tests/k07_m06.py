@@ -10,13 +10,16 @@ def faelle(zufall):
     liste.append(fall("rand", aufruf=ruft("kanal", [7, 8], 2), titel="Kanal direkt hinter dem Ende"))
     liste.append(fall("rand", aufruf=ruft("kanal", [], 0), titel="Alle Kanäle abgeschaltet"))
     liste.append(fall("rand", aufruf=ruft("kanal", [0, 5], 0), titel="Kanal mit dem Wert 0"))
+    liste.append(fall("rand", aufruf=ruft("kanal", [3, 0], 9), titel="Ausweichen bis zu Kanal 1 mit dem Wert 0"))
     return liste
 
 
 def pruefe(fall, lauf):
     d, n = fall.argumente
-    s = d[n] if n < len(d) else "kein Signal"
+    s = d[min(n, len(d) - 1)] if d else "kein Signal"
     r = lauf.rueckgabe
     if r != s or type(r) is not type(s):
+        if d and n >= len(d) and r == "kein Signal":
+            return f"kanal({d}, {n}) gibt 'kein Signal' zurück. Kanal {n} ist abgeschaltet, aber davor gibt es noch Kanäle: Erwartet wird {s!r} aus Kanal {len(d) - 1}."
         return f"kanal({d}, {n}) gibt {r!r} zurück. Erwartet wird {s!r}."
     return None

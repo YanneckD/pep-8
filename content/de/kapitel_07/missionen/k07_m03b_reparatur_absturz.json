@@ -1,0 +1,44 @@
+{
+	"id": "k07_m03b_reparatur_absturz",
+	"kapitel": 7,
+	"titel": "Wiederholung: Kommazahlen-Sensor",
+	"primm_phase": "investigate",
+	"typ": "reparatur",
+	"modus": "simulator",
+	"lernziel": "Einen ValueError gezielt mit try/except ValueError abfangen",
+	"fehlvorstellung": "fehler_beenden_immer",
+	"auftrag": "Die Station ruft druck(text) für jede Meldung des Drucksensors auf. Bei gestörten Meldungen stürzt das Werkzeug ab. Repariere es: Ist text eine Zahl (auch mit Komma-Punkt wie 1.5), gibt die Funktion sie als Kommazahl zurück. Sonst gibt sie None zurück.",
+	"bezeichner": {},
+	"startcode": "def druck(text):\n    return float(text)\n",
+	"musterloesung": "def druck(text):\n    try:\n        return float(text)\n    except ValueError:\n        return None\n",
+	"tests": "tests/k07_m03b.py",
+	"station_ruft": {
+		"signatur": "druck(text)",
+		"beschreibung": "Die Station erwartet eine Kommazahl oder None."
+	},
+	"bausteine": [
+		"try:",
+		"except ValueError:",
+		"return None"
+	],
+	"hinweise": [
+		"Welcher Fehler tritt bei gestörten Meldungen auf?",
+		"Setze die gefährliche Zeile in einen try-Block und lege im except ValueError: fest, was stattdessen passiert.",
+		"    try:\n        return float(text)\n    except ValueError:\n        return None"
+	],
+	"visualisierung": {
+		"variablen": true,
+		"maschine": "anzeige",
+		"titel": "Drucksensor",
+		"wert": "rueckgabe",
+		"einheit": "bar",
+		"zusatz": [
+			{
+				"variable": "text",
+				"name": "Meldung",
+				"einheit": ""
+			}
+		]
+	},
+	"ist_variante": true
+}

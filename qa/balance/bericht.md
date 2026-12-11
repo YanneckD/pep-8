@@ -199,6 +199,38 @@ Die Liste ist kurz, und das ist ein gutes Zeichen: Das Spiel hat kaum Dekoration
 
 ---
 
+## 8. Umsetzung (Stand 11.12.2026)
+
+*Nachtrag: Der Nutzer hat nach Abschluss der Prüfung beauftragt, alle Vorschläge umzusetzen. Die Abschnitte 1 bis 7 und der Anhang beschreiben den Stand **vor** der Umsetzung und bleiben unverändert. Einzelentscheidungen und Uhrzeiten stehen in `log.md`, Abschnitt „Umsetzung (Phase 2)“. Nach jedem Block liefen `qa/alle_pruefungen.py` und die E2E-Tests (Chromium).*
+
+| Vorschlag | Umgesetzt | Abweichung / Anmerkung |
+|---|---|---|
+| 1 Zeile anklicken, Vorhersagen | Zeilennummern erst ab Versuch 3; falsche Vorhersage „abgeglichen“, ohne Eigenständig-Abzeichen | – |
+| 2 Kapitelenden mit offener Frage | K1 (Luke Modul 9), K3 (Signal von innen) | – |
+| 3 Bonusziel Effizienz | Nach dem Lösen: Schritte gegen Musterlösung, Abzeichen „Effizient“ | Nur Code-Aufgaben, nicht Parsons (feste Bausteine) |
+| 4 Klassenergebnis statt Rangliste | Lehrkraft-Werkzeug: „Die Klasse hat X % aller Wellen gehalten“, Personen alphabetisch | Keine optionale Top-3-Anzeige: Ein Platz wäre wieder ein Rang |
+| 5 Steilstelle k02_m08 | Schild „voll/halb/aus“ mit `elif` und `and`, 9 Testfälle | – |
+| 6 Vorhersage als Wette | „Lagebeurteilung“ als Auswahlfeld vor dem Live-Einsatz, Abzeichen „Lageoffizier“ | Frage nach der Zahl gehaltener Wellen in drei Stufen; der Randfall-Tipp war zu schwer auswertbar |
+| 7 Verlorene Welle ansehen | Knopf an jeder verlorenen Welle, gleicher Seed, zählt nicht als Versuch | – |
+| 8 Drohnen in K3 | Drohnen-Symbole, gestaffelter Einflug, Explosion bzw. Durchbruch; auch fin_m04 | – |
+| 9 Verteiltes Üben, Varianten | f-String in k04_m06, `while`/`try` in k07_m06, Slicing in fin_m05; 10 neue Varianten (1 gab es schon) | `while`-Teilaufgabe als Index-Schleife mit `IndexError` statt „bis zum ersten gültigen Wert“, weil k07_m06 so ohne neuen Auftrag auskommt |
+| 10 Werkzeugkasten | `abwehr` (K5) und `messwert` (K7) kommen ins Finale; Bildschirm „Werkzeugkasten“ | Pips Fassung bleibt Ersatz, solange keine eigene bestanden hat |
+| B3-1 Vorhersage im Gerät | Marker „▲ deine Vorhersage“ in der Maschine; Anzeigen für k01_m01 und k03_m01 | – |
+| B3-2 k01_m09 | Auftrag gekürzt, Akku-Anzeige | – |
+| C2 Story aus | Gilt jetzt für alle Funksprüche vor und nach Missionen; übersprungene Einträge sind im Logbuch als „neu“ markiert | Kapitelanfänge und -enden bleiben |
+| C5 Hilfe im Live-Einsatz | Erster Hinweis frei | – |
+| C6 Erholung im Finale | Vorhersage-Mission F.4p „Funkpause“ zwischen den Live-Stufen | – |
+| Streichliste | Freigabepunkte gestrichen, Bestwert-Meldung durch Bonusziel ersetzt, `efficiency_badge` angeschlossen, Eigenständig bei falscher Vorhersage gestrichen | Modul- und Freigabe-Abzeichen bleiben (wie empfohlen) |
+| Ton | Sechs im Code erzeugte Signale, abschaltbar | Keine Tondateien, daher keine Lizenzfragen |
+| Herausforderungen (C4) | Entwerfen, prüfen, als `.pep8h` weitergeben, laden, lösen; ab Freigabestufe 5 | Vereinfacht: nur Daten in der Datei, kein Zufallsgenerator und kein eigener Prüfcode (Begründung in `content_plan.md`). Kein Vergleich, nur „gelöst“ |
+| Rhythmus | Nicht durch Umstellen der Reihenfolge, sondern durch neue Elemente im Ablauf | Begründung in `docs/didaktik.md`, Abschnitt 9 |
+
+**Nebenbei behoben:** Der neue Bildschirm „Herausforderungen“ nutzte nicht die volle Breite (Inhalt in der ScrollContainer ohne `EXPAND_FILL`, auf dem Bildschirmfoto sichtbar). Werkzeugkasten, Logbuch und Abzeichen sind gleich aufgebaut und haben dieselbe Korrektur bekommen; in der Standards-Tabelle von `didaktik.md` standen Kapitel 2 bis 7 noch als „geplant“.
+
+**Offen:** Ob die Änderungen den Spielreiz tatsächlich heben, kann nur der Praxistest zeigen (`praxistest_spass.md`). Die Kapitel-Matrix in Abschnitt 2 ist deshalb bewusst **nicht** neu bewertet worden.
+
+---
+
 # Anhang: Prüfungen im Einzelnen
 
 ## A2 Lerndichte [belegt durch Zählung, Zeiten = Modell]

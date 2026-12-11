@@ -57,6 +57,10 @@ func _ready() -> void:
 	nav.add_child(Ui.button(Ui.t("station.profil", "Profil und Abgabe"), func() -> void: main.open_profile()))
 	nav.add_child(Ui.button(Ui.t("station.logbuch_kurz", "Logbuch"), func() -> void: main._show(LogbookScreen.new(main))))
 	nav.add_child(Ui.button(Ui.tf("station.abzeichen", {"n": Game.badges.size()}, "Abzeichen ({n})"), func() -> void: main._show(BadgesScreen.new(main))))
+	if not Game.toolbox.is_empty():
+		nav.add_child(Ui.button(Ui.tf("station.werkzeugkasten", {"n": Game.toolbox.size()}, "Werkzeugkasten ({n})"), func() -> void: main._show(ToolboxScreen.new(main))))
+	if Challenge.unlocked():
+		nav.add_child(Ui.button(Ui.t("station.herausforderungen", "Herausforderungen"), func() -> void: main.open_challenges()))
 	nav.add_child(Ui.button(Ui.t("station.einstellungen", "Einstellungen"), func() -> void: main.open_settings()))
 
 	side.add_child(Ui.label(Ui.t("station.module", "Stationsmodule"), 14, Ui.c_text_dim))

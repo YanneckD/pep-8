@@ -33,5 +33,6 @@
 	},
 	"story": {
 		"vorher": "k05_funk_wartung"
-	}
+	},
+	"variante": "k05_m05b_reparatur_parameter"
 }

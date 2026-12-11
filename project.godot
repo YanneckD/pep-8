@@ -22,6 +22,7 @@ Ui="*res://game/ui/ui_service.gd"
 Python="*res://core/python/python_service.gd"
 Content="*res://core/content/content_loader.gd"
 Game="*res://core/game_state.gd"
+Sfx="*res://game/ui/sound_service.gd"
 E2E="*res://game/e2e_hooks.gd"
 
 [display]

@@ -93,7 +93,7 @@ func _build() -> void:
 	var back := Ui.button(Ui.t("mission.zurueck", "◀ Zurück"), func() -> void: back_requested.emit())
 	head.add_child(back)
 	var chapter := Content.chapter_of(mission)
-	var title := Ui.label("%s · %s" % [chapter.title if chapter != null else "", mission.title], 20, Ui.c_text, true)
+	var title := Ui.label("%s · %s" % [chapter.title, mission.title] if chapter != null else mission.title, 20, Ui.c_text, true)
 	title.autowrap_mode = TextServer.AUTOWRAP_OFF
 	head.add_child(title)
 	head.add_child(_badge(Ui.t("primm." + mission.primm_phase, mission.primm_phase), Ui.c_accent))
@@ -631,6 +631,9 @@ func _show_outcome(outcome: Dictionary, step_mode: bool) -> void:
 		feedback.add_info(Ui.t("live.probelauf_info", "Probelauf: Nur der Beispielfall wurde geprüft. Im Einsatz kommen zufällige Wellen und Randfälle dazu."))
 	if outcome.get("geloest", false):
 		_show_solved_once()
+	if outcome.has("werkzeug") and outcome.get("geloest", false):
+		feedback.add_info(Ui.tf("werkzeug.gespeichert", {"name": outcome["werkzeug"]},
+			"◆ Deine Funktion {name}() liegt jetzt im Werkzeugkasten. Du brauchst sie später wieder."), Ui.c_accent)
 	if outcome.has("referenz_schritte"):
 		feedback.add_efficiency(int(outcome["schritte"]), int(outcome["referenz_schritte"]), bool(outcome.get("effizient", false)))
 	_update_hint_button()
@@ -653,6 +656,7 @@ func _show_solved_once() -> void:
 	if session.progress.get("eigenstaendig", false):
 		text += " " + Ui.t("mission.eigenstaendig", "Abzeichen „Eigenständig gelöst“.")
 	feedback.add_success(text)
+	Sfx.play("erfolg")
 
 
 func _load_trace(result: Dictionary, jump_to_end: bool) -> void:
@@ -731,6 +735,7 @@ func _animate_waves(tests: Dictionary) -> void:
 		var title := str(c.get("titel", ""))
 		var ok: bool = c.get("bestanden", false)
 		machine.show_wave_result(ok, title + ("" if ok else " – " + Ui.t("live.ausfall", "Ausfall!")))
+		Sfx.play("welle_ok" if ok else "welle_aus")
 		await get_tree().create_timer(WAVE_DELAY / maxf(0.5, player.speed)).timeout
 	machine.clear_status()
 	_set_busy(false)
@@ -791,6 +796,7 @@ func _reveal_hint() -> void:
 	var r := session.reveal_next_hint()
 	if r.get("ok", false):
 		feedback.add_hint(int(r["stufe"]), mission.hints.size(), str(r["text"]), bool(r["kostet_eigenstaendigkeit"]) and mission.is_live())
+		Sfx.play("hinweis")
 		await get_tree().process_frame
 		feedback.scroll_vertical = int(feedback.get_v_scroll_bar().max_value)
 		_focus_tab(2)
@@ -869,7 +875,7 @@ func _summarize(outcome: Dictionary) -> Dictionary:
 		"referenz_schritte": outcome.get("referenz_schritte", 0),
 		"effizient": outcome.get("effizient", false),
 		"faelle": (tests.get("faelle", []) as Array).map(func(c: Dictionary) -> Dictionary:
-			return {"index": c.get("index", -1), "bestanden": c.get("bestanden", false), "titel": c.get("titel", "")}),
+			return {"index": c.get("index", -1), "bestanden": c.get("bestanden", false), "titel": c.get("titel", ""), "meldung": c.get("meldung")}),
 		"beispiel_index": (result.get("beispiel", {}) as Dictionary).get("index", -1),
 		"fall_ansicht": outcome.get("fall_ansicht", false),
 		"lage": outcome.get("lage", {}),

@@ -34,5 +34,6 @@
 		"ausgang": "rueckgabe",
 		"eingang_name": "Angriffe",
 		"ausgang_name": "Gegenmaßnahmen (Rückgabe)"
-	}
+	},
+	"werkzeug": "abwehr"
 }

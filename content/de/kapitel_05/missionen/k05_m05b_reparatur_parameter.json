@@ -1,0 +1,35 @@
+{
+	"id": "k05_m05b_reparatur_parameter",
+	"kapitel": 5,
+	"titel": "Wiederholung: Flugzeit",
+	"primm_phase": "modify",
+	"typ": "reparatur",
+	"modus": "simulator",
+	"lernziel": "Parameter und Argumente zuordnen: Für jeden Wert im Aufruf braucht die Funktion einen Parameter",
+	"fehlvorstellung": "parameter_argument_anzahl",
+	"auftrag": "Die Station ruft flugzeit(akku, verbrauch) auf: Wie viele Minuten fliegt ein Shuttle mit akku kWh, wenn es verbrauch kWh pro Minute braucht? Dr. Pips Werkzeug kennt nur einen Parameter und rechnet immer mit 2 kWh pro Minute. Repariere es so, dass es den Verbrauch der Station verwendet.",
+	"bezeichner": {},
+	"startcode": "def flugzeit(akku):\n    minuten = akku / 2\n    return minuten\n",
+	"musterloesung": "def flugzeit(akku, verbrauch):\n    minuten = akku / verbrauch\n    return minuten\n",
+	"tests": "tests/k05_m05b.py",
+	"station_ruft": {
+		"signatur": "flugzeit(akku, verbrauch)",
+		"beschreibung": "Die Station erwartet die Flugzeit in Minuten."
+	},
+	"bausteine": [
+		", verbrauch"
+	],
+	"hinweise": [
+		"Lies die Fehlermeldung: Mit wie vielen Werten ruft die Station auf, und wie viele Parameter hat die def-Zeile?",
+		"Ergänze einen zweiten Parameter in der Reihenfolge akku, verbrauch und verwende ihn in der Rechnung statt der 2.",
+		"def flugzeit(akku, verbrauch):\n    minuten = akku / verbrauch"
+	],
+	"visualisierung": {
+		"variablen": true,
+		"maschine": "anzeige",
+		"titel": "Flugplanung",
+		"wert": "rueckgabe",
+		"einheit": "min"
+	},
+	"ist_variante": true
+}

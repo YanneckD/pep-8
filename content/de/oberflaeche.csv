@@ -26,6 +26,7 @@ einstellungen.sprache,Sprache
 einstellungen.story_aus,Funksprüche vor und nach Missionen nicht automatisch zeigen (bleiben im Logbuch)
 einstellungen.technik,Technik
 einstellungen.titel,Einstellungen
+einstellungen.ton,Töne
 einstellungen.version,Spielversion {version}
 einstellungen.zuruecksetzen,Spielstand löschen …
 einstellungen.zuruecksetzen_frage,Wirklich den gesamten Spielstand löschen? Sichere ihn vorher unter „Profil und Abgabe“.
@@ -34,6 +35,49 @@ fehler.original_verbergen,Originalmeldung verbergen
 fehler.original_zeigen,Originalmeldung von Python anzeigen
 fehler.tipp,Tipp:
 freigabe.neu,Freigabestufe {stufe} erreicht! Neue Bereiche der Station sind offen.
+herausforderung.auftrag,Herausforderung von {autor}. Die Station ruft abwehr(angriffe) mit {n} Angriffsfolgen auf.\nBeispiel: {aufruf} gibt {rueckgabe} zurück.
+herausforderung.autor_hinweis,In der Datei steht als Autorin oder Autor: {autor}. Die Referenzlösung kommt nicht hinein.
+herausforderung.datei_fehler,Das ist keine gültige Herausforderungsdatei.
+herausforderung.empfangen,Empfangene Herausforderungen
+herausforderung.entfernen,Entfernen
+herausforderung.entwerfen,Eigene Herausforderung entwerfen
+herausforderung.erklaerung,"Entwirf eine Angriffsfolge mit eigener Regel und fordere deine Mitschülerinnen und Mitschüler heraus. Wer gute Fälle auswählt, muss die eigene Regel genau durchdacht haben: Denk an leere Listen und Sonderfälle."
+herausforderung.feld_beschreibung,Beschreibung für die anderen (die Regel nur andeuten)
+herausforderung.feld_faelle,"Angriffsfolgen ({min} bis {max}, je Zeile eine Python-Liste)"
+herausforderung.feld_referenz,Referenzlösung (bleibt bei dir)
+herausforderung.feld_titel,Titel
+herausforderung.geladen,Herausforderung geladen.
+herausforderung.gespeichert,"Herausforderung gespeichert: {ort}. Gib die Datei weiter, zum Beispiel über die Klassenablage."
+herausforderung.gueltig,Deine Referenzlösung besteht alle Fälle. Die Herausforderung ist gültig.
+herausforderung.keine,Noch keine geladen. Lass dir eine .pep8h-Datei geben und lade sie hier.
+herausforderung.laden,Herausforderung laden (.pep8h)
+herausforderung.laden_nur_web,Laden geht nur im Browser.
+herausforderung.lernziel,Eine Regel aus Beispielen erschließen und als Funktion umsetzen
+herausforderung.nochmal,Nochmal spielen
+herausforderung.problem_doppelt,Folge {n} kommt doppelt vor.
+herausforderung.problem_intern,Die Prüfung ist fehlgeschlagen. Versuche es noch einmal.
+herausforderung.problem_liste,"Folge {n} ist keine Python-Liste. Beispiel: [""Laser"", ""EMP""]"
+herausforderung.problem_none,Bei Folge {n} gibt deine Referenzlösung None zurück. Fehlt ein return?
+herausforderung.problem_referenz,Deine Referenzlösung scheitert an Folge {n}. {fehler}
+herausforderung.problem_rueckgabe,"Bei Folge {n} gibt deine Referenzlösung etwas zurück, das nicht in eine Datei passt. Erlaubt sind Zahlen, Texte, True/False und Listen davon."
+herausforderung.problem_titel,Gib der Herausforderung einen Titel.
+herausforderung.problem_zu_lang,Folge {n} ist zu lang.
+herausforderung.problem_zu_viele,Höchstens {max} Angriffsfolgen.
+herausforderung.problem_zu_wenige,Es braucht mindestens {min} Angriffsfolgen.
+herausforderung.pruefen,▶ Herausforderung prüfen
+herausforderung.prueft,Die Station prüft deine Referenzlösung …
+herausforderung.randfall_tipp,"Prüfe selbst: Würde eine falsche Lösung an einem dieser Fälle scheitern? Wenn nicht, ergänze einen Randfall."
+herausforderung.schon_da,Diese Herausforderung ist schon in deiner Liste.
+herausforderung.schritte,"1. Denk dir eine Regel aus, nach der abwehr(angriffe) antwortet.\n2. Schreibe sie als Referenzlösung. Sie bleibt bei dir und kommt nicht in die Datei.\n3. Wähle mindestens drei Angriffsfolgen, je Zeile eine Liste. Die Station berechnet daraus die erwarteten Rückgaben."
+herausforderung.speichern,Als Datei speichern
+herausforderung.spielen,Annehmen
+herausforderung.station,Die Station prüft die Rückgabe mit den Fällen aus der Herausforderung.
+herausforderung.test_falsch,{aufruf} gibt {ist} zurück. Laut Herausforderung kommt {soll} heraus.
+herausforderung.test_none,Die Station ruft {aufruf} auf und bekommt None zurück. Fehlt ein return?
+herausforderung.titel,Herausforderungen
+herausforderung.titel_beispiel,z. B. Doppelschlag
+herausforderung.unsigniert,unsigniert
+herausforderung.von,von {autor} · {n} Angriffsfolgen
 hinweis.alle,Keine weiteren Hinweise
 hinweis.bestaetigen,Ab diesem Hinweis gibt es keinen Stern für Eigenständigkeit mehr. Anzeigen?
 hinweis.erst_versuchen,Die Lösung gibt es erst nach eigenen Versuchen. Probiere es noch {n}-mal selbst.
@@ -189,6 +233,7 @@ station.freigabe,Freigabe {stufe}
 station.freigabestufe,Freigabestufe {stufe} von 5
 station.geplant,in Planung
 station.gesperrt,Dieses Modul ist noch gesperrt.
+station.herausforderungen,Herausforderungen
 station.kapitel,Kapitel
 station.logbuch_kurz,Logbuch
 station.module,Stationsmodule
@@ -196,12 +241,14 @@ station.person,Systemtechnik: {name}
 station.profil,Profil und Abgabe
 station.titel,Forschungsstation PEP-8
 station.vorhersagen,Vorhersagen: {richtig} von {gesamt} richtig
+station.werkzeugkasten,Werkzeugkasten ({n})
 story.art_funk,Funkspruch
 story.art_logbuch,Logbuch
 story.art_szene,Szene
 story.ueberspringen,Überspringen
 story.weiter,Weiter ▶
 tests.alle_ok,Alle Prüfungen bestanden – auch mit neuen Zufallswerten.
+tests.alle_ok_fest,Alle Prüfungen bestanden.
 tests.ansicht_info,"Du siehst „{titel}“ mit deinem letzten Code, Schritt für Schritt. Das zählt nicht als Versuch."
 tests.art_beispiel,Beispiel
 tests.art_rand,Randfall
@@ -242,6 +289,12 @@ vorhersage.reflexion,Wo bist du von der Ausführung abgewichen? Gehe Schritt fü
 vorhersage.richtig,Deine Vorhersage stimmt!
 vorhersage.springen,Zum ersten abweichenden Schritt springen
 vorhersage.tatsaechlich,Tatsächlich:
+werkzeug.erklaerung,"Hier liegen Funktionen, die du selbst geschrieben hast und die bestanden haben. Im Finale setzt die Station sie wieder ein."
+werkzeug.gespeichert,◆ Deine Funktion {name}() liegt jetzt im Werkzeugkasten. Du brauchst sie später wieder.
+werkzeug.herkunft,Aus Kapitel {kapitel}: {mission}
+werkzeug.kommentar,# Dein Werkzeug aus Kapitel {kapitel} (Ursprungscode zeigt Dr. Pips Fassung):
+werkzeug.leer,Noch leer.
+werkzeug.titel,Werkzeugkasten
 zeile.anleitung,Klicke die Zeile(n) im Code an. Nochmal klicken hebt die Auswahl auf.
 zeile.beobachten,Ausführen und beobachten
 zeile.erst_waehlen,Wähle zuerst mindestens eine Zeile aus.

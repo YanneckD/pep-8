@@ -35,5 +35,6 @@
 		"titel": "Radarschirm",
 		"einstufung": "status",
 		"kennung": "kennung"
-	}
+	},
+	"variante": "k02_m04b_reparatur_gleich"
 }

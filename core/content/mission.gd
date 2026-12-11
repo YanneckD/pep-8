@@ -52,6 +52,14 @@ var variant_id: String = ""
 var is_variant: bool = false
 var optional: bool = false
 var raw: Dictionary = {}
+## Werkzeugkasten: Diese Mission liefert die Funktion tool_name (Feld
+## "werkzeug"); tools (Feld "werkzeuge") setzt gespeicherte eigene Funktionen
+## in den Startcode ein.
+var tool_name: String = ""
+var tools: PackedStringArray = []
+## Herausforderung einer Mitschülerin oder eines Mitschülers (Challenge.to_mission):
+## kein Kapitel, keine Musterlösung, keine Abzeichen.
+var is_challenge: bool = false
 
 
 static func from_dict(data: Dictionary, folder: String, number: int) -> Mission:
@@ -89,7 +97,55 @@ static func from_dict(data: Dictionary, folder: String, number: int) -> Mission:
 	m.variant_id = str(d.get("variante", ""))
 	m.is_variant = bool(d.get("ist_variante", false))
 	m.optional = bool(d.get("optional", false))
+	m.tool_name = str(d.get("werkzeug", ""))
+	m.tools = PackedStringArray(d.get("werkzeuge", []))
 	return m
+
+
+## Quelltext der Funktion name (def-Zeile ganz links bis zur nächsten nicht
+## eingerückten Zeile), ohne Leerzeilen am Ende. "" wenn nicht gefunden.
+static func def_block(code: String, name: String) -> String:
+	var lines := code.split("\n")
+	var start := -1
+	for i in lines.size():
+		if lines[i].begins_with("def %s(" % name):
+			start = i
+			break
+	if start < 0:
+		return ""
+	var end := start + 1
+	while end < lines.size() and (lines[end].strip_edges().is_empty() or lines[end].begins_with(" ") or lines[end].begins_with("\t")):
+		end += 1
+	while end > start + 1 and lines[end - 1].strip_edges().is_empty():
+		end -= 1
+	return "\n".join(lines.slice(start, end))
+
+
+## Ersetzt den def-Block name durch block. Steht direkt darüber eine
+## Kommentarzeile, wird sie durch comment ersetzt (wenn nicht leer).
+static func replace_def_block(code: String, name: String, block: String, comment: String = "") -> String:
+	var old := def_block(code, name)
+	if old.is_empty() or block.is_empty():
+		return code
+	var at := code.find(old)
+	var result := code.substr(0, at) + block + code.substr(at + old.length())
+	if not comment.is_empty():
+		var before := result.substr(0, at).trim_suffix("\n")
+		var line_start := before.rfind("\n") + 1
+		if before.substr(line_start).begins_with("#"):
+			result = result.substr(0, line_start) + comment + "\n" + result.substr(at)
+	return result
+
+
+## Startcode mit den eigenen Werkzeugen aus dem Werkzeugkasten.
+func code_with_tools(toolbox: Dictionary) -> String:
+	var code := start_code
+	for name in tools:
+		if toolbox.has(name):
+			var entry: Dictionary = toolbox[name]
+			var comment := Ui.tf("werkzeug.kommentar", {"kapitel": entry.get("kapitel", "?")}, "# Dein Werkzeug aus Kapitel {kapitel} (Ursprungscode zeigt Dr. Pips Fassung):")
+			code = replace_def_block(code, name, str(entry.get("code", "")), comment)
+	return code
 
 
 ## Ersetzt {{name}} in allen Strings (rekursiv), außer im Block "bezeichner".

@@ -115,7 +115,9 @@ func add_tests(tests: Dictionary, live: bool, viewable: bool = false) -> void:
 				b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 				v.add_child(b)
 	if all_ok:
-		v.add_child(Ui.label(Ui.t("tests.alle_ok", "Alle Prüfungen bestanden – auch mit neuen Zufallswerten."), 0, Ui.c_text))
+		var random_cases := (tests.get("zaehler", {}) as Dictionary).has("zufall")
+		v.add_child(Ui.label(Ui.t("tests.alle_ok", "Alle Prüfungen bestanden – auch mit neuen Zufallswerten.") if random_cases
+			else Ui.t("tests.alle_ok_fest", "Alle Prüfungen bestanden."), 0, Ui.c_text))
 
 
 func add_live_result(live: Dictionary) -> void:

@@ -26,6 +26,7 @@ einstellungen.sprache,Language
 einstellungen.story_aus,Do not show radio messages before and after missions automatically (they stay in the logbook)
 einstellungen.technik,Technical
 einstellungen.titel,Settings
+einstellungen.ton,Sounds
 einstellungen.version,Game version {version}
 einstellungen.zuruecksetzen,Delete save game …
 einstellungen.zuruecksetzen_frage,Really delete the whole save game? Back it up first under “Profile and submission”.
@@ -34,6 +35,49 @@ fehler.original_verbergen,Hide original message
 fehler.original_zeigen,Show Python's original message
 fehler.tipp,Tip:
 freigabe.neu,Clearance level {stufe} reached! New parts of the station are open.
+herausforderung.auftrag,Challenge by {autor}. The station calls abwehr(angriffe) with {n} attack sequences.\nExample: {aufruf} returns {rueckgabe}.
+herausforderung.autor_hinweis,The file names {autor} as the author. The reference solution is not included.
+herausforderung.datei_fehler,This is not a valid challenge file.
+herausforderung.empfangen,Received challenges
+herausforderung.entfernen,Remove
+herausforderung.entwerfen,Design your own challenge
+herausforderung.erklaerung,Design an attack sequence with your own rule and challenge your classmates. Choosing good cases means thinking your rule through: remember empty lists and special cases.
+herausforderung.feld_beschreibung,Description for the others (only hint at the rule)
+herausforderung.feld_faelle,"Attack sequences ({min} to {max}, one Python list per line)"
+herausforderung.feld_referenz,Reference solution (stays with you)
+herausforderung.feld_titel,Title
+herausforderung.geladen,Challenge loaded.
+herausforderung.gespeichert,"Challenge saved: {ort}. Pass the file on, for example via the class folder."
+herausforderung.gueltig,Your reference solution passes all cases. The challenge is valid.
+herausforderung.keine,None loaded yet. Get a .pep8h file from someone and load it here.
+herausforderung.laden,Load challenge (.pep8h)
+herausforderung.laden_nur_web,Loading only works in the browser.
+herausforderung.lernziel,Infer a rule from examples and implement it as a function
+herausforderung.nochmal,Play again
+herausforderung.problem_doppelt,Sequence {n} appears twice.
+herausforderung.problem_intern,The check failed. Please try again.
+herausforderung.problem_liste,"Sequence {n} is not a Python list. Example: [""Laser"", ""EMP""]"
+herausforderung.problem_none,For sequence {n} your reference solution returns None. Is a return missing?
+herausforderung.problem_referenz,Your reference solution fails on sequence {n}. {fehler}
+herausforderung.problem_rueckgabe,"For sequence {n} your reference solution returns something that does not fit in a file. Allowed are numbers, texts, True/False and lists of them."
+herausforderung.problem_titel,Give the challenge a title.
+herausforderung.problem_zu_lang,Sequence {n} is too long.
+herausforderung.problem_zu_viele,At most {max} attack sequences.
+herausforderung.problem_zu_wenige,You need at least {min} attack sequences.
+herausforderung.pruefen,▶ Check challenge
+herausforderung.prueft,The station is checking your reference solution …
+herausforderung.randfall_tipp,"Check for yourself: would a wrong solution fail on one of these cases? If not, add an edge case."
+herausforderung.schon_da,This challenge is already in your list.
+herausforderung.schritte,"1. Think of a rule that abwehr(angriffe) follows.\n2. Write it as a reference solution. It stays with you and is not put in the file.\n3. Choose at least three attack sequences, one list per line. The station computes the expected return values from them."
+herausforderung.speichern,Save as file
+herausforderung.spielen,Accept
+herausforderung.station,The station checks the return value against the cases from the challenge.
+herausforderung.test_falsch,{aufruf} returns {ist}. According to the challenge it should be {soll}.
+herausforderung.test_none,The station calls {aufruf} and gets None back. Is a return missing?
+herausforderung.titel,Challenges
+herausforderung.titel_beispiel,e.g. Double strike
+herausforderung.unsigniert,unsigned
+herausforderung.von,by {autor} · {n} attack sequences
 hinweis.alle,No more hints
 hinweis.bestaetigen,From this hint on there is no star for independence. Show it?
 hinweis.erst_versuchen,The solution is only available after your own attempts. Try {n} more time(s).
@@ -189,6 +233,7 @@ station.freigabe,Clearance {stufe}
 station.freigabestufe,Clearance level {stufe} of 5
 station.geplant,planned
 station.gesperrt,This module is still locked.
+station.herausforderungen,Challenges
 station.kapitel,Chapter
 station.logbuch_kurz,Logbook
 station.module,Station modules
@@ -196,12 +241,14 @@ station.person,Systems engineering: {name}
 station.profil,Profile and submission
 station.titel,Research station PEP-8
 station.vorhersagen,Predictions: {richtig} of {gesamt} correct
+station.werkzeugkasten,Toolbox ({n})
 story.art_funk,Radio message
 story.art_logbuch,Logbook
 story.art_szene,Scene
 story.ueberspringen,Skip
 story.weiter,Continue ▶
 tests.alle_ok,All checks passed – even with new random values.
+tests.alle_ok_fest,All checks passed.
 tests.ansicht_info,"You are watching “{titel}” with your last code, step by step. This does not count as an attempt."
 tests.art_beispiel,Example
 tests.art_rand,Edge case
@@ -242,6 +289,12 @@ vorhersage.reflexion,Where did you differ from the execution? Go through it step
 vorhersage.richtig,Your prediction is correct!
 vorhersage.springen,Jump to the first differing step
 vorhersage.tatsaechlich,Actual:
+werkzeug.erklaerung,Functions you wrote yourself that passed their tests. In the finale the station uses them again.
+werkzeug.gespeichert,◆ Your function {name}() is now in the toolbox. You will need it again later.
+werkzeug.herkunft,From chapter {kapitel}: {mission}
+werkzeug.kommentar,# Your tool from chapter {kapitel} (Restore shows Dr. Pip's version):
+werkzeug.leer,Still empty.
+werkzeug.titel,Toolbox
 zeile.anleitung,Click the line(s) in the code. Click again to deselect.
 zeile.beobachten,Run and watch
 zeile.erst_waehlen,Select at least one line first.

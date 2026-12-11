@@ -75,9 +75,17 @@ func open_mission(mission: Mission) -> void:
 			await play_story([mission.story_before])
 	var screen := MissionScreen.new()
 	screen.setup(mission)
-	screen.back_requested.connect(func() -> void: open_chapter(Content.chapter_of(mission)))
-	screen.mission_finished.connect(_on_mission_finished)
+	if mission.is_challenge:
+		screen.back_requested.connect(open_challenges)
+		screen.mission_finished.connect(func(_id: String) -> void: open_challenges())
+	else:
+		screen.back_requested.connect(func() -> void: open_chapter(Content.chapter_of(mission)))
+		screen.mission_finished.connect(_on_mission_finished)
 	_show(screen)
+
+
+func open_challenges() -> void:
+	_show(ChallengeScreen.new(self))
 
 
 func _on_mission_finished(mission_id: String) -> void:
@@ -133,6 +141,8 @@ func play_story(entry_ids: Array) -> void:
 	if entries.is_empty():
 		return
 	_story_open = true
+	if entries.any(func(e: Dictionary) -> bool: return str(e.get("art", "")) == "funk"):
+		Sfx.play("funk")
 	var overlay := StoryOverlay.new(entries)
 	_overlay_root.mouse_filter = Control.MOUSE_FILTER_STOP
 	_overlay_root.add_child(overlay)
@@ -171,6 +181,7 @@ func _on_badge(badge_id: String) -> void:
 	if info.is_empty():
 		return
 	toast("★ %s: %s" % [Ui.t("abzeichen.neu", "Neues Abzeichen"), info.get("name", badge_id)], Ui.c_warn)
+	Sfx.play("abzeichen")
 
 
 func _on_clearance(level: int) -> void:

@@ -1,0 +1,47 @@
+{
+	"id": "fin_m04p_vorhersage_funkpause",
+	"kapitel": 99,
+	"titel": "Funkpause",
+	"primm_phase": "predict",
+	"typ": "vorhersage",
+	"modus": "simulator",
+	"lernziel": "Kurz durchatmen und ein Programm mit split, Index und Textmethode verfolgen",
+	"fehlvorstellung": "split_liefert_text",
+	"auftrag": "Zwischen zwei Angriffswellen ist es kurz still. Auf dem Kanal von Modul 9 kommt eine Nachricht von Dr. Pip. Der Bordcomputer entschlüsselt sie mit diesem Programm. Was steht gleich auf dem Monitor?",
+	"bezeichner": {},
+	"startcode": "funk = \"PIP;Modul 9;Kern hält noch\"\nteile = funk.split(\";\")\nprint(teile[2].upper() + \"!\")\n",
+	"vorhersage": {
+		"frage": "Was steht auf dem Monitor?",
+		"art": "auswahl",
+		"ziel": "ausgabe",
+		"optionen": [
+			{
+				"text": "KERN HÄLT NOCH!",
+				"rueckmeldung": "Richtig: split(\";\") zerlegt die Nachricht in drei Teile. teile[2] ist der dritte Teil, upper() schreibt ihn groß, und + hängt das Ausrufezeichen an. Dr. Pip hält durch!"
+			},
+			{
+				"text": "MODUL 9!",
+				"rueckmeldung": "Python zählt ab 0: teile[0] ist „PIP“, teile[1] ist „Modul 9“, teile[2] ist „Kern hält noch“."
+			},
+			{
+				"text": "Kern hält noch!",
+				"rueckmeldung": "upper() liefert eine Großbuchstaben-Fassung des Texts, und genau die wird hier ausgegeben."
+			},
+			{
+				"text": "Fehler",
+				"rueckmeldung": "split liefert eine Liste von Texten. Mit teile[2] holst du einen davon heraus, und Texte haben die Methode upper().",
+				"fehlvorstellung": "split_liefert_text"
+			}
+		]
+	},
+	"hinweise": [
+		"Schreibe die Liste auf, die split(\";\") liefert. Wie viele Teile sind es?",
+		"Zähle die Indizes ab 0. Dann wende upper() auf genau diesen Teil an."
+	],
+	"visualisierung": {
+		"variablen": true
+	},
+	"story": {
+		"vorher": "fin_funkpause"
+	}
+}

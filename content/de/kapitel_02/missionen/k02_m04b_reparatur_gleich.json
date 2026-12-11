@@ -1,0 +1,46 @@
+{
+	"id": "k02_m04b_reparatur_gleich",
+	"kapitel": 2,
+	"titel": "Wiederholung: Andockschleuse",
+	"primm_phase": "investigate",
+	"typ": "reparatur",
+	"modus": "simulator",
+	"lernziel": "Zuweisung (=) und Vergleich (==) unterscheiden",
+	"fehlvorstellung": "gleich_statt_doppelgleich",
+	"auftrag": "Die Andockschleuse soll sich nur für den Code 2468 öffnen. Das Programm stürzt aber ab, bevor es prüft. Repariere es, sodass tor bei 2468 den Text „offen“ und sonst „zu“ enthält. Die Variable andockcode sendet das Shuttle.",
+	"bezeichner": {},
+	"startcode": "# andockcode wird vom Shuttle gesendet\nif andockcode = 2468:\n    tor = \"offen\"\nelse:\n    tor = \"zu\"\nprint(tor)\n",
+	"musterloesung": "# andockcode wird vom Shuttle gesendet\nif andockcode == 2468:\n    tor = \"offen\"\nelse:\n    tor = \"zu\"\nprint(tor)\n",
+	"tests": "tests/k02_m04b.py",
+	"bereitgestellt": [
+		{
+			"name": "andockcode",
+			"beschreibung": "Code des Shuttles (ganze Zahl, ändert sich)"
+		}
+	],
+	"bausteine": [
+		"==",
+		"="
+	],
+	"hinweise": [
+		"Lies die Fehlermeldung. In welcher Zeile stolpert Python?",
+		"Mit = speicherst du einen Wert. Ob zwei Werte gleich sind, fragst du mit ==.",
+		"if andockcode == 2468:\n    tor = \"offen\"\nelse:\n    tor = \"zu\""
+	],
+	"visualisierung": {
+		"variablen": true,
+		"maschine": "anzeige",
+		"titel": "Andockschleuse",
+		"wert": "tor",
+		"form": "schild",
+		"stufen": {
+			"offen": 1.0,
+			"zu": 0.0
+		},
+		"texte": {
+			"offen": "Schleuse offen",
+			"zu": "Schleuse zu"
+		}
+	},
+	"ist_variante": true
+}

@@ -32,5 +32,6 @@
 		"form": "schild",
 		"max": 200,
 		"einheit": "kW"
-	}
+	},
+	"variante": "k05_m04b_reparatur_return"
 }

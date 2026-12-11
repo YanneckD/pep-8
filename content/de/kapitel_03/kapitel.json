@@ -22,5 +22,9 @@
 		"k03_m07_parsons_abwehr",
 		"k03_m08_schreiben_schild",
 		"k03_m09_live_schwarmabwehr"
+	],
+	"varianten": [
+		"k03_m04b_reparatur_endlos",
+		"k03_m05b_reparatur_startwert"
 	]
 }

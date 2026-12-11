@@ -7,10 +7,10 @@
 	"modus": "live",
 	"lernziel": "Zeilen zerlegen, Zahlen robust umwandeln und eine Liste ohne Doppelte aufbauen",
 	"fehlvorstellung": "nur_beispielwert",
-	"auftrag": "Abwehrstufe 4, die letzte. Das Syndikat versucht, den Kern zu überhitzen, und stört dabei die Sensoren. Die Station ruft ueberhitzt(meldungen) auf. Jede Meldung hat die Form „Sensor;Wert“, zum Beispiel „K3;95“. Manche Werte sind gestört und keine ganze Zahl.\nGib die Liste der Sensoren zurück, die einen gültigen Wert über 90 melden. Jeder Sensor kommt nur einmal in die Liste, in der Reihenfolge, in der er zuerst so meldet. Gestörte Meldungen werden übersprungen.\nBeispiel: ueberhitzt([\"K1;80\", \"K3;95\", \"K2;x\", \"K3;99\"]) gibt [\"K3\"] zurück.\nMit dem Probelauf testest du die erste Welle gefahrlos. Erst „Einsatz starten“ zählt.",
+	"auftrag": "Abwehrstufe 4, die letzte. Das Syndikat versucht, den Kern zu überhitzen, und stört dabei die Sensoren. Die Station ruft ueberhitzt(meldungen) auf. Jede Meldung hat die Form „Sensor;Wert“, zum Beispiel „K3;95“. Manche Werte sind gestört und keine ganze Zahl.\nGib die Liste der Sensoren zurück, die einen gültigen Wert über 90 melden. Jeder Sensor kommt nur einmal in die Liste, in der Reihenfolge, in der er zuerst so meldet. Gestörte Meldungen werden übersprungen. Dein Werkzeug messwert(text) aus Kapitel 7 steht schon im Startcode: Es liefert die Zahl oder None.\nBeispiel: ueberhitzt([\"K1;80\", \"K3;95\", \"K2;x\", \"K3;99\"]) gibt [\"K3\"] zurück.\nMit dem Probelauf testest du die erste Welle gefahrlos. Erst „Einsatz starten“ zählt.",
 	"bezeichner": {},
-	"startcode": "def ueberhitzt(meldungen):\n    sensoren = []\n    \n    return sensoren\n",
-	"musterloesung": "def ueberhitzt(meldungen):\n    sensoren = []\n    for meldung in meldungen:\n        teile = meldung.split(\";\")\n        try:\n            wert = int(teile[1])\n            if wert > 90 and teile[0] not in sensoren:\n                sensoren.append(teile[0])\n        except ValueError:\n            print(\"Störung:\", meldung)\n    return sensoren\n",
+	"startcode": "# Werkzeug aus Kapitel 7 (Dr. Pips Fassung):\ndef messwert(text):\n    try:\n        return int(text)\n    except ValueError:\n        return None\n\ndef ueberhitzt(meldungen):\n    sensoren = []\n    \n    return sensoren\n",
+	"musterloesung": "# Werkzeug aus Kapitel 7 (Dr. Pips Fassung):\ndef messwert(text):\n    try:\n        return int(text)\n    except ValueError:\n        return None\n\ndef ueberhitzt(meldungen):\n    sensoren = []\n    for meldung in meldungen:\n        teile = meldung.split(\";\")\n        wert = messwert(teile[1])\n        if wert is not None and wert > 90 and teile[0] not in sensoren:\n            sensoren.append(teile[0])\n    return sensoren\n",
 	"tests": "tests/fin_m06.py",
 	"schrittlimit": 4000,
 	"station_ruft": {
@@ -19,14 +19,15 @@
 	},
 	"bausteine": [
 		".split(\";\")",
-		"try:",
-		"except ValueError:",
-		"not in"
+		"messwert()",
+		"is not None",
+		"not in",
+		"append()"
 	],
 	"hinweise": [
 		"Zerlege jede Meldung mit split(\";\"). teile[0] ist der Sensor, teile[1] der Wert als Text.",
-		"Wandle den Wert in einem try-Block um. Hänge den Sensor nur an, wenn der Wert über 90 liegt und er noch nicht in der Liste steht.",
-		"def ueberhitzt(meldungen):\n    sensoren = []\n    for meldung in meldungen:\n        teile = meldung.split(\";\")\n        try:\n            wert = int(teile[1])\n            if wert > 90 and teile[0] not in sensoren:\n                sensoren.append(teile[0])\n        except ValueError:\n            print(\"Störung:\", meldung)\n    return sensoren"
+		"messwert(teile[1]) liefert die Zahl oder None. Hänge den Sensor nur an, wenn der Wert nicht None ist, über 90 liegt und der Sensor noch nicht in der Liste steht.",
+		"def ueberhitzt(meldungen):\n    sensoren = []\n    for meldung in meldungen:\n        teile = meldung.split(\";\")\n        wert = messwert(teile[1])\n        if wert is not None and wert > 90 and teile[0] not in sensoren:\n            sensoren.append(teile[0])\n    return sensoren"
 	],
 	"einsatz": {
 		"wellen": 8
@@ -42,5 +43,8 @@
 	},
 	"story": {
 		"vorher": "fin_stufe4"
-	}
+	},
+	"werkzeuge": [
+		"messwert"
+	]
 }

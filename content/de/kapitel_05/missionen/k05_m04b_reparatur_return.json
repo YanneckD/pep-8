@@ -1,0 +1,36 @@
+{
+	"id": "k05_m04b_reparatur_return",
+	"kapitel": 5,
+	"titel": "Wiederholung: Kühlung ohne Wirkung",
+	"primm_phase": "investigate",
+	"typ": "reparatur",
+	"modus": "simulator",
+	"lernziel": "Ein print durch return ersetzen, damit die Station mit dem Ergebnis arbeiten kann",
+	"fehlvorstellung": "print_statt_return",
+	"auftrag": "Die Station ruft kuehlleistung(temperatur) auf und stellt die Kühlung auf den Wert, den die Funktion zurückgibt. Die richtige Leistung steht auf dem Monitor, aber die Kühlung bleibt aus. Repariere das Werkzeug.",
+	"bezeichner": {},
+	"startcode": "def kuehlleistung(temperatur):\n    leistung = (temperatur - 20) * 3\n    print(leistung)\n",
+	"musterloesung": "def kuehlleistung(temperatur):\n    leistung = (temperatur - 20) * 3\n    return leistung\n",
+	"tests": "tests/k05_m04b.py",
+	"station_ruft": {
+		"signatur": "kuehlleistung(temperatur)",
+		"beschreibung": "Der Rückgabewert wird die Kühlleistung in kW."
+	},
+	"bausteine": [
+		"return"
+	],
+	"hinweise": [
+		"Was bekommt die Station zurück? Steht dort None?",
+		"print zeigt den Wert nur auf dem Monitor an. Mit return gibt die Funktion ihn an die Station zurück.",
+		"    return leistung"
+	],
+	"visualisierung": {
+		"variablen": true,
+		"maschine": "anzeige",
+		"titel": "Kühlung",
+		"wert": "rueckgabe",
+		"einheit": "kW",
+		"max": 360
+	},
+	"ist_variante": true
+}

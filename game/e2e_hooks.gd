@@ -6,6 +6,7 @@ extends Node
 
 var main: Node
 var last_export: String = ""
+var last_challenge: String = ""
 var _window: JavaScriptObject
 var _cmd_cb: JavaScriptObject
 
@@ -112,6 +113,29 @@ func _dispatch(cmd: String, a: Dictionary) -> Variant:
 		"editor_oeffnen":
 			if screen is MissionScreen:
 				(screen as MissionScreen).editor.open_mobile_editor()
+		"herausforderungen":
+			main.open_challenges()
+		"herausforderung_entwerfen":
+			if screen is ChallengeScreen:
+				return await (screen as ChallengeScreen).e2e_draft(str(a.get("titel", "")), str(a.get("beschreibung", "")),
+					str(a.get("referenz", "")), str(a.get("faelle", "")))
+			return "kein Herausforderungsbildschirm"
+		"herausforderung_laden":
+			if screen is ChallengeScreen:
+				return (screen as ChallengeScreen).import_text(str(a.get("text", "")))
+			return Game.add_challenge(str(a.get("text", "")))
+		"herausforderung_spielen":
+			var hm := Game.challenge_mission(str(a.get("id", "")))
+			if hm == null:
+				return "unbekannte Herausforderung"
+			main.open_mission(hm)
+			await get_tree().process_frame
+			await get_tree().process_frame
+			screen = main.current_screen()
+			if screen is MissionScreen:
+				while (screen as MissionScreen).session == null or not (screen as MissionScreen).is_node_ready():
+					await get_tree().process_frame
+				await get_tree().create_timer(0.2).timeout
 		"woche":
 			Game.week_seed = int(a.get("seed", 0))
 	return null

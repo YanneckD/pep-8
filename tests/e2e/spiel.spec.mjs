@@ -55,11 +55,16 @@ const VORHERSAGEN = {
 	k07_m01_vorhersage_abc: "ValueError",
 	k07_m02_ausfuehren_try: "ok 12\nkaputt x7\nok 30\n42",
 	fin_m01_vorhersage_kombiniert: "['Objekt', 'Störung', 'Rauschen']",
+	fin_m04p_vorhersage_funkpause: "KERN HÄLT NOCH!",
 };
 
 async function loese(page, m) {
 	const r = await befehl(page, "oeffne_mission", { id: m.id });
 	expect(r.wert, `Mission ${m.id} öffnen`).toBeNull();
+	if (m.werkzeuge) {
+		// Werkzeugkasten: die eigene Funktion aus einem früheren Kapitel steht im Startcode
+		expect((await mission(page)).code, `${m.id}: eigenes Werkzeug im Startcode`).toContain("# Dein Werkzeug aus Kapitel");
+	}
 	switch (m.typ) {
 		case "vorhersage":
 			await befehl(page, "vorhersage", { antwort: VORHERSAGEN[m.id] });
@@ -184,6 +189,57 @@ test.describe("Raumstation PEP-8", () => {
 		expect(z.letztes.fehler_zeile).toBe(1);
 		expect(z.letztes.fehler_titel).toBe("Falsche Anzahl Parameter");
 		await page.screenshot({ path: info.outputPath("station_argumente.png") });
+	});
+
+	test("Herausforderungen: entwerfen, als Datei weitergeben, laden und lösen", async ({ page }, info) => {
+		await spielLaden(page);
+		await befehl(page, "profil_frei", { name: "Nova" });
+		await befehl(page, "freigabe", { stufe: 5 });
+		await befehl(page, "herausforderungen");
+		expect((await befehl(page, "zustand")).wert.bildschirm).toBe("ChallengeScreen");
+		// Referenz scheitert am leeren Fall: Die Herausforderung ist ungültig
+		let r = await befehl(page, "herausforderung_entwerfen", {
+			titel: "Kaputt", beschreibung: "", faelle: '["EMP"]\n[]\n["Laser"]',
+			referenz: "def abwehr(angriffe):\n    return angriffe[0]\n",
+		});
+		expect(r.wert.ok).toBe(false);
+		expect([r.wert.problem, r.wert.zeile]).toEqual(["referenz_fehler", 2]);
+		// Gültig: Rückgabe mit ganzer Zahl (bleibt int, nicht 1.0)
+		const referenz = "def abwehr(angriffe):\n    return [len(angriffe), 'Schild' if 'EMP' in angriffe else 'Spiegel']\n";
+		r = await befehl(page, "herausforderung_entwerfen", {
+			titel: "Zählwerk", beschreibung: "Die Abwehr meldet etwas über die Folge.",
+			faelle: '["EMP"]\n[]\n["Laser", "Laser"]', referenz,
+		});
+		expect(r.wert.ok, JSON.stringify(r.wert)).toBe(true);
+		const datei = JSON.parse(r.wert.datei);
+		expect(datei.format).toBe("pep8-herausforderung");
+		expect(datei.payload).not.toContain("def abwehr");
+		await page.screenshot({ path: info.outputPath("herausforderung_entwurf.png") });
+		// Eine andere Person lädt die Datei
+		r = await befehl(page, "herausforderung_laden", { text: r.wert.datei });
+		expect(r.wert.ok).toBe(true);
+		const id = r.wert.id;
+		await page.screenshot({ path: info.outputPath("herausforderung_liste.png") });
+		await befehl(page, "herausforderung_spielen", { id });
+		let z = await mission(page);
+		expect(z.code).toContain("def abwehr(angriffe):");
+		await befehl(page, "ausfuehren");
+		expect((await mission(page)).geloest).toBe(false);
+		// Falsche Rückgabe: Die Rückmeldung nennt den erwarteten Wert (ganze Zahl bleibt 1, nicht 1.0)
+		await befehl(page, "code", { text: "def abwehr(angriffe):\n    return [0, 'x']\n" });
+		await befehl(page, "ausfuehren");
+		z = await mission(page);
+		expect(z.geloest).toBe(false);
+		expect(z.letztes.faelle[0].meldung).toContain("[1, 'Schild']");
+		await befehl(page, "code", { text: "def abwehr(angriffe):\n    meldung = 'Spiegel'\n    for a in angriffe:\n        if a == 'EMP':\n            meldung = 'Schild'\n    return [len(angriffe), meldung]\n" });
+		await befehl(page, "ausfuehren");
+		z = await mission(page);
+		expect(z.geloest, JSON.stringify(z.letztes)).toBe(true);
+		await page.screenshot({ path: info.outputPath("herausforderung_geloest.png") });
+		// Abgabe: nur gezählt, keine Einträge mit Code der Herausforderung
+		const abgabe = JSON.parse(JSON.parse((await befehl(page, "export")).wert).payload);
+		expect(abgabe.herausforderungen).toEqual({ erstellt: 1, geloest: 1 });
+		expect(abgabe.missionen.some((e) => e.mission.startsWith("hf_"))).toBe(false);
 	});
 
 	test("Maschinen ab Kapitel 2 zeigen Variablen und Rückgabewerte", async ({ page }, info) => {

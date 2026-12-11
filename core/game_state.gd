@@ -15,6 +15,14 @@ var missions: Dictionary = {}
 var badges: Dictionary = {}
 var clearance: int = 0
 var story_seen: Dictionary = {}
+## Werkzeugkasten: eigene, bestandene Funktionen {name: {code, mission, kapitel, zeit}}
+var toolbox: Dictionary = {}
+## Herausforderungen: geladene Dateien {id: {payload, signiert, geladen}};
+## der Fortschritt steht wie bei Missionen in missions[id] (id beginnt mit "hf_").
+var challenges: Dictionary = {}
+## Entwurf einer eigenen Herausforderung {titel, beschreibung, referenz, faelle}
+var challenge_draft: Dictionary = {}
+var challenges_created: int = 0
 var week_seed: int = 0
 var tampered: bool = false
 ## Pfad der Sicherungskopie, falls der Spielstand beim Laden beschädigt war
@@ -33,11 +41,15 @@ func _ready() -> void:
 
 func reset() -> void:
 	profile = {"pseudonym": "", "klasse": "", "geheimnis": "", "rufname": ""}
-	settings = {"schrift": 1.0, "kontrast": false, "code_schrift": 18, "tempo": 1.0, "sprache": "", "story_aus": false}
+	settings = {"schrift": 1.0, "kontrast": false, "code_schrift": 18, "tempo": 1.0, "sprache": "", "story_aus": false, "ton": true}
 	missions = {}
 	badges = {}
 	clearance = 0
 	story_seen = {}
+	toolbox = {}
+	challenges = {}
+	challenge_draft = {}
+	challenges_created = 0
 	week_seed = 0
 	tampered = false
 	created = Time.get_datetime_string_from_system(true)
@@ -112,6 +124,11 @@ func record_submission(mission_id: String, entry: Dictionary) -> void:
 ## Eigenständig-Abzeichen, die Mission zählt aber als erledigt.
 func mark_solved(mission: Mission, own_work: bool = true) -> void:
 	var p := progress(mission.id)
+	if mission.is_challenge:
+		# Herausforderungen: nur der Status, keine Abzeichen und keine Freigabe
+		p["status"] = "geloest"
+		save_game()
+		return
 	var first_time: bool = p["status"] != "geloest"
 	p["status"] = "geloest"
 	if own_work and Scoring.independent(Content.rules, mission.mode, int(p["hinweise"]), bool(p["loesung_gesehen"])):
@@ -167,6 +184,42 @@ func mission_unlocked(chapter: Chapter, index: int) -> bool:
 const COLLECTED_BADGES := ["eigenstaendig", "effizient"]
 
 
+## Eine bestandene eigene Funktion in den Werkzeugkasten legen.
+func store_tool(mission: Mission, code: String) -> bool:
+	var block := Mission.def_block(code, mission.tool_name)
+	if block.is_empty():
+		return false
+	var is_new := not toolbox.has(mission.tool_name)
+	toolbox[mission.tool_name] = {"code": block, "mission": mission.id, "kapitel": mission.chapter_number,
+		"zeit": Time.get_datetime_string_from_system(true)}
+	save_game()
+	return is_new
+
+
+## Lädt eine Herausforderungsdatei. Antwort wie Challenge.parse_file, plus "neu".
+func add_challenge(text: String) -> Dictionary:
+	var r := Challenge.parse_file(text)
+	if not r.get("ok", false):
+		return r
+	r["neu"] = not challenges.has(r["id"])
+	challenges[r["id"]] = {"payload": r["payload"], "signiert": r["signiert"],
+		"geladen": Time.get_datetime_string_from_system(true)}
+	save_game()
+	return r
+
+
+func remove_challenge(id: String) -> void:
+	challenges.erase(id)
+	missions.erase(id)
+	save_game()
+
+
+func challenge_mission(id: String) -> Mission:
+	if not challenges.has(id):
+		return null
+	return Challenge.to_mission(id, challenges[id].get("payload", {}))
+
+
 ## Zutreffende Lagebeurteilungen über alle Live-Einsätze.
 func assessment_hits() -> int:
 	var n := 0
@@ -213,6 +266,10 @@ func to_dict() -> Dictionary:
 		"abzeichen": badges,
 		"freigabe": clearance,
 		"story": story_seen,
+		"werkzeugkasten": toolbox,
+		"herausforderungen": challenges,
+		"herausforderung_entwurf": challenge_draft,
+		"herausforderungen_erstellt": challenges_created,
 		"wochen_seed": week_seed,
 		"manipuliert": tampered,
 	}
@@ -226,6 +283,10 @@ func from_dict(data: Dictionary) -> void:
 	badges = data.get("abzeichen", {})
 	clearance = int(data.get("freigabe", 0))
 	story_seen = data.get("story", {})
+	toolbox = data.get("werkzeugkasten", {})
+	challenges = data.get("herausforderungen", {}) if data.get("herausforderungen") is Dictionary else {}
+	challenge_draft = data.get("herausforderung_entwurf", {}) if data.get("herausforderung_entwurf") is Dictionary else {}
+	challenges_created = int(data.get("herausforderungen_erstellt", 0))
 	week_seed = int(data.get("wochen_seed", 0))
 	tampered = bool(data.get("manipuliert", false))
 	created = str(data.get("erstellt", created))
@@ -275,8 +336,14 @@ func reset_all() -> void:
 ## Inhalt der Exportdatei (Abschnitt 6.9).
 func export_payload() -> Dictionary:
 	var entries: Array = []
+	var challenges_solved := 0
 	for mission_id: String in missions:
 		var p: Dictionary = missions[mission_id]
+		if mission_id.begins_with("hf_"):
+			# Herausforderungen von Mitschülerinnen und Mitschülern: nur gezählt
+			if p.get("status") == "geloest":
+				challenges_solved += 1
+			continue
 		entries.append({
 			"mission": mission_id,
 			"status": p.get("status"),
@@ -309,6 +376,7 @@ func export_payload() -> Dictionary:
 		"abzeichen": badges.keys(),
 		"wochen_seed": week_seed,
 		"spielstand_manipuliert": tampered,
+		"herausforderungen": {"erstellt": challenges_created, "geloest": challenges_solved},
 		"missionen": entries,
 	}
 

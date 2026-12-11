@@ -1,0 +1,45 @@
+{
+	"id": "k03_m04b_reparatur_endlos",
+	"kapitel": 3,
+	"titel": "Wiederholung: Endloses Aufladen",
+	"primm_phase": "investigate",
+	"typ": "reparatur",
+	"modus": "simulator",
+	"lernziel": "Eine Endlosschleife erkennen und beheben: Die Bedingung einer while-Schleife muss irgendwann falsch werden",
+	"fehlvorstellung": "bedingung_aendert_sich_selbst",
+	"auftrag": "Der Akku eines Shuttles wird geladen, bis er mindestens 100 kWh hat. Jede Ladung bringt 15 kWh. Das Programm soll zählen, wie viele Ladungen nötig sind, hört aber nie auf. Repariere es. Die Variable akku (Ladestand in kWh) stellt die Station bereit.",
+	"bezeichner": {},
+	"startcode": "# akku wird von der Station bereitgestellt (kWh)\nladungen = 0\nwhile akku < 100:\n    ladungen = ladungen + 1\nprint(\"Ladungen:\", ladungen)\n",
+	"musterloesung": "# akku wird von der Station bereitgestellt (kWh)\nladungen = 0\nwhile akku < 100:\n    ladungen = ladungen + 1\n    akku = akku + 15\nprint(\"Ladungen:\", ladungen)\n",
+	"tests": "tests/k03_m04b.py",
+	"bereitgestellt": [
+		{
+			"name": "akku",
+			"beschreibung": "Ladestand des Akkus in kWh (ganze Zahl, ändert sich)"
+		}
+	],
+	"bausteine": [
+		"akku = akku + 15"
+	],
+	"hinweise": [
+		"Führe das Programm Schritt für Schritt aus. Welche Variable ändert sich in der Schleife, und welche nicht?",
+		"Die Bedingung akku < 100 wird nur falsch, wenn akku wächst. Jede Ladung muss akku um 15 erhöhen.",
+		"    ladungen = ladungen + 1\n    akku = akku + 15"
+	],
+	"visualisierung": {
+		"variablen": true,
+		"maschine": "anzeige",
+		"titel": "Shuttle-Akku",
+		"wert": "akku",
+		"einheit": "kWh",
+		"max": 115,
+		"zusatz": [
+			{
+				"variable": "ladungen",
+				"name": "Ladungen",
+				"einheit": ""
+			}
+		]
+	},
+	"ist_variante": true
+}
