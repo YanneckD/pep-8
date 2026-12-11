@@ -75,6 +75,13 @@ Keine. Keine Musterlösung scheitert (0 Fehlschläge bei 51 Code-/Parsons-Missio
 - Tatsächlich: Weder Kapiteltext noch Auftrag erklären `is`. Der Operator taucht nur in Hinweis 2 als fertige Bedingung auf.
 - Behebung: Kurze Erklärung im Auftrag ergänzt („Ob eine Variable noch None ist, prüfst du mit is None …“).
 
+**S-06 · 2.5 Speicherstand · beschädigter Spielstand geht still verloren** — teilweise behoben
+- Ort: `core/game_state.gd` (`load_game`), `core/save/save_service.gd` (`load_file`)
+- Nachstellen: `user://spielstand.json` durch ungültiges JSON ersetzen und das Spiel starten.
+- Erwartet laut Auftrag: Kein Absturz, und ein Verlust wird klar gemeldet.
+- Tatsächlich: Kein Absturz, aber das Spiel startet wortlos mit leerem Stand. Beim ersten Speichern wird die beschädigte Datei überschrieben, danach ist auch eine Rettung von Hand unmöglich.
+- Behebung: `load_file` legt vor dem Überschreiben eine Sicherungskopie `spielstand_beschaedigt_<Zeit>.json` an, und `Game.load_problem` enthält deren Pfad (GUT-Test `test_beschaedigte_datei_wird_gesichert`). **Offen:** Die sichtbare Meldung im Spiel fehlt noch. Dafür braucht es einen neuen UI-Text (de/en) und neu erzeugte Übersetzungsdateien (`oberflaeche.*.translation`, Godot-Import). Vorschlag: Hinweis im Startbildschirm, wenn `Game.load_problem` nicht leer ist, mit Verweis auf „Sicherung laden“.
+
 ### Mittel
 
 **M-01 · 2.1 Hinweise · Stufe 3 ist bei fünf weiteren Missionen keine vollständige Lösung** — behoben
@@ -111,6 +118,21 @@ Keine. Keine Musterlösung scheitert (0 Fehlschläge bei 51 Code-/Parsons-Missio
 - Bestätigt per Websuche: Denny, Luxton-Reilly & Carpenter (2014), S. 273–278; Ericson, Margulieux & Rick (2017), S. 20–29; GI (2008), LOG IN 28 (150/151). Für diese drei wurde der Vermerk „zu prüfen“ entfernt.
 - Nicht bestätigt (Vermerk bleibt): GI (2016), Heftnummer 183/184. Gefunden wurde nur „LOG IN 36, Beilage, Beschluss vom 29.01.2016“. Becker et al. (2019), Seiten 177–210; die Autorenliste schwankt je nach Quelle zwischen 10 und 12 Personen. Sorva (2012), Anhang.
 - Die übrigen 16 Angaben (u. a. Sentance et al. 2019; Lister et al. 2004; Sweller 1988; Hattie & Timperley 2007; Qian & Lehman 2017) stimmen nach meinem Kenntnisstand in Autoren, Jahr, Titel und Fundstelle. Einzeln per Websuche wurden sie aus Zeitgründen nicht geprüft.
+
+**M-09 · 2.6 Datenschutz · frei eingegebener Rufname wurde exportiert** — behoben
+- Ort: `core/game_state.gd` (`export_payload`). Im freien Spiel ohne Schlüssel wählt man einen Rufnamen. Der Hinweis lautet nur „kein echter Name nötig“, er schließt einen echten Namen also nicht aus. Der Rufname landete in jeder Exportdatei für die Lehrkraft, obwohl das Konzept „nur Pseudonyme“ verlangt und das Lehrkraft-Werkzeug das Feld nirgends nutzt.
+- Behebung: Das Feld wird nicht mehr exportiert, lokal bleibt es für die Anrede. Offen (Gering): Hinweistext deutlicher formulieren („Bitte nicht deinen echten Namen“). Dafür müssen die UI-Übersetzungsdateien neu erzeugt werden.
+
+**M-10 · 2.6 Lehrkraft-Werkzeug · Exporte älterer Spielversionen fallen nicht auf** — offen
+- Ort: `core/game_state.gd` (`GAME_VERSION = "0.1.0"`, seit Projektbeginn unverändert), `teacher/web/lehrkraft.js:520` (zeigt die Version nur als Text an).
+- Nachstellen: Ein Export von vor einer Inhaltsänderung (z. B. vor diesem QA-Durchgang mit den geänderten Tests von k01_m05) wird ohne Warnung angenommen. Die erneute Ausführung nutzt die **aktuellen** Tests, das Ergebnis kann also vom Spiel abweichen.
+- Vorschlag: Die Build-Kennung (`build/web/build.json`) oder einen Hash der Inhalte in den Export schreiben. Das Lehrkraft-Werkzeug warnt dann bei einer Abweichung.
+
+**M-11 · 2.6 Ähnlichkeit · Quote falscher Treffer** — offen (Information)
+- `python qa/lehrkraft_pruefen.py`: Abgeschriebener Code (umbenannte Variablen, andere Kommentare und Leerzeilen) wird bei Schwelle 90 % in **43/43** Missionen erkannt. Unabhängige, anders gebaute richtige Lösungen (while statt for, Zwischenvariable) werden in **1 von 8** Fällen (12 %) als ähnlich markiert, ohne den Vermerk „nahe Musterlösung“: k07_m05, Ähnlichkeit 0,94.
+- Bewertung: Die Stichprobe ist klein, und die Alternativen sind aus der Musterlösung abgeleitet, also eher zu ähnlich als echte Schülerlösungen. Bei kurzen Aufgaben ist hohe Ähnlichkeit normal. Das Werkzeug kennzeichnet sie deshalb mit „nahe Musterlösung“.
+- Vorschlag: Im Lehrkraft-Werkzeug einen Satz ergänzen: „Hohe Ähnlichkeit ist ein Anlass für ein Gespräch, kein Beweis.“ Echte Klassendaten im Praxistest auswerten.
+- Signaturen: Geänderte Punktzahl, geänderte Schüler-ID und ausgetauschter Code ergeben jeweils „ungültig“, eine entfernte Signatur ergibt „unsigniert“. Eine umbenannte Datei wird über den Payload zugeordnet (vorhandener Unittest).
 
 **M-08 · 2.3 Lernsituation · „zwei eigene Versuche“ lassen sich mit Leerzeilen erfüllen** — offen
 - Ort: `core/learning/mission_session.gd:100`. Als neuer Versuch zählt jeder Lauf mit anderem Code. Eine eingefügte Leerzeile in der Mitte reicht. So ist die Lösung (Stufe 3) nach zwei Klicks frei.
@@ -204,8 +226,8 @@ Der Prüfzeitraum war auf eine Stunde begrenzt. Dadurch blieb Folgendes offen:
 
 - **Echte Geräte:** kein Mac, kein iPhone, kein Android-Gerät. Nur Playwright-Emulation; WebKit unter Windows ist nicht identisch mit Safari.
 - **Ladezeiten** beim ersten und zweiten Start sowie Speicherverlauf über ein ganzes Kapitel im Browser: nicht gemessen. Der Speicher nach 20 Abbrüchen wurde nur in der Python-Laufzeit geprüft, ohne Browser. Messwerte gibt es nur, wenn `psutil` installiert ist.
-- **Speicherstand** (ältere Version, beschädigte Datei, gelöschter Browserspeicher): nur über die vorhandenen GUT-Tests `tests/unit/test_save.gd`, nicht zusätzlich von Hand.
-- **Lehrkraft-Werkzeug:** Signaturprüfung und Ähnlichkeit sind nur über die vorhandenen Unittests abgedeckt (gültig, manipuliert, falscher Schlüssel, umbenannt, hart kodiert). Nicht erstellt: eine Quote falscher Treffer bei der Ähnlichkeitsprüfung mit vielen unabhängigen Lösungen, ein Test mit Exporten älterer Spielversionen und ein Vergleich Spiel ↔ Werkzeug über alle Musterlösungen.
+- **Speicherstand:** Beschädigte Datei per Code-Durchsicht und neuem GUT-Test geprüft (S-06). Eine ältere Speicherversion wurde nur per Code-Durchsicht geprüft: `from_dict` ergänzt fehlende Felder mit Standardwerten. Falsche Typen (z. B. `missionen` als Liste) würden ungeprüft übernommen (Verdacht, nicht nachgestellt). Gelöschter Browserspeicher wurde nicht im Browser getestet.
+- **Lehrkraft-Werkzeug:** Die Bedienoberfläche wurde nur über die vorhandene E2E-Prüfung (`lehrkraft.spec.mjs`) getestet. „Gleiche Ergebnisse im Werkzeug wie im Spiel“ ist gegeben, weil beide dieselbe Python-Laufzeit mit demselben Seed nutzen (`lehrkraft.py` schickt eine normale Testanfrage). Ein eigener Vergleich über alle Musterlösungen im Browser wurde nicht gemacht.
 - **Pseudo-Sprache (+40 % Textlänge), WCAG-Kontraste, Tastaturbedienung, Schriftskalierung:** nicht geprüft.
 - **Texte (Rechtschreibung, Verständlichkeit, gendergerechte Ansprache):** nur Stichproben. Die Namen von Story und Welt wurden per Skript auf Einheitlichkeit geprüft: PEP-8, ZEN, Dr. Pip, Anaconda-Syndikat, Freigabestufe, Simulator, Live-Einsatz, alle einheitlich. Die Zen-of-Python-Zitate stimmen wörtlich (5 Zitate).
 - **Story-Zeitlinie** und Überspringbarkeit: nicht systematisch geprüft.

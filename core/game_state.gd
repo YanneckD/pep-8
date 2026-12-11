@@ -17,6 +17,9 @@ var clearance: int = 0
 var story_seen: Dictionary = {}
 var week_seed: int = 0
 var tampered: bool = false
+## Pfad der Sicherungskopie, falls der Spielstand beim Laden beschädigt war
+## (leer = alles in Ordnung). Noch ohne Anzeige im Spiel (QA-Befund S-06).
+var load_problem: String = ""
 var created: String = ""
 var _loading: bool = false
 ## Für Tests: Speichern abschalten
@@ -216,6 +219,7 @@ func load_game() -> void:
 		from_dict(result["daten"])
 		if not result.get("gueltig", true):
 			tampered = true
+	load_problem = str(result.get("sicherung", ""))
 	_loading = false
 	changed.emit()
 
@@ -267,7 +271,8 @@ func export_payload() -> Dictionary:
 	return {
 		"schueler_id": profile.get("pseudonym", ""),
 		"klasse": profile.get("klasse", ""),
-		"rufname": profile.get("rufname", ""),
+		# Kein Rufname im Export: frei eingegebener Text könnte ein Klarname sein
+		# (QA-Befund M-09, Konzept: „nur Pseudonyme“). Lokal bleibt er für die Anrede.
 		"spielversion": GAME_VERSION,
 		"laufzeit": runtime,
 		"sprache": Content.language,

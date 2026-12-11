@@ -51,4 +51,16 @@ static func save(data: Dictionary, path: String = FILE_PATH) -> bool:
 static func load_file(path: String = FILE_PATH) -> Dictionary:
 	if not FileAccess.file_exists(path):
 		return {"ok": false, "fehler": "keine_datei"}
-	return unwrap_data(FileAccess.get_file_as_string(path))
+	var text := FileAccess.get_file_as_string(path)
+	var result := unwrap_data(text)
+	if not result.get("ok", false):
+		# Beschädigte Datei sichern, bevor das nächste Speichern sie überschreibt
+		# (QA-Befund S-06). So lässt sich der Stand noch von Hand retten.
+		var copy_path := path.get_basename() + "_beschaedigt_%d.json" % int(Time.get_unix_time_from_system())
+		var copy := FileAccess.open(copy_path, FileAccess.WRITE)
+		if copy != null:
+			copy.store_string(text)
+			copy.close()
+		push_warning("Spielstand beschädigt, gesichert unter " + copy_path)
+		result["sicherung"] = copy_path
+	return result

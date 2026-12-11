@@ -35,6 +35,7 @@ PRUEFUNGEN = [
     ("Parsons", [PY, "qa/parsons_pruefen.py"], True),
     ("Rückmeldung Anfängerfehler", [PY, "qa/rueckmeldung_pruefen.py"], True),
     ("Sicherheit/Manipulation", [PY, "qa/sicherheit_pruefen.py"], True),
+    ("Lehrkraft-Werkzeug: Ähnlichkeit/Signatur", [PY, "qa/lehrkraft_pruefen.py"], True),
     ("Didaktik-Tabellen", [PY, "qa/didaktik_tabellen.py"], False),
 ]
 

@@ -24,6 +24,8 @@ Prüfende Instanz: Claude (unabhängige QA, geplanter Start 03:31 Uhr, Ziel: fer
 | 03:42 | Sicherheitsbefund S-01: Behebung per `ast`-Sperre (Dunder-Namen/-Attribute, `eval`/`exec`/`getattr`/… ) statt Prozessisolation. | Prozessisolation je Lauf wäre im Browser zu langsam (Pyodide neu laden). Die Sperre deckt alle gefundenen Wege ab, und keine Mission braucht diese Namen. |
 | 03:43 | Befund S-02: `except:`/`BaseException` werden intern zu `except Exception` umgeschrieben, statt sie zu verbieten. | Für Lernende ändert sich nichts (Kapitel 7 erlaubt weiter nacktes `except:`), aber der Abbruch kommt immer durch. |
 | 03:46 | Hinweisstufe 3 wird bei den sechs Missionen durch die **vollständige Musterlösung** ersetzt. | Das ist die eindeutigste Lösung für „Stufe 3 = Lösung“. Im Live-Einsatz fin_m06 kostet die Stufe Punkte und muss deshalb funktionieren. |
+| 03:52 | M-09: Den Rufnamen aus dem Export entfernt, statt den Hinweistext zu ändern. | Den Hinweistext zu ändern hätte neue UI-Texte und neu erzeugte `.translation`-Dateien (Godot-Import) verlangt, während parallel der E2E-Lauf auf dem Build lief. Das Feld wird im Lehrkraft-Werkzeug nicht genutzt. |
+| 03:55 | S-06: Beschädigten Spielstand sichern, aber noch **keine** Meldung im Spiel. | Aus demselben Grund wie oben (neue UI-Texte). Der Datenverlust ist damit verhindert, die Meldung ist im Bericht als offen markiert. |
 | 03:47 | M-02: Die Tests von k01_m05/k01_m05b (de, en) prüfen per `ast`, dass das Ergebnis berechnet wird. | Kein neuer Lösungsweg wird erzwungen: Jede Rechnung, die eine der beteiligten Variablen enthält, zählt. |
 
 ## Änderungen (Phase 3)
@@ -42,6 +44,10 @@ Prüfende Instanz: Claude (unabhängige QA, geplanter Start 03:31 Uhr, Ziel: fer
 | `docs/didaktik.md` | Kopfzeile, drei „geplant“-Zeilen, Quellen (KMK-Datum, bestätigte Seiten) | M-06, M-07 |
 | `tests/python/test_runtime.py` | 4 neue Tests (`TestSchutz`) | S-01–S-03 |
 | `package.json` | Skripte `qa`, `qa:e2e` | – |
+| `core/game_state.gd` | Rufname nicht mehr im Export; `load_problem` | M-09, S-06 |
+| `core/save/save_service.gd` | Beschädigten Spielstand vor dem Überschreiben sichern | S-06 |
+| `tests/unit/test_save.gd` | GUT-Test für beschädigten Spielstand | S-06 |
+| `qa/lehrkraft_pruefen.py` | neue Prüfung: Ähnlichkeit (Abschreiben, Fehltreffer), Signatur-Manipulationen | M-11 |
 
 ## Nachprüfungen
 
@@ -49,3 +55,6 @@ Prüfende Instanz: Claude (unabhängige QA, geplanter Start 03:31 Uhr, Ziel: fer
 |---|---|
 | 03:48 | `qa/alle_pruefungen.py`: Python-Unittests ✓, Inhaltsprüfer ✓, GUT 44/44 ✓, Missionen 75 (0 Blocker/Schwer, Überlebende 30 → 26) ✓, Parsons ✓, Rückmeldung 36/36 ✓, Sicherheit 0 Verstöße (vorher 14) ✓ |
 | 03:50 | Python-Unittests mit neuen Schutztests: 47/47 ✓ |
+| 03:50 | Zwischen-Commit `ee77ef3`. Neuer E2E-Lauf (Build 20261211024913 mit allen Python-/Inhaltsbehebungen) im Hintergrund gestartet. |
+| 03:53 | `qa/lehrkraft_pruefen.py`: Abschreiben 43/43 erkannt, Fehltreffer 1/8, Signatur-Manipulationen 4/4 erkannt ✓ |
+| 03:56 | GUT 45/45 ✓ (inkl. neuem Test für beschädigten Spielstand). Die GDScript-Änderungen (Export, Spielstand) sind **nicht** im laufenden E2E-Build enthalten. |

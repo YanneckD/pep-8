@@ -40,3 +40,16 @@ func test_datei_speichern_und_laden() -> void:
 	# Zweimal speichern/laden bleibt gültig (Zahlen werden nach dem Laden zu float)
 	assert_true(SaveService.save(r["daten"], PFAD))
 	assert_true(SaveService.load_file(PFAD)["gueltig"])
+
+
+## QA-Befund S-06: Ein beschädigter Spielstand wird gesichert, bevor er überschrieben werden kann.
+func test_beschaedigte_datei_wird_gesichert() -> void:
+	var f := FileAccess.open(PFAD, FileAccess.WRITE)
+	f.store_string("{\"format\": \"pep8-spielstand\", \"daten\": {kaputt")
+	f.close()
+	var r := SaveService.load_file(PFAD)
+	assert_false(r["ok"])
+	assert_true(r.has("sicherung"))
+	assert_true(FileAccess.file_exists(r["sicherung"]))
+	assert_true(FileAccess.get_file_as_string(r["sicherung"]).contains("kaputt"))
+	DirAccess.remove_absolute(r["sicherung"])
