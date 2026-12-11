@@ -41,13 +41,23 @@ func _on_python(status: String, text: String) -> void:
 		_add(text)
 
 
+## Texte vor dem Laden der Inhalte: Die Übersetzungen kommen erst mit den
+## Inhalten (Content.load_language). Deshalb sind diese Texte hier fest zweisprachig.
+## Ohne gewählte Sprache entscheidet die Systemsprache.
+func _vor_laden(language: String, de: String, en: String) -> String:
+	var l := language if not language.is_empty() else OS.get_locale_language()
+	return en if l.begins_with("en") else de
+
+
 func _boot() -> void:
 	var language := Ui.param("sprache", str(Game.settings.get("sprache", "")))
-	_add("Lade Stationsdaten …")
+	_add(_vor_laden(language, "Lade Stationsdaten …", "Loading station data …"))
 	var ok: bool = await Content.load_language(language)
 	if not ok:
-		_add("FEHLER: " + Content.last_error)
-		var hint := Ui.label("Die Inhalte konnten nicht geladen werden. Liegt der Ordner content/ neben index.html?", 0, Ui.c_error)
+		_add(_vor_laden(language, "FEHLER: ", "ERROR: ") + Content.last_error)
+		var hint := Ui.label(_vor_laden(language,
+			"Die Inhalte konnten nicht geladen werden. Liegt der Ordner content/ neben index.html?",
+			"The content could not be loaded. Is the folder content/ next to index.html?"), 0, Ui.c_error)
 		add_child(hint)
 		return
 	_add(Ui.tf("start.module", {"n": Content.chapters.size()}, "{n} Stationsmodule erkannt."))
