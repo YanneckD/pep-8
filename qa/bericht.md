@@ -149,8 +149,8 @@ Keine. Keine Musterlösung scheitert (0 Fehlschläge bei 51 Code-/Parsons-Missio
 **G-03 · 2.5 · Desktop-Laufzeit ohne Speichergrenze** — Verdacht
 - `x = "a" * (10**10)` legt lokal 10 GB an (1,2 s, kein Fehler). Im Browser begrenzt WebAssembly den Speicher (MemoryError → Erklärung `speicher`); das konnte nicht im Browser nachgestellt werden. Der Desktop-Runner ist laut Kopfkommentar nur für die Entwicklung gedacht.
 
-**G-04 · 2.1 Vorhersage · Freitext-Toleranz bei Listen und Wahrheitswerten** — Verdacht
-- `Prediction._normalize` entfernt keine Leerzeichen innerhalb von Listen (`[1,2]` ≠ `[1, 2]`) und unterscheidet `true`/`True`. Zurzeit hat keine Freitext-Vorhersage ein solches Ziel (k01_m02 und k03_m01 fragen nach Zahlen), daher heute ohne Wirkung.
+**G-04 · 2.1 Vorhersage · Freitext-Toleranz bei Listen** — behoben (vorsorglich)
+- `Prediction.matches` lehnte `[1,2]` gegenüber `[1, 2]` und `["a"]` gegenüber `['a']` ab. Zurzeit hat keine Freitext-Vorhersage ein Listenziel (k01_m02 und k03_m01 fragen nach Zahlen), heute also ohne Wirkung. Behoben: Bei Listen sind Leerzeichen an Kommas und Klammern sowie die Art der Anführungszeichen egal. Leerzeichen *in* Texten, die Reihenfolge und die Groß-/Kleinschreibung (`true` ≠ `True`) bleiben streng, weil das didaktisch gewollt ist (GUT-Test `test_listen_tolerant`).
 
 **G-06 · 2.8 Barrierearmut · Rahmenfarbe mit wenig Kontrast** — offen
 - `python qa/kontrast_pruefen.py`: Alle Textfarben (inkl. Typfarben der Variablen) erreichen auf allen Hintergründen mindestens 5,5:1 (WCAG AA: 4,5:1). Nur die Rahmenfarbe `c_border` (#2d4268) liegt auf den Panels bei 1,5:1. Wo der Rahmen allein ein Eingabefeld oder einen Knopf abgrenzt, verlangt WCAG 1.4.11 mindestens 3:1. Der Hochkontrastmodus (weiße Rahmen) behebt das. Vorschlag: Rahmen im Standarddesign aufhellen (z. B. #5a76a8). Typen werden nie nur über die Farbe gezeigt, es gibt immer ein Symbol (`#`, `Aa`, `✓✗` …).

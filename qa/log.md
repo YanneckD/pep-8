@@ -27,6 +27,7 @@ Prüfende Instanz: Claude (unabhängige QA, geplanter Start 03:31 Uhr, Ziel: fer
 | 03:52 | M-09: Den Rufnamen aus dem Export entfernt, statt den Hinweistext zu ändern. | Den Hinweistext zu ändern hätte neue UI-Texte und neu erzeugte `.translation`-Dateien (Godot-Import) verlangt, während parallel der E2E-Lauf auf dem Build lief. Das Feld wird im Lehrkraft-Werkzeug nicht genutzt. |
 | 03:55 | S-06: Beschädigten Spielstand sichern, aber noch **keine** Meldung im Spiel. | Aus demselben Grund wie oben (neue UI-Texte). Der Datenverlust ist damit verhindert, die Meldung ist im Bericht als offen markiert. |
 | 03:56 | Entgegen der Entscheidung von 03:52/03:55 doch UI-Texte ergänzt (Meldung S-06, Hinweis M-09) und `.translation` per `godot --headless --import` neu erzeugt. | Es war noch Zeit. Der Import betrifft nur das Projekt, nicht den Build, auf dem der E2E-Lauf läuft. |
+| 03:59 | G-04: Bei Listen nur Leerzeichen an `,` `[` `]` und die Anführungszeichenart ignorieren, nicht alle Leerzeichen. | Der erste Entwurf hätte `['Kurskorrigiert']` als richtig gewertet. Das ist im GUT-Test abgesichert. |
 | 03:47 | M-02: Die Tests von k01_m05/k01_m05b (de, en) prüfen per `ast`, dass das Ergebnis berechnet wird. | Kein neuer Lösungsweg wird erzwungen: Jede Rechnung, die eine der beteiligten Variablen enthält, zählt. |
 
 ## Änderungen (Phase 3)
@@ -50,6 +51,7 @@ Prüfende Instanz: Claude (unabhängige QA, geplanter Start 03:31 Uhr, Ziel: fer
 | `tests/unit/test_save.gd` | GUT-Test für beschädigten Spielstand | S-06 |
 | `game/screens/boot_screen.gd`, `game/screens/profile_screen.gd` | Meldung bei beschädigtem Spielstand; Rufname-Hinweis „Bitte nicht deinen echten Namen“ | S-06, M-09 |
 | `content/de/oberflaeche.csv` (neu erzeugt), `content/en/oberflaeche.csv`, `*.translation` (Godot-Import) | neue/geänderte UI-Texte de/en | S-06, M-09 |
+| `core/learning/prediction.gd`, `tests/unit/test_prediction.gd` | Listen-Vorhersagen tolerant bei Leerzeichen/Anführungszeichen; GUT-Test | G-04 |
 | `qa/kontrast_pruefen.py` | neue Prüfung: WCAG-Kontraste der Palette | G-06 |
 | `qa/lehrkraft_pruefen.py` | neue Prüfung: Ähnlichkeit (Abschreiben, Fehltreffer), Signatur-Manipulationen | M-11 |
 
@@ -63,3 +65,4 @@ Prüfende Instanz: Claude (unabhängige QA, geplanter Start 03:31 Uhr, Ziel: fer
 | 03:53 | `qa/lehrkraft_pruefen.py`: Abschreiben 43/43 erkannt, Fehltreffer 1/8, Signatur-Manipulationen 4/4 erkannt ✓ |
 | 03:56 | GUT 45/45 ✓ (inkl. neuem Test für beschädigten Spielstand). Die GDScript-Änderungen (Export, Spielstand) sind **nicht** im laufenden E2E-Build enthalten. |
 | 03:56 | Sammelbefehl komplett grün (inkl. GUT, Inhaltsprüfer mit Übersetzungsvollständigkeit, neue Kontrastprüfung). E2E: Chromium 12/12 ohne Fehler, Firefox läuft. |
+| 04:00 | GUT 46/46 ✓ (neuer Test `test_listen_tolerant`). |

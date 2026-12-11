@@ -48,7 +48,16 @@ static func matches(answer: String, actual: String, snapshot_type: String = "") 
 	var b_num := b.replace(",", ".")
 	if a_num.is_valid_float() and b_num.is_valid_float():
 		return is_equal_approx(a_num.to_float(), b_num.to_float())
+	# Listen: Leerzeichen und Art der Anführungszeichen egal, [1,2] = [1, 2]
+	# (QA-Befund G-04). Groß-/Kleinschreibung bleibt streng (True ≠ true).
+	if a.begins_with("[") and b.begins_with("["):
+		return _compact(a) == _compact(b)
 	return false
+
+
+static func _compact(text: String) -> String:
+	var r := RegEx.create_from_string("\\s*([,\\[\\]])\\s*")
+	return r.sub(text.replace("\"", "'"), "$1", true)
 
 
 static func _normalize(text: String) -> String:

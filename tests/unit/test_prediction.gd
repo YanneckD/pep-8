@@ -53,3 +53,13 @@ func test_erster_abweichender_schritt() -> void:
 	# Wert nie vorhergesagt: erste Zuweisung zeigen
 	assert_eq(Prediction.first_divergent_step("variable:x", "0", spur), 0)
 	assert_eq(Prediction.first_divergent_step("ausgabe", "x", spur), 0)
+
+
+## QA-Befund G-04: Listen tolerant bei Leerzeichen und Anführungszeichen, streng beim Inhalt.
+func test_listen_tolerant() -> void:
+	assert_true(Prediction.matches("[1,2,3]", "[1, 2, 3]", "list"))
+	assert_true(Prediction.matches("[\"EMP\", 'Laser']", "['EMP', 'Laser']", "list"))
+	assert_true(Prediction.matches("[ 'a' , 'b' ]", "['a', 'b']", "list"))
+	assert_false(Prediction.matches("['Kurskorrigiert']", "['Kurs korrigiert']", "list"))
+	assert_false(Prediction.matches("[1, 2]", "[2, 1]", "list"))
+	assert_false(Prediction.matches("true", "True", "bool"))
