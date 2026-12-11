@@ -65,3 +65,7 @@ Auftrag des Nutzers: alle Vorschläge aus `bericht.md` umsetzen. Zwischencommits
 | 09:58 | „Story aus“ gilt auch für Funksprüche nach Missionen. Übersprungene Einträge werden als `story_seen[id] = false` gemerkt und erscheinen im Logbuch als „neu“. Kapitelanfänge und -enden bleiben. | C2 |
 | 09:58 | Doku: `didaktik.md` (Tabelle Abschnitt 6, Begründung der Abweichung von 4.2, Hilfesuche), `architektur.md`. E2E angepasst (`spiel.spec.mjs` zwei Hinweise, `lehrkraft.spec.mjs` Klassenergebnis). | Begleitend |
 | 10:09 | Prüfungen grün, E2E Chromium 11/11 (1 übersprungen, wie zuvor). Commit und Push Block 1. | |
+| 10:20 | **Block 2a:** Laufzeit `pruefung.py`: Feld `index` je Fall, Anfrage `fall_index` (ein Fall mit Spur und seinem Einsatz-Seed `seed+i+1`), Anfrage `referenz` (Musterlösung auf dem Beispielfall, Ergebnis `referenz_schritte`). 3 neue Python-Tests. | Änderungen 3 und 7 |
+| 10:20 | „Verlorene Welle ansehen“: Knopf an jedem verlorenen Fall (höchstens 4 angezeigt), Ansicht läuft am Spielstand vorbei (kein Versuch, kein Einsatz). Kein Knopf im Probelauf und in der Ansicht selbst. | Änderung 7 |
+| 10:20 | Bonusziel Effizienz nur für Code-Aufgaben (Reparieren, Verändern, Schreiben, Live), nicht für Parsons (feste Bausteine, immer gleich viele Schritte). Abzeichen `effizient_<id>`, gesammelt gezählt wie „Eigenständig“ (`Game.COLLECTED_BADGES`). Alte Bestwert-Meldung entfernt; `bester_schritte` bleibt für die Lehrkraft. | Änderung 3 |
+| 10:24 | Prüfungen grün, E2E Live-Einsatz und Hinweise grün (Bildschirmfoto der Wellenansicht geprüft). Commit. | |

@@ -14,7 +14,11 @@
 	"abzeichen": {
 		"eigenstaendig": {
 			"name": "Eigenständig gelöst",
-			"beschreibung": "Eine Simulator-Aufgabe ohne Hinweis gelöst."
+			"beschreibung": "Eine Aufgabe ohne Hinweis gelöst (im Live-Einsatz zählt der erste Hinweis nicht)."
+		},
+		"effizient": {
+			"name": "Effizient",
+			"beschreibung": "Eine Aufgabe mit höchstens so vielen Ausführungsschritten gelöst wie die Musterlösung."
 		},
 		"erste_vorhersage": {
 			"name": "Gedankenleser",

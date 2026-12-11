@@ -196,6 +196,31 @@ class TestPruefung(unittest.TestCase):
         e = lauf("x = 1", tests="def faelle(z): return 1/0\ndef pruefe(f, l): pass")
         self.assertIn("testfehler", e)
 
+    def test_faelle_haben_index(self):
+        e = lauf("ergebnis = basis * 2", tests=TESTDATEI, seed=3)
+        self.assertEqual([f["index"] for f in e["tests"]["faelle"]], list(range(6)))
+        self.assertEqual(e["beispiel"]["index"], 0)
+
+    def test_verlorene_welle_ansehen(self):
+        # Fall 2 im Einsatz verloren: mit fall_index genau diesen Fall mit Spur
+        einsatz = lauf("ergebnis = 20", tests=TESTDATEI, seed=42)
+        verloren = einsatz["tests"]["faelle"][2]
+        self.assertFalse(verloren["bestanden"])
+        e = lauf("ergebnis = 20", tests=TESTDATEI, seed=42, fall_index=2)
+        self.assertEqual(e["beispiel"]["index"], 2)
+        self.assertEqual(e["beispiel"]["werte"], verloren["werte"])
+        self.assertEqual(len(e["tests"]["faelle"]), 1)
+        self.assertEqual(e["tests"]["faelle"][0]["meldung"], verloren["meldung"])
+        self.assertTrue(any(s["e"] == "zeile" for s in e["spur"]))
+        self.assertNotIn("referenz_schritte", e)
+
+    def test_referenz_schritte(self):
+        e = lauf("x = basis\nergebnis = x + x", tests=TESTDATEI, seed=1, referenz="ergebnis = basis * 2")
+        self.assertEqual(e["referenz_schritte"], 1)
+        self.assertGreater(e["schritte"], e["referenz_schritte"])
+        kaputt = lauf("ergebnis = basis * 2", tests=TESTDATEI, seed=1, referenz="ergebnis = (")
+        self.assertNotIn("referenz_schritte", kaputt)
+
 
 class TestStationsaufruf(unittest.TestCase):
     TESTS = (

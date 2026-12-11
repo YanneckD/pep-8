@@ -82,6 +82,7 @@ func progress(mission_id: String) -> Dictionary:
 			"loesung_gesehen": false,
 			"eigenstaendig": false,
 			"sterne": 0,
+			"effizient": false,
 			"vorhersagen": [],
 			"bester_schritte": 0,
 			"letzter_code": "",
@@ -157,6 +158,19 @@ func mission_unlocked(chapter: Chapter, index: int) -> bool:
 	if Ui.param("alles_offen") == "1":
 		return true
 	return is_solved(chapter.missions[index - 1].id) or is_solved(chapter.missions[index].id)
+
+
+## Abzeichen, die es je Mission einmal gibt und die gesammelt gezählt werden
+## ("eigenstaendig_k01_m02" usw.).
+const COLLECTED_BADGES := ["eigenstaendig", "effizient"]
+
+
+func collected_badge_count(base: String) -> int:
+	var n := 0
+	for id: String in badges:
+		if id.begins_with(base + "_"):
+			n += 1
+	return n
 
 
 func award_badge(badge_id: String) -> void:
@@ -262,6 +276,7 @@ func export_payload() -> Dictionary:
 			"loesung_gesehen": p.get("loesung_gesehen"),
 			"eigenstaendig": p.get("eigenstaendig"),
 			"sterne": p.get("sterne"),
+			"effizient": p.get("effizient", false),
 			"vorhersagen": p.get("vorhersagen"),
 			"bester_schritte": p.get("bester_schritte"),
 			"abgaben": p.get("abgaben"),

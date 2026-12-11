@@ -175,6 +175,10 @@ Fest eingetragene Zahlen scheitern deshalb an der nächsten „Welle“. Genau d
 
 Der Seed jedes Durchlaufs wird gespeichert. Das Lehrkraft-Werkzeug kann jeden Lauf deshalb exakt wiederholen.
 
+**Verlorene Welle ansehen:** Scheitert ein versteckter Zufalls- oder Randfall, kann er mit dem Knopf „Diese Welle Schritt für Schritt ansehen“ abgespielt werden: derselbe Code, dieselben Werte, derselbe Seed, diesmal mit Spur. Das zählt nicht als Versuch und nicht als Einsatz. Vorher zeigte die Spur nur den Beispielfall, sodass genau der lehrreiche Fall (der verlorene) nicht nachvollziehbar war (Balance-Prüfung, Änderung 7).
+
+**Bonusziel Effizienz:** Nach dem Lösen einer Code-Aufgabe vergleicht das Spiel die Ausführungsschritte des eigenen Programms mit denen der Musterlösung auf demselben Beispielfall. Wer höchstens so viele Schritte braucht, erhält das Abzeichen „Effizient“. Das Ziel ist freiwillig und erscheint erst nach dem Lösen, damit es das Lernziel nicht überlagert; es gibt Fortgeschrittenen aber einen Grund, eine gelöste Aufgabe noch einmal umzubauen (Balance-Prüfung, Änderung 3). Gemessen werden Schritte, nie die Zeichenzahl.
+
 ## 9. Motivation ohne Ablenkung
 
 Alle Spielelemente sind direkt an Lernhandlungen gekoppelt:

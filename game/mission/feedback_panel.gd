@@ -7,6 +7,8 @@ extends ScrollContainer
 signal line_requested(line: int)
 signal step_requested(index: int)
 signal continue_requested
+## „Verlorene Welle ansehen“: Index des Falls in der Testliste
+signal case_requested(index: int)
 
 var _box: VBoxContainer
 
@@ -73,7 +75,9 @@ func add_error(explanation: Dictionary) -> void:
 
 
 ## Testergebnisse: Zusammenfassung und die wichtigsten Rückmeldungen.
-func add_tests(tests: Dictionary, live: bool) -> void:
+## viewable: Knopf „Ansehen“ an verlorenen Fällen (spielt den Fall Schritt für
+## Schritt ab, zählt nicht als Versuch).
+func add_tests(tests: Dictionary, live: bool, viewable: bool = false) -> void:
 	if tests.get("nicht_ausgefuehrt", false):
 		return
 	var cases: Array = tests.get("faelle", [])
@@ -103,6 +107,13 @@ func add_tests(tests: Dictionary, live: bool) -> void:
 			var msg := str(c.get("meldung", ""))
 			v.add_child(Ui.rich("[b]✗ %s[/b] [color=#%s](%s)[/color]\n%s" % [
 				_escape(title), Ui.c_text_dim.to_html(false), kind_text, _escape(msg)]))
+			if viewable and c.has("index"):
+				var index := int(c["index"])
+				var label := Ui.t("tests.welle_ansehen", "▶ Diese Welle Schritt für Schritt ansehen") if live \
+					else Ui.t("tests.fall_ansehen", "▶ Diesen Fall Schritt für Schritt ansehen")
+				var b := Ui.button(label, func() -> void: case_requested.emit(index))
+				b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+				v.add_child(b)
 	if all_ok:
 		v.add_child(Ui.label(Ui.t("tests.alle_ok", "Alle Prüfungen bestanden – auch mit neuen Zufallswerten."), 0, Ui.c_text))
 
@@ -161,6 +172,20 @@ func add_prediction(outcome: Dictionary) -> void:
 		var step := int(outcome.get("abweichung_schritt", 0))
 		var jump := Ui.button(Ui.t("vorhersage.springen", "Zum ersten abweichenden Schritt springen"), func() -> void: step_requested.emit(step))
 		v.add_child(jump)
+
+
+## Bonusziel Effizienz nach dem Lösen: eigene Schritte gegen die Musterlösung.
+func add_efficiency(steps: int, reference: int, reached: bool) -> void:
+	var v := _section(Ui.c_accent)
+	var head := Ui.t("effizienz.titel", "Bonusziel Effizienz")
+	if reached:
+		v.add_child(Ui.label("◆ %s: %s" % [head, Ui.t("effizienz.erreicht", "erreicht!")], 0, Ui.c_accent, true))
+	else:
+		v.add_child(Ui.label("◇ " + head, 0, Ui.c_accent, true))
+	v.add_child(Ui.label(Ui.tf("effizienz.vergleich", {"schritte": steps, "referenz": reference},
+		"Dein Programm brauchte {schritte} Ausführungsschritte, die Musterlösung {referenz}."), 0, Ui.c_text))
+	if not reached:
+		v.add_child(Ui.label(Ui.t("effizienz.anreiz", "Schaffst du es mit genauso wenigen? Die Mission bleibt gelöst, du kannst gefahrlos umbauen."), 14, Ui.c_text_dim))
 
 
 func add_success(text: String, show_continue: bool = true) -> void:

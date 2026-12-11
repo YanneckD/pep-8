@@ -14,6 +14,10 @@ editor.titel,Terminal
 editor.ursprung,Original code
 editor.ursprung_tipp,Restore the task's original code
 editor.wiederhergestellt,Original code restored.
+effizienz.anreiz,"Can you do it in as few? The mission stays solved, so you can rebuild without risk."
+effizienz.erreicht,reached!
+effizienz.titel,Bonus goal: efficiency
+effizienz.vergleich,"Your program needed {schritte} execution steps, the model solution {referenz}."
 einstellungen.kontrast,High contrast
 einstellungen.loeschen,Delete
 einstellungen.python,Python runtime: {info}
@@ -74,7 +78,6 @@ maschine.wartet,waiting for values
 mission.ausfuehren,▶ Run and check
 mission.ausfuehren_tipp,Ctrl+Enter
 mission.bereits_geloest,You have already solved this mission. You can repeat it as often as you like.
-mission.bestwert,New personal best: {schritte} execution steps.
 mission.eigenstaendig,Badge “Solved on your own”.
 mission.geloest,Mission complete!
 mission.interner_fehler,The on-board computer has a problem.
@@ -188,9 +191,12 @@ story.art_szene,Scene
 story.ueberspringen,Skip
 story.weiter,Continue ▶
 tests.alle_ok,All checks passed – even with new random values.
+tests.ansicht_info,"You are watching “{titel}” with your last code, step by step. This does not count as an attempt."
 tests.art_beispiel,Example
 tests.art_rand,Edge case
 tests.art_zufall,Random test
+tests.fall_ansehen,▶ Watch this case step by step
+tests.welle_ansehen,▶ Watch this wave step by step
 tests.zusammenfassung,{ok} of {n} checks passed
 tests.zusammenfassung_live,{ok} of {n} waves held
 typ_aufgabe.parsons,Puzzle

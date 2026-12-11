@@ -84,7 +84,11 @@ func run(code: String, counts: bool = true) -> Dictionary:
 	running = true
 	run_started.emit()
 	current_seed = new_seed()
-	var request := mission.build_request(code, current_seed, Content.test_texts)
+	var extra := {}
+	if mission.is_code_task() and not mission.solution.is_empty():
+		# Bonusziel Effizienz: Schritte der Musterlösung auf demselben Beispielfall
+		extra["referenz"] = mission.solution
+	var request := mission.build_request(code, current_seed, Content.test_texts, extra)
 	var result: Dictionary = await Python.run(request, hard_limit_ms())
 	running = false
 	last_result = result
@@ -135,7 +139,16 @@ func _evaluate(code: String, result: Dictionary, counts: bool) -> Dictionary:
 		var best := int(progress.get("bester_schritte", 0))
 		if best == 0 or steps < best:
 			progress["bester_schritte"] = steps
-			outcome["neuer_bestwert"] = best > 0
+		var reference := int(result.get("referenz_schritte", 0))
+		if reference > 0:
+			# Bonusziel: höchstens so viele Schritte wie die Musterlösung
+			outcome["schritte"] = steps
+			outcome["referenz_schritte"] = reference
+			outcome["effizient"] = Scoring.efficiency_badge(steps, reference)
+			if outcome["effizient"] and not bool(progress.get("effizient", false)):
+				progress["effizient"] = true
+				outcome["effizient_neu"] = true
+				Game.award_badge("effizient_" + mission.id)
 	if counts:
 		Game.record_submission(mission.id, _submission(code, result, tests, passed))
 	if passed:

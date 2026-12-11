@@ -6,7 +6,11 @@
 	"abzeichen": {
 		"eigenstaendig": {
 			"name": "Solved on your own",
-			"beschreibung": "Solved a simulator task without hints."
+			"beschreibung": "Solved a task without hints (in live missions the first hint does not count)."
+		},
+		"effizient": {
+			"name": "Efficient",
+			"beschreibung": "Solved a task in no more execution steps than the model solution."
 		},
 		"erste_vorhersage": {
 			"name": "Mind reader",

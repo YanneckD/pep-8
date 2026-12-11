@@ -177,13 +177,15 @@ func _on_clearance(level: int) -> void:
 	toast(Ui.tf("freigabe.neu", {"stufe": level}, "Freigabestufe {stufe} erreicht! Neue Bereiche der Station sind offen."), Ui.c_ok)
 
 
-## Abzeichen-Info aus sprache.json ("abzeichen"); "eigenstaendig_<id>" wird gesammelt angezeigt.
+## Abzeichen-Info aus sprache.json ("abzeichen"); "eigenstaendig_<id>" usw.
+## (Game.COLLECTED_BADGES) werden gesammelt angezeigt.
 static func badge_info(badge_id: String) -> Dictionary:
 	var defs: Dictionary = Content.language_info.get("abzeichen", {})
 	if defs.has(badge_id):
 		return defs[badge_id]
-	if badge_id.begins_with("eigenstaendig_"):
-		var m := Content.find_mission(badge_id.trim_prefix("eigenstaendig_"))
-		var base: Dictionary = defs.get("eigenstaendig", {"name": "Eigenständig gelöst"})
-		return {"name": "%s (%s)" % [base.get("name", ""), m.title if m != null else badge_id], "beschreibung": base.get("beschreibung", "")}
+	for kind: String in Game.COLLECTED_BADGES:
+		if badge_id.begins_with(kind + "_"):
+			var m := Content.find_mission(badge_id.trim_prefix(kind + "_"))
+			var base: Dictionary = defs.get(kind, {"name": kind})
+			return {"name": "%s (%s)" % [base.get("name", ""), m.title if m != null else badge_id], "beschreibung": base.get("beschreibung", "")}
 	return {}

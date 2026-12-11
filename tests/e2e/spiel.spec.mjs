@@ -232,6 +232,18 @@ test.describe("Raumstation PEP-8", () => {
 		expect(z.geloest).toBe(false);
 		await page.waitForTimeout(1500);
 		await page.screenshot({ path: info.outputPath("live_fehlgeschlagen.png") });
+		// Verlorene Welle ansehen: derselbe Fall mit Spur, zählt nicht als Versuch
+		const verloren = z.letztes.faelle.find((f) => !f.bestanden);
+		const versucheVorher = z.versuche;
+		await befehl(page, "welle_ansehen", { index: verloren.index });
+		z = await mission(page);
+		expect(z.ansicht.fall_ansicht).toBe(true);
+		expect(z.ansicht.beispiel_index).toBe(verloren.index);
+		expect(z.ansicht.faelle).toHaveLength(1);
+		expect(z.ansicht.faelle[0].bestanden).toBe(false);
+		expect(z.schritte).toBeGreaterThan(1);
+		expect(z.versuche).toBe(versucheVorher);
+		await page.screenshot({ path: info.outputPath("live_welle_ansehen.png") });
 		// Erster Hinweis im Einsatz ist frei, der zweite kostet den Stern für Eigenständigkeit
 		const h1 = (await befehl(page, "hinweis")).wert;
 		expect(h1.ok).toBe(true);
@@ -246,6 +258,9 @@ test.describe("Raumstation PEP-8", () => {
 		expect(z.letztes.live.eigenstaendigkeit).toBe(false);
 		expect(z.letztes.live.sterne).toBe(2);
 		expect(z.letztes.live.punkte).toBeUndefined();
+		// Bonusziel Effizienz: Schritte der Musterlösung liegen vor
+		expect(z.letztes.referenz_schritte).toBeGreaterThan(0);
+		expect(z.letztes.effizient).toBe(z.letztes.schritte <= z.letztes.referenz_schritte);
 		await page.waitForTimeout(6000);
 		await page.screenshot({ path: info.outputPath("live_bestanden.png") });
 	});

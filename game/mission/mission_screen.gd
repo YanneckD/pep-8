@@ -14,6 +14,9 @@ const WAVE_DELAY := 0.9
 ## Ab diesem Versuch nennt „Zeile anklicken“ die falsch gewählten Zeilen.
 const ZEILEN_NENNEN_AB := 3
 
+## Letzte Ansicht einer verlorenen Welle (nur für die E2E-Tests)
+var _last_view: Dictionary = {}
+
 var mission: Mission
 var session: MissionSession
 var player: TracePlayer
@@ -170,6 +173,7 @@ func _build() -> void:
 		player.go(i)
 		_focus_tab(1))
 	feedback.continue_requested.connect(func() -> void: mission_finished.emit(mission.id))
+	feedback.case_requested.connect(_on_view_case)
 	_feedback_wrap.add_child(feedback)
 
 
@@ -432,6 +436,26 @@ func _on_probe() -> void:
 	await _show_outcome(outcome, false)
 
 
+## „Verlorene Welle ansehen“: den Fall mit demselben Code und Seed wie im
+## letzten Lauf erneut ausführen, diesmal mit Spur. Zählt nicht als Versuch
+## und nicht als Einsatz.
+func _on_view_case(index: int) -> void:
+	if _busy or _executed_code.is_empty():
+		return
+	_set_busy(true)
+	var request := mission.build_request(_executed_code, session.current_seed, Content.test_texts, {"fall_index": index})
+	var result: Dictionary = await Python.run(request, session.hard_limit_ms())
+	_set_busy(false)
+	if editor.get_code() != _executed_code:
+		editor.set_code(_executed_code)
+	var outcome := {"ergebnis": result, "tests": result.get("tests", {}), "fall_ansicht": true}
+	_last_view = outcome
+	if result.get("fehler") is Dictionary:
+		outcome["erklaerung"] = ErrorExplainer.explain(result["fehler"], Content.error_texts)
+	await _show_outcome(outcome, true)
+	_focus_tab(1)
+
+
 func _on_observe() -> void:
 	if _busy:
 		return
@@ -565,13 +589,17 @@ func _show_outcome(outcome: Dictionary, step_mode: bool) -> void:
 	if mission.is_live() and outcome.has("live"):
 		await _animate_waves(tests)
 		feedback.add_live_result(outcome["live"])
-	feedback.add_tests(tests, mission.is_live())
+	if outcome.get("fall_ansicht", false):
+		var title := str((result.get("beispiel", {}) as Dictionary).get("titel", ""))
+		feedback.add_info(Ui.tf("tests.ansicht_info", {"titel": title},
+			"Du siehst „{titel}“ mit deinem letzten Code, Schritt für Schritt. Das zählt nicht als Versuch."), Ui.c_accent)
+	feedback.add_tests(tests, mission.is_live(), not outcome.get("probelauf", false) and not outcome.get("fall_ansicht", false))
 	if outcome.get("probelauf", false):
 		feedback.add_info(Ui.t("live.probelauf_info", "Probelauf: Nur der Beispielfall wurde geprüft. Im Einsatz kommen zufällige Wellen und Randfälle dazu."))
-	if outcome.get("neuer_bestwert", false):
-		feedback.add_info(Ui.tf("mission.bestwert", {"schritte": result.get("schritte", 0)}, "Neuer persönlicher Bestwert: {schritte} Ausführungsschritte."), Ui.c_accent)
 	if outcome.get("geloest", false):
 		_show_solved_once()
+	if outcome.has("referenz_schritte"):
+		feedback.add_efficiency(int(outcome["schritte"]), int(outcome["referenz_schritte"]), bool(outcome.get("effizient", false)))
 	_update_hint_button()
 	feedback.scroll_top()
 	if Ui.narrow:
@@ -779,6 +807,7 @@ func e2e_state() -> Dictionary:
 		"versuche": session.attempts(),
 		"beschaeftigt": _busy,
 		"letztes": _summarize(session.last_outcome),
+		"ansicht": _summarize(_last_view),
 		# Anteil der Anzeige-Spalte an der Breite (nur breites Layout sinnvoll)
 		"anzeige_anteil": _vis_panel.size.x / maxf(1.0, _body.size.x),
 		"parsons_untereinander": parsons != null and parsons.columns_stacked(),
@@ -803,6 +832,13 @@ func _summarize(outcome: Dictionary) -> Dictionary:
 		"zaehler": tests.get("zaehler", {}),
 		"live": outcome.get("live", {}),
 		"ausgabe": result.get("ausgabe", ""),
+		"schritte": outcome.get("schritte", result.get("schritte", 0)),
+		"referenz_schritte": outcome.get("referenz_schritte", 0),
+		"effizient": outcome.get("effizient", false),
+		"faelle": (tests.get("faelle", []) as Array).map(func(c: Dictionary) -> Dictionary:
+			return {"index": c.get("index", -1), "bestanden": c.get("bestanden", false), "titel": c.get("titel", "")}),
+		"beispiel_index": (result.get("beispiel", {}) as Dictionary).get("index", -1),
+		"fall_ansicht": outcome.get("fall_ansicht", false),
 	}
 
 
@@ -820,6 +856,10 @@ func e2e_run(step_mode: bool = false) -> void:
 
 func e2e_probe() -> void:
 	await _on_probe()
+
+
+func e2e_view_case(index: int) -> void:
+	await _on_view_case(index)
 
 
 func e2e_predict(answer: String) -> void:

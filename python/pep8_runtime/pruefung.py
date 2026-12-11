@@ -27,6 +27,13 @@ Arten von Testfällen:
     "beispiel"  sichtbar, mit diesem Fall läuft die Visualisierung
     "zufall"    versteckte Zufallsfälle (Korrektheit)
     "rand"      Randfälle wie 0, leere Liste, negative Werte (Robustheit)
+
+Zusätzliche Felder der Anfrage:
+    nur_beispiel  Probelauf: nur der Beispielfall
+    fall_index    „Verlorene Welle ansehen“: nur Fall i, mit Spur und mit
+                  demselben Seed wie im Einsatz (seed + i + 1)
+    referenz      Musterlösung; ihre Schritte auf dem Beispielfall kommen als
+                  "referenz_schritte" zurück (Bonusziel Effizienz)
 """
 
 from __future__ import annotations
@@ -159,10 +166,20 @@ def pruefen(anfrage: dict) -> dict:
     except Exception:  # noqa: BLE001
         return {"testfehler": texte["testdatei_fehler"], "testfehler_details": traceback.format_exc()}
 
-    beispiel = next((f for f in faelle if f.art == "beispiel"), faelle[0] if faelle else fall("beispiel"))
-    if anfrage.get("nur_beispiel"):
+    nummeriert = list(enumerate(faelle))
+    beispiel_index = next((i for i, f in nummeriert if f.art == "beispiel"), 0)
+    beispiel = faelle[beispiel_index] if faelle else fall("beispiel")
+    vis_seed = seed
+    fall_index = anfrage.get("fall_index")
+    if fall_index is not None and 0 <= int(fall_index) < len(faelle):
+        # Eine verlorene Welle ansehen: genau dieser Fall, mit seinem Seed
+        beispiel_index = int(fall_index)
+        beispiel = faelle[beispiel_index]
+        nummeriert = [(beispiel_index, beispiel)]
+        vis_seed = seed + beispiel_index + 1
+    elif anfrage.get("nur_beispiel"):
         # Probelauf im Live-Einsatz: nur der sichtbare Beispielfall
-        faelle = [beispiel]
+        nummeriert = [(beispiel_index, beispiel)]
     vis = Lauf(
         code,
         bereitgestellt=beispiel.werte,
@@ -171,11 +188,25 @@ def pruefen(anfrage: dict) -> dict:
         zeitlimit_s=zeitlimit,
         aufzeichnen=bool(anfrage.get("spur", True)),
         spur_limit=int(anfrage.get("spur_limit", 800)),
-        seed=seed,
+        seed=vis_seed,
         aufruf=beispiel.aufruf,
     ).starten()
     ergebnis = vis.als_dict()
     ergebnis["beispiel"] = _fall_info(beispiel)
+    ergebnis["beispiel"]["index"] = beispiel_index
+    if anfrage.get("referenz") and fall_index is None:
+        ref = Lauf(
+            str(anfrage["referenz"]),
+            bereitgestellt=beispiel.werte,
+            eingaben=beispiel.eingaben,
+            schrittlimit=schrittlimit,
+            zeitlimit_s=zeitlimit,
+            aufzeichnen=False,
+            seed=vis_seed,
+            aufruf=beispiel.aufruf,
+        ).starten()
+        if not ref.fehler:
+            ergebnis["referenz_schritte"] = ref.schritte
 
     # Syntaxfehler: Tests ergeben keinen Sinn
     if vis.fehler and vis.fehler["art"] in ("SyntaxError", "IndentationError", "TabError"):
@@ -184,7 +215,7 @@ def pruefen(anfrage: dict) -> dict:
 
     auswertung = []
     zaehler = {art: [0, 0] for art in ARTEN}
-    for i, f in enumerate(faelle):
+    for i, f in nummeriert:
         lauf = Lauf(
             code,
             bereitgestellt=f.werte,
@@ -224,6 +255,7 @@ def pruefen(anfrage: dict) -> dict:
             zaehler[f.art][0] += 1
         eintrag = _fall_info(f)
         eintrag.update({
+            "index": i,
             "bestanden": bestanden,
             "meldung": meldung,
             "ausgabe": tl.ausgabe[:500],

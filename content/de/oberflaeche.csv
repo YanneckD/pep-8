@@ -14,6 +14,10 @@ editor.titel,Bordterminal
 editor.ursprung,Ursprungscode
 editor.ursprung_tipp,Den Code der Aufgabe wiederherstellen
 editor.wiederhergestellt,Ursprungscode wiederhergestellt.
+effizienz.anreiz,"Schaffst du es mit genauso wenigen? Die Mission bleibt gelöst, du kannst gefahrlos umbauen."
+effizienz.erreicht,erreicht!
+effizienz.titel,Bonusziel Effizienz
+effizienz.vergleich,"Dein Programm brauchte {schritte} Ausführungsschritte, die Musterlösung {referenz}."
 einstellungen.kontrast,Hoher Kontrast
 einstellungen.loeschen,Löschen
 einstellungen.python,Python-Laufzeit: {info}
@@ -74,7 +78,6 @@ maschine.wartet,wartet auf Werte
 mission.ausfuehren,▶ Ausführen und prüfen
 mission.ausfuehren_tipp,Strg+Enter
 mission.bereits_geloest,Diese Mission hast du bereits gelöst. Du kannst sie beliebig wiederholen.
-mission.bestwert,Neuer persönlicher Bestwert: {schritte} Ausführungsschritte.
 mission.eigenstaendig,Abzeichen „Eigenständig gelöst“.
 mission.geloest,Mission erfüllt!
 mission.interner_fehler,Der Bordcomputer hat ein Problem.
@@ -188,9 +191,12 @@ story.art_szene,Szene
 story.ueberspringen,Überspringen
 story.weiter,Weiter ▶
 tests.alle_ok,Alle Prüfungen bestanden – auch mit neuen Zufallswerten.
+tests.ansicht_info,"Du siehst „{titel}“ mit deinem letzten Code, Schritt für Schritt. Das zählt nicht als Versuch."
 tests.art_beispiel,Beispiel
 tests.art_rand,Randfall
 tests.art_zufall,Zufallstest
+tests.fall_ansehen,▶ Diesen Fall Schritt für Schritt ansehen
+tests.welle_ansehen,▶ Diese Welle Schritt für Schritt ansehen
 tests.zusammenfassung,{ok} von {n} Prüfungen bestanden
 tests.zusammenfassung_live,{ok} von {n} Wellen gehalten
 typ_aufgabe.parsons,Puzzle
