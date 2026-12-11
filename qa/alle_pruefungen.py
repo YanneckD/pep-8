@@ -12,6 +12,7 @@ Reihenfolge:
   4. qa/rueckmeldung_pruefen.py  Rückmeldung bei Anfängerfehlern
   5. qa/sicherheit_pruefen.py    Manipulation aus dem Schülercode, Endlosschleifen
   6. qa/didaktik_tabellen.py     PRIMM, Fehlvorstellungen, Schwierigkeit (berichtet nur)
+     qa/texte_pruefen.py          Satzlängen und Begriffe (berichtet nur)
   7. optional E2E (Playwright)
 Exit-Code 0 nur, wenn alle Pflichtprüfungen bestehen.
 """
@@ -38,6 +39,7 @@ PRUEFUNGEN = [
     ("Lehrkraft-Werkzeug: Ähnlichkeit/Signatur", [PY, "qa/lehrkraft_pruefen.py"], True),
     ("Kontraste (WCAG AA)", [PY, "qa/kontrast_pruefen.py"], True),
     ("Didaktik-Tabellen", [PY, "qa/didaktik_tabellen.py"], False),
+    ("Texte (Satzlänge, Begriffe)", [PY, "qa/texte_pruefen.py"], False),
 ]
 
 

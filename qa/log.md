@@ -70,3 +70,4 @@ Prüfende Instanz: Claude (unabhängige QA, geplanter Start 03:31 Uhr, Ziel: fer
 | 04:00 | GUT 46/46 ✓ (neuer Test `test_listen_tolerant`). |
 | 04:02 | GUT 47/47 ✓ (neuer Test `test_code_essence_ignoriert_leerzeilen_und_kommentare`). |
 | 04:00 | Kommunikationsdatei `qa/kommunikation.md` angelegt und committet (E2E läuft über 04:30 hinaus). Im Bericht geschätzte Zahl „42 Fehlvorstellungen“ nachgezählt und auf 51 korrigiert. |
+| 04:04 | Neues Skript `qa/texte_pruefen.py` (Satzlängen, Begriffe; nur Bericht) in den Sammelbefehl aufgenommen. 782 Sätze, Ø 7,1 Wörter, 2 über 20 Wörter, Begriffe einheitlich. Ergebnis in Bericht 2.3/„Texte“. |
