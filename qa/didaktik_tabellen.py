@@ -23,6 +23,9 @@ sys.path.insert(0, str(WURZEL / "qa"))
 from missionen_pruefen import konzepte, missionen_laden  # noqa: E402
 
 PHASEN = ["predict", "run", "investigate", "modify", "make"]
+# Begründete Ausnahmen (docs/didaktik.md, Abschnitt 1): Kapitel 0 ist ein
+# Einstieg aus drei Missionen, das Finale ist eine Abrufübung ohne neuen Stoff.
+PRIMM_AUSNAHMEN = {0: "Einstieg (3 Missionen)", 99: "Finale: Abrufübung ohne neuen Stoff"}
 
 
 def tiefe(baum) -> int:
@@ -30,6 +33,19 @@ def tiefe(baum) -> int:
         neu = d + 1 if isinstance(n, (ast.If, ast.For, ast.While, ast.Try, ast.FunctionDef)) else d
         return max([neu] + [t(k, neu) for k in ast.iter_child_nodes(n)])
     return t(baum, 0)
+
+
+def eigenanteil(m: dict) -> int:
+    start = [z.strip() for z in m.get("startcode", "").split("\n") if z.strip() and not z.strip().startswith("#")]
+    loesung = [z.strip() for z in m.get("musterloesung", "").split("\n") if z.strip() and not z.strip().startswith("#")]
+    rest = list(start)
+    neu = 0
+    for z in loesung:
+        if z in rest:
+            rest.remove(z)
+        else:
+            neu += 1
+    return neu
 
 
 def schwierigkeit(code: str, bekannt: set[str]) -> tuple[float, dict]:
@@ -60,16 +76,22 @@ def main() -> int:
     for k in sorted(nach_kapitel):
         ms = nach_kapitel[k]
         phasen = [m.get("primm_phase") for m, _ in ms]
-        alle = set(PHASEN) <= set(phasen)
+        # Jede Vorhersage-Mission führt den Code danach sichtbar Schritt für
+        # Schritt aus (mission_screen.gd, _on_submit_prediction): Run ist darin enthalten.
+        abgedeckt = set(phasen) | ({"run"} if any(m.get("typ") == "vorhersage" for m, _ in ms) else set())
+        alle = set(PHASEN) <= abgedeckt
         erste_make = phasen.index("make") if "make" in phasen else None
         erste_mod = phasen.index("modify") if "modify" in phasen else None
         reihenfolge = erste_make is None or (erste_mod is not None and erste_mod < erste_make)
-        if not alle:
-            verstoesse.append(f"Kapitel {k}: fehlende PRIMM-Phasen {sorted(set(PHASEN) - set(phasen))}")
-        if not reihenfolge:
+        fehlt = sorted(set(PHASEN) - abgedeckt)
+        ausnahme = PRIMM_AUSNAHMEN.get(k)
+        if not alle and not ausnahme:
+            verstoesse.append(f"Kapitel {k}: fehlende PRIMM-Phasen {fehlt}")
+        if not reihenfolge and not ausnahme:
             verstoesse.append(f"Kapitel {k}: make vor modify")
         zelle = ", ".join(f"{m['id'].split('_')[1]}:{m.get('primm_phase')}/{m.get('typ')}{'/LIVE' if m.get('modus') == 'live' else ''}" for m, _ in ms)
-        out.append(f"| {k} | {zelle} | {'✓' if alle else '✗ fehlt ' + ','.join(sorted(set(PHASEN) - set(phasen)))} | {'✓' if reihenfolge else '✗'} |")
+        zeichen = "✓" if alle else ("Ausnahme: " + ausnahme + "; fehlt " if ausnahme else "✗ fehlt ") + ",".join(fehlt)
+        out.append(f"| {k} | {zelle} | {zeichen if not alle else '✓'} | {'✓' if reihenfolge else ('Ausnahme' if ausnahme else '✗')} |")
     # Fehlvorstellungen
     out += ["", "## Fehlvorstellungen → Missionen", "", "| Schlüssel | Missionen | in didaktik.md erwähnt |", "|---|---|---|"]
     fv: dict[str, list] = {}
@@ -86,7 +108,8 @@ def main() -> int:
     out += ["", "## Schwierigkeitskurve (Code-Aufgaben, Musterlösung)", "",
             "Wert = 0,5·Zeilen + Bedingungen + 1,5·Schleifen + 1,5·Tiefe + neue Konzepte. "
             "Sprung = +4 oder mehr gegenüber der vorherigen Code-Aufgabe; Plateau = 3 gleich schwere Aufgaben in Folge.", "",
-            "| Mission | Phase | Wert | Zeilen | Bed. | Schl. | Tiefe | neue Konzepte | Kurve | Markierung |", "|---|---|---|---|---|---|---|---|---|---|"]
+            "Eigenanteil = Zeilen der Musterlösung, die nicht schon im Startcode stehen (bei Verändern/Reparieren das, was Lernende selbst schreiben).", "",
+            "| Mission | Phase | Wert | Zeilen | Eigenanteil | Bed. | Schl. | Tiefe | neue Konzepte | Kurve | Markierung |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     bekannt: set[str] = set()
     vorher = None
     folge = []
@@ -108,7 +131,7 @@ def main() -> int:
             if len(folge) >= 3 and max(folge[-3:]) - min(folge[-3:]) < 0.6:
                 mark = (mark + " Plateau").strip()
             vorher = wert
-            out.append(f"| {m['id']} | {m.get('primm_phase')} | {wert} | {d['zeilen']} | {d['bedingungen']} | {d['schleifen']} | {d['tiefe']} | {', '.join(d['neu'])} | {'█' * int(round(wert))} | {mark} |")
+            out.append(f"| {m['id']} | {m.get('primm_phase')} | {wert} | {d['zeilen']} | {eigenanteil(m)} | {d['bedingungen']} | {d['schleifen']} | {d['tiefe']} | {', '.join(d['neu'])} | {'█' * int(round(wert))} | {mark} |")
     for mid in live_ohne_zufall:
         verstoesse.append(f"{mid}: Live-Einsatz ohne Zufallsfälle")
     out += ["", "## Automatische Regeln", ""] + ([f"- ✗ {v}" for v in verstoesse] or ["- ✓ keine Verstöße"])

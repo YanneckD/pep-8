@@ -7,9 +7,9 @@
 	"modus": "simulator",
 	"lernziel": "Eine Liste von Texten mit startswith() filtern",
 	"fehlvorstellung": "in_statt_startswith",
-	"auftrag": "Im Funkprotokoll beginnt jede Zeile mit dem Absender und einem Doppelpunkt, zum Beispiel „Drohne-7: Kurs korrigiert“. Die Station ruft funksprueche_von(protokoll, absender) auf. Bisher gibt die Funktion alle Zeilen zurück. Ändere sie so, dass nur die Zeilen des gesuchten Absenders zurückkommen.\nVorsicht: Auch andere Absender erwähnen Drohne-7 im Text, und Drohne-71 ist eine andere Drohne.",
+	"auftrag": "Im Funkprotokoll beginnt jede Zeile mit dem Absender und einem Doppelpunkt, zum Beispiel „Drohne-7: Kurs korrigiert“. Die Station ruft funksprueche_von(protokoll, absender) auf. Bisher prüft die Funktion mit in, ob der Absender irgendwo in der Zeile vorkommt. Das ist zu ungenau: Auch andere Absender erwähnen Drohne-7 im Text, und Drohne-71 ist eine andere Drohne. Ändere die Bedingung so, dass nur die Zeilen des gesuchten Absenders zurückkommen.\nNeu: Die Textmethode startswith() prüft, wie ein Text beginnt. \"Drohne-7: Ping\".startswith(\"Drohne-7:\") ergibt True, \"ZEN: Drohne-7 im Anflug\".startswith(\"Drohne-7:\") ergibt False.",
 	"bezeichner": {},
-	"startcode": "def funksprueche_von(protokoll, absender):\n    treffer = []\n    for zeile in protokoll:\n        treffer.append(zeile)\n    return treffer\n",
+	"startcode": "def funksprueche_von(protokoll, absender):\n    treffer = []\n    for zeile in protokoll:\n        if absender in zeile:\n            treffer.append(zeile)\n    return treffer\n",
 	"musterloesung": "def funksprueche_von(protokoll, absender):\n    treffer = []\n    for zeile in protokoll:\n        if zeile.startswith(absender + \":\"):\n            treffer.append(zeile)\n    return treffer\n",
 	"tests": "tests/k06_m05.py",
 	"station_ruft": {
@@ -22,9 +22,9 @@
 		"absender + \":\""
 	],
 	"hinweise": [
-		"Hänge nur die Zeilen an, die mit dem Absender beginnen. Ein Text hat dafür die Methode startswith().",
-		"Mit absender in zeile fallen auch Zeilen durch, die den Namen nur im Text erwähnen. Prüfe den Anfang samt Doppelpunkt, damit Drohne-71 nicht als Drohne-7 zählt.",
-		"        if zeile.startswith(absender + \":\"):\n            treffer.append(zeile)"
+		"Die Schleife und das append stimmen schon. Nur die Bedingung absender in zeile ist zu großzügig: Ersetze sie durch einen Test auf den Anfang der Zeile mit zeile.startswith(...).",
+		"Prüfe den Anfang samt Doppelpunkt, also absender + \":\". Sonst zählt Drohne-71 als Drohne-7.",
+		"def funksprueche_von(protokoll, absender):\n    treffer = []\n    for zeile in protokoll:\n        if zeile.startswith(absender + \":\"):\n            treffer.append(zeile)\n    return treffer\n"
 	],
 	"visualisierung": {
 		"variablen": true,

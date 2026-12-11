@@ -7,7 +7,7 @@
 	"modus": "simulator",
 	"lernziel": "Kurz durchatmen und ein Programm mit split, Index und Textmethode verfolgen",
 	"fehlvorstellung": "split_liefert_text",
-	"auftrag": "Zwischen zwei Angriffswellen ist es kurz still. Auf dem Kanal von Modul 9 kommt eine Nachricht von Dr. Pip. Der Bordcomputer entschlüsselt sie mit diesem Programm. Was steht gleich auf dem Monitor?",
+	"auftrag": "Zwischen zwei Angriffswellen ist es kurz still. Auf dem Kanal von Modul 9 kommt eine Nachricht von Dr. Pip. Der Bordcomputer entschlüsselt sie mit diesem Programm. Was steht gleich auf dem Monitor?\nTipp: upper() funktioniert wie lower() aus Kapitel 6, schreibt einen Text aber in Großbuchstaben.",
 	"bezeichner": {},
 	"startcode": "funk = \"PIP;Modul 9;Kern hält noch\"\nteile = funk.split(\";\")\nprint(teile[2].upper() + \"!\")\n",
 	"vorhersage": {

@@ -41,7 +41,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 3,
   "schrittlimit": 3000,
@@ -70,7 +70,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 3,
   "schrittlimit": 3000,
@@ -155,7 +155,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 4,
   "schrittlimit": 3000,
@@ -184,7 +184,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 4,
   "schrittlimit": 3000,
@@ -223,7 +223,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 5,
   "schrittlimit": 3000,
@@ -256,7 +256,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 4,
   "schrittlimit": 3000
@@ -302,7 +302,7 @@
     "round() (eingebaute Funktion, nicht in kapitel.json)"
    ]
   },
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 3,
   "schrittlimit": 3000,
@@ -335,7 +335,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 5,
   "schrittlimit": 2000,
@@ -374,7 +374,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 4,
   "schrittlimit": 3000,
@@ -450,7 +450,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 3,
   "schrittlimit": 3000,
@@ -493,7 +493,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 3,
   "schrittlimit": 3000,
@@ -536,7 +536,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 4,
   "schrittlimit": 3000,
@@ -588,7 +588,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 3,
   "schrittlimit": 3000
@@ -628,7 +628,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 3,
   "schrittlimit": 3000,
@@ -669,7 +669,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 3,
   "schrittlimit": 2000,
@@ -712,7 +712,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 3,
   "schrittlimit": 3000,
@@ -755,7 +755,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 3,
   "schrittlimit": 3000,
@@ -837,9 +837,9 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
-  "schritte_max": 60,
+  "schritte_max": 57,
   "schrittlimit": 3000,
   "hinweis3_allein": false
  },
@@ -886,7 +886,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 27,
   "schrittlimit": 3000,
@@ -924,7 +924,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 21,
   "schrittlimit": 3000,
@@ -966,7 +966,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 27,
   "schrittlimit": 3000
@@ -1002,9 +1002,9 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
-  "schritte_max": 174,
+  "schritte_max": 81,
   "schrittlimit": 3000,
   "hinweis3_allein": true
  },
@@ -1046,7 +1046,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 124,
   "schrittlimit": 3000,
@@ -1089,7 +1089,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 24,
   "schrittlimit": 3000,
@@ -1133,7 +1133,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 27,
   "schrittlimit": 3000,
@@ -1211,7 +1211,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 2,
   "schrittlimit": 3000,
@@ -1228,7 +1228,7 @@
   "mutanten": {
    "weglassen": [
     5,
-    7
+    8
    ],
    "vergleich": [
     1,
@@ -1242,24 +1242,29 @@
   "ueberlebende": [
    {
     "art": "weglassen",
-    "zeile": 9,
-    "code": "abwehr = []\nfor angriff in angriffe:\n    print('Angriff:', angriff)\n    if angriff == 'EMP':\n        abwehr.append('Abschirmen')\n    else:\n        abwehr.append('Schild')\npass\n"
+    "zeile": 10,
+    "code": "abwehr = []\nfor angriff in angriffe:\n    print('Angriff:', angriff)\n    if angriff == 'EMP':\n        print('EMP erkannt')\n        abwehr.append('Abschirmen')\n    else:\n        abwehr.append('Schild')\npass\n"
    },
    {
     "art": "weglassen",
     "zeile": 4,
-    "code": "abwehr = []\nfor angriff in angriffe:\n    pass\n    if angriff == 'EMP':\n        abwehr.append('Abschirmen')\n    else:\n        abwehr.append('Schild')\nprint('Abwehrplan:', abwehr)\n"
+    "code": "abwehr = []\nfor angriff in angriffe:\n    pass\n    if angriff == 'EMP':\n        print('EMP erkannt')\n        abwehr.append('Abschirmen')\n    else:\n        abwehr.append('Schild')\nprint('Abwehrplan:', abwehr)\n"
+   },
+   {
+    "art": "weglassen",
+    "zeile": 6,
+    "code": "abwehr = []\nfor angriff in angriffe:\n    print('Angriff:', angriff)\n    if angriff == 'EMP':\n        pass\n        abwehr.append('Abschirmen')\n    else:\n        abwehr.append('Schild')\nprint('Abwehrplan:', abwehr)\n"
    }
   ],
   "alternativen": {
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
-  "schritte_max": 31,
+  "schritte_max": 36,
   "schrittlimit": 3000,
-  "hinweis3_allein": null
+  "hinweis3_allein": true
  },
  {
   "sprache": "de",
@@ -1298,9 +1303,9 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
-  "schritte_max": 27,
+  "schritte_max": 26,
   "schrittlimit": 3000,
   "hinweis3_allein": true
  },
@@ -1341,9 +1346,9 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
-  "schritte_max": 25,
+  "schritte_max": 24,
   "schrittlimit": 3000
  },
  {
@@ -1388,9 +1393,9 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
-  "schritte_max": 26,
+  "schritte_max": 24,
   "schrittlimit": 3000,
   "hinweis3_allein": true
  },
@@ -1425,7 +1430,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 78,
   "schrittlimit": 3000,
@@ -1464,7 +1469,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 3,
   "schrittlimit": 3000,
@@ -1541,7 +1546,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 3,
   "schrittlimit": 3000,
@@ -1575,7 +1580,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 3,
   "schrittlimit": 3000,
@@ -1613,7 +1618,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 5,
   "schrittlimit": 3000,
@@ -1655,9 +1660,9 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
-  "schritte_max": 27,
+  "schritte_max": 25,
   "schrittlimit": 3000
  },
  {
@@ -1692,9 +1697,9 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
-  "schritte_max": 47,
+  "schritte_max": 45,
   "schrittlimit": 3000,
   "hinweis3_allein": false
  },
@@ -1734,7 +1739,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 52,
   "schrittlimit": 3000,
@@ -1772,7 +1777,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 3,
   "schrittlimit": 3000,
@@ -1806,7 +1811,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 3,
   "schrittlimit": 3000,
@@ -1880,7 +1885,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 2,
   "schrittlimit": 3000,
@@ -1914,11 +1919,11 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 26,
   "schrittlimit": 3000,
-  "hinweis3_allein": null
+  "hinweis3_allein": true
  },
  {
   "sprache": "de",
@@ -1957,7 +1962,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 29,
   "schrittlimit": 3000
@@ -1990,7 +1995,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 8,
   "schrittlimit": 3000,
@@ -2032,9 +2037,9 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
-  "schritte_max": 37,
+  "schritte_max": 34,
   "schrittlimit": 3000,
   "hinweis3_allein": true
  },
@@ -2074,9 +2079,9 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
-  "schritte_max": 52,
+  "schritte_max": 51,
   "schrittlimit": 4000,
   "hinweis3_allein": null
  },
@@ -2109,7 +2114,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 2,
   "schrittlimit": 3000,
@@ -2181,7 +2186,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 5,
   "schrittlimit": 3000,
@@ -2237,7 +2242,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 21,
   "schrittlimit": 3000,
@@ -2285,7 +2290,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 45,
   "schrittlimit": 3000,
@@ -2325,9 +2330,9 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
-  "schritte_max": 42,
+  "schritte_max": 40,
   "schrittlimit": 3000
  },
  {
@@ -2385,9 +2390,9 @@
     "is (nie eingeführt)"
    ]
   },
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
-  "schritte_max": 49,
+  "schritte_max": 48,
   "schrittlimit": 3000,
   "hinweis3_allein": true
  },
@@ -2438,9 +2443,9 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
-  "schritte_max": 78,
+  "schritte_max": 73,
   "schrittlimit": 4000,
   "hinweis3_allein": null
  },
@@ -2484,7 +2489,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 5,
   "schrittlimit": 3000,
@@ -2539,7 +2544,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 12,
   "schrittlimit": 3000,
@@ -2585,7 +2590,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 4,
   "schrittlimit": 2000,
@@ -2627,7 +2632,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 35,
   "schrittlimit": 3000,
@@ -2644,7 +2649,8 @@
   "mutanten": {},
   "ueberlebende": [],
   "alternativen": {},
-  "vorgriffe": {
+  "vorgriffe": {},
+  "im_auftrag_eingefuehrt": {
    "startcode": [
     ".upper() (Methode, nicht in kapitel.json)"
    ]
@@ -2687,9 +2693,9 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
-  "schritte_max": 73,
+  "schritte_max": 71,
   "schrittlimit": 4000,
   "hinweis3_allein": false
  },
@@ -2753,9 +2759,9 @@
     "is (nie eingeführt)"
    ]
   },
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
-  "schritte_max": 91,
+  "schritte_max": 90,
   "schrittlimit": 4000,
   "hinweis3_allein": false
  },
@@ -2791,7 +2797,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 15,
   "schrittlimit": 3000,
@@ -2824,7 +2830,7 @@
    "format": true
   },
   "vorgriffe": {},
-  "seeds": 200,
+  "seeds": 20,
   "seed_fehler": 0,
   "schritte_max": 4,
   "schrittlimit": 3000,

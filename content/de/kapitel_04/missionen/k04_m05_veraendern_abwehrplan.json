@@ -7,10 +7,10 @@
 	"modus": "simulator",
 	"lernziel": "Eine Liste durchlaufen und eine Ergebnisliste mit append() aufbauen",
 	"fehlvorstellung": "liste_beim_durchlaufen_aendern",
-	"auftrag": "Das Programm zeigt bisher nur jeden Angriff an. Baue zusätzlich die Liste abwehr auf: Für einen „EMP“ kommt „Abschirmen“ hinein, für jeden anderen Angriff „Schild“. Die Reihenfolge muss zur Angriffsfolge passen. Die Liste angriffe stellt das Radar bereit.",
+	"auftrag": "Das Programm zeigt bisher jeden Angriff an und erkennt schon einen EMP. Baue zusätzlich die Liste abwehr auf: Für einen „EMP“ kommt „Abschirmen“ hinein, für jeden anderen Angriff „Schild“. Die Reihenfolge muss zur Angriffsfolge passen. Die Liste angriffe stellt das Radar bereit.",
 	"bezeichner": {},
-	"startcode": "# angriffe wird vom Radar bereitgestellt (Liste)\nabwehr = []\nfor angriff in angriffe:\n    print(\"Angriff:\", angriff)\nprint(\"Abwehrplan:\", abwehr)\n",
-	"musterloesung": "# angriffe wird vom Radar bereitgestellt (Liste)\nabwehr = []\nfor angriff in angriffe:\n    print(\"Angriff:\", angriff)\n    if angriff == \"EMP\":\n        abwehr.append(\"Abschirmen\")\n    else:\n        abwehr.append(\"Schild\")\nprint(\"Abwehrplan:\", abwehr)\n",
+	"startcode": "# angriffe wird vom Radar bereitgestellt (Liste)\nabwehr = []\nfor angriff in angriffe:\n    print(\"Angriff:\", angriff)\n    if angriff == \"EMP\":\n        print(\"EMP erkannt\")\nprint(\"Abwehrplan:\", abwehr)\n",
+	"musterloesung": "# angriffe wird vom Radar bereitgestellt (Liste)\nabwehr = []\nfor angriff in angriffe:\n    print(\"Angriff:\", angriff)\n    if angriff == \"EMP\":\n        print(\"EMP erkannt\")\n        abwehr.append(\"Abschirmen\")\n    else:\n        abwehr.append(\"Schild\")\nprint(\"Abwehrplan:\", abwehr)\n",
 	"tests": "tests/k04_m05.py",
 	"bereitgestellt": [
 		{
@@ -24,9 +24,9 @@
 		"else"
 	],
 	"hinweise": [
-		"Die Entscheidung fällt für jeden Angriff einzeln, also innerhalb der Schleife.",
+		"Die Entscheidung steht schon in der Schleife. Unter if angriff == \"EMP\": gehört „Abschirmen“ in die Liste. Für alle anderen Angriffe brauchst du einen else-Zweig.",
 		"Mit abwehr.append(\"Schild\") hängst du ein Element hinten an. Verändere dabei nicht angriffe selbst, sondern nur abwehr.",
-		"    if angriff == \"EMP\":\n        abwehr.append(\"Abschirmen\")\n    else:\n        abwehr.append(\"Schild\")"
+		"# angriffe wird vom Radar bereitgestellt (Liste)\nabwehr = []\nfor angriff in angriffe:\n    print(\"Angriff:\", angriff)\n    if angriff == \"EMP\":\n        print(\"EMP erkannt\")\n        abwehr.append(\"Abschirmen\")\n    else:\n        abwehr.append(\"Schild\")\nprint(\"Abwehrplan:\", abwehr)\n"
 	],
 	"visualisierung": {
 		"variablen": true,

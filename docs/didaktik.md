@@ -25,7 +25,8 @@ PRIMM steht für *Predict, Run, Investigate, Modify, Make*. Der Ansatz wurde von
 
 **Umsetzung im Spiel:**
 - Jede Mission ist in den Inhaltsdateien genau einer PRIMM-Phase zugeordnet (Feld `primm_phase`). Die Phase wird über der Aufgabe angezeigt („Vorhersagen“, „Untersuchen“ …).
-- Jedes Kapitel durchläuft alle fünf Phasen. In Kapitel 1 sind es zehn Missionen (Tabelle in Abschnitt 13).
+- Die Kapitel 1 bis 7 durchlaufen alle fünf Phasen. In Kapitel 1 sind es zehn Missionen (Tabelle in Abschnitt 13). „Run“ ist dabei in jeder Vorhersage-Mission enthalten: Nach der Vorhersage führt das Spiel den Code sichtbar Schritt für Schritt aus, so wie Sentance et al. (2019) Predict und Run als Paar beschreiben.
+- Zwei bewusste Ausnahmen: **Kapitel 0** ist ein Einstieg aus drei Missionen (vorhersagen, verändern, selbst schreiben). Es soll in wenigen Minuten zu einem ersten eigenen Programm führen; Untersuchen und Reparieren kommen ab Kapitel 1. Das **Finale** führt keinen neuen Stoff ein, sondern ist eine Abrufübung über alle Kapitel (vorhersagen, reparieren, Live-Einsätze). Eine Verändern-Phase entfällt dort, weil die Live-Stufen auf bereits Verändertes und Geschriebenes aufbauen (Werkzeugkasten). Die Prüfung `qa/didaktik_tabellen.py` führt beide als Ausnahme, nicht als Lücke.
 - Vorhersagen werden **vor** dem Ausführen abgefragt. Danach zeigt das Spiel die tatsächliche Ausführung Schritt für Schritt. Bei einer falschen Vorhersage springt die Anzeige zum ersten Schritt, an dem Vorhersage und Ausführung auseinanderlaufen. Dazu kommt die Frage: „Wo bist du von der Ausführung abgewichen?“
 
 ## 2. Lesen vor Schreiben
