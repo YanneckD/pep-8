@@ -11,6 +11,9 @@ Prüft:
     mit 20 s Zeitlimit).
   * 20 Abbrüche hintereinander im selben Prozess: Speicher wächst nicht
     nennenswert (< 30 MB).
+  * Desktop-Einstieg python/pep8_cli.py (G-03): Riesige Speicheranforderungen
+    enden mit der Meldung „speicher“, und jede Musterlösung besteht ihre Tests
+    auch mit der Speichergrenze.
 Exit-Code 1 bei jedem Verstoß.
 """
 
@@ -111,8 +114,54 @@ def main() -> int:
         print(f"{'✓' if ok else '✗'} 20 Abbrüche: Speicher {vorher:.0f} -> {nachher:.0f} MB")
     else:
         print("– 20 Abbrüche: Speichermessung nicht verfügbar (psutil fehlt)")
+    fehler += desktop_speicher()
     print(f"Verstöße: {fehler}")
     return 1 if fehler else 0
+
+
+def cli(anfrage: dict, ordner: Path, name: str) -> dict:
+    import json
+
+    pfad = ordner / f"{name}.json"
+    pfad.write_text(json.dumps(anfrage), "utf-8")
+    r = subprocess.run([sys.executable, str(WURZEL / "python" / "pep8_cli.py"), str(pfad), "15"],
+                       capture_output=True, timeout=60)
+    try:
+        return json.loads(r.stdout.decode("utf-8"))
+    except ValueError:
+        return {"interner_fehler": r.stderr.decode("utf-8", "replace")[-300:]}
+
+
+def desktop_speicher() -> int:
+    import tempfile
+    from concurrent.futures import ThreadPoolExecutor
+
+    sys.path.insert(0, str(WURZEL / "qa"))
+    from missionen_pruefen import besteht, missionen_laden
+
+    fehler = 0
+    with tempfile.TemporaryDirectory() as tmp:
+        ordner = Path(tmp)
+        for name, code in {"Text mit 1,5 GB": "x = 'a' * 1500000000\nprint(len(x))\n",
+                           "Liste mit 2,4 GB": "x = [0] * 300000000\nprint(len(x))\n",
+                           "Liste 10**10": "x = [0] * 10**10\n"}.items():
+            erg = cli({"code": code}, ordner, "gross")
+            schl = (erg.get("fehler") or {}).get("schluessel")
+            ok = schl == "speicher"
+            fehler += not ok
+            print(f"{'✓' if ok else '✗'} Desktop-Speichergrenze: {name} -> {schl}")
+        auftraege = []
+        for _s, _kap, m, tests in missionen_laden(["de", "en"]):
+            if m.get("musterloesung") and tests:
+                auftraege.append((m, {"code": m["musterloesung"], "tests": tests, "seed": 1, "spur": True,
+                                      "schrittlimit": int(m.get("schrittlimit", 3000)),
+                                      "zeitlimit_s": float(m.get("zeitlimit_s", 4.0))}))
+        with ThreadPoolExecutor(8) as pool:
+            ergebnisse = list(pool.map(lambda a: cli(a[1], ordner, a[0]["id"]), auftraege))
+        durchgefallen = [m["id"] for (m, _), e in zip(auftraege, ergebnisse) if not besteht(e)]
+        fehler += len(durchgefallen)
+        print(f"{'✓' if not durchgefallen else '✗'} Desktop mit Speichergrenze: {len(auftraege) - len(durchgefallen)}/{len(auftraege)} Musterlösungen bestehen {durchgefallen}")
+    return fehler
 
 
 if __name__ == "__main__":
