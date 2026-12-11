@@ -122,6 +122,17 @@ def main() -> int:
     probleme = signatur_tests()
     for x in probleme:
         print("✗", x)
+    # M-10: Spielversion an allen Stellen gleich, sonst warnt das Werkzeug falsch.
+    import re
+    versionen = {
+        "core/game_state.gd": re.search(r'GAME_VERSION := "([^"]+)"', (WURZEL / "core/game_state.gd").read_text("utf-8")).group(1),
+        "teacher/web/lehrkraft.js": re.search(r'const SPIELVERSION = "([^"]+)"', (WURZEL / "teacher/web/lehrkraft.js").read_text("utf-8")).group(1),
+        "package.json": json.loads((WURZEL / "package.json").read_text("utf-8"))["version"],
+    }
+    print("Spielversion:", versionen)
+    if len(set(versionen.values())) != 1:
+        probleme.append(f"Spielversion uneinheitlich: {versionen}")
+        print("✗", probleme[-1])
     fehler = len(nicht_erkannt) + len(probleme)
     print(f"Verstöße: {fehler}")
     return 1 if fehler else 0

@@ -11,6 +11,10 @@
 (() => {
 	const SPEICHER = "pep8-lehrkraft-v1";
 	const HART_MS = 20000;
+	// Muss zu GAME_VERSION in core/game_state.gd passen (geprüft von qa/lehrkraft_pruefen.py).
+	// Bei jeder Änderung an Missionen oder Tests erhöhen: Ältere Exporte werden dann markiert,
+	// weil „Erneut ausführen“ immer die Tests der aktuellen Version nutzt.
+	const SPIELVERSION = "0.2.0";
 	const $ = (id) => document.getElementById(id);
 
 	// ------------------------------------------------------------ Zustand
@@ -53,6 +57,14 @@
 
 	function marke(text, art) {
 		return el("span", { class: `marke ${art}` }, text);
+	}
+
+	/** Hinweis, wenn eine Abgabe aus einer anderen Spielversion stammt. */
+	function versionsHinweis(p) {
+		if (p.spielversion === SPIELVERSION) return "";
+		const s = el("span", { class: "marke warn", title: "Die Nachprüfung nutzt die Tests der aktuellen Version. Ergebnisse können vom Spiel abweichen." },
+			`andere Spielversion (${p.spielversion ?? "?"})`);
+		return s;
 	}
 
 	function herunterladen(name, text, typ = "application/json") {
@@ -421,7 +433,7 @@
 				el("td", {}, String(geloest)),
 				el("td", {}, String(hinweise)),
 				el("td", {}, nachpruefZusammenfassung(a)),
-				el("td", {}, datum(p.exportiert)),
+				el("td", {}, datum(p.exportiert), " ", versionsHinweis(p)),
 				el("td", {}, el("button", { onclick: () => zeigeDetails(a), "aria-label": `Details zu ${a.pseudonym}` }, "Details"))));
 		}
 	}
@@ -518,6 +530,9 @@
 		});
 		box.replaceChildren(
 			el("h3", {}, `Details: ${a.pseudonym} (Klasse ${a.klasse || "–"})`),
+			a.payload.spielversion !== SPIELVERSION
+				? el("p", { class: "warnung" }, `Diese Abgabe stammt aus Spielversion ${a.payload.spielversion ?? "?"}, das Werkzeug ist auf Version ${SPIELVERSION}. „Erneut ausführen“ nutzt die aktuellen Tests. Weicht das Ergebnis ab, kann das an geänderten Aufgaben liegen und ist dann kein Hinweis auf Manipulation.`)
+				: "",
 			el("p", { class: "leise" }, `Spielversion ${a.payload.spielversion ?? "?"} · Sprache ${a.payload.sprache ?? "?"} · Wochen-Code ${a.payload.wochen_seed ? "W-" + a.payload.wochen_seed : "keiner"} · Abzeichen: ${(a.payload.abzeichen || []).length}`),
 			el("table", { class: "tabelle" },
 				el("thead", {}, el("tr", {}, ...["Mission", "Status", "Versuche", "Hinweise", "Live-Einsatz", "Code"].map((t) => el("th", { scope: "col" }, t)))),

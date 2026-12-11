@@ -6,7 +6,7 @@ signal changed
 signal badge_awarded(badge_id: String)
 signal clearance_raised(level: int)
 
-const GAME_VERSION := "0.1.0"
+const GAME_VERSION := "0.2.0"
 const MAX_SUBMISSIONS_PER_MISSION := 20
 
 var profile: Dictionary = {}
