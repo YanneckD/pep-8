@@ -68,9 +68,11 @@ func open_chapter(chapter: Chapter) -> void:
 
 
 func open_mission(mission: Mission) -> void:
-	if not mission.story_before.is_empty() and not Game.story_seen.has(mission.story_before) \
-			and not bool(Game.settings.get("story_aus", false)):
-		await play_story([mission.story_before])
+	if not mission.story_before.is_empty() and not Game.story_seen.has(mission.story_before):
+		if _story_off():
+			_skip_story(mission.story_before)
+		else:
+			await play_story([mission.story_before])
 	var screen := MissionScreen.new()
 	screen.setup(mission)
 	screen.back_requested.connect(func() -> void: open_chapter(Content.chapter_of(mission)))
@@ -82,7 +84,10 @@ func _on_mission_finished(mission_id: String) -> void:
 	var mission := Content.find_mission(mission_id)
 	var chapter := Content.chapter_of(mission)
 	if not mission.story_after.is_empty() and not Game.story_seen.has(mission.story_after):
-		await play_story([mission.story_after])
+		if _story_off():
+			_skip_story(mission.story_after)
+		else:
+			await play_story([mission.story_after])
 	if chapter != null and Game.chapter_complete(chapter) and not chapter.story_end.is_empty() \
 			and not Game.story_seen.has(chapter.story_end):
 		await play_story([chapter.story_end])
@@ -95,6 +100,18 @@ func _on_mission_finished(mission_id: String) -> void:
 			open_mission(chapter.missions[idx + 1])
 			return
 	open_chapter(chapter)
+
+
+## Einstellung „Story aus“: gilt für Funksprüche vor und nach Missionen.
+## Kapitelanfänge und Kapitelenden bleiben (Haken der Geschichte).
+func _story_off() -> bool:
+	return bool(Game.settings.get("story_aus", false))
+
+
+## Übersprungene Einträge bleiben im Logbuch nachlesbar (als „neu“ markiert).
+func _skip_story(entry_id: String) -> void:
+	Game.story_seen[entry_id] = false
+	Game.save_game()
 
 
 func open_settings() -> void:

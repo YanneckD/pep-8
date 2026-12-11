@@ -11,6 +11,8 @@ signal back_requested
 signal mission_finished(mission_id: String)
 
 const WAVE_DELAY := 0.9
+## Ab diesem Versuch nennt „Zeile anklicken“ die falsch gewählten Zeilen.
+const ZEILEN_NENNEN_AB := 3
 
 var mission: Mission
 var session: MissionSession
@@ -188,7 +190,7 @@ func _task_bbcode() -> String:
 	if not mission.learning_goal.is_empty():
 		parts.append("[color=#%s]%s %s[/color]" % [Ui.c_text_dim.to_html(false), Ui.t("mission.lernziel", "Lernziel:"), FeedbackPanel._escape(mission.learning_goal)])
 	if mission.is_live():
-		parts.append("[color=#%s]%s[/color]" % [Ui.c_enemy.to_html(false), Ui.t("mission.live_info", "Live-Einsatz: Fehlversuche und Hinweise kosten Freigabepunkte. Dein Fortschritt geht nie verloren.")])
+		parts.append("[color=#%s]%s[/color]" % [Ui.c_enemy.to_html(false), Ui.t("mission.live_info", "Live-Einsatz: Zufällige Wellen und Randfälle prüfen dein Programm. Ausprobieren kostet nichts, der erste Hinweis auch nicht.")])
 	return "\n".join(parts)
 
 
@@ -493,8 +495,16 @@ func _on_check_lines() -> void:
 	else:
 		var msg := str(mission.click_line.get("rueckmeldung_falsch", Ui.t("zeile.falsch", "Noch nicht ganz. Schau dir genau an, wo ein Wert zugewiesen wird.")))
 		var details := ""
-		if not (outcome["falsch"] as Array).is_empty():
-			details += "\n" + Ui.tf("zeile.falsche", {"zeilen": ", ".join(PackedStringArray((outcome["falsch"] as Array).map(func(x: int) -> String: return str(x))))}, "Diese Auswahl passt nicht: Zeile {zeilen}")
+		var wrong: Array = outcome["falsch"]
+		if not wrong.is_empty():
+			# Die Zeilennummern erst ab dem dritten Versuch nennen, sonst lässt
+			# sich die Lösung durch Ausschluss erraten (Balance-Prüfung, Änderung 1).
+			if int(outcome.get("versuch", 0)) >= ZEILEN_NENNEN_AB:
+				details += "\n" + Ui.tf("zeile.falsche", {"zeilen": ", ".join(PackedStringArray(wrong.map(func(x: int) -> String: return str(x))))}, "Diese Auswahl passt nicht: Zeile {zeilen}")
+			elif wrong.size() == 1:
+				details += "\n" + Ui.t("zeile.falsche_eine", "Eine der gewählten Zeilen stimmt noch nicht.")
+			else:
+				details += "\n" + Ui.tf("zeile.falsche_anzahl", {"anzahl": wrong.size()}, "{anzahl} der gewählten Zeilen stimmen noch nicht.")
 		if not (outcome["fehlend"] as Array).is_empty():
 			details += "\n" + Ui.t("zeile.fehlen", "Es fehlt noch mindestens eine Zeile.")
 		feedback.add_info("[b]▲ %s[/b]%s" % [FeedbackPanel._escape(msg), details], Ui.c_warn)
@@ -573,6 +583,12 @@ func _show_solved_once() -> void:
 		return
 	_solved_shown = true
 	var text := Ui.t("mission.geloest", "Mission erfüllt!")
+	var outcome: Dictionary = session.last_outcome
+	if mission.type == "vorhersage" and not outcome.get("richtig", true):
+		# Ehrlich bleiben: Eine falsche Vorhersage ist abgeglichen, nicht gelöst.
+		text = Ui.t("vorhersage.abgeglichen", "Vorhersage abgeglichen. Merke dir, wo die Ausführung anders lief, dann geht es weiter.")
+		feedback.add_success(text)
+		return
 	if session.progress.get("eigenstaendig", false):
 		text += " " + Ui.t("mission.eigenstaendig", "Abzeichen „Eigenständig gelöst“.")
 	feedback.add_success(text)
@@ -673,9 +689,10 @@ func _update_hint_button() -> void:
 	var label := Ui.tf("hinweis.knopf_stufe", {"stufe": next, "gesamt": total}, "Hinweis {stufe}/{gesamt}")
 	if next == total:
 		label = Ui.t("hinweis.knopf_loesung", "Lösung zeigen")
-	var cost := session.next_hint_cost()
-	if mission.is_live() and cost > 0:
-		label += " (−%d)" % cost
+	if mission.is_live() and session.next_hint_costs_independence():
+		label += " (−★)"
+	elif mission.is_live() and next <= Scoring.free_hint_stages(Content.rules, mission.mode):
+		label += " (" + Ui.t("hinweis.frei", "frei") + ")"
 	_hint_button.text = label
 	var reason := session.next_hint_block_reason()
 	_hint_button.disabled = _busy
@@ -697,9 +714,9 @@ func _on_hint_pressed() -> void:
 	if not reason.is_empty():
 		_status.text = _hint_reason_text(reason)
 		return
-	if mission.is_live() and session.next_hint_cost() > 0:
+	if mission.is_live() and session.next_hint_costs_independence():
 		var dialog := ConfirmationDialog.new()
-		dialog.dialog_text = Ui.tf("hinweis.bestaetigen", {"kosten": session.next_hint_cost()}, "Dieser Hinweis kostet {kosten} Freigabepunkte. Anzeigen?")
+		dialog.dialog_text = Ui.t("hinweis.bestaetigen", "Ab diesem Hinweis gibt es keinen Stern für Eigenständigkeit mehr. Anzeigen?")
 		dialog.ok_button_text = Ui.t("hinweis.ja", "Hinweis anzeigen")
 		dialog.cancel_button_text = Ui.t("allgemein.abbrechen", "Abbrechen")
 		add_child(dialog)
@@ -712,7 +729,7 @@ func _on_hint_pressed() -> void:
 func _reveal_hint() -> void:
 	var r := session.reveal_next_hint()
 	if r.get("ok", false):
-		feedback.add_hint(int(r["stufe"]), mission.hints.size(), str(r["text"]), int(r["kosten"]), mission.is_live())
+		feedback.add_hint(int(r["stufe"]), mission.hints.size(), str(r["text"]), bool(r["kostet_eigenstaendigkeit"]) and mission.is_live())
 		await get_tree().process_frame
 		feedback.scroll_vertical = int(feedback.get_v_scroll_bar().max_value)
 		_focus_tab(2)
@@ -831,6 +848,6 @@ func e2e_hint() -> Dictionary:
 		return {"ok": false, "grund": reason}
 	var r := session.reveal_next_hint()
 	if r.get("ok", false):
-		feedback.add_hint(int(r["stufe"]), mission.hints.size(), str(r["text"]), int(r["kosten"]), mission.is_live())
+		feedback.add_hint(int(r["stufe"]), mission.hints.size(), str(r["text"]), bool(r["kostet_eigenstaendigkeit"]) and mission.is_live())
 	_update_hint_button()
 	return r

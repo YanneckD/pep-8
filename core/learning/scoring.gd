@@ -1,23 +1,20 @@
 class_name Scoring
 extends RefCounted
-## Wertung und Kosten (Abschnitt 4.2 und 6.5). Alle Zahlen kommen aus
+## Wertung (Abschnitt 4.2 und 6.5, angepasst nach der Balance-Prüfung, siehe
+## qa/balance/bericht.md, Streichliste). Alle Zahlen kommen aus
 ## content/regeln.json, damit Lehrkräfte sie anpassen können.
 ##
-## Simulator: Hinweise Stufe 1 und 2 kostenlos, Stufe 3 (Lösung) erst nach
-##            mindestens zwei eigenen Versuchen. Keine Note, nur Abzeichen.
-## Live:      Jede Hinweisstufe kostet Freigabepunkte, Fehlversuche kosten
-##            Punkte, aber kein „Game Over“. Sterne: Korrektheit, Robustheit,
-##            Eigenständigkeit. Nie Zeichenzahl.
+## Es gibt keine Punkte mehr, nur Sterne: Korrektheit, Robustheit,
+## Eigenständigkeit. Fehlversuche werden nicht bestraft, Ausprobieren ist
+## erwünscht. Nie Zeichenzahl.
+## Simulator: Die Lösung (letzte Hinweisstufe) gibt es erst nach mindestens
+##            zwei eigenen Versuchen.
+## Live:      Hinweisstufe 1 ist ein freier Denkanstoß. Ab Stufe 2 geht der
+##            Stern für Eigenständigkeit verloren.
 
 const DEFAULT_RULES := {
-	"simulator": {"hinweis_kosten": [0, 0, 0], "loesung_ab_versuchen": 2},
-	"live": {
-		"hinweis_kosten": [10, 20, 30],
-		"fehlversuch_kosten": 10,
-		"startpunkte": 100,
-		"mindestpunkte": 20,
-		"loesung_ab_versuchen": 0,
-	},
+	"simulator": {"loesung_ab_versuchen": 2, "freie_hinweisstufen": 0},
+	"live": {"loesung_ab_versuchen": 0, "freie_hinweisstufen": 1},
 }
 
 
@@ -28,12 +25,21 @@ static func _rule(rules: Dictionary, mode: String, key: String) -> Variant:
 	return DEFAULT_RULES.get(mode, DEFAULT_RULES["simulator"]).get(key)
 
 
-## Kosten einer Hinweisstufe (1..3) im jeweiligen Modus.
-static func hint_cost(rules: Dictionary, mode: String, stage: int) -> int:
-	var costs: Array = _rule(rules, mode, "hinweis_kosten")
-	if stage < 1 or stage > costs.size():
-		return 0
-	return int(costs[stage - 1])
+## Anzahl der Hinweisstufen, die die Eigenständigkeit nicht kosten.
+static func free_hint_stages(rules: Dictionary, mode: String) -> int:
+	return int(_rule(rules, mode, "freie_hinweisstufen"))
+
+
+## Kostet das Aufdecken dieser Stufe (1..n) die Eigenständigkeit, die bisher
+## noch bestand? Nur die erste „teure“ Stufe kostet etwas, danach ist der
+## Stern schon weg.
+static func hint_costs_independence(rules: Dictionary, mode: String, stage: int) -> bool:
+	return stage == free_hint_stages(rules, mode) + 1
+
+
+## Gilt eine Lösung mit so vielen Hinweisen noch als eigenständig?
+static func independent(rules: Dictionary, mode: String, hint_stages: int, solution_seen: bool) -> bool:
+	return not solution_seen and hint_stages <= free_hint_stages(rules, mode)
 
 
 ## Darf die Hinweisstufe angezeigt werden? Liefert "" oder einen Grund-Schlüssel.
@@ -55,31 +61,25 @@ static func required_attempts_for_solution(rules: Dictionary, mode: String) -> i
 
 ## Auswertung eines Live-Einsatzes.
 ## tests: "tests"-Block der Laufzeit; hint_stages: höchste aufgedeckte Stufe;
-## failed_attempts: vorherige gescheiterte Einsätze in dieser Mission.
-static func live_result(rules: Dictionary, tests: Dictionary, hint_stages: int, failed_attempts: int) -> Dictionary:
+## solution_seen: letzte Hinweisstufe (Lösung) gesehen.
+static func live_result(rules: Dictionary, tests: Dictionary, hint_stages: int, solution_seen: bool = false) -> Dictionary:
 	var counts: Dictionary = tests.get("zaehler", {})
 	var random_ok := _all_passed(counts, "zufall") and _all_passed(counts, "beispiel")
 	var edge_ok := _all_passed(counts, "rand")
-	var independent := hint_stages == 0
-	var points := int(_rule(rules, "live", "startpunkte"))
-	points -= failed_attempts * int(_rule(rules, "live", "fehlversuch_kosten"))
-	for stage in range(1, hint_stages + 1):
-		points -= hint_cost(rules, "live", stage)
-	points = maxi(points, int(_rule(rules, "live", "mindestpunkte")))
+	var own := independent(rules, "live", hint_stages, solution_seen)
 	var stars := 0
 	if random_ok:
 		stars += 1
 		if edge_ok:
 			stars += 1
-		if independent:
+		if own:
 			stars += 1
 	return {
 		"bestanden": random_ok,
 		"sterne": stars,
 		"korrektheit": random_ok,
 		"robustheit": edge_ok,
-		"eigenstaendigkeit": independent,
-		"punkte": points if random_ok else 0,
+		"eigenstaendigkeit": own,
 	}
 
 

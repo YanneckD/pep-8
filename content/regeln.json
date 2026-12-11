@@ -1,14 +1,11 @@
 {
-	"_hinweis": "Wertungsregeln (Abschnitt 4.2). Zahlen dürfen angepasst werden.",
+	"_hinweis": "Wertungsregeln (Abschnitt 4.2, angepasst nach qa/balance/bericht.md: keine Freigabepunkte mehr, nur Sterne). Zahlen dürfen angepasst werden. loesung_ab_versuchen: eigene Versuche, bevor die Lösung (letzte Hinweisstufe) erscheint. freie_hinweisstufen: so viele Hinweise kosten den Stern bzw. das Abzeichen für Eigenständigkeit nicht.",
 	"simulator": {
-		"hinweis_kosten": [0, 0, 0],
-		"loesung_ab_versuchen": 2
+		"loesung_ab_versuchen": 2,
+		"freie_hinweisstufen": 0
 	},
 	"live": {
-		"hinweis_kosten": [10, 20, 30],
-		"fehlversuch_kosten": 10,
-		"startpunkte": 100,
-		"mindestpunkte": 20,
-		"loesung_ab_versuchen": 0
+		"loesung_ab_versuchen": 0,
+		"freie_hinweisstufen": 1
 	}
 }

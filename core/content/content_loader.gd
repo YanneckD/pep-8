@@ -7,7 +7,7 @@ extends Node
 ##
 ## Aufbau:
 ##   content/index.json                 Sprachen, Standardsprache
-##   content/regeln.json                Kosten, Punkte (sprachunabhängig)
+##   content/regeln.json                Hinweis- und Sternregeln (sprachunabhängig)
 ##   content/<sprache>/sprache.json     Kapitelliste
 ##   content/<sprache>/oberflaeche.csv  UI-Texte -> TranslationServer
 ##   content/<sprache>/fehler.json      Fehlererklärungen
@@ -185,7 +185,7 @@ func story_entry(entry_id: String) -> Dictionary:
 	return {}
 
 
-## Regelwert, z. B. rule("live.hinweis_kosten", [10, 20, 30])
+## Regelwert, z. B. rule("live.freie_hinweisstufen", 1)
 func rule(path: String, default: Variant) -> Variant:
 	var node: Variant = rules
 	for part in path.split("."):

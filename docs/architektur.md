@@ -38,7 +38,7 @@ Leitideen:
 | `Ui` | `game/ui/ui_service.gd` | Farben, Schriften, Theme, Textgrößen, Übersetzung (`Ui.t`, `Ui.tf`), Hilfsfunktionen für Controls |
 | `Python` | `core/python/python_service.gd` | Wählt den `PythonRunner`: `PyodideRunner` (Web) oder `LocalPythonRunner` (Desktop, Entwicklung). Startet früh, meldet den Status. |
 | `Content` | `core/content/content_loader.gd` | Lädt `content/index.json`, Sprache, Kapitel, Missionen, Story, Tests, Fehlertexte; ersetzt Platzhalter `{{name}}` |
-| `Game` | `core/game_state.gd` | Profil, Fortschritt, Punkte, Abzeichen, Freigabestufen, Einstellungen, Wochen-Code; speichert über `SaveService` |
+| `Game` | `core/game_state.gd` | Profil, Fortschritt, Sterne, Abzeichen, Freigabestufen, Einstellungen, Wochen-Code; speichert über `SaveService` |
 | `E2E` | `game/e2e_hooks.gd` | Testschnittstelle, nur aktiv mit `?e2e=1` |
 
 ### `core/`: Logik ohne Darstellung (per GUT getestet)
@@ -47,7 +47,7 @@ Leitideen:
 |---|---|
 | `content/mission.gd`, `chapter.gd` | Datenklassen aus JSON |
 | `learning/mission_session.gd` | Ablauf einer Mission: Seed, Versuche, Hinweise, Vorhersagen, Lösung aufdecken, Ergebnis in den Fortschritt |
-| `learning/scoring.gd` | Punkte und Sterne im Live-Einsatz (Regeln aus `content/regeln.json`) |
+| `learning/scoring.gd` | Sterne im Live-Einsatz und Eigenständigkeit (Regeln aus `content/regeln.json`) |
 | `learning/prediction.gd` | Auswertung von Vorhersagen (Auswahl/Freitext, Ziel Ausgabe oder Variable) |
 | `learning/error_explainer.gd` | Fehlerschlüssel aus Python → Text aus `content/<sprache>/fehler.json` |
 | `python/python_runner.gd` | Schnittstelle `run(anfrage, hart_ms)`; Implementierungen Pyodide und lokal |
@@ -95,7 +95,7 @@ Dieselbe Laufzeit läuft im Browser (Pyodide) und am Desktop (`python/pep8_cli.p
    - die Spur
    - gegebenenfalls einen Fehlerschlüssel
    - im Live-Einsatz die `anzeige` je Welle
-5. `MissionSession` aktualisiert Versuche und Punkte (`Scoring`) und speichert. Die Oberfläche spielt die Spur ab und zeigt die Rückmeldung.
+5. `MissionSession` aktualisiert Versuche und Sterne (`Scoring`) und speichert. Die Oberfläche spielt die Spur ab und zeigt die Rückmeldung.
 
 ## Lehrkraft-Werkzeug (`teacher/web`, im Build `lehrkraft/`)
 
@@ -103,7 +103,7 @@ Das Werkzeug ist reines HTML/JavaScript ohne Framework. Es lädt `../pep8_bridge
 
 - **Klassen und Schlüssel:** `schluessel.js` (gleiche Regeln wie `access_key.gd`, Zufall aus `crypto.getRandomValues`).
 - **Abgaben:** Signaturprüfung in Python (`lehrkraft_signaturen`). Zum Nachprüfen läuft jede Lösung erneut mit dem gespeicherten Seed durch die normalen Tests.
-- **Übersicht** mit Klassenziel und CSV-Export, **Ähnlichkeit** (`lehrkraft_aehnlichkeit`) und **Wochen-Rangliste** (Live-Einsätze mit gleichem Wochen-Code).
+- **Übersicht** mit Klassenziel und CSV-Export, **Ähnlichkeit** (`lehrkraft_aehnlichkeit`) und **Wochen-Simulation** (Klassenergebnis der Live-Einsätze mit gleichem Wochen-Code, ohne Rangliste).
 - Inhalte aus Abgaben gelten als nicht vertrauenswürdig und werden nur über `textContent` angezeigt.
 
 ## Tests
@@ -113,7 +113,7 @@ Das Werkzeug ist reines HTML/JavaScript ohne Framework. Es lädt `../pep8_bridge
 | `npm run test:python` | Unittests der Python-Laufzeit (Ausführung, Fehler, Testrahmen, Lehrkraft-Aktionen) |
 | `npm run test:inhalte` | `tools/inhalte_pruefen.py`. Für alle Missionen und Sprachen prüft es: Lösung besteht mit vielen Seeds, Startcode besteht nicht, Vorhersagen, Parsons, Story-Verweise, Platzhalter, Hinweise, UI-Texte vollständig, alle Zeichen in den Spielschriften vorhanden |
 | `npm run test:skripte` | Alle GDScript-Dateien kompilieren (Godot headless) |
-| `npm run test:unit` | GUT-Unittests (`tests/unit`): Punkte, Vorhersagen, Schlüssel, Export, Speichern, Mission, Inhalte |
+| `npm run test:unit` | GUT-Unittests (`tests/unit`): Wertung, Vorhersagen, Schlüssel, Export, Speichern, Mission, Inhalte |
 | `npm run test:e2e` | Playwright gegen `build/web` in Chromium, Firefox, WebKit, Android-Chrome, iOS-Safari und Tablet |
 
 Die E2E-Tests:

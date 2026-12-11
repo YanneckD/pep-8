@@ -82,7 +82,6 @@ func progress(mission_id: String) -> Dictionary:
 			"loesung_gesehen": false,
 			"eigenstaendig": false,
 			"sterne": 0,
-			"punkte": 0,
 			"vorhersagen": [],
 			"bester_schritte": 0,
 			"letzter_code": "",
@@ -105,11 +104,14 @@ func record_submission(mission_id: String, entry: Dictionary) -> void:
 	save_game()
 
 
-func mark_solved(mission: Mission) -> void:
+## own_work = false: gelöst, aber nicht aus eigener Kraft (z. B. falsche
+## Vorhersage, die nur abgeglichen wurde). Dann gibt es kein
+## Eigenständig-Abzeichen, die Mission zählt aber als erledigt.
+func mark_solved(mission: Mission, own_work: bool = true) -> void:
 	var p := progress(mission.id)
 	var first_time: bool = p["status"] != "geloest"
 	p["status"] = "geloest"
-	if int(p["hinweise"]) == 0 and not bool(p["loesung_gesehen"]):
+	if own_work and Scoring.independent(Content.rules, mission.mode, int(p["hinweise"]), bool(p["loesung_gesehen"])):
 		p["eigenstaendig"] = true
 		award_badge("eigenstaendig_" + mission.id)
 	if bool(p["loesung_gesehen"]) and not mission.variant_id.is_empty():
@@ -260,7 +262,6 @@ func export_payload() -> Dictionary:
 			"loesung_gesehen": p.get("loesung_gesehen"),
 			"eigenstaendig": p.get("eigenstaendig"),
 			"sterne": p.get("sterne"),
-			"punkte": p.get("punkte"),
 			"vorhersagen": p.get("vorhersagen"),
 			"bester_schritte": p.get("bester_schritte"),
 			"abgaben": p.get("abgaben"),

@@ -87,7 +87,7 @@ func _mission_card(m: Mission, index: int) -> PanelContainer:
 			var stars := ""
 			for s in 3:
 				stars += "★" if s < int(p.get("sterne", 0)) else "☆"
-			status += " · %s · %d %s" % [stars, int(p.get("punkte", 0)), Ui.t("kapitel.punkte", "Punkte")]
+			status += " · " + stars
 	elif not unlocked:
 		status = "■ " + Ui.t("kapitel.gesperrt", "erst die vorherige Mission lösen")
 	if not status.is_empty():

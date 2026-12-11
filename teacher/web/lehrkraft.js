@@ -499,7 +499,8 @@
 				el("td", {}, m.status === "geloest" ? "gelöst" : m.status === "begonnen" ? "begonnen" : String(m.status ?? "")),
 				el("td", {}, String(m.versuche ?? 0)),
 				el("td", {}, `${m.hinweise ?? 0}${m.loesung_gesehen ? " (Lösung gesehen)" : ""}`),
-				el("td", {}, m.sterne ? "★".repeat(m.sterne) + "☆".repeat(Math.max(0, 3 - m.sterne)) + ` ${m.punkte ?? 0} P.` : ""),
+				// Ältere Exporte enthalten noch Freigabepunkte; sie werden ignoriert.
+				el("td", {}, m.sterne ? "★".repeat(m.sterne) + "☆".repeat(Math.max(0, 3 - m.sterne)) : ""),
 				el("td", {},
 					e ? el("button", { onclick: () => (codeBox.hidden = !codeBox.hidden) }, "Code") : "",
 					" ",
@@ -700,30 +701,73 @@
 		zeigeWoche();
 	});
 
+	// Wochen-Simulation: gemeinsames Klassenergebnis statt Rangliste
+	// (Balance-Prüfung, Änderung 4). Verglichen wird nur die Effizienz
+	// (Ausführungsschritte), nie ein Platz nach Punkten.
 	async function zeigeWoche() {
 		const tbody = $("woche-tabelle").querySelector("tbody");
+		const mbody = $("woche-missionen").querySelector("tbody");
+		const klasse = $("woche-klasse");
 		tbody.replaceChildren();
+		mbody.replaceChildren();
+		klasse.textContent = "";
 		const code = aktiveKlasse()?.wochen_code;
 		const gueltige = abgaben.filter((a) => a.ok && code && Number(a.payload.wochen_seed) === Number(code));
 		if (!gueltige.length) {
-			tbody.append(el("tr", {}, el("td", { colspan: 6 }, code ? "Noch keine Abgaben mit diesem Wochen-Code eingelesen." : "Noch kein Wochen-Code für diese Klasse.")));
+			const leer = code ? "Noch keine Abgaben mit diesem Wochen-Code eingelesen." : "Noch kein Wochen-Code für diese Klasse.";
+			tbody.append(el("tr", {}, el("td", { colspan: 4 }, leer)));
+			mbody.append(el("tr", {}, el("td", { colspan: 4 }, leer)));
 			return;
 		}
 		const info = await inhalteLaden(gueltige[0].payload.sprache || "de");
+		let gehalten = 0;
+		let gesamt = 0;
+		const proMission = new Map();
 		const zeilen = gueltige.map((a) => {
-			const live = (a.payload.missionen || []).filter((m) => info.nachId[m.mission]?.modus === "live" && m.status === "geloest");
+			const live = (a.payload.missionen || []).filter((m) => info.nachId[m.mission]?.modus === "live");
+			for (const m of live) {
+				// Wellen: letzter Einsatz dieser Woche in dieser Mission
+				const woche = (m.abgaben || []).filter((e) => Number(e.wochen_seed) === Number(code));
+				const letzte = woche[woche.length - 1];
+				if (!letzte) continue;
+				const faelle = Array.isArray(letzte.faelle) ? letzte.faelle : [];
+				gesamt += faelle.length;
+				gehalten += faelle.filter(Boolean).length;
+				const pm = proMission.get(m.mission) || { personen: 0, geloest: 0, sterne: [0, 0, 0, 0], schritte: 0 };
+				pm.personen += 1;
+				if (m.status === "geloest") {
+					pm.geloest += 1;
+					pm.sterne[Math.max(0, Math.min(3, Number(m.sterne) || 0))] += 1;
+					const s = Number(m.bester_schritte) || 0;
+					if (s > 0 && (pm.schritte === 0 || s < pm.schritte)) pm.schritte = s;
+				}
+				proMission.set(m.mission, pm);
+			}
+			const geloest = live.filter((m) => m.status === "geloest");
 			return {
 				wer: a.pseudonym,
-				anzahl: live.length,
-				sterne: live.reduce((s, m) => s + (Number(m.sterne) || 0), 0),
-				punkte: live.reduce((s, m) => s + (Number(m.punkte) || 0), 0),
-				schritte: live.reduce((s, m) => s + (Number(m.bester_schritte) || 0), 0),
+				anzahl: geloest.length,
+				sterne: geloest.reduce((s, m) => s + (Number(m.sterne) || 0), 0),
+				schritte: geloest.reduce((s, m) => s + (Number(m.bester_schritte) || 0), 0),
 			};
 		});
-		zeilen.sort((x, y) => y.punkte - x.punkte || y.sterne - x.sterne || x.schritte - y.schritte);
-		zeilen.forEach((z, i) => tbody.append(el("tr", {},
-			el("td", {}, String(i + 1)), el("th", { scope: "row" }, z.wer), el("td", {}, String(z.anzahl)),
-			el("td", {}, String(z.sterne)), el("td", {}, String(z.punkte)), el("td", {}, z.schritte ? String(z.schritte) : "–"))));
+		const quote = gesamt ? Math.round((gehalten / gesamt) * 100) : 0;
+		klasse.textContent = gesamt
+			? `Die Klasse hat ${quote} % aller Wellen gehalten (${gehalten} von ${gesamt}, jeweils der letzte Einsatz dieser Woche).`
+			: "Noch keine Live-Einsätze mit diesem Wochen-Code.";
+		const missionen = [...proMission.entries()].sort((x, y) => x[0].localeCompare(y[0]));
+		for (const [id, pm] of missionen) {
+			const meta = info.nachId[id];
+			mbody.append(el("tr", {},
+				el("th", { scope: "row" }, meta ? `${meta.kurz} ${meta.titel}` : id),
+				el("td", {}, `${pm.geloest} von ${pm.personen}`),
+				el("td", {}, `★★★ ${pm.sterne[3]} · ★★ ${pm.sterne[2]} · ★ ${pm.sterne[1]}`),
+				el("td", {}, pm.schritte ? String(pm.schritte) : "–")));
+		}
+		zeilen.sort((x, y) => x.wer.localeCompare(y.wer));
+		zeilen.forEach((z) => tbody.append(el("tr", {},
+			el("th", { scope: "row" }, z.wer), el("td", {}, String(z.anzahl)),
+			el("td", {}, String(z.sterne)), el("td", {}, z.schritte ? String(z.schritte) : "–"))));
 	}
 
 	// --------------------------------------------------------------- Start

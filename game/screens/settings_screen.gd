@@ -57,7 +57,7 @@ func _ready() -> void:
 	v.add_child(contrast)
 
 	var story := CheckBox.new()
-	story.text = Ui.t("einstellungen.story_aus", "Story vor Missionen nicht automatisch zeigen")
+	story.text = Ui.t("einstellungen.story_aus", "Funksprüche vor und nach Missionen nicht automatisch zeigen (bleiben im Logbuch)")
 	story.button_pressed = bool(Game.settings.get("story_aus", false))
 	story.toggled.connect(func(on: bool) -> void:
 		Game.settings["story_aus"] = on

@@ -35,7 +35,8 @@ func _ready() -> void:
 				continue
 			any = true
 			var label := "%s · %s" % [Ui.t("story.art_" + str(entry.get("art", "szene")), str(entry.get("art", ""))), str(entry.get("titel", id))]
-			if optional and not Game.story_seen.has(id):
+			var unread: bool = not Game.story_seen.has(id) or Game.story_seen[id] == false
+			if unread:
 				label = "◆ " + label + " " + Ui.t("logbuch.neu", "(neu)")
 			var b := Ui.button(label, func() -> void: main.play_story([id]))
 			b.alignment = HORIZONTAL_ALIGNMENT_LEFT

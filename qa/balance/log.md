@@ -49,3 +49,19 @@ Grundregel: **nur analysieren**. Geschrieben wird ausschließlich in `qa/balance
 | `log.md` | dieses Protokoll |
 
 Neu erzeugen: `python qa/balance/messen.py && python qa/balance/sensitivitaet.py && python qa/balance/matrix.py` (unter Windows den Python-Pfad aus der README verwenden).
+
+## Umsetzung (Phase 2)
+
+Auftrag des Nutzers: alle Vorschläge aus `bericht.md` umsetzen. Zwischencommits und Push sind erlaubt. Nach jedem Block laufen `python qa/alle_pruefungen.py` und die E2E-Tests (Chromium).
+
+| Zeit | Block / Entscheidung | Begründung |
+|---|---|---|
+| 09:46 | Ausgangslauf `qa/alle_pruefungen.py`: alles grün | Vergleichsbasis |
+| 09:58 | **Block 1:** Freigabepunkte gestrichen (`scoring.gd`, `regeln.json`, Rückmeldung, Kapitelübersicht, Briefings K1–K5, Lehrkraft-Übersicht). Fehlversuche werden nur noch gezählt, nicht bestraft. | Streichliste, C3 |
+| 09:58 | Neue Regel `freie_hinweisstufen` (live 1, Simulator 0): Der erste Live-Hinweis kostet den Eigenständigkeitsstern nicht. Bestätigungsdialog nur noch vor dem Hinweis, der den Stern kostet. | C5. Im Simulator bleibt es bei „ohne Hinweis“, weil dort Hinweise ohnehin nichts kosten und das Abzeichen der einzige Anreiz zum Selbstversuch ist. |
+| 09:58 | Vorhersage: falsche Antwort gilt als „abgeglichen“, ohne Lob und ohne Eigenständig-Abzeichen (`Game.mark_solved(mission, own_work)`). | Änderung 1. Die Mission bleibt erledigt, damit niemand an einer Vorhersage festhängt. |
+| 09:58 | „Zeile anklicken“: in Versuch 1–2 nur die Anzahl falscher Zeilen, Nummern ab Versuch 3 (`ZEILEN_NENNEN_AB`). | Änderung 1 |
+| 09:58 | Wochen-Rangliste ersetzt durch Klassenergebnis („Die Klasse hat X % aller Wellen gehalten“), Tabelle je Live-Einsatz, Personen alphabetisch ohne Platz. Einziger Vergleichswert: effizientester Lauf in Schritten. | Änderung 4 |
+| 09:58 | „Story aus“ gilt auch für Funksprüche nach Missionen. Übersprungene Einträge werden als `story_seen[id] = false` gemerkt und erscheinen im Logbuch als „neu“. Kapitelanfänge und -enden bleiben. | C2 |
+| 09:58 | Doku: `didaktik.md` (Tabelle Abschnitt 6, Begründung der Abweichung von 4.2, Hilfesuche), `architektur.md`. E2E angepasst (`spiel.spec.mjs` zwei Hinweise, `lehrkraft.spec.mjs` Klassenergebnis). | Begleitend |
+| 10:09 | Prüfungen grün, E2E Chromium 11/11 (1 übersprungen, wie zuvor). Commit und Push Block 1. | |

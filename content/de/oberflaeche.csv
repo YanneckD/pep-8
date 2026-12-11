@@ -19,7 +19,7 @@ einstellungen.loeschen,Löschen
 einstellungen.python,Python-Laufzeit: {info}
 einstellungen.schrift,Schriftgröße der Oberfläche
 einstellungen.sprache,Sprache
-einstellungen.story_aus,Story vor Missionen nicht automatisch zeigen
+einstellungen.story_aus,Funksprüche vor und nach Missionen nicht automatisch zeigen (bleiben im Logbuch)
 einstellungen.technik,Technik
 einstellungen.titel,Einstellungen
 einstellungen.version,Spielversion {version}
@@ -31,13 +31,14 @@ fehler.original_zeigen,Originalmeldung von Python anzeigen
 fehler.tipp,Tipp:
 freigabe.neu,Freigabestufe {stufe} erreicht! Neue Bereiche der Station sind offen.
 hinweis.alle,Keine weiteren Hinweise
-hinweis.bestaetigen,Dieser Hinweis kostet {kosten} Freigabepunkte. Anzeigen?
+hinweis.bestaetigen,Ab diesem Hinweis gibt es keinen Stern für Eigenständigkeit mehr. Anzeigen?
 hinweis.erst_versuchen,Die Lösung gibt es erst nach eigenen Versuchen. Probiere es noch {n}-mal selbst.
+hinweis.frei,frei
 hinweis.ja,Hinweis anzeigen
 hinweis.knopf,Hinweis
 hinweis.knopf_loesung,Lösung zeigen
 hinweis.knopf_stufe,Hinweis {stufe}/{gesamt}
-hinweis.kosten_text,(−{kosten} Freigabepunkte)
+hinweis.kosten_text,(kein Stern für Eigenständigkeit)
 hinweis.loesung,Lösung
 hinweis.stufe_1,Hinweis 1 · Denkanstoß
 hinweis.stufe_2,Hinweis 2 · Konkreter Tipp
@@ -45,7 +46,6 @@ hinweis.stufe_3,Hinweis 3 · Lösung
 kapitel.eigenstaendig,eigenständig
 kapitel.geloest,gelöst
 kapitel.gesperrt,erst die vorherige Mission lösen
-kapitel.punkte,Punkte
 kapitel.python,Python: {themen}
 kapitel.starten,Starten
 kapitel.station,◀ Station
@@ -59,9 +59,8 @@ live.kein_gameover,Kein Problem: Dein Fortschritt bleibt erhalten. Prüfe die R�
 live.nicht_gehalten,Die Station hat nicht gehalten.
 live.probelauf,"Probelauf (nur Beispiel, kostenlos)"
 live.probelauf_info,Probelauf: Nur der Beispielfall wurde geprüft. Im Einsatz kommen zufällige Wellen und Randfälle dazu.
-live.punkte,Freigabepunkte: {punkte}
 live.starten,▶ Einsatz starten
-live.stern_eigen,Eigenständigkeit: ohne Hinweise
+live.stern_eigen,Eigenständigkeit: höchstens der erste Hinweis
 live.stern_korrekt,Korrektheit: alle Zufallswellen
 live.stern_robust,Robustheit: auch Randfälle
 logbuch.leer,Noch keine Einträge.
@@ -81,7 +80,7 @@ mission.geloest,Mission erfüllt!
 mission.interner_fehler,Der Bordcomputer hat ein Problem.
 mission.laeuft,Bordcomputer rechnet …
 mission.lernziel,Lernziel:
-mission.live_info,Live-Einsatz: Fehlversuche und Hinweise kosten Freigabepunkte. Dein Fortschritt geht nie verloren.
+mission.live_info,"Live-Einsatz: Zufällige Wellen und Randfälle prüfen dein Programm. Ausprobieren kostet nichts, der erste Hinweis auch nicht."
 mission.python_laedt,"Python-Kern startet noch, einen Moment …"
 mission.reiter_anzeige,Anzeige
 mission.reiter_auftrag,Auftrag
@@ -216,6 +215,7 @@ vis.rueckgabewert,Rückgabewert
 vis.spur_gekuerzt,"Hinweis: Die Spur zeigt nur die ersten Schritte, das Programm lief länger."
 vis.variablen,Variablen
 vorhersage.abgeben,Vorhersage abgeben
+vorhersage.abgeglichen,"Vorhersage abgeglichen. Merke dir, wo die Ausführung anders lief, dann geht es weiter."
 vorhersage.ausgefuehrt_variante,Ausgeführt wurde die veränderte Fassung:
 vorhersage.deine,Deine Vorhersage:
 vorhersage.eingabe,Deine Vorhersage
@@ -230,6 +230,8 @@ zeile.beobachten,Ausführen und beobachten
 zeile.erst_waehlen,Wähle zuerst mindestens eine Zeile aus.
 zeile.falsch,"Noch nicht ganz. Schau dir genau an, wo ein Wert zugewiesen wird."
 zeile.falsche,Diese Auswahl passt nicht: Zeile {zeilen}
+zeile.falsche_anzahl,{anzahl} der gewählten Zeilen stimmen noch nicht.
+zeile.falsche_eine,Eine der gewählten Zeilen stimmt noch nicht.
 zeile.fehlen,Es fehlt noch mindestens eine Zeile.
 zeile.pruefen,Auswahl prüfen
 zeile.richtig,Genau richtig!

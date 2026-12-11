@@ -142,9 +142,11 @@ Black und Wiliam (1998) zeigen in ihrer Übersichtsarbeit, dass formative Beurte
 
 | | Simulator (Lernsituation) | Live-Einsatz (Leistungssituation) |
 |---|---|---|
-| Fehler | folgenlos, beliebig viele Versuche | kosten Punkte, aber kein „Game Over“ |
-| Hinweise | Stufe 1 und 2 kostenlos; Lösung erst nach zwei eigenen Versuchen | jede Stufe kostet Freigabepunkte |
-| Wertung | Fortschritt und Abzeichen | Sterne (Korrektheit, Robustheit, Eigenständigkeit) und Punkte, exportierbar |
+| Fehler | folgenlos, beliebig viele Versuche | folgenlos, kein „Game Over“; nur für die Lehrkraft gezählt |
+| Hinweise | Stufe 1 und 2 kostenlos; Lösung erst nach zwei eigenen Versuchen | Stufe 1 frei; ab Stufe 2 entfällt der Stern für Eigenständigkeit |
+| Wertung | Fortschritt und Abzeichen | Sterne (Korrektheit, Robustheit, Eigenständigkeit), exportierbar |
+
+**Abweichung vom ursprünglichen Auftrag (Abschnitt 4.2):** Ursprünglich kosteten Fehlversuche und Hinweise im Live-Einsatz Freigabepunkte. Die Balance-Prüfung (`qa/balance/bericht.md`, Streichliste und Spannung C3) hat gezeigt, dass die Punkte doppelt zu den Sternen waren und vor allem eines bewirkten: Wer Punkte maximieren wollte, probierte im Einsatz nicht mehr aus und mied Hilfe. Das widerspricht dem Ziel dieses Abschnitts (formative Rückmeldung) und Abschnitt 7 (Hilfesuche). Die Punkte sind deshalb gestrichen. Die Sterne bleiben die einzige Wertung; die Freigabe hing ohnehin nur am Bestehen. Ältere Exporte mit Punkten bleiben im Lehrkraft-Werkzeug lesbar, die Punkte werden dort ignoriert.
 
 Testergebnisse werden **in einfacher Sprache** formuliert, zum Beispiel: „Bei 144 kW ist rest = 59. Das Labor wird noch nicht abgezogen.“ Eine Meldung wie „Test 3 failed“ gibt es nicht. Python-Fehlermeldungen werden ins Deutsche übertragen, die fehlerhafte Zeile wird markiert, und die Originalmeldung lässt sich aufklappen. So lernen die Jugendlichen auch, echte Fehlermeldungen zu lesen.
 
@@ -157,7 +159,9 @@ Aleven et al. (2003) zeigen in ihrer Übersicht, dass Lernende in interaktiven L
 **Konsequenz im Spiel:**
 - Im Simulator sind Hinweise der Stufen 1 und 2 **kostenlos**. Wer Hilfe bestraft, schreckt gerade schwächere Lernende von der Hilfesuche ab.
 - Die vollständige Lösung (Stufe 3) gibt es erst nach **zwei eigenen Versuchen**. Ein Versuch zählt nur, wenn der Code verändert wurde. So kann niemand einfach durchklicken.
-- Wer ohne Hinweis löst, erhält das Abzeichen „Eigenständig gelöst“. Das ist ein Bonus statt einer Strafe.
+- Wer ohne Hinweis löst, erhält das Abzeichen „Eigenständig gelöst“. Das ist ein Bonus statt einer Strafe. Im Live-Einsatz ist der erste Hinweis (Denkanstoß) frei und kostet den Stern nicht, damit die vermiedene Hilfesuche nicht in der Leistungssituation zurückkehrt.
+- Bei Vorhersagen gibt es das Abzeichen nur für eine **richtige** Vorhersage. Eine falsche Vorhersage gilt als „abgeglichen“: Die Mission ist erledigt, weil der Abgleich mit der Ausführung das Lernziel ist, aber das Spiel lobt sie nicht als Erfolg.
+- Bei „Zeile anklicken“ nennt das Spiel in den ersten beiden Versuchen nur, **wie viele** der gewählten Zeilen nicht passen. Die Zeilennummern erscheinen erst ab dem dritten Versuch. Sonst ließe sich die Lösung durch Ausschluss erraten, ohne den Code zu lesen.
 - Wer die Lösung aufgedeckt hat, bekommt später eine **Variante** derselben Aufgabe angeboten (in Kapitel 1: 1.5b). Diese Wiederholung ist eine Gelegenheit zum verteilten Üben (vgl. Cepeda et al., 2006), kein Strafpunkt.
 
 ## 8. Verallgemeinerung durch Zufallsdaten
@@ -184,7 +188,7 @@ Es gibt keine Spielinhalte, die man ohne Programmieren erledigen kann: kein Ball
 Bezug zur Selbstbestimmungstheorie (Deci & Ryan, 2000; Ryan & Deci, 2000):
 - **Kompetenzerleben:** Die Wirkung des eigenen Codes ist sichtbar, zum Beispiel wenn ein Modul Strom bekommt oder eine Welle gehalten wird. Fortschritt zeigt sich an Freigabestufen und Abzeichen.
 - **Autonomie:** Eigene Lösungswege sind möglich, weil die Tests das Ergebnis prüfen und nicht die Schreibweise. Dazu kommen optionale Inhalte (Logbuch, geheimes Abzeichen für `import this`) und Bestwerte bei den Ausführungsschritten. Optimiert wird nie nach Zeichenzahl, weil das unleserlichen Code belohnen würde.
-- **Soziale Eingebundenheit:** Das Klassenziel zeigt im Lehrkraft-Werkzeug, wie viele Personen ein Ziel gemeinsam erreicht haben. Die Wochen-Simulation gibt allen dieselben Angriffswellen und erlaubt einen freiwilligen Vergleich mit Pseudonymen. Herausforderungen unter Mitschülerinnen und Mitschülern sind geplant (siehe `content_plan.md`).
+- **Soziale Eingebundenheit:** Das Klassenziel zeigt im Lehrkraft-Werkzeug, wie viele Personen ein Ziel gemeinsam erreicht haben. Die Wochen-Simulation gibt allen dieselben Angriffswellen und zeigt ein gemeinsames Klassenergebnis („Die Klasse hat 87 % aller Wellen gehalten“). Eine Rangliste gibt es bewusst nicht; verglichen wird höchstens die Effizienz (Ausführungsschritte). Herausforderungen unter Mitschülerinnen und Mitschülern sind geplant (siehe `content_plan.md`).
 
 ## 10. Bezug zu Bildungsstandards
 
@@ -378,7 +382,7 @@ Kapitel 7 setzt die Freigabestufe 5 voraus und hat wie Kapitel 6 keine Freigabep
 
 ## 20. Finale „Stationskern“: Missionen im Einzelnen
 
-Das Finale setzt die Freigabestufe 5 voraus. Es führt keinen neuen Stoff ein, sondern wiederholt die Inhalte aller Kapitel in neuer Kombination (verteiltes Üben, vgl. Cepeda et al., 2006). Nach einer Vorhersage und einer Reparatur folgen vier Live-Einsätze als Abwehrstufen. Jede Stufe greift ein früheres Modul auf, jetzt immer als Funktion, die die Station aufruft. Die Wertung entspricht dem Live-Einsatz (Sterne, Punkte, Abzug für Hinweise). Im Lehrkraft-Werkzeug erscheinen die vier Stufen in der Übersicht und in der Rangliste der Live-Einsätze. Die Abschlussszene löst Dr. Pips Verbleib auf, zitiert „Now is better than never.“ und erklärt die Python-Anspielungen der Namen.
+Das Finale setzt die Freigabestufe 5 voraus. Es führt keinen neuen Stoff ein, sondern wiederholt die Inhalte aller Kapitel in neuer Kombination (verteiltes Üben, vgl. Cepeda et al., 2006). Nach einer Vorhersage und einer Reparatur folgen vier Live-Einsätze als Abwehrstufen. Jede Stufe greift ein früheres Modul auf, jetzt immer als Funktion, die die Station aufruft. Die Wertung entspricht dem Live-Einsatz (Sterne). Im Lehrkraft-Werkzeug erscheinen die vier Stufen in der Übersicht und im Klassenergebnis der Wochen-Simulation. Die Abschlussszene löst Dr. Pips Verbleib auf, zitiert „Now is better than never.“ und erklärt die Python-Anspielungen der Namen.
 
 | Nr. | Mission | PRIMM | Typ | Lernziel | Adressierte Fehlvorstellung | Begründung der Mechanik |
 |---|---|---|---|---|---|---|

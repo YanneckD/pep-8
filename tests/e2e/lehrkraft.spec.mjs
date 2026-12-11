@@ -114,6 +114,9 @@ test.describe("Lehrkraft-Werkzeug", () => {
 		await page.click("#tab-woche");
 		await expect(page.locator("#woche-tabelle tbody tr")).toHaveCount(2);
 		await expect(page.locator("#woche-tabelle tbody")).toContainText("NOVA");
+		await expect(page.locator("#woche-klasse")).toContainText("% aller Wellen gehalten");
+		await expect(page.locator("#woche-missionen tbody tr").first()).toContainText("von");
+		await expect(page.locator("#woche-tabelle thead")).not.toContainText("Platz");
 		await page.screenshot({ path: info.outputPath("woche.png"), fullPage: true });
 
 		expect(fehler).toEqual([]);

@@ -19,7 +19,7 @@ einstellungen.loeschen,Delete
 einstellungen.python,Python runtime: {info}
 einstellungen.schrift,Interface font size
 einstellungen.sprache,Language
-einstellungen.story_aus,Do not show story automatically before missions
+einstellungen.story_aus,Do not show radio messages before and after missions automatically (they stay in the logbook)
 einstellungen.technik,Technical
 einstellungen.titel,Settings
 einstellungen.version,Game version {version}
@@ -31,13 +31,14 @@ fehler.original_zeigen,Show Python's original message
 fehler.tipp,Tip:
 freigabe.neu,Clearance level {stufe} reached! New parts of the station are open.
 hinweis.alle,No more hints
-hinweis.bestaetigen,This hint costs {kosten} clearance points. Show it?
+hinweis.bestaetigen,From this hint on there is no star for independence. Show it?
 hinweis.erst_versuchen,The solution is only available after your own attempts. Try {n} more time(s).
+hinweis.frei,free
 hinweis.ja,Show hint
 hinweis.knopf,Hint
 hinweis.knopf_loesung,Show solution
 hinweis.knopf_stufe,Hint {stufe}/{gesamt}
-hinweis.kosten_text,(−{kosten} clearance points)
+hinweis.kosten_text,(no star for independence)
 hinweis.loesung,Solution
 hinweis.stufe_1,Hint 1 · Nudge
 hinweis.stufe_2,Hint 2 · Concrete tip
@@ -45,7 +46,6 @@ hinweis.stufe_3,Hint 3 · Solution
 kapitel.eigenstaendig,on your own
 kapitel.geloest,solved
 kapitel.gesperrt,solve the previous mission first
-kapitel.punkte,Points
 kapitel.python,Python: {themen}
 kapitel.starten,Start
 kapitel.station,◀ Station
@@ -59,9 +59,8 @@ live.kein_gameover,No problem: your progress is kept. Check the feedback and sta
 live.nicht_gehalten,The station did not hold.
 live.probelauf,"Test run (example only, free)"
 live.probelauf_info,Test run: only the example case was checked. The live mission adds random waves and edge cases.
-live.punkte,Clearance points: {punkte}
 live.starten,▶ Start live mission
-live.stern_eigen,Independence: no hints
+live.stern_eigen,Independence: at most the first hint
 live.stern_korrekt,Correctness: all random waves
 live.stern_robust,Robustness: edge cases too
 logbuch.leer,No entries yet.
@@ -81,7 +80,7 @@ mission.geloest,Mission complete!
 mission.interner_fehler,The on-board computer has a problem.
 mission.laeuft,On-board computer is calculating …
 mission.lernziel,Learning goal:
-mission.live_info,Live mission: failed attempts and hints cost clearance points. Your progress is never lost.
+mission.live_info,"Live mission: random waves and edge cases test your program. Trying things out costs nothing, and neither does the first hint."
 mission.python_laedt,"Python core is still starting, one moment …"
 mission.reiter_anzeige,Display
 mission.reiter_auftrag,Task
@@ -170,7 +169,6 @@ start.manipuliert,Warning: the save game was changed outside the game.
 start.module,{n} station modules detected.
 start.spielstand_beschaedigt,Warning: the save game was damaged and was not loaded. A copy has been kept.
 station.abzeichen,Badges ({n})
-station.bordbuch,Log
 station.einstellungen,Settings
 station.finale,Finale
 station.freigabe,Clearance {stufe}
@@ -178,7 +176,6 @@ station.freigabestufe,Clearance level {stufe} of 5
 station.geplant,planned
 station.gesperrt,This module is still locked.
 station.kapitel,Chapter
-station.logbuch,Logbook and radio messages
 station.logbuch_kurz,Logbook
 station.module,Station modules
 station.person,Systems engineering: {name}
@@ -218,6 +215,7 @@ vis.rueckgabewert,Return value
 vis.spur_gekuerzt,"Note: the trace only shows the first steps, the program ran longer."
 vis.variablen,Variables
 vorhersage.abgeben,Submit prediction
+vorhersage.abgeglichen,"Prediction compared. Remember where the execution went differently, then move on."
 vorhersage.ausgefuehrt_variante,This changed version was executed:
 vorhersage.deine,Your prediction:
 vorhersage.eingabe,Your prediction
@@ -232,6 +230,8 @@ zeile.beobachten,Run and watch
 zeile.erst_waehlen,Select at least one line first.
 zeile.falsch,Not quite. Look closely at where a value is assigned.
 zeile.falsche,This selection does not fit: line {zeilen}
+zeile.falsche_anzahl,{anzahl} of the selected lines are not right yet.
+zeile.falsche_eine,One of the selected lines is not right yet.
 zeile.fehlen,At least one line is still missing.
 zeile.pruefen,Check selection
 zeile.richtig,Exactly right!

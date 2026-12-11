@@ -147,10 +147,17 @@
 				<button id="woche-neu" class="primaer">Neuen Wochen-Code erzeugen</button>
 			</div>
 			<p class="wochen-code" id="woche-code" aria-live="polite">–</p>
-			<h3>Ergebnisse dieser Woche (freiwilliger Vergleich, nur Pseudonyme)</h3>
-			<p class="leise">Berücksichtigt werden eingelesene Abgaben (Bereich 2), die mit diesem Wochen-Code gespielt wurden.</p>
+			<h3>Ergebnis der Klasse in dieser Woche</h3>
+			<p class="leise">Berücksichtigt werden eingelesene Abgaben (Bereich 2), die mit diesem Wochen-Code gespielt wurden.
+				Es gibt bewusst keine Rangliste: Alle verteidigen gemeinsam dieselbe Station.</p>
+			<p class="wochen-klasse" id="woche-klasse" aria-live="polite"></p>
+			<table id="woche-missionen" class="tabelle">
+				<thead><tr><th scope="col">Live-Einsatz</th><th scope="col">Gehalten</th><th scope="col">Sterne</th><th scope="col">Effizientester Lauf (Schritte)</th></tr></thead>
+				<tbody></tbody>
+			</table>
+			<h3>Einzelne Personen (alphabetisch, nur Pseudonyme)</h3>
 			<table id="woche-tabelle" class="tabelle">
-				<thead><tr><th scope="col">Platz</th><th scope="col">Pseudonym</th><th scope="col">Live-Einsätze</th><th scope="col">Sterne</th><th scope="col">Freigabepunkte</th><th scope="col">Schritte (weniger ist effizienter)</th></tr></thead>
+				<thead><tr><th scope="col">Pseudonym</th><th scope="col">Gehaltene Live-Einsätze</th><th scope="col">Sterne</th><th scope="col">Schritte (weniger ist effizienter)</th></tr></thead>
 				<tbody></tbody>
 			</table>
 		</section>

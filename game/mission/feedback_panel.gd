@@ -117,25 +117,23 @@ func add_live_result(live: Dictionary) -> void:
 	var rows := [
 		["korrektheit", Ui.t("live.stern_korrekt", "Korrektheit: alle Zufallswellen")],
 		["robustheit", Ui.t("live.stern_robust", "Robustheit: auch Randfälle")],
-		["eigenstaendigkeit", Ui.t("live.stern_eigen", "Eigenständigkeit: ohne Hinweise")],
+		["eigenstaendigkeit", Ui.t("live.stern_eigen", "Eigenständigkeit: höchstens der erste Hinweis")],
 	]
 	for r: Array in rows:
 		var good: bool = live.get(r[0], false)
 		v.add_child(Ui.label(("✓ " if good else "✗ ") + str(r[1]), 0, Ui.c_ok if good else Ui.c_text_dim))
-	if ok:
-		v.add_child(Ui.label(Ui.tf("live.punkte", {"punkte": live.get("punkte", 0)}, "Freigabepunkte: {punkte}"), 0, Ui.c_text, true))
-	else:
+	if not ok:
 		v.add_child(Ui.label(Ui.t("live.kein_gameover", "Kein Problem: Dein Fortschritt bleibt erhalten. Prüfe die Rückmeldungen und starte den Einsatz erneut."), 0, Ui.c_text))
 
 
-func add_hint(stage: int, total: int, text: String, cost: int, live: bool) -> void:
+func add_hint(stage: int, total: int, text: String, costs_star: bool) -> void:
 	var v := _section(Ui.c_accent)
 	var stage_name := Ui.t("hinweis.stufe_%d" % stage, "Hinweis %d" % stage)
 	if stage == total:
 		stage_name = Ui.t("hinweis.loesung", "Lösung")
 	var cost_text := ""
-	if live and cost > 0:
-		cost_text = "  " + Ui.tf("hinweis.kosten_text", {"kosten": cost}, "(−{kosten} Freigabepunkte)")
+	if costs_star:
+		cost_text = "  " + Ui.t("hinweis.kosten_text", "(kein Stern für Eigenständigkeit)")
 	v.add_child(Ui.label("◆ " + stage_name + cost_text, 0, Ui.c_accent, true))
 	if text.contains("\n") or stage == total:
 		var code := Label.new()

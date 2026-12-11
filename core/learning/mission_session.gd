@@ -8,7 +8,7 @@ extends RefCounted
 
 signal run_started
 signal run_finished(outcome: Dictionary)
-signal hint_revealed(stage: int, text: String, cost: int)
+signal hint_revealed(stage: int, text: String, costs_independence: bool)
 signal solved(outcome: Dictionary)
 
 var mission: Mission
@@ -123,13 +123,13 @@ func _evaluate(code: String, result: Dictionary, counts: bool) -> Dictionary:
 	var passed: bool = tests.get("bestanden", false)
 	var steps := int(result.get("schritte", 0))
 	if mission.is_live():
-		var live := Scoring.live_result(Content.rules, tests, hints_revealed(), int(progress["fehlversuche"]))
+		var live := Scoring.live_result(Content.rules, tests, hints_revealed(), bool(progress["loesung_gesehen"]))
 		outcome["live"] = live
 		passed = live["bestanden"]
 		if passed:
 			progress["sterne"] = maxi(int(progress["sterne"]), int(live["sterne"]))
-			progress["punkte"] = maxi(int(progress["punkte"]), int(live["punkte"]))
 		elif counts:
+			# Nur zur Information für die Lehrkraft, ohne Abzug.
 			progress["fehlversuche"] = int(progress["fehlversuche"]) + 1
 	if passed:
 		var best := int(progress.get("bester_schritte", 0))
@@ -176,8 +176,11 @@ func next_hint_block_reason() -> String:
 		attempts(), mission.hints.size())
 
 
-func next_hint_cost() -> int:
-	return Scoring.hint_cost(Content.rules, mission.mode, hints_revealed() + 1)
+## Kostet der nächste Hinweis die (noch vorhandene) Eigenständigkeit?
+func next_hint_costs_independence() -> bool:
+	if bool(progress["loesung_gesehen"]):
+		return false
+	return Scoring.hint_costs_independence(Content.rules, mission.mode, hints_revealed() + 1)
 
 
 func reveal_next_hint() -> Dictionary:
@@ -185,14 +188,14 @@ func reveal_next_hint() -> Dictionary:
 	if not reason.is_empty():
 		return {"ok": false, "grund": reason}
 	var stage := hints_revealed() + 1
-	var cost := next_hint_cost()
+	var costs := next_hint_costs_independence()
 	progress["hinweise"] = stage
 	if stage == mission.hints.size():
 		progress["loesung_gesehen"] = true
 	Game.save_game()
 	var text := mission.hints[stage - 1]
-	hint_revealed.emit(stage, text, cost)
-	return {"ok": true, "stufe": stage, "text": text, "kosten": cost}
+	hint_revealed.emit(stage, text, costs)
+	return {"ok": true, "stufe": stage, "text": text, "kostet_eigenstaendigkeit": costs}
 
 
 func revealed_hint_texts() -> PackedStringArray:
@@ -248,7 +251,9 @@ func evaluate_prediction(answer: String, option_index: int = -1) -> Dictionary:
 		Game.award_badge("erste_vorhersage")
 		if Game.prediction_stats()["richtig"] >= 5:
 			Game.award_badge("vorhersage_profi")
-	Game.mark_solved(mission)
+	# Eine falsche Vorhersage gilt als abgeglichen (die Mission ist erledigt,
+	# der Abgleich ist das Lernziel), aber nicht als eigenständig gelöst.
+	Game.mark_solved(mission, correct)
 	last_outcome = outcome
 	run_finished.emit(outcome)
 	solved.emit(outcome)
@@ -271,7 +276,8 @@ func check_lines(lines: Array[int]) -> Dictionary:
 			wrong.append(l)
 	var correct := missing.is_empty() and wrong.is_empty()
 	progress["versuche"] = attempts() + 1
-	var outcome := {"richtig": correct, "fehlend": missing, "falsch": wrong, "geloest": correct}
+	var outcome := {"richtig": correct, "fehlend": missing, "falsch": wrong, "geloest": correct,
+		"versuch": attempts()}
 	if correct:
 		Game.mark_solved(mission)
 		solved.emit(outcome)

@@ -232,17 +232,20 @@ test.describe("Raumstation PEP-8", () => {
 		expect(z.geloest).toBe(false);
 		await page.waitForTimeout(1500);
 		await page.screenshot({ path: info.outputPath("live_fehlgeschlagen.png") });
-		// Hinweis im Einsatz kostet Punkte
+		// Erster Hinweis im Einsatz ist frei, der zweite kostet den Stern für Eigenständigkeit
+		const h1 = (await befehl(page, "hinweis")).wert;
+		expect(h1.ok).toBe(true);
+		expect(h1.kostet_eigenstaendigkeit).toBe(false);
 		const h = (await befehl(page, "hinweis")).wert;
 		expect(h.ok).toBe(true);
-		expect(h.kosten).toBeGreaterThan(0);
+		expect(h.kostet_eigenstaendigkeit).toBe(true);
 		await befehl(page, "code", { text: "reserve = 10\nverfuegbar = energie - reserve\nlebenserhaltung = verfuegbar * 0.6\nlicht = verfuegbar * 0.25\nlabor = verfuegbar - lebenserhaltung - licht\n" });
 		await befehl(page, "ausfuehren");
 		z = await mission(page);
 		expect(z.letztes.live.bestanden).toBe(true);
 		expect(z.letztes.live.eigenstaendigkeit).toBe(false);
 		expect(z.letztes.live.sterne).toBe(2);
-		expect(z.letztes.live.punkte).toBeLessThan(100);
+		expect(z.letztes.live.punkte).toBeUndefined();
 		await page.waitForTimeout(6000);
 		await page.screenshot({ path: info.outputPath("live_bestanden.png") });
 	});
