@@ -222,7 +222,7 @@ Die E2E-Suite blockiert keine Anfragen, zeichnet aber jede Anfrage an fremde Hos
 
 ### 3.6 Rückmeldung bei Anfängerfehlern
 
-33 Fälle, Tabelle mit den echten deutschen Erklärungstexten: `qa/ergebnisse/rueckmeldung.md`. Vorher 30/33 korrekt (S-03, G-01, G-03), nachher siehe Abschnitt 6. Bewertung der Texte: Sie sind kurz, in Du-Form und nennen die Zeile. Fachbegriffe wie „Typ str“ setzen Kapitel 1 voraus. Keiner der Texte verrät die Lösung, sie geben nur die Richtung vor. „Meintest du …?“ kommt bei Tippfehlern in Variablen, bei Groß-/Kleinschreibung und jetzt auch bei Methoden.
+36 Fälle (33 ursprüngliche und 3 für die neue Sperre), Tabelle mit den echten deutschen Erklärungstexten: `qa/ergebnisse/rueckmeldung.md`. Vorher 30/33 korrekt (S-03, G-01, G-03), nachher 36/36. Bewertung der Texte: Sie sind kurz, in Du-Form und nennen die Zeile. Fachbegriffe wie „Typ str“ setzen Kapitel 1 voraus. Keiner der Texte verrät die Lösung, sie geben nur die Richtung vor. „Meintest du …?“ kommt bei Tippfehlern in Variablen, bei Groß-/Kleinschreibung und jetzt auch bei Methoden.
 
 ---
 
@@ -245,4 +245,28 @@ Leitfaden: [praxistest.md](praxistest.md). Automatische Prüfungen ersetzen ihn 
 
 ## 6. Nachprüfung nach Phase 3
 
-*(wird nach den Behebungen ergänzt)*
+Nach allen Behebungen erneut ausgeführt: `python qa/alle_pruefungen.py` am 11.12.2026 um 04:05 Uhr. Die vollständige Ausgabe steht in `qa/ergebnisse/alle_pruefungen_nachher.txt`. **Ergebnis: alle Pflichtprüfungen grün (Exit-Code 0).**
+
+| Prüfung | vorher (03:31–03:45) | nachher |
+|---|---|---|
+| Python-Unittests | 43 OK | 47 OK (+4 Schutztests) |
+| Inhaltsprüfer | 75 Missionen, 0 Probleme | 75 Missionen, 0 Probleme |
+| GUT (Godot) | 44/44 | 47/47 (+3 Tests: Sicherung, Listen-Vorhersage, Leerzeilen-Versuch) |
+| Musterlösungen über 200 Seeds | 0 Fehlschläge | 0 Fehlschläge |
+| Mutanten abgelehnt | 618 / 648 (95,4 %) | 622 / 648 (96,0 %); die 26 übrigen sind gleichwertig oder ändern nur die Ausgabe (siehe 3.1) |
+| Alternativlösungen akzeptiert | 84 / 84 | 84 / 84 |
+| Vorgriffe auf noch nicht eingeführte Konzepte | 3 (k01_m09 zweimal → M-03, k07_m08 → S-05) | 0 |
+| Parsons | 7/7 lösbar, kein Ablenker versehentlich richtig | unverändert |
+| Rückmeldung Anfängerfehler | 30 / 33 | 36 / 36 (3 neue Fälle für die Sperre) |
+| Sicherheit/Manipulation | 14 Verstöße | 0 Verstöße |
+| Lehrkraft-Werkzeug | 43/43 erkannt, 1/8 Fehltreffer, 4/4 Signaturfälschungen erkannt | unverändert (M-11 offen) |
+| Kontraste | Text ≥ 4,5:1, Rahmen 1,5:1 | unverändert (G-06 offen) |
+| Didaktik-Tabellen (nur Bericht) | Kapitel 0 und Finale mit PRIMM-Lücken | unverändert (M-04 offen) |
+
+### E2E im Browser
+
+E2E_PLATZHALTER
+
+### Ladezeiten
+
+LADEZEIT_PLATZHALTER

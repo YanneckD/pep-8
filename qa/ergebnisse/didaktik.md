@@ -18,57 +18,57 @@
 
 | Schlüssel | Missionen | in didaktik.md erwähnt |
 |---|---|---|
-| abbruch_um_eins_verschoben | k03_m08 | – |
-| append_gibt_neue_liste | k04_m03, k04_m07 | – |
-| bedingung_aendert_sich_selbst | k03_m04 | – |
-| bedingung_unvollstaendig | k02_m08 | – |
-| beide_zweige_laufen | k02_m02 | – |
-| einrueckung_bedeutungslos | k02_m03, k03_m07 | – |
-| except_beendet_programm | fin_m01 | – |
-| except_ohne_typ_sicher | k07_m04 | – |
-| falsche_fehlerart | k07_m07 | – |
-| fehler_beenden_immer | k07_m03, k07_m06 | – |
-| funktion_laeuft_bei_def | k05_m01 | – |
-| gleich_statt_doppelgleich | k02_m04 | – |
-| grenze_groesser_gleich | fin_m04 | – |
-| grenzwert_ausgeschlossen | k02_m05 | – |
-| in_statt_startswith | k06_m05 | – |
-| in_statt_vergleich | k06_m08 | – |
-| index_beginnt_bei_1 | k04_m01 | – |
-| initialisierung_in_schleife | k03_m03 | – |
-| input_liefert_zahl | k01_m06 | – |
-| int_liefert_null | k07_m01 | – |
-| komma_statt_punkt | k01_m09 | – |
-| kommentar_wird_ausgefuehrt | k00_m01 | – |
-| laenge_gleich_letzter_index | k04_m02, k04_m04 | – |
-| leere_liste_vergessen | k07_m05 | – |
-| liste_beim_durchlaufen_aendern | k04_m05 | – |
-| nur_beispielwert | k01_m10, k02_m09, k03_m09, k04_m09, k05_m09, k06_m09, k07_m09, fin_m03, fin_m06 | – |
-| oder_als_entweder_oder | k02_m07 | – |
-| parameter_argument_anzahl | k05_m05, k05_m06 | – |
-| parameter_global | k05_m02 | – |
-| print_aendert_variable | k01_m03 | – |
-| print_statt_return | k05_m03, k05_m04, k05_m08 | – |
-| range_inklusive_ende | k03_m01, k03_m06 | – |
-| reihenfolge | k00_m03 | – |
-| reihenfolge_der_bedingungen | k02_m06 | – |
-| reihenfolge_egal | k01_m04, k01_m08 | – |
-| return_in_schleife | k05_m07, k06_m06, fin_m02 | – |
-| schleifenvariable_merkt_alle | k03_m02 | – |
-| slicing_grenzen | k04_m08 | – |
-| split_liefert_text | k06_m01 | – |
-| startwert_beliebig | k03_m05 | – |
-| startwert_null_bei_maximum | k07_m08 | – |
-| text_gleich_zahl | k02_m01 | – |
-| text_ohne_anfuehrungszeichen | k00_m02 | – |
-| text_und_zahl_gleich | k01_m05, k01_m05b | – |
-| textmethode_veraendert_text | k06_m02, k06_m03, k06_m07 | – |
-| try_rest_laeuft_weiter | k07_m02 | – |
-| variable_aktualisiert_sich | k01_m07 | – |
-| variable_merkt_rechnung | k01_m02 | – |
-| vergleich_ignoriert_gross | k06_m04, fin_m05 | – |
-| zaehlen_ohne_akkumulator | k04_m06 | – |
-| zuweisung_als_gleichung | k01_m01 | – |
+| abbruch_um_eins_verschoben | k03_m08 | ✓ |
+| append_gibt_neue_liste | k04_m03, k04_m07 | ✓ |
+| bedingung_aendert_sich_selbst | k03_m04 | ✓ |
+| bedingung_unvollstaendig | k02_m08 | ✓ |
+| beide_zweige_laufen | k02_m02 | ✓ |
+| einrueckung_bedeutungslos | k02_m03, k03_m07 | ✓ |
+| except_beendet_programm | fin_m01 | ✓ |
+| except_ohne_typ_sicher | k07_m04 | ✓ |
+| falsche_fehlerart | k07_m07 | ✓ |
+| fehler_beenden_immer | k07_m03, k07_m06 | ✓ |
+| funktion_laeuft_bei_def | k05_m01 | ✓ |
+| gleich_statt_doppelgleich | k02_m04 | ✓ |
+| grenze_groesser_gleich | fin_m04 | ✓ |
+| grenzwert_ausgeschlossen | k02_m05 | ✓ |
+| in_statt_startswith | k06_m05 | ✓ |
+| in_statt_vergleich | k06_m08 | ✓ |
+| index_beginnt_bei_1 | k04_m01 | ✓ |
+| initialisierung_in_schleife | k03_m03 | ✓ |
+| input_liefert_zahl | k01_m06 | ✓ |
+| int_liefert_null | k07_m01 | ✓ |
+| komma_statt_punkt | k01_m09 | ✓ |
+| kommentar_wird_ausgefuehrt | k00_m01 | ✓ |
+| laenge_gleich_letzter_index | k04_m02, k04_m04 | ✓ |
+| leere_liste_vergessen | k07_m05 | ✓ |
+| liste_beim_durchlaufen_aendern | k04_m05 | ✓ |
+| nur_beispielwert | k01_m10, k02_m09, k03_m09, k04_m09, k05_m09, k06_m09, k07_m09, fin_m03, fin_m06 | ✓ |
+| oder_als_entweder_oder | k02_m07 | ✓ |
+| parameter_argument_anzahl | k05_m05, k05_m06 | ✓ |
+| parameter_global | k05_m02 | ✓ |
+| print_aendert_variable | k01_m03 | ✓ |
+| print_statt_return | k05_m03, k05_m04, k05_m08 | ✓ |
+| range_inklusive_ende | k03_m01, k03_m06 | ✓ |
+| reihenfolge | k00_m03 | ✓ |
+| reihenfolge_der_bedingungen | k02_m06 | ✓ |
+| reihenfolge_egal | k01_m04, k01_m08 | ✓ |
+| return_in_schleife | k05_m07, k06_m06, fin_m02 | ✓ |
+| schleifenvariable_merkt_alle | k03_m02 | ✓ |
+| slicing_grenzen | k04_m08 | ✓ |
+| split_liefert_text | k06_m01 | ✓ |
+| startwert_beliebig | k03_m05 | ✓ |
+| startwert_null_bei_maximum | k07_m08 | ✓ |
+| text_gleich_zahl | k02_m01 | ✓ |
+| text_ohne_anfuehrungszeichen | k00_m02 | ✓ |
+| text_und_zahl_gleich | k01_m05, k01_m05b | ✓ |
+| textmethode_veraendert_text | k06_m02, k06_m03, k06_m07 | ✓ |
+| try_rest_laeuft_weiter | k07_m02 | ✓ |
+| variable_aktualisiert_sich | k01_m07 | ✓ |
+| variable_merkt_rechnung | k01_m02 | ✓ |
+| vergleich_ignoriert_gross | k06_m04, fin_m05 | ✓ |
+| zaehlen_ohne_akkumulator | k04_m06 | ✓ |
+| zuweisung_als_gleichung | k01_m01 | ✓ |
 
 ## Schwierigkeitskurve (Code-Aufgaben, Musterlösung)
 

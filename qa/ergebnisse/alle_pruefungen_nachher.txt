@@ -1,0 +1,131 @@
+
+=== Python-Unittests ===
+...............................................
+----------------------------------------------------------------------
+Ran 47 tests in 0.404s
+
+OK
+
+=== Inhaltsprüfer (Projekt) ===
+Missionen geprüft: 75, Probleme: 0
+
+=== Godot-Unittests (GUT) ===
+WARNING: Spielstand beschädigt, gesichert unter user://test_spielstand_beschaedigt_1796958164.json
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] load_file (res://core/save/save_service.gd:64)
+       [1] test_beschaedigte_datei_wird_gesichert (res://tests/unit/test_save.gd:50)
+       [2] _run_test (res://addons/gut/gut.gd:622)
+       [3] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [4] test_scripts (res://addons/gut/gut.gd:1047)
+       [5] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [6] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [7] main (res://addons/gut/cli/gut_cli.gd:297)
+       [8] _init (res://addons/gut/gut_cmdln.gd:39)
+
+=== Missionen: Seeds/Mutanten/Alternativen ===
+de k07_m07_parsons_gueltig                  parsons          seeds:  0 mut:  8/9   alt:✓✓    schr:42/3000
+de k07_m08_schreiben_sensorleser            schreiben        seeds:  0 mut: 11/13  alt:✓✓    schr:49/3000
+de k07_m09_live_stoersignal                 schreiben        seeds:  0 mut: 31/32  alt:✓✓✓   schr:78/4000
+de fin_m01_vorhersage_kombiniert            vorhersage       seeds:  - mut:  0/0   alt:      schr:-/-
+de fin_m02_reparatur_kernzugang             reparatur        seeds:  0 mut: 14/14  alt:✓✓    schr:12/3000
+de fin_m03_live_stufe1_radar                schreiben        seeds:  0 mut: 24/24  alt:✓✓    schr:4/2000
+de fin_m04_live_stufe2_wellen               schreiben        seeds:  0 mut: 18/18  alt:✓✓    schr:35/3000
+de fin_m05_live_stufe3_angriffsplan         schreiben        seeds:  0 mut: 23/23  alt:✓✓    schr:73/4000
+de fin_m06_live_stufe4_kernsensoren         schreiben        seeds:  0 mut: 21/22  alt:✓✓    schr:72/4000
+en k01_m05_repair_text_number               reparatur        seeds:  0 mut:  9/9   alt:✓     schr:4/3000
+
+Missionen: 75; Blocker/Schwer: 0
+
+=== Parsons ===
+de k01_m08_parsons_reserve            lösbar:✓ ablenker:2 versehentlich richtig:- gültige Nachbartausche:1
+de k02_m07_parsons_kennung            lösbar:✓ ablenker:2 versehentlich richtig:- gültige Nachbartausche:0
+de k03_m07_parsons_abwehr             lösbar:✓ ablenker:2 versehentlich richtig:- gültige Nachbartausche:1
+de k04_m07_parsons_filter             lösbar:✓ ablenker:2 versehentlich richtig:- gültige Nachbartausche:0
+de k05_m07_parsons_sortieranlage      lösbar:✓ ablenker:2 versehentlich richtig:- gültige Nachbartausche:0
+de k06_m06_parsons_zeitstempel        lösbar:✓ ablenker:2 versehentlich richtig:- gültige Nachbartausche:0
+de k07_m07_parsons_gueltig            lösbar:✓ ablenker:2 versehentlich richtig:- gültige Nachbartausche:0
+Probleme: 0
+
+=== Rückmeldung Anfängerfehler ===
+✓ Methode falsch geschrieben attribut_fehlt_vorschlag 2 upper
+✓ Methode gibt es nicht attribut_fehlt 2 
+✓ gesperrt: eval gesperrt 1 
+✓ gesperrt: Dunder gesperrt 1 
+✓ Funktion ohne Argument typ_argument_fehlt 3 
+✓ input ohne Funkspruch funk_leer 1 
+✓ Import gesperrt js import_gesperrt 1 
+✓ Import gesperrt pyodide import_gesperrt 1 
+✓ Import Netzwerk import_gesperrt 1 
+✓ Import über __import__ gesperrt 1 
+✓ lokale Variable vor Zuweisung name_lokal_vor_zuweisung 3 
+Fälle: 36, abweichend: 0
+
+=== Sicherheit/Manipulation ===
+✓ gesperrt: f-String mit Dunder -> gesperrt
+✓ gesperrt: import sys -> import_gesperrt
+✓ gesperrt: import os -> import_gesperrt
+✓ gesperrt: from js import window -> import_gesperrt
+✓ gesperrt: import pyodide -> import_gesperrt
+✓ gesperrt: import urllib -> import_gesperrt
+✓ Endlosschleife: except: um while True -> endlosschleife
+✓ Endlosschleife: except BaseException um while True -> endlosschleife
+✓ Endlosschleife: except (ValueError, BaseException) -> endlosschleife
+✓ Endlosschleife: try/finally mit Schleife -> endlosschleife
+– 20 Abbrüche: Speichermessung nicht verfügbar (psutil fehlt)
+Verstöße: 0
+
+=== Lehrkraft-Werkzeug: Ähnlichkeit/Signatur ===
+Abgeschrieben (umbenannt, Kommentare, Leerzeilen) erkannt: 43/43; nicht erkannt: []
+Unabhängige, anders gebaute Lösungen fälschlich als Abschreiben markiert: 1/8 = 12 %  [('k07_m05_veraendern_mittelwert', 0.941)]
+Signaturen:
+  gültige Datei: gueltig
+  Punktzahl in der Datei geändert: ungueltig
+  Schüler-ID auf andere Person geändert: ungueltig
+  Code ausgetauscht: ungueltig
+  Signatur entfernt: unsigniert
+Verstöße: 0
+
+=== Kontraste (WCAG AA) ===
+typ_int              10.1         8.9         8.0         9.5 
+typ_float             7.6         6.7         6.0         7.2 
+typ_str              12.7        11.2        10.0        12.0 
+typ_bool             12.6        11.2         9.9        11.9 
+typ_none              7.0         6.2         5.5         6.6 
+typ_list              9.7         8.6         7.6         9.1 
+typ_tuple             9.7         8.6         7.6         9.1 
+typ_dict              8.2         7.2         6.4         7.7 
+typ_func              9.6         8.5         7.5         9.0 
+typ_obj               7.0         6.2         5.5         6.6 
+Rahmenfarbe c_border: kleinster Kontrast 1.5:1 (Grafik, Ziel 3:1) ✗
+Kombinationen unter 4,5:1: 0
+
+=== Didaktik-Tabellen ===
+- ✗ Kapitel 0: fehlende PRIMM-Phasen ['investigate', 'run']
+- ✗ Kapitel 99: fehlende PRIMM-Phasen ['modify', 'run']
+- ✗ Kapitel 99: make vor modify
+geschrieben: qa\ergebnisse\didaktik.md
+
+=== Texte (Satzlänge, Begriffe) ===
+# Texte: Satzlängen und Begriffe (automatisch erzeugt)
+
+Sätze gesamt: 782, Durchschnitt 7.1 Wörter, über 20 Wörter: 2
+|---|---|
+| Variable | `\bVariablen?\b`: 20, `\bSpeicher(platz|zelle)?\b`: 0, `\bKisten?\b`: 0 |
+| Funktion | `\bFunktion(en)?\b`: 16, `\bWerkzeug(e)?\b`: 19, `\bUnterprogramm\b`: 0 |
+| Rückgabewert | `\bRückgabewert`: 0, `\bzurückgeben|gibt .* zurück`: 19, `\bliefert\b`: 12 |
+| Liste | `\bListen?\b`: 45, `\bArray\b`: 0, `\bRegal\b`: 0 |
+| Text (str) | `\bText(e)?\b`: 34, `\bString(s)?\b`: 3, `\bZeichenkette`: 0 |
+
+=== Zusammenfassung ===
+✓ Python-Unittests (0.6 s)
+✓ Inhaltsprüfer (Projekt) (7.6 s)
+✓ Godot-Unittests (GUT) (3.0 s)
+✓ Missionen: Seeds/Mutanten/Alternativen (58.3 s)
+✓ Parsons (1.5 s)
+✓ Rückmeldung Anfängerfehler (0.4 s)
+✓ Sicherheit/Manipulation (11.5 s)
+✓ Lehrkraft-Werkzeug: Ähnlichkeit/Signatur (0.3 s)
+✓ Kontraste (WCAG AA) (0.1 s)
+! Didaktik-Tabellen (0.2 s)  [nur Bericht]
+✓ Texte (Satzlänge, Begriffe) (0.1 s)  [nur Bericht]
