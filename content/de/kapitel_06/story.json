@@ -1,0 +1,102 @@
+{
+	"k06_start": {
+		"art": "szene",
+		"titel": "spur.log",
+		"zeilen": [
+			{
+				"sprecher": "system",
+				"text": "Arbeitsstation Dr. Pip · Datei spur.log · 4 812 Zeilen"
+			},
+			{
+				"sprecher": "zen",
+				"text": "Das sind Protokolle der Station: wer wann was gesendet hat, welche Fracht ankam, welche Wartung lief."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Irgendwo darin steht, wer das Wartungsprotokoll eingespielt hat. Wir lesen das nicht von Hand, {name}. Wir bauen Werkzeuge, die Texte zerlegen und durchsuchen."
+			}
+		]
+	},
+	"k06_pip_log_6": {
+		"art": "logbuch",
+		"titel": "Logbuch Dr. Pip · Tag 231",
+		"zeilen": [
+			{
+				"sprecher": "pip",
+				"text": "Der Wartungszugang, über den das Protokoll kam, gehört keiner Person an Bord. Er gehört einer Maschine."
+			},
+			{
+				"sprecher": "pip",
+				"text": "Ich schreibe die Zeiten auf, zu denen er benutzt wurde. Wer nach mir kommt: Folgt den Zeitstempeln."
+			}
+		]
+	},
+	"k06_zen_raten": {
+		"art": "szene",
+		"titel": "Nicht raten",
+		"zeilen": [
+			{
+				"sprecher": "zen",
+				"text": "„In the face of ambiguity, refuse the temptation to guess.“ Wenn etwas unklar ist, widerstehe der Versuchung zu raten."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Ob „Syndikat“, „SYNDIKAT“ oder „syndikat“: Für uns ist es dasselbe Wort, für Python nicht. Wir müssen es ihm ausdrücklich sagen."
+			}
+		]
+	},
+	"k06_funk_abgefangen": {
+		"art": "funk",
+		"titel": "Abgefangener Funkspruch",
+		"zeilen": [
+			{
+				"sprecher": "funk",
+				"text": "Absender W-12 · 03:12 · „w4rtung_1n_m0dul_9_4bg3schl0ss3n“"
+			},
+			{
+				"sprecher": "zen",
+				"text": "W-12 hat genau zur Angriffszeit gesendet. Und verschlüsselt. Das Syndikat hält seinen Code offenbar für schlau."
+			}
+		]
+	},
+	"k06_einsatz_briefing": {
+		"art": "szene",
+		"titel": "Live-Einsatz",
+		"zeilen": [
+			{
+				"sprecher": "system",
+				"text": "LIVE-EINSATZ · Spurensicherung · Protokolle werden manipuliert"
+			},
+			{
+				"sprecher": "syndikat",
+				"text": "Ihr sucht Spuren? Wir löschen schneller, als ihr lesen könnt."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Jedes Protokoll ist anders. Manche sind schon gelöscht, manche enthalten Fallen. Dein Werkzeug muss für alle stimmen."
+			}
+		]
+	},
+	"k06_ende": {
+		"art": "szene",
+		"titel": "Die Spur führt zu W-12",
+		"zeilen": [
+			{
+				"sprecher": "system",
+				"text": "Auswertung abgeschlossen · Wartungszugang: Wartungseinheit W-12 · Fernsteuerung durch externes Signal"
+			},
+			{
+				"sprecher": "zen",
+				"text": "Es war kein Mensch an Bord, {name}. Das Syndikat hat die Wartungseinheit W-12 ferngesteuert und darüber das Protokoll eingespielt."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Und noch etwas: Dr. Pips Kennung war vor drei Stunden aktiv. In Modul 9, das seit Wochen abgeschlossen ist."
+			},
+			{
+				"sprecher": "syndikat",
+				"text": "Nett gerechnet. Mal sehen, wie eure Werkzeuge mit kaputten Sensordaten zurechtkommen."
+			}
+		]
+	}
+}

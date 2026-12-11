@@ -286,6 +286,22 @@ Neue Mechanik: Ab der Reparatur 5.4 ruft die **Station** die Funktion der Spiele
 | 5.8 | def abwehr(angriffe) | Selbst schreiben | Schreiben | Liste zurückgeben, Funktion wiederverwenden | Rückgabe vs. Ausgabe | Dr. Pips `gegenmassnahme()` ist vorgegeben und wird in der eigenen Funktion aufgerufen. Randfälle: leere Folge, unbekannter Angriff. |
 | 5.9 | Live-Einsatz: Werkzeugtest | Selbst schreiben | Schreiben, Live-Einsatz (Freigabeprüfung 5) | Funktion für beliebige Argumente | Lösung gilt nur für das Beispiel | `return` in der Schleife ist hier richtig (vorzeitiges Ende). Randfälle: keine Angriffe, kein Vorrat, Vorrat reicht genau. |
 
+## 18. Kapitel 6 „Daten-Forensik“: Missionen im Einzelnen
+
+Kapitel 6 setzt die Freigabestufe 5 voraus. Eine höhere Stufe gibt es nicht, deshalb ist der Live-Einsatz „Spurensicherung“ keine Freigabeprüfung; wer alle Missionen löst, erhält das Modulabzeichen. Das Kapitel bringt Text-Methoden (`split`, `strip`, `lower`, `replace`, `startswith`) und verbindet sie mit Listen und Funktionen aus den Kapiteln 4 und 5. Wie dort ruft die Station die Funktionen auf. Die Daten sind Protokollzeilen der Form „Uhrzeit;Absender;Text“; die Tests erzeugen sie zufällig, damit eine Auswertung nicht auf ein Beispiel passt, sondern allgemein stimmt. Die Story löst das Rätsel um das Wartungsprotokoll auf: Kein Mensch an Bord, sondern eine ferngesteuerte Wartungseinheit.
+
+| Nr. | Mission | PRIMM | Typ | Lernziel | Adressierte Fehlvorstellung | Begründung der Mechanik |
+|---|---|---|---|---|---|---|
+| 6.1 | Zeilen zerlegen | Vorhersagen | Vorhersage (Auswahl) | `split` liefert eine Liste | `len` zähle Zeichen; Index ab 1; Trennzeichen bleibe erhalten | Jede falsche Option steht für genau eine dieser Annahmen. |
+| 6.2 | Unveränderliche Texte | Ausführen | Vorhersage mit Schrittmodus | Text-Methoden liefern neue Texte | Methode verändere den Text | Zeile 2 wirft ihr Ergebnis weg; im Schrittmodus bleibt `kennung` sichtbar gleich. |
+| 6.3 | Verlorene Ergebnisse | Untersuchen | Zeile anklicken | Gespeicherte vs. verlorene Ergebnisse | dieselbe | Die Ausgabe „Warnung in Sektor 4“ zeigt, dass die 4 nie ersetzt wurde. |
+| 6.4 | Groß oder klein? | Untersuchen | Reparatur | Vergleich ohne Groß-/Kleinschreibung | Python ignoriere Großschreibung | Dr. Pips Werkzeug; Zufallszeilen mit gemischter Schreibweise, Randfall leere Zeile. |
+| 6.5 | Funkprotokoll filtern | Verändern | Verändern | Filtern mit `startswith` | `in` prüfe den Anfang | Fallen: Absender wird im Text anderer erwähnt; `Drohne-71` beginnt wie `Drohne-7`. |
+| 6.6 | Wer sendete um 03:12? | Selbst schreiben (mit Gerüst) | Parsons mit Einrückung | Treffer sofort zurückgeben, Standardwert danach | `return` des Standardwerts in der Schleife; `split()` ohne Trennzeichen | Ablenker `split()` und `print(teile[1])`. |
+| 6.7 | Verschlüsselte Nachricht | Selbst schreiben | Schreiben | Mehrere `replace` nacheinander | Ergebnis von `replace` nicht gespeichert | Zufällige Nachrichten aus einer Wortliste; Rückmeldung erkennt den unveränderten Text. |
+| 6.8 | Frachtbilanz | Selbst schreiben | Schreiben | Zerlegen, bereinigen, `int`, summieren | `in` statt Vergleich; Text statt Zahl | Falle „Wasserfilter“; uneinheitliche Schreibweise und Leerzeichen. |
+| 6.9 | Live-Einsatz: Spurensicherung | Selbst schreiben | Schreiben, Live-Einsatz | Auswertung beliebiger Protokolle, Liste ohne Doppelte | Lösung gilt nur für das Beispiel | Randfälle: gelöschtes Protokoll, „Wartung“ nur im Absendernamen, doppelte Absender. |
+
 ---
 
 ## Literatur

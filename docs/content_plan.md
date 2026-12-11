@@ -1,6 +1,6 @@
 # Content-Plan: Raumstation PEP-8
 
-Dieses Dokument plant alle Kapitel nach Kapitel 4. Umgesetzt sind bisher die Kapitel 0 bis 5 (die tatsächlichen Missionen weichen im Detail vom Plan unten ab, siehe `didaktik.md`, Abschnitte 14 bis 17) (siehe `didaktik.md`, Abschnitt 13). Kapitel 6, 7 und das Finale sind als Stationsmodule bereits angelegt (`content/de/kapitel_06` … `finale`, jeweils `"geplant": true`). Sie erscheinen im Spiel als „in Planung“.
+Dieses Dokument plant alle Kapitel nach Kapitel 4. Umgesetzt sind bisher die Kapitel 0 bis 6 (die tatsächlichen Missionen weichen im Detail vom Plan unten ab, siehe `didaktik.md`, Abschnitte 14 bis 18) (siehe `didaktik.md`, Abschnitt 13). Kapitel 7 und das Finale sind als Stationsmodule bereits angelegt (`content/de/kapitel_07` … `finale`, jeweils `"geplant": true`). Sie erscheinen im Spiel als „in Planung“.
 
 Für jedes Kapitel sind festgehalten:
 - Story-Beitrag
@@ -109,7 +109,7 @@ Grundsätze für alle Kapitel:
 
 ---
 
-## Kapitel 6*: Daten-Forensik · dem Anaconda-Syndikat auf der Spur (Freigabe 5)
+## Kapitel 6*: Daten-Forensik · dem Anaconda-Syndikat auf der Spur (Freigabe 5) — umgesetzt
 
 *Nur umsetzen, wenn es sich natürlich einfügt.* Nach Kapitel 5 ist das der Fall: Die Werkzeuge aus Kapitel 5 werden zur Auswertung benutzt.
 

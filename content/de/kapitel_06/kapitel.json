@@ -3,9 +3,20 @@
 	"titel": "Daten-Forensik",
 	"modul": "forensik",
 	"modul_name": "Daten-Forensik",
-	"python": "String-Methoden, Listen und Funktionen kombiniert",
-	"beschreibung": "Dieses Modul ist in Planung. Siehe docs/content_plan.md.",
+	"python": "Texte auswerten: split, lower, strip, replace, startswith, in; Listen und Funktionen kombiniert",
+	"beschreibung": "Auf Dr. Pips Arbeitsstation liegen Protokolle, Funksprüche und Frachtlisten. Wer sie richtig auswertet, findet heraus, wer das Wartungsprotokoll eingespielt hat.",
 	"freigabe_noetig": 5,
-	"geplant": true,
-	"missionen": []
+	"story_start": "k06_start",
+	"story_ende": "k06_ende",
+	"missionen": [
+		"k06_m01_vorhersage_split",
+		"k06_m02_ausfuehren_strip",
+		"k06_m03_zeilen_ergebnis",
+		"k06_m04_reparatur_lower",
+		"k06_m05_veraendern_filter",
+		"k06_m06_parsons_zeitstempel",
+		"k06_m07_schreiben_chiffre",
+		"k06_m08_schreiben_frachtbilanz",
+		"k06_m09_live_spurensicherung"
+	]
 }

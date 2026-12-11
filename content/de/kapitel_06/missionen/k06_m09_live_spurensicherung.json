@@ -1,0 +1,40 @@
+{
+	"id": "k06_m09_live_spurensicherung",
+	"kapitel": 6,
+	"titel": "Live-Einsatz: Spurensicherung",
+	"primm_phase": "make",
+	"typ": "schreiben",
+	"modus": "live",
+	"lernziel": "Zufällige Protokolle zuverlässig auswerten: zerlegen, vergleichen, Ergebnisliste ohne Doppelte aufbauen",
+	"fehlvorstellung": "nur_beispielwert",
+	"auftrag": "Jetzt gilt es. Das Syndikat versucht, die Protokolle der Station zu fälschen, bevor du sie auswerten kannst. Die Station ruft für jedes Protokoll dein Werkzeug verdaechtige(protokoll) auf.\nJede Zeile hat die Form „Uhrzeit;Absender;Text“. Gib die Liste aller Absender zurück, in deren Text das Wort „wartung“ vorkommt, egal ob groß oder klein. Jeder Absender kommt nur einmal in die Liste, in der Reihenfolge, in der er zuerst auftaucht. Nur der Text zählt, nicht der Name des Absenders.\nBeispiel: Bei [\"03:10;W-12;Wartung gestartet\", \"03:11;ZEN;Status ok\", \"03:12;W-12;WARTUNG beendet\"] ist das Ergebnis [\"W-12\"].\nMit dem Probelauf testest du das erste Protokoll gefahrlos. Erst „Einsatz starten“ zählt.",
+	"bezeichner": {},
+	"startcode": "def verdaechtige(protokoll):\n    namen = []\n    \n    return namen\n",
+	"musterloesung": "def verdaechtige(protokoll):\n    namen = []\n    for zeile in protokoll:\n        teile = zeile.split(\";\")\n        if \"wartung\" in teile[2].lower() and teile[1] not in namen:\n            namen.append(teile[1])\n    return namen\n",
+	"tests": "tests/k06_m09.py",
+	"schrittlimit": 4000,
+	"station_ruft": {
+		"signatur": "verdaechtige(protokoll)",
+		"beschreibung": "Die Station erwartet die Liste der verdächtigen Absender."
+	},
+	"bausteine": [
+		".split(\";\")",
+		".lower()",
+		"not in",
+		"append()"
+	],
+	"hinweise": [
+		"Zerlege jede Zeile mit split(\";\"). Der Absender ist teile[1], der Text teile[2].",
+		"Suche „wartung“ im klein geschriebenen Text. Hänge den Absender nur an, wenn er noch nicht in der Liste steht: teile[1] not in namen.",
+		"    for zeile in protokoll:\n        teile = zeile.split(\";\")\n        if \"wartung\" in teile[2].lower() and teile[1] not in namen:\n            namen.append(teile[1])"
+	],
+	"einsatz": {
+		"wellen": 8
+	},
+	"visualisierung": {
+		"variablen": true
+	},
+	"story": {
+		"vorher": "k06_einsatz_briefing"
+	}
+}

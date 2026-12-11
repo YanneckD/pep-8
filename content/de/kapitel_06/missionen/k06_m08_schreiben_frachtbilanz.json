@@ -1,0 +1,33 @@
+{
+	"id": "k06_m08_schreiben_frachtbilanz",
+	"kapitel": 6,
+	"titel": "Frachtbilanz",
+	"primm_phase": "make",
+	"typ": "schreiben",
+	"modus": "simulator",
+	"lernziel": "Zeilen zerlegen, Teile bereinigen und in Zahlen umwandeln, dann aufsummieren",
+	"fehlvorstellung": "in_statt_vergleich",
+	"auftrag": "Laut Frachtliste wurde mehr Ware geliefert, als im Lager liegt. Jede Zeile hat die Form „Ware;Menge“. Leider wurde sie von Hand getippt: Groß- und Kleinschreibung schwanken, und um die Teile stehen manchmal Leerzeichen.\nSchreibe die Funktion menge_von(frachtliste, ware). Sie gibt die gesamte Menge dieser Ware zurück. Die Station ruft sie für jede Ware einzeln auf.\nBeispiel: menge_von([\"Wasser;12\", \"Akku; 3\", \"wasser ;5\"], \"Wasser\") gibt 17 zurück. „Wasserfilter“ ist eine andere Ware.",
+	"bezeichner": {},
+	"startcode": "def menge_von(frachtliste, ware):\n    gesamt = 0\n    \n    return gesamt\n",
+	"musterloesung": "def menge_von(frachtliste, ware):\n    gesamt = 0\n    for eintrag in frachtliste:\n        teile = eintrag.split(\";\")\n        if teile[0].strip().lower() == ware.lower():\n            gesamt = gesamt + int(teile[1])\n    return gesamt\n",
+	"tests": "tests/k06_m08.py",
+	"station_ruft": {
+		"signatur": "menge_von(frachtliste, ware)",
+		"beschreibung": "Die Station erwartet die gesamte Menge als ganze Zahl."
+	},
+	"bausteine": [
+		".split(\";\")",
+		".strip()",
+		".lower()",
+		"int()"
+	],
+	"hinweise": [
+		"Zerlege jeden Eintrag mit split(\";\"). teile[0] ist die Ware, teile[1] die Menge, beide noch als Text.",
+		"Vergleiche die bereinigte Ware (strip und lower) mit der gesuchten, ebenfalls klein geschrieben. Mit in würde auch Wasserfilter zählen. Die Menge wandelst du mit int() in eine Zahl um.",
+		"        teile = eintrag.split(\";\")\n        if teile[0].strip().lower() == ware.lower():\n            gesamt = gesamt + int(teile[1])"
+	],
+	"visualisierung": {
+		"variablen": true
+	}
+}

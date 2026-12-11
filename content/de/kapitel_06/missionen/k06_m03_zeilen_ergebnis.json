@@ -1,0 +1,32 @@
+{
+	"id": "k06_m03_zeilen_ergebnis",
+	"kapitel": 6,
+	"titel": "Verlorene Ergebnisse",
+	"primm_phase": "investigate",
+	"typ": "zeile_anklicken",
+	"modus": "simulator",
+	"lernziel": "Erkennen, wann das Ergebnis einer Text-Methode gespeichert wird und wann es verloren geht",
+	"fehlvorstellung": "textmethode_veraendert_text",
+	"auftrag": "Dr. Pip hat versucht, eine Meldung umzuschreiben. Nicht jede Zeile hat eine Wirkung. Tippe die Zeilen an, deren Ergebnis verloren geht, und prüfe dann.",
+	"bezeichner": {},
+	"startcode": "meldung = \"ALARM in Sektor 4\"\nmeldung.lower()\nklein = meldung.lower()\nmeldung.replace(\"4\", \"5\")\nmeldung = meldung.replace(\"ALARM\", \"Warnung\")\nprint(meldung, klein)\n",
+	"zeile_anklicken": {
+		"frage": "In welchen Zeilen geht das Ergebnis verloren? (Mehrere Zeilen möglich)",
+		"richtige_zeilen": [
+			2,
+			4
+		],
+		"rueckmeldung_falsch": "Noch nicht ganz. Eine Text-Methode verändert den Text nie selbst. Ihr Ergebnis bleibt nur erhalten, wenn es mit = in einer Variable gespeichert wird.",
+		"erklaerung": "In Zeile 2 und Zeile 4 wird ein neuer Text berechnet und sofort wieder weggeworfen. Zeile 3 speichert ihr Ergebnis in klein, Zeile 5 überschreibt meldung mit dem neuen Text. Deshalb steht am Ende „Warnung in Sektor 4“: Die 4 wurde nie ersetzt."
+	},
+	"hinweise": [
+		"Suche die Zeilen, in denen eine Methode aufgerufen wird, aber links kein = steht.",
+		"Prüfe im Schrittmodus: Ändert sich meldung nach Zeile 4?"
+	],
+	"visualisierung": {
+		"variablen": true
+	},
+	"story": {
+		"nachher": "k06_pip_log_6"
+	}
+}

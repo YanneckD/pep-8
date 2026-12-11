@@ -1,0 +1,45 @@
+{
+	"id": "k06_m06_parsons_zeitstempel",
+	"kapitel": 6,
+	"titel": "Wer sendete um 03:12?",
+	"primm_phase": "make",
+	"typ": "parsons",
+	"modus": "simulator",
+	"lernziel": "Zeilen zerlegen und bei einem Treffer sofort zurückgeben; sonst nach der Schleife einen Standardwert zurückgeben",
+	"fehlvorstellung": "return_in_schleife",
+	"auftrag": "Zur Zeit des Angriffs hat jemand gesendet. Die Station ruft absender_um(protokoll, zeit) auf. Jede Zeile hat die Form „Uhrzeit;Absender;Text“. Die Funktion soll den Absender der ersten Zeile mit dieser Uhrzeit zurückgeben, und „unbekannt“, wenn es keine gibt. Setze sie zusammen und rücke richtig ein. Zwei Bausteine sind manipuliert.",
+	"bezeichner": {},
+	"startcode": "",
+	"musterloesung": "def absender_um(protokoll, zeit):\n    for zeile in protokoll:\n        teile = zeile.split(\";\")\n        if teile[0] == zeit:\n            return teile[1]\n    return \"unbekannt\"\n",
+	"tests": "tests/k06_m06.py",
+	"station_ruft": {
+		"signatur": "absender_um(protokoll, zeit)",
+		"beschreibung": "Die Station erwartet den Namen des Absenders."
+	},
+	"parsons": {
+		"zeilen": [
+			"def absender_um(protokoll, zeit):",
+			"    for zeile in protokoll:",
+			"        teile = zeile.split(\";\")",
+			"        if teile[0] == zeit:",
+			"            return teile[1]",
+			"    return \"unbekannt\""
+		],
+		"ablenker": [
+			"        teile = zeile.split()",
+			"            print(teile[1])"
+		],
+		"einrueckung": true
+	},
+	"hinweise": [
+		"split() ohne Angabe trennt an Leerzeichen. Die Teile einer Protokollzeile sind aber durch Semikolons getrennt.",
+		"return teile[1] steht im if: Beim ersten Treffer ist die Funktion fertig. return \"unbekannt\" darf erst laufen, wenn die Schleife ohne Treffer zu Ende ist.",
+		"def absender_um(protokoll, zeit):\n    for zeile in protokoll:\n        teile = zeile.split(\";\")\n        if teile[0] == zeit:\n            return teile[1]\n    return \"unbekannt\""
+	],
+	"visualisierung": {
+		"variablen": true
+	},
+	"story": {
+		"nachher": "k06_funk_abgefangen"
+	}
+}

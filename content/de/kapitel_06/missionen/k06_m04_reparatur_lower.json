@@ -1,0 +1,33 @@
+{
+	"id": "k06_m04_reparatur_lower",
+	"kapitel": 6,
+	"titel": "Groß oder klein?",
+	"primm_phase": "investigate",
+	"typ": "reparatur",
+	"modus": "simulator",
+	"lernziel": "Texte unabhängig von der Groß- und Kleinschreibung vergleichen",
+	"fehlvorstellung": "vergleich_ignoriert_gross",
+	"auftrag": "Dr. Pips Werkzeug verdaechtig(zeile) soll melden, ob in einer Protokollzeile das Wort „syndikat“ vorkommt, egal ob groß oder klein geschrieben. Die Station ruft es für jede Zeile auf und erwartet True oder False. Viele verdächtige Zeilen rutschen aber durch. Repariere das Werkzeug.",
+	"bezeichner": {},
+	"startcode": "def verdaechtig(zeile):\n    return \"syndikat\" in zeile\n",
+	"musterloesung": "def verdaechtig(zeile):\n    return \"syndikat\" in zeile.lower()\n",
+	"tests": "tests/k06_m04.py",
+	"station_ruft": {
+		"signatur": "verdaechtig(zeile)",
+		"beschreibung": "Die Station erwartet True (verdächtig) oder False."
+	},
+	"bausteine": [
+		".lower()"
+	],
+	"hinweise": [
+		"Für Python sind „Syndikat“ und „syndikat“ verschiedene Texte. Welche Zeilen rutschen durch?",
+		"Wandle die Zeile vor dem Vergleich in Kleinbuchstaben um. Dann passt das klein geschriebene Suchwort immer.",
+		"    return \"syndikat\" in zeile.lower()"
+	],
+	"visualisierung": {
+		"variablen": true
+	},
+	"story": {
+		"vorher": "k06_zen_raten"
+	}
+}

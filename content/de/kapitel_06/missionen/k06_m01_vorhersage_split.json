@@ -1,0 +1,45 @@
+{
+	"id": "k06_m01_vorhersage_split",
+	"kapitel": 6,
+	"titel": "Zeilen zerlegen",
+	"primm_phase": "predict",
+	"typ": "vorhersage",
+	"modus": "simulator",
+	"lernziel": "split() zerlegt einen Text in eine Liste von Teilen; das Trennzeichen verschwindet dabei",
+	"fehlvorstellung": "split_liefert_text",
+	"auftrag": "Jede Zeile in spur.log hat drei Teile: Uhrzeit, Absender und Text, getrennt durch Semikolons. Lies das Programm und überlege, bevor du startest: Was steht auf dem Monitor?",
+	"bezeichner": {},
+	"startcode": "zeile = \"03:12;Drohne-7;Kurs korrigiert\"\nteile = zeile.split(\";\")\nprint(teile[1], len(teile))\n",
+	"vorhersage": {
+		"frage": "Was steht auf dem Monitor?",
+		"art": "auswahl",
+		"ziel": "ausgabe",
+		"optionen": [
+			{
+				"text": "Drohne-7 3",
+				"rueckmeldung": "Richtig: split(\";\") liefert die Liste [\"03:12\", \"Drohne-7\", \"Kurs korrigiert\"]. Sie hat 3 Elemente, und [1] ist das zweite."
+			},
+			{
+				"text": "03:12 3",
+				"rueckmeldung": "03:12 ist das erste Teil und hat den Index 0. [1] ist das zweite Teil.",
+				"fehlvorstellung": "index_beginnt_bei_1"
+			},
+			{
+				"text": "Drohne-7 30",
+				"rueckmeldung": "len(teile) zählt nicht die Zeichen der Zeile, sondern die Elemente der Liste, die split() liefert.",
+				"fehlvorstellung": "split_liefert_text"
+			},
+			{
+				"text": ";Drohne-7; 3",
+				"rueckmeldung": "Das Trennzeichen bleibt nicht erhalten. split() schneidet genau an den Semikolons und lässt sie weg."
+			}
+		]
+	},
+	"hinweise": [
+		"split(\";\") schneidet den Text an jedem Semikolon. Was bleibt übrig?",
+		"Schreibe die Teile als Liste auf und nummeriere sie ab 0."
+	],
+	"visualisierung": {
+		"variablen": true
+	}
+}

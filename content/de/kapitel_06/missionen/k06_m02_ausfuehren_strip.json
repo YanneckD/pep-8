@@ -1,0 +1,45 @@
+{
+	"id": "k06_m02_ausfuehren_strip",
+	"kapitel": 6,
+	"titel": "Unveränderliche Texte",
+	"primm_phase": "run",
+	"typ": "vorhersage",
+	"modus": "simulator",
+	"lernziel": "Text-Methoden liefern einen neuen Text; der ursprüngliche Text bleibt unverändert",
+	"fehlvorstellung": "textmethode_veraendert_text",
+	"auftrag": "Eine Kennung aus dem Protokoll hat überflüssige Leerzeichen und gemischte Groß- und Kleinschreibung. Was zeigt das Programm an? Danach läuft es Schritt für Schritt ab: Achte darauf, wann sich kennung ändert.",
+	"bezeichner": {},
+	"startcode": "kennung = \"  Drohne-7 \"\nkennung.strip()\nsauber = kennung.strip().lower()\nprint(len(kennung), sauber)\n",
+	"vorhersage": {
+		"frage": "Was steht auf dem Monitor?",
+		"art": "auswahl",
+		"ziel": "ausgabe",
+		"schrittmodus": true,
+		"optionen": [
+			{
+				"text": "11 drohne-7",
+				"rueckmeldung": "Richtig: strip() und lower() liefern neue Texte. Zeile 2 wirft ihr Ergebnis weg, deshalb hat kennung weiter 11 Zeichen. Nur sauber bekommt den bereinigten Text."
+			},
+			{
+				"text": "8 drohne-7",
+				"rueckmeldung": "Zeile 2 berechnet zwar einen Text ohne Leerzeichen, speichert ihn aber nirgends. Texte lassen sich nicht verändern: kennung bleibt, wie es war.",
+				"fehlvorstellung": "textmethode_veraendert_text"
+			},
+			{
+				"text": "11 Drohne-7",
+				"rueckmeldung": "In Zeile 3 wird nach strip() noch lower() angewendet. sauber ist also ganz klein geschrieben."
+			},
+			{
+				"text": "8 Drohne-7",
+				"rueckmeldung": "Weder ändert Zeile 2 die Variable kennung, noch bleibt die Großschreibung in sauber erhalten."
+			}
+		]
+	},
+	"hinweise": [
+		"Was passiert mit dem Ergebnis von kennung.strip() in Zeile 2? Wird es irgendwo gespeichert?",
+		"Zähle die Zeichen in \"  Drohne-7 \" mit allen Leerzeichen."
+	],
+	"visualisierung": {
+		"variablen": true
+	}
+}
