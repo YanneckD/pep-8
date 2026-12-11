@@ -235,6 +235,8 @@ class Pruefer:
                 self.problem(ort, f"Vorhersageziel {ziel} existiert nach dem Lauf nicht")
                 return
             tatsaechlich = "" if snap is None else (snap.get("v") if snap.get("t") == "str" else snap.get("r"))
+        elif ziel == "fehler":
+            tatsaechlich = (erg.get("fehler") or {}).get("art") or "kein Fehler"
         else:
             tatsaechlich = erg.get("ausgabe", "").strip()
         if block.get("art", "auswahl") == "auswahl":

@@ -7,6 +7,9 @@ extends RefCounted
 ## Ziel der Vorhersage (Feld "ziel" im Block "vorhersage"):
 ##   "variable:<name>"  Wert der Variablen am Ende
 ##   "ausgabe"          gesamte Ausgabe
+##   "fehler"           Fehlerart (z. B. ValueError) oder "kein Fehler"
+
+const KEIN_FEHLER := "kein Fehler"
 
 
 ## Liefert den tatsächlichen Wert als Text (wie Python ihn anzeigt).
@@ -19,6 +22,9 @@ static func actual_value(target: String, result: Dictionary) -> String:
 		return ""
 	if target == "ausgabe":
 		return str(result.get("ausgabe", "")).strip_edges()
+	if target == "fehler":
+		var error: Variant = result.get("fehler")
+		return str(error.get("art", "")) if error is Dictionary else KEIN_FEHLER
 	return ""
 
 

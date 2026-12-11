@@ -1,0 +1,44 @@
+{
+	"id": "k07_m07_parsons_gueltig",
+	"kapitel": 7,
+	"titel": "Gültige Werte sammeln",
+	"primm_phase": "make",
+	"typ": "parsons",
+	"modus": "simulator",
+	"lernziel": "try/except in einer Schleife: kaputte Werte überspringen, gültige sammeln",
+	"fehlvorstellung": "falsche_fehlerart",
+	"auftrag": "Die Station ruft gueltige_werte(texte) auf. Die Funktion soll alle Texte, die ganze Zahlen sind, als Zahlen in einer Liste zurückgeben. Kaputte Texte werden gemeldet und übersprungen. Setze sie zusammen und rücke richtig ein. Zwei Bausteine sind manipuliert.",
+	"bezeichner": {},
+	"startcode": "",
+	"musterloesung": "def gueltige_werte(texte):\n    werte = []\n    for text in texte:\n        try:\n            werte.append(int(text))\n        except ValueError:\n            print(\"Störung:\", text)\n    return werte\n",
+	"tests": "tests/k07_m07.py",
+	"station_ruft": {
+		"signatur": "gueltige_werte(texte)",
+		"beschreibung": "Die Station erwartet eine Liste ganzer Zahlen."
+	},
+	"parsons": {
+		"zeilen": [
+			"def gueltige_werte(texte):",
+			"    werte = []",
+			"    for text in texte:",
+			"        try:",
+			"            werte.append(int(text))",
+			"        except ValueError:",
+			"            print(\"Störung:\", text)",
+			"    return werte"
+		],
+		"ablenker": [
+			"            werte.append(text)",
+			"        except TypeError:"
+		],
+		"einrueckung": true
+	},
+	"hinweise": [
+		"Der try-Block gehört in die Schleife, damit nach einem kaputten Text der nächste drankommt.",
+		"int(\"x7\") führt zu einem ValueError, nicht zu einem TypeError. Und die Station will Zahlen, keine Texte.",
+		"def gueltige_werte(texte):\n    werte = []\n    for text in texte:\n        try:\n            werte.append(int(text))\n        except ValueError:\n            print(\"Störung:\", text)\n    return werte"
+	],
+	"visualisierung": {
+		"variablen": true
+	}
+}

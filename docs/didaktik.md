@@ -302,6 +302,22 @@ Kapitel 6 setzt die Freigabestufe 5 voraus. Eine höhere Stufe gibt es nicht, de
 | 6.8 | Frachtbilanz | Selbst schreiben | Schreiben | Zerlegen, bereinigen, `int`, summieren | `in` statt Vergleich; Text statt Zahl | Falle „Wasserfilter“; uneinheitliche Schreibweise und Leerzeichen. |
 | 6.9 | Live-Einsatz: Spurensicherung | Selbst schreiben | Schreiben, Live-Einsatz | Auswertung beliebiger Protokolle, Liste ohne Doppelte | Lösung gilt nur für das Beispiel | Randfälle: gelöschtes Protokoll, „Wartung“ nur im Absendernamen, doppelte Absender. |
 
+## 19. Kapitel 7 „Sensordaten“: Missionen im Einzelnen
+
+Kapitel 7 setzt die Freigabestufe 5 voraus und hat wie Kapitel 6 keine Freigabeprüfung. Es bringt das gezielte Abfangen von Fehlern mit `try`/`except` für `ValueError`, `ZeroDivisionError` und `IndexError`. Die Story begründet das: Das Syndikat schickt kaputte Daten, und ein Werkzeug, das bei der ersten Störung abstürzt, ist nutzlos. Leitsatz ist „Errors should never pass silently. Unless explicitly silenced.“ Deshalb fängt das Kapitel nie pauschal ab, sondern immer eine genannte Fehlerart; Mission 7.4 zeigt, was ein `except` ohne Fehlerart versteckt. Für 7.1 gibt es ein neues Vorhersageziel `fehler`: Vorhergesagt wird die Fehlerart.
+
+| Nr. | Mission | PRIMM | Typ | Lernziel | Adressierte Fehlvorstellung | Begründung der Mechanik |
+|---|---|---|---|---|---|---|
+| 7.1 | Was passiert bei „abc“? | Vorhersagen | Vorhersage (Fehlerart) | `int("abc")` führt zu `ValueError` | `int` liefere 0; Verwechslung mit `TypeError` | Die Optionen trennen Typ- und Wertfehler. |
+| 7.2 | Abgefangen | Ausführen | Vorhersage mit Schrittmodus | Ablauf von `try`/`except` | Rest des `try`-Blocks laufe weiter; `except` beende das Programm | Im Schrittmodus sieht man den Sprung aus Zeile 5 in den `except`-Block. |
+| 7.3 | Absturz abfangen | Untersuchen | Reparatur | `try`/`except ValueError` | Fehler beenden immer das Programm | Station ruft mit gestörten Meldungen auf; Randfälle: leere Meldung, Leerzeichen, negative Zahl. |
+| 7.4 | Zu breit gefangen | Untersuchen | Zeile anklicken | `except` ohne Fehlerart versteckt Tippfehler | `except:` sei sicherer | Ein `NameError` (txt statt text) wird stillschweigend zu `None`. |
+| 7.5 | Mittelwert ohne Daten | Verändern | Verändern | Division durch null vermeiden | Leere Liste vergessen | Prüfung vorher oder `except ZeroDivisionError` sind beide richtig. |
+| 7.6 | Kanal ohne Signal | Verändern | Verändern | `IndexError` abfangen | dieselbe wie 7.3 | Randfälle: Index direkt hinter dem Ende, leere Liste, Kanal mit Wert 0. |
+| 7.7 | Gültige Werte sammeln | Selbst schreiben (mit Gerüst) | Parsons mit Einrückung | `try` in der Schleife | Falsche Fehlerart | Ablenker `except TypeError:` und `append(text)` ohne Umwandlung. |
+| 7.8 | Robuster Sensorleser | Selbst schreiben | Schreiben | Maximum gültiger Werte | Startwert 0 beim Maximum | Randfall nur negative Werte entlarvt den Startwert 0. |
+| 7.9 | Live-Einsatz: Störsignal | Selbst schreiben | Schreiben, Live-Einsatz | Leere, kaputte und extreme Daten | Lösung gilt nur für das Beispiel | Grenzen -50 und 150 eingeschlossen; Messreihen ganz ohne gültigen Wert. |
+
 ---
 
 ## Literatur

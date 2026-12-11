@@ -1,0 +1,33 @@
+{
+	"id": "k07_m04_zeilen_zu_breit",
+	"kapitel": 7,
+	"titel": "Zu breit gefangen",
+	"primm_phase": "investigate",
+	"typ": "zeile_anklicken",
+	"modus": "simulator",
+	"lernziel": "Erkennen, warum except ohne Fehlerart echte Programmierfehler versteckt",
+	"fehlvorstellung": "except_ohne_typ_sicher",
+	"auftrag": "Ein Werkzeug aus dem gestörten Modul liefert für „42“ den Wert None, obwohl „42“ eine gültige Zahl ist. Eine Fehlermeldung gibt es nicht. Untersuche das Programm und tippe die beiden Zeilen an, die zusammen schuld sind.",
+	"bezeichner": {},
+	"startcode": "def messwert(text):\n    try:\n        wert = int(txt)\n        return wert\n    except:\n        return None\n\nprint(messwert(\"42\"))\n",
+	"zeile_anklicken": {
+		"frage": "Welche zwei Zeilen sind schuld: die mit dem eigentlichen Fehler und die, die ihn versteckt?",
+		"richtige_zeilen": [
+			3,
+			5
+		],
+		"rueckmeldung_falsch": "Noch nicht ganz. Schau dir in Zeile 3 die Namen genau an. Und überlege, welche Fehler das except in Zeile 5 abfängt.",
+		"erklaerung": "In Zeile 3 steht txt statt text. Das ist ein NameError, also ein Tippfehler im Programm. Das except in Zeile 5 hat keine Fehlerart und fängt deshalb jeden Fehler ab, auch diesen. So wird aus einem Tippfehler stillschweigend None. Mit except ValueError: hätte Python den Tippfehler sofort gemeldet."
+	},
+	"hinweise": [
+		"Führe das Programm Schritt für Schritt aus. Welche Zeile springt direkt in den except-Block?",
+		"except ohne Fehlerart fängt alles ab, auch Tippfehler."
+	],
+	"visualisierung": {
+		"variablen": true
+	},
+	"story": {
+		"vorher": "k07_zen_still",
+		"nachher": "k07_funk_modul9"
+	}
+}

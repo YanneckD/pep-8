@@ -1,0 +1,40 @@
+{
+	"id": "k07_m09_live_stoersignal",
+	"kapitel": 7,
+	"titel": "Live-Einsatz: Störsignal",
+	"primm_phase": "make",
+	"typ": "schreiben",
+	"modus": "live",
+	"lernziel": "Ein Werkzeug schreiben, das leere, kaputte und extreme Daten übersteht",
+	"fehlvorstellung": "nur_beispielwert",
+	"auftrag": "Jetzt gilt es. Das Syndikat flutet die Temperatursensoren von Modul 9 mit Störsignalen. Die Station ruft für jede Messreihe dein Werkzeug temperatur(messungen) auf.\nmessungen ist eine Liste von Texten. Gültig sind nur ganze Zahlen von -50 bis 150, beide Grenzen eingeschlossen. Alles andere ist Störung: kaputte Texte und extreme Werte.\nGib den Mittelwert der gültigen Werte zurück. Gibt es keinen gültigen Wert, gib None zurück.\nBeispiel: temperatur([\"20\", \"x\", \"9999\", \"24\"]) gibt 22.0 zurück.\nMit dem Probelauf testest du die erste Messreihe gefahrlos. Erst „Einsatz starten“ zählt.",
+	"bezeichner": {},
+	"startcode": "def temperatur(messungen):\n    summe = 0\n    anzahl = 0\n    \n    return summe / anzahl\n",
+	"musterloesung": "def temperatur(messungen):\n    summe = 0\n    anzahl = 0\n    for text in messungen:\n        try:\n            wert = int(text)\n            if wert >= -50 and wert <= 150:\n                summe = summe + wert\n                anzahl = anzahl + 1\n        except ValueError:\n            print(\"Störung:\", text)\n    if anzahl == 0:\n        return None\n    return summe / anzahl\n",
+	"tests": "tests/k07_m09.py",
+	"schrittlimit": 4000,
+	"station_ruft": {
+		"signatur": "temperatur(messungen)",
+		"beschreibung": "Die Station erwartet den Mittelwert oder None."
+	},
+	"bausteine": [
+		"try:",
+		"except ValueError:",
+		"wert >= -50 and wert <= 150",
+		"if anzahl == 0:"
+	],
+	"hinweise": [
+		"Wandle jeden Text in einem try-Block um. Zähle und summiere nur Werte, die auch im erlaubten Bereich liegen.",
+		"Denke an die Messreihe ohne einen einzigen gültigen Wert: Prüfe vor der Division, ob anzahl 0 ist.",
+		"    for text in messungen:\n        try:\n            wert = int(text)\n            if wert >= -50 and wert <= 150:\n                summe = summe + wert\n                anzahl = anzahl + 1\n        except ValueError:\n            print(\"Störung:\", text)\n    if anzahl == 0:\n        return None"
+	],
+	"einsatz": {
+		"wellen": 8
+	},
+	"visualisierung": {
+		"variablen": true
+	},
+	"story": {
+		"vorher": "k07_einsatz_briefing"
+	}
+}

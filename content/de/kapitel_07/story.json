@@ -1,0 +1,98 @@
+{
+	"k07_start": {
+		"art": "szene",
+		"titel": "Störsignale",
+		"zeilen": [
+			{
+				"sprecher": "system",
+				"text": "WARNUNG · Sensorik Modul 9 · Messwerte unplausibel"
+			},
+			{
+				"sprecher": "zen",
+				"text": "Das Syndikat weiß, dass wir Modul 9 im Blick haben. Jetzt schickt es Müll über die Sensorleitungen: Buchstaben statt Zahlen, unmögliche Temperaturen, leere Meldungen."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Ein Werkzeug, das bei der ersten kaputten Meldung abstürzt, nützt uns nichts, {name}. Wir brauchen Werkzeuge, die Fehler erwarten."
+			}
+		]
+	},
+	"k07_pip_log_7": {
+		"art": "logbuch",
+		"titel": "Logbuch Dr. Pip · Tag 236",
+		"zeilen": [
+			{
+				"sprecher": "pip",
+				"text": "W-12 hat versucht, mir in Modul 9 zu folgen. Ich habe die Tür verriegelt und die Sensorik umgeleitet."
+			},
+			{
+				"sprecher": "pip",
+				"text": "Wenn die Sensoren Unsinn melden, ist das kein Defekt. Dann sucht mich jemand. Wer klug ist, filtert den Unsinn heraus und schaut, was übrig bleibt."
+			}
+		]
+	},
+	"k07_zen_still": {
+		"art": "szene",
+		"titel": "Nicht still",
+		"zeilen": [
+			{
+				"sprecher": "zen",
+				"text": "„Errors should never pass silently. Unless explicitly silenced.“ Fehler sollten nie stillschweigend durchgehen, außer man bringt sie ausdrücklich zum Schweigen."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Ausdrücklich heißt: Man nennt den Fehler, den man erwartet. Wer alles abfängt, hört auch die Fehler nicht mehr, die er nie erwartet hat."
+			}
+		]
+	},
+	"k07_funk_modul9": {
+		"art": "funk",
+		"titel": "Schwaches Signal aus Modul 9",
+		"zeilen": [
+			{
+				"sprecher": "funk",
+				"text": "… hier Pip … Sensoren gestört … Temperatur in Modul 9 sinkt … haltet den Kern …"
+			},
+			{
+				"sprecher": "zen",
+				"text": "Dr. Pip lebt. Wenn wir die echte Temperatur aus dem Störsignal herausfiltern, wissen wir, wie viel Zeit bleibt."
+			}
+		]
+	},
+	"k07_einsatz_briefing": {
+		"art": "szene",
+		"titel": "Live-Einsatz",
+		"zeilen": [
+			{
+				"sprecher": "system",
+				"text": "LIVE-EINSATZ · Störsignal · Temperaturauswertung Modul 9"
+			},
+			{
+				"sprecher": "zen",
+				"text": "Jede Messreihe ist anders gestört. Manche Sensoren liefern gar nichts mehr. Dein Werkzeug darf in keinem Fall abstürzen."
+			}
+		]
+	},
+	"k07_ende": {
+		"art": "szene",
+		"titel": "Signal entstört",
+		"zeilen": [
+			{
+				"sprecher": "system",
+				"text": "Sensorik Modul 9 · Störsignal gefiltert · Temperatur stabil"
+			},
+			{
+				"sprecher": "zen",
+				"text": "Die Temperatur in Modul 9 ist stabil, {name}. Dr. Pip hält durch."
+			},
+			{
+				"sprecher": "syndikat",
+				"text": "Ihr filtert unsere Störungen? Dann kommen wir eben selbst. Ziel: Stationskern."
+			},
+			{
+				"sprecher": "zen",
+				"text": "Das ist der letzte Angriff. Wir brauchen alles, was du gelernt hast: Radar, Abwehr, Listen, Werkzeuge und robuste Sensoren."
+			}
+		]
+	}
+}

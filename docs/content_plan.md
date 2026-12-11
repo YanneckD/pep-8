@@ -1,6 +1,6 @@
 # Content-Plan: Raumstation PEP-8
 
-Dieses Dokument plant alle Kapitel nach Kapitel 4. Umgesetzt sind bisher die Kapitel 0 bis 6 (die tatsächlichen Missionen weichen im Detail vom Plan unten ab, siehe `didaktik.md`, Abschnitte 14 bis 18) (siehe `didaktik.md`, Abschnitt 13). Kapitel 7 und das Finale sind als Stationsmodule bereits angelegt (`content/de/kapitel_07` … `finale`, jeweils `"geplant": true`). Sie erscheinen im Spiel als „in Planung“.
+Dieses Dokument plant alle Kapitel nach Kapitel 4. Umgesetzt sind bisher die Kapitel 0 bis 7 (die tatsächlichen Missionen weichen im Detail vom Plan unten ab, siehe `didaktik.md`, Abschnitte 14 bis 19) (siehe `didaktik.md`, Abschnitt 13). Das Finale ist als Stationsmodul bereits angelegt (`content/de/finale`, `"geplant": true`) und erscheint im Spiel als „in Planung“.
 
 Für jedes Kapitel sind festgehalten:
 - Story-Beitrag
@@ -129,7 +129,7 @@ Grundsätze für alle Kapitel:
 | 6.6 | Frachtbilanz (optional mit dict) | make | Schreiben | Zählen pro Kategorie |
 | 6.7 | Live: Spurensicherung | make | Live-Einsatz | Zufällige Protokolle korrekt auswerten |
 
-## Kapitel 7*: Korrupte Sensordaten (Freigabe 5)
+## Kapitel 7*: Korrupte Sensordaten (Freigabe 5) — umgesetzt
 
 **Story:** Das Syndikat stört die Sensoren mit kaputten Daten. Robuste Maschinen dürfen dadurch nicht abstürzen.
 
@@ -227,7 +227,7 @@ Wichtige Felder:
 | `bezeichner` | Platzhalter für Variablennamen: `{"reserve": "reserve_energie"}`, im Text als `{{reserve}}`. Gilt für Startcode, Lösung, Hinweise, Tests und Visualisierung. |
 | `bereitgestellt` | Variablen, die die Station mit Zufallswerten vorgibt (Werte kommen aus den Testfällen) |
 | `hinweise` | Zwei oder drei Stufen: Denkanstoß, konkreter Tipp, Lösung |
-| `vorhersage` | `frage`, `art` (`auswahl`/`freitext`), `ziel` (`ausgabe` oder `variable:name`), `optionen` mit `rueckmeldung`, optional `code` (veränderte Fassung) und `schrittmodus` |
+| `vorhersage` | `frage`, `art` (`auswahl`/`freitext`), `ziel` (`ausgabe`, `variable:name` oder `fehler` für die Fehlerart), `optionen` mit `rueckmeldung`, optional `code` (veränderte Fassung) und `schrittmodus` |
 | `zeile_anklicken` | `frage`, `richtige_zeilen`, `rueckmeldung_falsch`, `erklaerung` |
 | `parsons` | `zeilen` (richtige Reihenfolge), `ablenker`, `einrueckung` |
 | `visualisierung` | `variablen`, optional `maschine` mit `quelle` und `module` |

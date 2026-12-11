@@ -3,9 +3,20 @@
 	"titel": "Sensordaten",
 	"modul": "sensoren",
 	"modul_name": "Sensoren",
-	"python": "try/except, Eingaben prüfen",
-	"beschreibung": "Dieses Modul ist in Planung. Siehe docs/content_plan.md.",
+	"python": "Fehler abfangen: try/except mit ValueError, ZeroDivisionError und IndexError; Eingaben prüfen",
+	"beschreibung": "Das Syndikat stört die Sensoren mit kaputten Daten. Robuste Werkzeuge dürfen dadurch nicht abstürzen.",
 	"freigabe_noetig": 5,
-	"geplant": true,
-	"missionen": []
+	"story_start": "k07_start",
+	"story_ende": "k07_ende",
+	"missionen": [
+		"k07_m01_vorhersage_abc",
+		"k07_m02_ausfuehren_try",
+		"k07_m03_reparatur_absturz",
+		"k07_m04_zeilen_zu_breit",
+		"k07_m05_veraendern_mittelwert",
+		"k07_m06_veraendern_kanal",
+		"k07_m07_parsons_gueltig",
+		"k07_m08_schreiben_sensorleser",
+		"k07_m09_live_stoersignal"
+	]
 }

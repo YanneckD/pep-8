@@ -1,0 +1,32 @@
+{
+	"id": "k07_m06_veraendern_kanal",
+	"kapitel": 7,
+	"titel": "Kanal ohne Signal",
+	"primm_phase": "modify",
+	"typ": "veraendern",
+	"modus": "simulator",
+	"lernziel": "Einen IndexError abfangen",
+	"fehlvorstellung": "fehler_beenden_immer",
+	"auftrag": "Die Station ruft kanal(daten, nummer) auf, um einen Sensorkanal abzufragen. Gibt es den Kanal nicht, weil das Syndikat Kanäle abgeschaltet hat, stürzt das Werkzeug ab. Ändere es so, dass es in diesem Fall den Text „kein Signal“ zurückgibt. Die Nummern sind nie negativ.",
+	"bezeichner": {},
+	"startcode": "def kanal(daten, nummer):\n    wert = daten[nummer]\n    return wert\n",
+	"musterloesung": "def kanal(daten, nummer):\n    try:\n        wert = daten[nummer]\n    except IndexError:\n        return \"kein Signal\"\n    return wert\n",
+	"tests": "tests/k07_m06.py",
+	"station_ruft": {
+		"signatur": "kanal(daten, nummer)",
+		"beschreibung": "Die Station erwartet den Wert des Kanals oder \"kein Signal\"."
+	},
+	"bausteine": [
+		"try:",
+		"except IndexError:",
+		"return \"kein Signal\""
+	],
+	"hinweise": [
+		"Welcher Fehler tritt auf, wenn nummer zu groß ist?",
+		"Setze den Zugriff daten[nummer] in einen try-Block und fange den IndexError ab.",
+		"    try:\n        wert = daten[nummer]\n    except IndexError:\n        return \"kein Signal\""
+	],
+	"visualisierung": {
+		"variablen": true
+	}
+}

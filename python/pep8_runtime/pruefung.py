@@ -40,7 +40,7 @@ from .werte import schnappschuss
 STANDARD_TEXTE = {
     "variable_fehlt": "Die Station sucht die Variable „{name}“, findet sie aber nicht. Hast du sie umbenannt oder vergessen?",
     "fall_fehler": "Bei diesem Fall ist dein Code mit einem Fehler abgebrochen (Zeile {zeile}).",
-    "fall_fehler_station": "Die Station hat {aufruf} aufgerufen. Dabei ist ein Fehler aufgetreten.",
+    "fall_fehler_station": "Die Station hat {aufruf} aufgerufen. Dabei ist ein Fehler aufgetreten: {art} in Zeile {zeile}.",
     "testdatei_fehler": "Die Testdatei dieser Aufgabe enthält einen Fehler. Bitte der Lehrkraft melden.",
 }
 
@@ -199,7 +199,7 @@ def pruefen(anfrage: dict) -> dict:
         meldung = None
         testfehler = None
         if lauf.fehler and lauf.fehler_im_aufruf:
-            meldung = texte["fall_fehler_station"].format(aufruf=aufruf_text(f.aufruf), zeile=lauf.fehler.get("zeile") or "?")
+            meldung = texte["fall_fehler_station"].format(aufruf=aufruf_text(f.aufruf), zeile=lauf.fehler.get("zeile") or "?", art=lauf.fehler.get("art", "?"))
         elif lauf.fehler:
             meldung = texte["fall_fehler"].format(zeile=lauf.fehler.get("zeile") or "?")
         else:

@@ -36,6 +36,8 @@ func test_tatsaechlicher_wert() -> void:
 	assert_eq(Prediction.actual_value("variable:x", result), "7")
 	assert_eq(Prediction.actual_value("variable:y", result), "")
 	assert_eq(Prediction.actual_value("ausgabe", result), "Hallo")
+	assert_eq(Prediction.actual_value("fehler", result), "kein Fehler")
+	assert_eq(Prediction.actual_value("fehler", {"fehler": {"art": "ValueError"}}), "ValueError")
 
 
 func _schritt(wert: Variant) -> Dictionary:

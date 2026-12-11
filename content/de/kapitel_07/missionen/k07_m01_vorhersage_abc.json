@@ -1,0 +1,44 @@
+{
+	"id": "k07_m01_vorhersage_abc",
+	"kapitel": 7,
+	"titel": "Was passiert bei „abc“?",
+	"primm_phase": "predict",
+	"typ": "vorhersage",
+	"modus": "simulator",
+	"lernziel": "int() mit einem Text, der keine Zahl ist, führt zu einem ValueError",
+	"fehlvorstellung": "int_liefert_null",
+	"auftrag": "Ein gestörter Sensor liefert statt einer Zahl Buchstabensalat. Lies das Programm und überlege, bevor du startest: Was passiert?",
+	"bezeichner": {},
+	"startcode": "messwert = \"abc\"\nzahl = int(messwert)\nprint(zahl * 2)\n",
+	"vorhersage": {
+		"frage": "Welcher Fehler tritt auf?",
+		"art": "auswahl",
+		"ziel": "fehler",
+		"optionen": [
+			{
+				"text": "ValueError",
+				"rueckmeldung": "Richtig: Der Typ stimmt (int() nimmt Texte an), aber der Wert „abc“ lässt sich nicht als Zahl lesen. Das ist ein ValueError."
+			},
+			{
+				"text": "TypeError",
+				"rueckmeldung": "int() darf einen Text bekommen, \"42\" funktioniert ja. Das Problem ist nicht der Typ, sondern der Inhalt: ein Wertfehler."
+			},
+			{
+				"text": "kein Fehler",
+				"rueckmeldung": "int() rät nicht und macht aus „abc“ auch nicht einfach 0. Es bricht mit einem Fehler ab.",
+				"fehlvorstellung": "int_liefert_null"
+			},
+			{
+				"text": "NameError",
+				"rueckmeldung": "Alle Namen sind bekannt: messwert wird in Zeile 1 angelegt. Der Fehler liegt im Wert."
+			}
+		]
+	},
+	"hinweise": [
+		"int(\"42\") ergibt 42. Was soll int() aus „abc“ machen?",
+		"Unterscheide: Passt der Typ nicht (TypeError) oder der Inhalt (ValueError)?"
+	],
+	"visualisierung": {
+		"variablen": true
+	}
+}

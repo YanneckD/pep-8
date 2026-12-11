@@ -1,0 +1,32 @@
+{
+	"id": "k07_m03_reparatur_absturz",
+	"kapitel": 7,
+	"titel": "Absturz abfangen",
+	"primm_phase": "investigate",
+	"typ": "reparatur",
+	"modus": "simulator",
+	"lernziel": "Einen ValueError gezielt mit try/except ValueError abfangen",
+	"fehlvorstellung": "fehler_beenden_immer",
+	"auftrag": "Die Station ruft messwert(text) für jede Sensormeldung auf. Bei gestörten Meldungen stürzt Dr. Pips Werkzeug ab, und mit ihm die ganze Sensorik. Repariere es: Ist text eine ganze Zahl, gibt die Funktion sie als Zahl zurück. Sonst gibt sie None zurück.",
+	"bezeichner": {},
+	"startcode": "def messwert(text):\n    return int(text)\n",
+	"musterloesung": "def messwert(text):\n    try:\n        return int(text)\n    except ValueError:\n        return None\n",
+	"tests": "tests/k07_m03.py",
+	"station_ruft": {
+		"signatur": "messwert(text)",
+		"beschreibung": "Die Station erwartet eine ganze Zahl oder None."
+	},
+	"bausteine": [
+		"try:",
+		"except ValueError:",
+		"return None"
+	],
+	"hinweise": [
+		"Lies die Fehlermeldung: Welcher Fehler tritt bei gestörten Meldungen auf?",
+		"Setze die gefährliche Zeile in einen try-Block. Im except ValueError: legst du fest, was stattdessen passiert.",
+		"    try:\n        return int(text)\n    except ValueError:\n        return None"
+	],
+	"visualisierung": {
+		"variablen": true
+	}
+}

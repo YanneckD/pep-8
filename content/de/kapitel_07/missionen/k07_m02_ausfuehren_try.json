@@ -1,0 +1,49 @@
+{
+	"id": "k07_m02_ausfuehren_try",
+	"kapitel": 7,
+	"titel": "Abgefangen",
+	"primm_phase": "run",
+	"typ": "vorhersage",
+	"modus": "simulator",
+	"lernziel": "Ablauf von try/except: Beim Fehler springt Python sofort in den except-Block, danach geht es nach dem Block weiter",
+	"fehlvorstellung": "try_rest_laeuft_weiter",
+	"auftrag": "Dieses Programm fängt kaputte Messwerte ab. Was zeigt es an? Danach läuft es Schritt für Schritt ab: Achte darauf, welche Zeile nach dem Fehler als Nächstes drankommt.",
+	"bezeichner": {},
+	"startcode": "werte = [\"12\", \"x7\", \"30\"]\nsumme = 0\nfor w in werte:\n    try:\n        summe = summe + int(w)\n        print(\"ok\", w)\n    except ValueError:\n        print(\"kaputt\", w)\nprint(summe)\n",
+	"vorhersage": {
+		"frage": "Was steht auf dem Monitor?",
+		"art": "auswahl",
+		"ziel": "ausgabe",
+		"schrittmodus": true,
+		"optionen": [
+			{
+				"text": "ok 12\nkaputt x7\nok 30\n42",
+				"rueckmeldung": "Richtig: Bei „x7“ springt Python mitten aus dem try-Block in den except-Block. Danach läuft die Schleife ganz normal mit „30“ weiter."
+			},
+			{
+				"text": "ok 12\nkaputt x7\n12",
+				"rueckmeldung": "Der except-Block beendet weder die Schleife noch das Programm. Nach ihm geht es mit dem nächsten Wert weiter.",
+				"fehlvorstellung": "except_beendet_programm"
+			},
+			{
+				"text": "ok 12\nok x7\nkaputt x7\nok 30\n42",
+				"rueckmeldung": "Sobald int(\"x7\") scheitert, wird der Rest des try-Blocks übersprungen. Das print(\"ok\", w) läuft für x7 also nicht.",
+				"fehlvorstellung": "try_rest_laeuft_weiter"
+			},
+			{
+				"text": "ok 12\nkaputt x7\nok 30\n49",
+				"rueckmeldung": "Für „x7“ wird nichts addiert: Die Rechnung in Zeile 5 scheitert, bevor summe einen neuen Wert bekommt."
+			}
+		]
+	},
+	"hinweise": [
+		"Gehe die drei Werte einzeln durch. Was passiert in Zeile 5 bei „x7“?",
+		"Nach einem Fehler im try-Block läuft keine weitere Zeile des try-Blocks mehr, sondern der except-Block."
+	],
+	"visualisierung": {
+		"variablen": true
+	},
+	"story": {
+		"nachher": "k07_pip_log_7"
+	}
+}

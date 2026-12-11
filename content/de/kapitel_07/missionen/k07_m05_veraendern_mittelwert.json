@@ -1,0 +1,32 @@
+{
+	"id": "k07_m05_veraendern_mittelwert",
+	"kapitel": 7,
+	"titel": "Mittelwert ohne Daten",
+	"primm_phase": "modify",
+	"typ": "veraendern",
+	"modus": "simulator",
+	"lernziel": "Eine Division durch null vermeiden, entweder durch eine Prüfung vorher oder durch except ZeroDivisionError",
+	"fehlvorstellung": "leere_liste_vergessen",
+	"auftrag": "Die Station ruft mittelwert(werte) auf, um Temperaturen zu glätten. Fällt ein Sensor ganz aus, ist die Liste leer, und das Werkzeug stürzt ab. Ändere es so, dass es bei einer leeren Liste None zurückgibt. Sonst bleibt alles, wie es ist.",
+	"bezeichner": {},
+	"startcode": "def mittelwert(werte):\n    summe = 0\n    for w in werte:\n        summe = summe + w\n    return summe / len(werte)\n",
+	"musterloesung": "def mittelwert(werte):\n    summe = 0\n    for w in werte:\n        summe = summe + w\n    if len(werte) == 0:\n        return None\n    return summe / len(werte)\n",
+	"tests": "tests/k07_m05.py",
+	"station_ruft": {
+		"signatur": "mittelwert(werte)",
+		"beschreibung": "Die Station erwartet den Mittelwert oder None."
+	},
+	"bausteine": [
+		"if len(werte) == 0:",
+		"return None",
+		"except ZeroDivisionError:"
+	],
+	"hinweise": [
+		"Welcher Fehler tritt bei einer leeren Liste auf, und in welcher Zeile?",
+		"Prüfe vor der Division, ob die Liste leer ist. Oder fange den ZeroDivisionError ab. Beides ist richtig.",
+		"    if len(werte) == 0:\n        return None"
+	],
+	"visualisierung": {
+		"variablen": true
+	}
+}
