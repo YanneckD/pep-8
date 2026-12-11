@@ -134,9 +134,9 @@ Keine. Keine Musterlösung scheitert (0 Fehlschläge bei 51 Code-/Parsons-Missio
 - Vorschlag: Im Lehrkraft-Werkzeug einen Satz ergänzen: „Hohe Ähnlichkeit ist ein Anlass für ein Gespräch, kein Beweis.“ Echte Klassendaten im Praxistest auswerten.
 - Signaturen: Geänderte Punktzahl, geänderte Schüler-ID und ausgetauschter Code ergeben jeweils „ungültig“, eine entfernte Signatur ergibt „unsigniert“. Eine umbenannte Datei wird über den Payload zugeordnet (vorhandener Unittest).
 
-**M-08 · 2.3 Lernsituation · „zwei eigene Versuche“ lassen sich mit Leerzeilen erfüllen** — offen
-- Ort: `core/learning/mission_session.gd:100`. Als neuer Versuch zählt jeder Lauf mit anderem Code. Eine eingefügte Leerzeile in der Mitte reicht. So ist die Lösung (Stufe 3) nach zwei Klicks frei.
-- Vorschlag: Code vor dem Vergleich normalisieren (Leerzeilen und Kommentare entfernen) oder nur Läufe zählen, deren Code sich vom Startcode unterscheidet. Das ist eine Designentscheidung und wurde deshalb nicht geändert.
+**M-08 · 2.3 Lernsituation · „zwei eigene Versuche“ ließen sich mit Leerzeilen erfüllen** — behoben
+- Ort: `core/learning/mission_session.gd` (`_evaluate`). Als neuer Versuch zählte jeder Lauf, dessen Code sich irgendwie vom vorigen unterschied. Eine eingefügte Leerzeile in der Mitte reichte. So war die Lösung (Stufe 3) nach zwei Klicks frei, ohne eigenen Versuch.
+- Behebung: Verglichen wird jetzt der Code ohne Leerzeilen, Kommentarzeilen und Leerzeichen am Zeilenende (`MissionSession.code_essence`, GUT-Test). Der erste Lauf des Startcodes zählt weiterhin als Versuch. So ist es im vorhandenen E2E-Test „Lösungssperre“ ausdrücklich festgelegt, und diese Entwicklerentscheidung bleibt unverändert.
 
 ### Gering
 

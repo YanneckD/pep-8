@@ -52,3 +52,11 @@ func test_anfrage_fuer_die_laufzeit() -> void:
 	assert_eq(r["seed"], 42)
 	assert_eq(r["tests"], m.test_source)
 	assert_true(r["nur_beispiel"])
+
+
+## QA-Befund M-08: Leerzeilen, Leerzeichen am Zeilenende und Kommentare sind keine neue Lösung.
+func test_code_essence_ignoriert_leerzeilen_und_kommentare() -> void:
+	var a := MissionSession.code_essence("x = 1\nprint(x)\n")
+	assert_eq(MissionSession.code_essence("x = 1\n\n# Kommentar\nprint(x)   \n\n"), a)
+	assert_ne(MissionSession.code_essence("x = 2\nprint(x)\n"), a)
+	assert_ne(MissionSession.code_essence("    x = 1\nprint(x)\n"), a)

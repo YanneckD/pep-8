@@ -28,6 +28,7 @@ Prüfende Instanz: Claude (unabhängige QA, geplanter Start 03:31 Uhr, Ziel: fer
 | 03:55 | S-06: Beschädigten Spielstand sichern, aber noch **keine** Meldung im Spiel. | Aus demselben Grund wie oben (neue UI-Texte). Der Datenverlust ist damit verhindert, die Meldung ist im Bericht als offen markiert. |
 | 03:56 | Entgegen der Entscheidung von 03:52/03:55 doch UI-Texte ergänzt (Meldung S-06, Hinweis M-09) und `.translation` per `godot --headless --import` neu erzeugt. | Es war noch Zeit. Der Import betrifft nur das Projekt, nicht den Build, auf dem der E2E-Lauf läuft. |
 | 03:59 | G-04: Bei Listen nur Leerzeichen an `,` `[` `]` und die Anführungszeichenart ignorieren, nicht alle Leerzeichen. | Der erste Entwurf hätte `['Kurskorrigiert']` als richtig gewertet. Das ist im GUT-Test abgesichert. |
+| 04:01 | M-08 doch behoben (Entscheidung von 03:41 revidiert), aber nur die Lücke „Leerzeile = neuer Versuch“. Ein erster Entwurf, der auch den unveränderten Startcode nicht zählte, wurde wieder verworfen. | Der Auftrag verlangt „zwei **eigene** Versuche“, also ist das eine Lücke und keine Balance-Frage. Dass der Startcode-Lauf zählt, ist im E2E-Test „Lösungssperre“ ausdrücklich festgelegt; diese Entwicklerentscheidung bleibt. |
 | 03:47 | M-02: Die Tests von k01_m05/k01_m05b (de, en) prüfen per `ast`, dass das Ergebnis berechnet wird. | Kein neuer Lösungsweg wird erzwungen: Jede Rechnung, die eine der beteiligten Variablen enthält, zählt. |
 
 ## Änderungen (Phase 3)
@@ -52,6 +53,7 @@ Prüfende Instanz: Claude (unabhängige QA, geplanter Start 03:31 Uhr, Ziel: fer
 | `game/screens/boot_screen.gd`, `game/screens/profile_screen.gd` | Meldung bei beschädigtem Spielstand; Rufname-Hinweis „Bitte nicht deinen echten Namen“ | S-06, M-09 |
 | `content/de/oberflaeche.csv` (neu erzeugt), `content/en/oberflaeche.csv`, `*.translation` (Godot-Import) | neue/geänderte UI-Texte de/en | S-06, M-09 |
 | `core/learning/prediction.gd`, `tests/unit/test_prediction.gd` | Listen-Vorhersagen tolerant bei Leerzeichen/Anführungszeichen; GUT-Test | G-04 |
+| `core/learning/mission_session.gd`, `tests/unit/test_mission.gd` | Versuchszählung ignoriert Leerzeilen/Kommentare; GUT-Test | M-08 |
 | `qa/kontrast_pruefen.py` | neue Prüfung: WCAG-Kontraste der Palette | G-06 |
 | `qa/lehrkraft_pruefen.py` | neue Prüfung: Ähnlichkeit (Abschreiben, Fehltreffer), Signatur-Manipulationen | M-11 |
 
@@ -66,3 +68,4 @@ Prüfende Instanz: Claude (unabhängige QA, geplanter Start 03:31 Uhr, Ziel: fer
 | 03:56 | GUT 45/45 ✓ (inkl. neuem Test für beschädigten Spielstand). Die GDScript-Änderungen (Export, Spielstand) sind **nicht** im laufenden E2E-Build enthalten. |
 | 03:56 | Sammelbefehl komplett grün (inkl. GUT, Inhaltsprüfer mit Übersetzungsvollständigkeit, neue Kontrastprüfung). E2E: Chromium 12/12 ohne Fehler, Firefox läuft. |
 | 04:00 | GUT 46/46 ✓ (neuer Test `test_listen_tolerant`). |
+| 04:02 | GUT 47/47 ✓ (neuer Test `test_code_essence_ignoriert_leerzeilen_und_kommentare`). |

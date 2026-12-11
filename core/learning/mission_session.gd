@@ -65,6 +65,17 @@ func hard_limit_ms() -> int:
 	return 8000 + int(mission.time_limit_s * 1000.0) * 3
 
 
+## Code ohne Kommentarzeilen, Leerzeilen und Leerzeichen am Zeilenende.
+static func code_essence(code: String) -> String:
+	var lines := PackedStringArray()
+	for line in code.split("\n"):
+		var l := line.strip_edges(false, true)
+		if l.strip_edges().is_empty() or l.strip_edges().begins_with("#"):
+			continue
+		lines.append(l)
+	return "\n".join(lines)
+
+
 # -------------------------------------------------------------- Ausführen
 ## Führt Code mit Tests aus. counts: zählt als eigener Versuch.
 func run(code: String, counts: bool = true) -> Dictionary:
@@ -97,7 +108,10 @@ func _evaluate(code: String, result: Dictionary, counts: bool) -> Dictionary:
 		Game.award_badge("zen")
 	var tests: Dictionary = result.get("tests", {})
 	outcome["tests"] = tests
-	var is_new_attempt := counts and code.strip_edges() != _last_run_code.strip_edges()
+	# Als neuer Versuch zählt nur eine inhaltliche Änderung: Leerzeilen,
+	# Leerzeichen am Zeilenende und Kommentare zählen nicht (QA-Befund M-08:
+	# die Lösung war sonst nach zwei Klicks mit eingefügter Leerzeile frei).
+	var is_new_attempt := counts and code_essence(code) != code_essence(_last_run_code)
 	_last_run_code = code
 	if is_new_attempt:
 		progress["versuche"] = attempts() + 1
