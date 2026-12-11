@@ -62,7 +62,7 @@ func _ready() -> void:
 
 	# Freies Spiel
 	var name_panel := _panel(v, Ui.t("profil.frei_titel", "Ohne Schlüssel spielen"))
-	name_panel.add_child(Ui.label(Ui.t("profil.frei_text", "Wähle einen Rufnamen (kein echter Name nötig). Die Station spricht dich damit an."), 0, Ui.c_text_dim))
+	name_panel.add_child(Ui.label(Ui.t("profil.frei_text", "Wähle einen Rufnamen. Bitte nicht deinen echten Namen, sondern einen Fantasienamen. Die Station spricht dich damit an."), 0, Ui.c_text_dim))
 	_name_edit = LineEdit.new()
 	_name_edit.placeholder_text = Ui.t("profil.rufname", "Rufname, z. B. Nova")
 	_name_edit.max_length = 20
@@ -121,6 +121,8 @@ func _refresh_info() -> void:
 		lines.append(Ui.tf("profil.angemeldet", {"name": who, "klasse": Game.profile.get("klasse", "")}, "Angemeldet als [b]{name}[/b] (Klasse {klasse}). Abgaben werden signiert."))
 	else:
 		lines.append(Ui.tf("profil.frei", {"name": who}, "Freies Spiel als [b]{name}[/b]. Ohne Zugangsschlüssel ist die Abgabe nicht gültig."))
+	if not Game.load_problem.is_empty():
+		lines.append("[color=#%s]%s[/color]" % [Ui.c_error.to_html(false), Ui.t("profil.spielstand_beschaedigt", "Dein gespeicherter Spielstand war beschädigt und konnte nicht geladen werden. Die beschädigte Datei wurde aufgehoben. Hast du eine Sicherung, lade sie unten unter „Spielstand sichern“.")])
 	if Game.tampered:
 		lines.append("[color=#%s]%s[/color]" % [Ui.c_error.to_html(false), Ui.t("profil.manipuliert", "Der Spielstand wurde außerhalb des Spiels verändert. Das wird in der Abgabe vermerkt.")])
 	_info.text = "\n".join(lines)

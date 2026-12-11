@@ -51,6 +51,8 @@ func _boot() -> void:
 		add_child(hint)
 		return
 	_add(Ui.tf("start.module", {"n": Content.chapters.size()}, "{n} Stationsmodule erkannt."))
+	if not Game.load_problem.is_empty():
+		_add(Ui.t("start.spielstand_beschaedigt", "Warnung: Der Spielstand war beschädigt und wurde nicht geladen. Eine Kopie ist gesichert."))
 	if Game.tampered:
 		_add(Ui.t("start.manipuliert", "Warnung: Der Spielstand wurde außerhalb des Spiels verändert."))
 	await get_tree().create_timer(0.4).timeout

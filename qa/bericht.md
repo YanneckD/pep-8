@@ -75,12 +75,12 @@ Keine. Keine Musterlösung scheitert (0 Fehlschläge bei 51 Code-/Parsons-Missio
 - Tatsächlich: Weder Kapiteltext noch Auftrag erklären `is`. Der Operator taucht nur in Hinweis 2 als fertige Bedingung auf.
 - Behebung: Kurze Erklärung im Auftrag ergänzt („Ob eine Variable noch None ist, prüfst du mit is None …“).
 
-**S-06 · 2.5 Speicherstand · beschädigter Spielstand geht still verloren** — teilweise behoben
+**S-06 · 2.5 Speicherstand · beschädigter Spielstand geht still verloren** — behoben
 - Ort: `core/game_state.gd` (`load_game`), `core/save/save_service.gd` (`load_file`)
 - Nachstellen: `user://spielstand.json` durch ungültiges JSON ersetzen und das Spiel starten.
 - Erwartet laut Auftrag: Kein Absturz, und ein Verlust wird klar gemeldet.
 - Tatsächlich: Kein Absturz, aber das Spiel startet wortlos mit leerem Stand. Beim ersten Speichern wird die beschädigte Datei überschrieben, danach ist auch eine Rettung von Hand unmöglich.
-- Behebung: `load_file` legt vor dem Überschreiben eine Sicherungskopie `spielstand_beschaedigt_<Zeit>.json` an, und `Game.load_problem` enthält deren Pfad (GUT-Test `test_beschaedigte_datei_wird_gesichert`). **Offen:** Die sichtbare Meldung im Spiel fehlt noch. Dafür braucht es einen neuen UI-Text (de/en) und neu erzeugte Übersetzungsdateien (`oberflaeche.*.translation`, Godot-Import). Vorschlag: Hinweis im Startbildschirm, wenn `Game.load_problem` nicht leer ist, mit Verweis auf „Sicherung laden“.
+- Behebung: `load_file` legt vor dem Überschreiben eine Sicherungskopie `spielstand_beschaedigt_<Zeit>.json` an (GUT-Test `test_beschaedigte_datei_wird_gesichert`). Start- und Profilbildschirm melden den Verlust jetzt deutlich (neue UI-Texte `start.spielstand_beschaedigt`, `profil.spielstand_beschaedigt`, de/en; Übersetzungsdateien per Godot-Import neu erzeugt) und verweisen auf „Spielstand sichern/laden“. Die Anzeige im Browser ist durch den E2E-Lauf nicht abgedeckt (siehe Abschnitt 6).
 
 ### Mittel
 
@@ -121,7 +121,7 @@ Keine. Keine Musterlösung scheitert (0 Fehlschläge bei 51 Code-/Parsons-Missio
 
 **M-09 · 2.6 Datenschutz · frei eingegebener Rufname wurde exportiert** — behoben
 - Ort: `core/game_state.gd` (`export_payload`). Im freien Spiel ohne Schlüssel wählt man einen Rufnamen. Der Hinweis lautet nur „kein echter Name nötig“, er schließt einen echten Namen also nicht aus. Der Rufname landete in jeder Exportdatei für die Lehrkraft, obwohl das Konzept „nur Pseudonyme“ verlangt und das Lehrkraft-Werkzeug das Feld nirgends nutzt.
-- Behebung: Das Feld wird nicht mehr exportiert, lokal bleibt es für die Anrede. Offen (Gering): Hinweistext deutlicher formulieren („Bitte nicht deinen echten Namen“). Dafür müssen die UI-Übersetzungsdateien neu erzeugt werden.
+- Behebung: Das Feld wird nicht mehr exportiert, lokal bleibt es für die Anrede. Der Hinweis lautet jetzt „Bitte nicht deinen echten Namen, sondern einen Fantasienamen“ (de/en).
 
 **M-10 · 2.6 Lehrkraft-Werkzeug · Exporte älterer Spielversionen fallen nicht auf** — offen
 - Ort: `core/game_state.gd` (`GAME_VERSION = "0.1.0"`, seit Projektbeginn unverändert), `teacher/web/lehrkraft.js:520` (zeigt die Version nur als Text an).
@@ -151,6 +151,12 @@ Keine. Keine Musterlösung scheitert (0 Fehlschläge bei 51 Code-/Parsons-Missio
 
 **G-04 · 2.1 Vorhersage · Freitext-Toleranz bei Listen und Wahrheitswerten** — Verdacht
 - `Prediction._normalize` entfernt keine Leerzeichen innerhalb von Listen (`[1,2]` ≠ `[1, 2]`) und unterscheidet `true`/`True`. Zurzeit hat keine Freitext-Vorhersage ein solches Ziel (k01_m02 und k03_m01 fragen nach Zahlen), daher heute ohne Wirkung.
+
+**G-06 · 2.8 Barrierearmut · Rahmenfarbe mit wenig Kontrast** — offen
+- `python qa/kontrast_pruefen.py`: Alle Textfarben (inkl. Typfarben der Variablen) erreichen auf allen Hintergründen mindestens 5,5:1 (WCAG AA: 4,5:1). Nur die Rahmenfarbe `c_border` (#2d4268) liegt auf den Panels bei 1,5:1. Wo der Rahmen allein ein Eingabefeld oder einen Knopf abgrenzt, verlangt WCAG 1.4.11 mindestens 3:1. Der Hochkontrastmodus (weiße Rahmen) behebt das. Vorschlag: Rahmen im Standarddesign aufhellen (z. B. #5a76a8). Typen werden nie nur über die Farbe gezeigt, es gibt immer ein Symbol (`#`, `Aa`, `✓✗` …).
+
+**G-07 · 2.7 Lokalisierung · drei feste deutsche Texte im Startbildschirm** — offen
+- `game/screens/boot_screen.gd:46–50`: „Lade Stationsdaten …“, „FEHLER: …“ und „Die Inhalte konnten nicht geladen werden …“ laufen nicht über das Übersetzungssystem. Das ist teilweise begründet, weil sie erscheinen, bevor die Sprache geladen ist. „Lade Stationsdaten“ könnte aber zweisprachig sein. Sonst wurden keine festen UI-Texte gefunden (Suche nach Textzuweisungen ohne `Ui.t`).
 
 **G-05 · 2.1 Mutationstest · Ausgaben werden oft nicht geprüft** — kein Handlungsbedarf
 - In 14 Missionen überlebt das Weglassen der letzten `print`-Zeile. Die Aufträge verlangen dort aber Werte in Variablen, keine Ausgabe (geprüft je Auftragstext). Wo eine Ausgabe verlangt ist (k01_m05, k01_m09), prüfen die Tests sie.
@@ -228,7 +234,7 @@ Der Prüfzeitraum war auf eine Stunde begrenzt. Dadurch blieb Folgendes offen:
 - **Ladezeiten** beim ersten und zweiten Start sowie Speicherverlauf über ein ganzes Kapitel im Browser: nicht gemessen. Der Speicher nach 20 Abbrüchen wurde nur in der Python-Laufzeit geprüft, ohne Browser. Messwerte gibt es nur, wenn `psutil` installiert ist.
 - **Speicherstand:** Beschädigte Datei per Code-Durchsicht und neuem GUT-Test geprüft (S-06). Eine ältere Speicherversion wurde nur per Code-Durchsicht geprüft: `from_dict` ergänzt fehlende Felder mit Standardwerten. Falsche Typen (z. B. `missionen` als Liste) würden ungeprüft übernommen (Verdacht, nicht nachgestellt). Gelöschter Browserspeicher wurde nicht im Browser getestet.
 - **Lehrkraft-Werkzeug:** Die Bedienoberfläche wurde nur über die vorhandene E2E-Prüfung (`lehrkraft.spec.mjs`) getestet. „Gleiche Ergebnisse im Werkzeug wie im Spiel“ ist gegeben, weil beide dieselbe Python-Laufzeit mit demselben Seed nutzen (`lehrkraft.py` schickt eine normale Testanfrage). Ein eigener Vergleich über alle Musterlösungen im Browser wurde nicht gemacht.
-- **Pseudo-Sprache (+40 % Textlänge), WCAG-Kontraste, Tastaturbedienung, Schriftskalierung:** nicht geprüft.
+- **Pseudo-Sprache (+40 % Textlänge), Tastaturbedienung, Schriftskalierung, Bedienung auf dem kleinsten Bildschirm:** nicht geprüft. Nur die vorhandene E2E-Prüfung „Layout passt sich an (Smartphone: Reiter)“ und `mobile_input.spec.mjs` laufen mit. WCAG-Kontraste wurden nur rechnerisch aus der Farbpalette geprüft (G-06), nicht am gerenderten Bild.
 - **Texte (Rechtschreibung, Verständlichkeit, gendergerechte Ansprache):** nur Stichproben. Die Namen von Story und Welt wurden per Skript auf Einheitlichkeit geprüft: PEP-8, ZEN, Dr. Pip, Anaconda-Syndikat, Freigabestufe, Simulator, Live-Einsatz, alle einheitlich. Die Zen-of-Python-Zitate stimmen wörtlich (5 Zitate).
 - **Story-Zeitlinie** und Überspringbarkeit: nicht systematisch geprüft.
 

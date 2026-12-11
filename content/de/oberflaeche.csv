@@ -118,7 +118,7 @@ profil.export_titel,Abgabe für die Lehrkraft
 profil.export_unsigniert,Achtung: ohne Zugangsschlüssel nicht signiert.
 profil.frei,Freies Spiel als [b]{name}[/b]. Ohne Zugangsschlüssel ist die Abgabe nicht gültig.
 profil.frei_los,Mit diesem Rufnamen spielen
-profil.frei_text,Wähle einen Rufnamen (kein echter Name nötig). Die Station spricht dich damit an.
+profil.frei_text,"Wähle einen Rufnamen. Bitte nicht deinen echten Namen, sondern einen Fantasienamen. Die Station spricht dich damit an."
 profil.frei_titel,Ohne Schlüssel spielen
 profil.gespeichert,Gespeichert.
 profil.laden,Spielstand laden
@@ -138,6 +138,7 @@ profil.sichern,Spielstand speichern
 profil.sicherung_ok,Spielstand gesichert: {ort}
 profil.sicherung_text,"Der Spielstand liegt nur in diesem Browser. Sichere ihn als Datei, wenn Schulrechner zurückgesetzt werden."
 profil.sicherung_titel,Spielstand sichern
+profil.spielstand_beschaedigt,"Dein gespeicherter Spielstand war beschädigt und konnte nicht geladen werden. Die beschädigte Datei wurde aufgehoben. Hast du eine Sicherung, lade sie unten unter „Spielstand sichern“."
 profil.titel,Profil und Abgabe
 profil.willkommen,Willkommen an Bord der PEP-8
 profil.woche_aus,Wochen-Simulation ausgeschaltet.
@@ -167,6 +168,7 @@ spur.vor,Schritt vor (Alt + Pfeil rechts)
 spur.zurueck,Schritt zurück (Alt + Pfeil links)
 start.manipuliert,Warnung: Der Spielstand wurde außerhalb des Spiels verändert.
 start.module,{n} Stationsmodule erkannt.
+start.spielstand_beschaedigt,Warnung: Der Spielstand war beschädigt und wurde nicht geladen. Eine Kopie ist gesichert.
 station.abzeichen,Abzeichen ({n})
 station.einstellungen,Einstellungen
 station.finale,Finale

@@ -109,7 +109,7 @@ primm.predict,Predict
 primm.run,Run
 profil.angemeldet,Signed in as [b]{name}[/b] (class {klasse}). Submissions are signed.
 profil.anwaerter,Trainee
-profil.einleitung,"The station has been attacked. You take over as a systems engineering trainee.\nDid your teacher give you an access key? Then enter it here. Without a key you can play freely but cannot create a valid submission."
+profil.einleitung,The station has been attacked. You take over as a systems engineering trainee.\nDid your teacher give you an access key? Then enter it here. Without a key you can play freely but cannot create a valid submission.
 profil.export_fehler,The file could not be created.
 profil.export_knopf,Create submission file
 profil.export_ok,Submission file created: {ort}
@@ -118,7 +118,7 @@ profil.export_titel,Submission for your teacher
 profil.export_unsigniert,Note: not signed without an access key.
 profil.frei,Free play as [b]{name}[/b]. Without an access key the submission is not valid.
 profil.frei_los,Play with this call sign
-profil.frei_text,Choose a call sign (no real name needed). The station will address you with it.
+profil.frei_text,"Choose a call sign. Please do not use your real name, pick a made-up one. The station will address you with it."
 profil.frei_titel,Play without a key
 profil.gespeichert,Saved.
 profil.laden,Load save game
@@ -136,8 +136,9 @@ profil.schluessel_pruefen,Use key
 profil.schluessel_titel,Access key from your teacher
 profil.sichern,Save game to file
 profil.sicherung_ok,Save game backed up: {ort}
-profil.sicherung_text,"Your save game is stored only in this browser. Back it up as a file if school computers get reset."
+profil.sicherung_text,Your save game is stored only in this browser. Back it up as a file if school computers get reset.
 profil.sicherung_titel,Back up save game
+profil.spielstand_beschaedigt,"Your saved game was damaged and could not be loaded. The damaged file has been kept. If you have a backup, load it below under “Back up save game”."
 profil.titel,Profile and submission
 profil.willkommen,Welcome aboard PEP-8
 profil.woche_aus,Weekly simulation turned off.
@@ -167,6 +168,7 @@ spur.vor,Step forward (Alt + right arrow)
 spur.zurueck,Step back (Alt + left arrow)
 start.manipuliert,Warning: the save game was changed outside the game.
 start.module,{n} station modules detected.
+start.spielstand_beschaedigt,Warning: the save game was damaged and was not loaded. A copy has been kept.
 station.abzeichen,Badges ({n})
 station.bordbuch,Log
 station.einstellungen,Settings
@@ -228,7 +230,7 @@ vorhersage.tatsaechlich,Actual:
 zeile.anleitung,Click the line(s) in the code. Click again to deselect.
 zeile.beobachten,Run and watch
 zeile.erst_waehlen,Select at least one line first.
-zeile.falsch,"Not quite. Look closely at where a value is assigned."
+zeile.falsch,Not quite. Look closely at where a value is assigned.
 zeile.falsche,This selection does not fit: line {zeilen}
 zeile.fehlen,At least one line is still missing.
 zeile.pruefen,Check selection
