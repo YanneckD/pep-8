@@ -11,7 +11,10 @@ extends Machine
 ##              "zusatz": [{"variable", "name", "einheit"}]
 ##   "band"     "eingang" (Liste), "ausgang" (Liste oder Anzahl der gehaltenen
 ##              Elemente), optional "eingang_name", "ausgang_name", "zusatz"
-## Gemeinsam: "titel".
+## Gemeinsam: "titel", optional "drohnen": {"variable": <Name>, "name": <Text>}.
+##   Zeigt über der Anzeige so viele Drohnen, wie die Variable angibt (bei
+##   Listen die Summe, höchstens MAX_DRONES Symbole plus „+n“). Neue Drohnen
+##   fliegen ein; nach einer gehaltenen Welle werden sie zerstört, sonst rot.
 
 const C_BG := Color("#060c18")
 const C_GRID := Color("#1c3352")
@@ -38,6 +41,13 @@ var _time := 0.0
 var _changed := 0.0        # Zeitpunkt der letzten Wertänderung (Animation)
 var _auto_max := 0.0
 var _flash := 0.0
+const MAX_DRONES := 60
+const DRONE_STRIP := 50.0
+var _drone_spawn: Array[float] = []   # Ankunftszeit je sichtbarer Drohne
+var _status_time := -10.0
+## Vorhersage der Spielenden (Vorhersage-Missionen): bleibt über reset() hinweg
+## stehen, damit sie neben dem tatsächlichen Wert sichtbar ist.
+var prediction := ""
 
 
 func _init() -> void:
@@ -54,7 +64,14 @@ func configure(config: Dictionary) -> void:
 func reset() -> void:
 	values = {}
 	_auto_max = 0.0
+	_drone_spawn.clear()
+	status_text = ""
 	queue_redraw()
+
+
+## Höhe, die die Maschine mindestens braucht (mit Drohnenstreifen höher).
+func wanted_height(base: float) -> float:
+	return base + (DRONE_STRIP + 10.0 if cfg.has("drohnen") else 0.0)
 
 
 func show_values(vars: Dictionary, animate: bool = true) -> void:
@@ -70,12 +87,51 @@ func show_values(vars: Dictionary, animate: bool = true) -> void:
 	var main: Variant = _value(str(cfg.get("wert", "")))
 	if main is float or main is int:
 		_auto_max = maxf(_auto_max, float(main))
+	_update_drones(animate)
 	queue_redraw()
+
+
+func set_prediction(text: String) -> void:
+	prediction = text.strip_edges()
+	queue_redraw()
+
+
+func drone_count() -> int:
+	var d: Variant = cfg.get("drohnen", {})
+	if not (d is Dictionary):
+		return 0
+	var v: Variant = _value(str((d as Dictionary).get("variable", "")))
+	if v is Array:
+		var total := 0
+		for e: Variant in v:
+			if e is int or e is float:
+				total += maxi(0, int(e))
+		return total
+	if v is int or v is float:
+		return maxi(0, int(v))
+	return 0
+
+
+func _update_drones(animate: bool) -> void:
+	if not cfg.has("drohnen"):
+		return
+	var n := mini(drone_count(), MAX_DRONES)
+	if n < _drone_spawn.size():
+		_drone_spawn.resize(n)
+	var start := _time if animate else _time - 10.0
+	var added := 0
+	while _drone_spawn.size() < n:
+		# Gestaffelt einfliegen, bei vielen neuen Drohnen schneller
+		_drone_spawn.append(start + added * minf(0.06, 0.4 / maxf(1.0, n)))
+		added += 1
 
 
 func show_wave_result(ok: bool, text: String) -> void:
 	status_ok = ok
 	status_text = text
+	# Erst wirken lassen, wenn die Drohnen angekommen sind
+	var arrival: float = float(_drone_spawn.back()) + 0.3 if not _drone_spawn.is_empty() else _time
+	_status_time = maxf(_time, arrival)
 	queue_redraw()
 
 
@@ -105,6 +161,9 @@ func _draw() -> void:
 	if not title.is_empty():
 		draw_string(Ui.font_regular, Vector2(10, 20), title, HORIZONTAL_ALIGNMENT_LEFT, size.x - 20, 14, Ui.c_text_dim)
 	var area := Rect2(8, 28, size.x - 16, size.y - 36 - (26 if not status_text.is_empty() else 0))
+	if cfg.has("drohnen"):
+		_draw_drones(Rect2(area.position, Vector2(area.size.x, DRONE_STRIP - 6)))
+		area = Rect2(area.position + Vector2(0, DRONE_STRIP), area.size - Vector2(0, DRONE_STRIP))
 	match kind:
 		"radar":
 			_draw_radar(area)
@@ -226,6 +285,28 @@ func _draw_gauge(area: Rect2) -> void:
 		var text := label if has_value else _no_effect_text(key)
 		draw_string_outline(Ui.font_mono, bar.position + Vector2(0, 22), text, HORIZONTAL_ALIGNMENT_CENTER, bar.size.x, 18, 6, Color("#06101f"))
 		draw_string(Ui.font_mono, bar.position + Vector2(0, 22), text, HORIZONTAL_ALIGNMENT_CENTER, bar.size.x, 18, Color.WHITE if has_value else Ui.c_text_dim)
+		_draw_prediction(bar)
+
+
+## Marker „deine Vorhersage“ an der Balkenanzeige: Strich an der vorhergesagten
+## Stelle (bei Zahlen) und der Text darunter.
+func _draw_prediction(bar: Rect2) -> void:
+	if prediction.is_empty():
+		return
+	var caption := Ui.tf("maschine.vorhersage", {"wert": prediction}, "▲ deine Vorhersage: {wert}")
+	var x := bar.position.x
+	var align := HORIZONTAL_ALIGNMENT_LEFT
+	if prediction.replace(",", ".").is_valid_float():
+		var mx := float(cfg.get("max", 0.0))
+		if mx <= 0.0:
+			mx = maxf(_auto_max, 1.0)
+		var frac := clampf(prediction.replace(",", ".").to_float() / mx, 0.0, 1.0)
+		x = bar.position.x + 2 + (bar.size.x - 4) * frac
+		draw_line(Vector2(x, bar.position.y - 6), Vector2(x, bar.end.y + 6), C_WARN, 3.0)
+		align = HORIZONTAL_ALIGNMENT_CENTER
+	var w := 220.0
+	var tx := clampf(x - (w * 0.5 if align == HORIZONTAL_ALIGNMENT_CENTER else 0.0), bar.position.x, bar.end.x - w)
+	draw_string(Ui.font_regular, Vector2(tx, bar.end.y + 22), caption, align, w, 14, C_WARN)
 
 
 func _draw_band(area: Rect2) -> void:
@@ -287,6 +368,46 @@ func _draw_items(items: Array, row: Rect2, held: int, slide: bool) -> void:
 	if held >= 0:
 		var msg := Ui.tf("maschine.gehalten", {"n": held, "von": n}, "{n} von {von} gehalten")
 		draw_string(Ui.font_regular, Vector2(row.position.x, row.end.y + 22), msg, HORIZONTAL_ALIGNMENT_LEFT, row.size.x, 14, Ui.c_text)
+
+
+func _draw_drones(strip: Rect2) -> void:
+	var d: Dictionary = cfg.get("drohnen", {})
+	var total := drone_count()
+	var name := str(d.get("name", Ui.t("maschine.drohnen", "Drohnen")))
+	var n := _drone_spawn.size()
+	var caption := "%s: %d" % [name, total]
+	if total > n and n > 0:
+		caption += "  " + Ui.tf("maschine.drohnen_gezeigt", {"n": n}, "({n} gezeigt)")
+	draw_string(Ui.font_regular, Vector2(strip.position.x, strip.end.y + 2), caption, HORIZONTAL_ALIGNMENT_LEFT, strip.size.x, 12, Ui.c_text_dim)
+	if n == 0:
+		return
+	var per_row := maxi(1, int(strip.size.x / 14.0))
+	var rows := ceili(float(n) / per_row)
+	var cell := minf(14.0, (strip.size.y - 12) / maxf(1.0, rows))
+	var since := _time - _status_time
+	var exploding := not status_text.is_empty() and status_ok and since >= 0.0
+	var failed := not status_text.is_empty() and not status_ok and since >= 0.0
+	for i in n:
+		var row := i / per_row
+		var col := i % per_row
+		var target := Vector2(strip.position.x + 7 + col * 14.0, strip.position.y + 6 + row * cell)
+		var t := clampf((_time - _drone_spawn[i]) * 3.0, 0.0, 1.0)
+		if t <= 0.0:
+			continue
+		var pos := target.lerp(target + Vector2(0, -30), 1.0 - t) + Vector2(0, sin(_time * 4.0 + i) * 1.2)
+		var r := maxf(3.0, cell * 0.38)
+		if exploding:
+			# Zerstört: kurzer Blitz, dann verschwunden
+			var e := clampf(since * 2.5 - i * 0.01, 0.0, 1.0)
+			if e >= 1.0:
+				continue
+			draw_circle(pos, r * (1.0 + e * 1.6), Color(C_WARN, 0.6 * (1.0 - e)))
+			continue
+		var c := C_BAD if failed else C_ON
+		if failed:
+			pos.y += minf(since, 1.0) * 4.0
+		var tri := PackedVector2Array([pos + Vector2(-r, -r * 0.6), pos + Vector2(r, -r * 0.6), pos + Vector2(0, r)])
+		draw_colored_polygon(tri, Color(c, 0.85 * t))
 
 
 func _draw_extras(area: Rect2) -> void:

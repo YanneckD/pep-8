@@ -57,6 +57,14 @@ kapitel.story,View briefing
 kapitel.wiederholen,Repeat
 kapitel.wiederholung,"Practice for “{titel}”: a similar task, this time on your own?"
 kapitel.wiederholung_los,Start variant
+lage.daneben,◇ Assessment missed
+lage.getroffen,◆ Assessment correct
+lage.keine,Assessment: –
+lage.tipp,Optional: estimate before the mission how your program will do. A correct estimate earns ◆.
+lage.tipp_alle,Guess: all waves hold
+lage.tipp_fast_alle,Guess: 1–2 lost
+lage.tipp_mehr,Guess: more lost
+lage.vergleich,Your estimate – {tipp}. Waves lost: {verloren}.
 live.ausfall,Failure!
 live.gehalten,Mission successful!
 live.kein_gameover,No problem: your progress is kept. Check the feedback and start the mission again.
@@ -70,10 +78,13 @@ live.stern_robust,Robustness: edge cases too
 logbuch.leer,No entries yet.
 logbuch.neu,(new)
 logbuch.titel,Logbook and radio messages
+maschine.drohnen,Drones
+maschine.drohnen_gezeigt,({n} shown)
 maschine.gehalten,{n} of {von} held
 maschine.keine_wirkung,Return value None: no effect
 maschine.leer,(empty)
 maschine.offline,offline
+maschine.vorhersage,▲ your prediction: {wert}
 maschine.wartet,waiting for values
 mission.ausfuehren,▶ Run and check
 mission.ausfuehren_tipp,Ctrl+Enter

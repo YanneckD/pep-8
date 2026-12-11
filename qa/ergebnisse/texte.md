@@ -1,6 +1,6 @@
 # Texte: Satzlängen und Begriffe (automatisch erzeugt)
 
-Sätze gesamt: 782, Durchschnitt 7.1 Wörter, über 20 Wörter: 2
+Sätze gesamt: 777, Durchschnitt 7.1 Wörter, über 20 Wörter: 2
 
 ## Lange Sätze
 
@@ -17,4 +17,4 @@ Sätze gesamt: 782, Durchschnitt 7.1 Wörter, über 20 Wörter: 2
 | Funktion | `\bFunktion(en)?\b`: 16, `\bWerkzeug(e)?\b`: 19, `\bUnterprogramm\b`: 0 |
 | Rückgabewert | `\bRückgabewert`: 0, `\bzurückgeben|gibt .* zurück`: 19, `\bliefert\b`: 12 |
 | Liste | `\bListen?\b`: 45, `\bArray\b`: 0, `\bRegal\b`: 0 |
-| Text (str) | `\bText(e)?\b`: 34, `\bString(s)?\b`: 3, `\bZeichenkette`: 0 |
+| Text (str) | `\bText(e)?\b`: 33, `\bString(s)?\b`: 3, `\bZeichenkette`: 0 |

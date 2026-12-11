@@ -90,6 +90,28 @@ static func _all_passed(counts: Dictionary, kind: String) -> bool:
 	return int(pair[0]) == int(pair[1])
 
 
+## Lagebeurteilung vor dem Live-Einsatz (Balance-Prüfung, Änderung 6):
+## 0 = alle Wellen gehalten, 1 = fast alle (1–2 verloren), 2 = mehr verloren.
+const ASSESSMENTS := ["alle", "fast_alle", "mehr"]
+
+
+static func lost_waves(tests: Dictionary) -> int:
+	var lost := 0
+	var counts: Dictionary = tests.get("zaehler", {})
+	for kind: String in counts:
+		var pair: Array = counts[kind]
+		lost += int(pair[1]) - int(pair[0])
+	return lost
+
+
+static func assessment_category(lost: int) -> int:
+	if lost <= 0:
+		return 0
+	if lost <= 2:
+		return 1
+	return 2
+
+
 ## Effizienz: Schritte im Vergleich zur Musterlösung (nur als Bonus).
 static func efficiency_badge(steps: int, reference_steps: int) -> bool:
 	return reference_steps > 0 and steps > 0 and steps <= reference_steps

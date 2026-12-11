@@ -57,6 +57,14 @@ kapitel.story,Briefing ansehen
 kapitel.wiederholen,Wiederholen
 kapitel.wiederholung,"Wiederholung zu „{titel}“: eine ähnliche Aufgabe, diesmal ganz allein?"
 kapitel.wiederholung_los,Variante starten
+lage.daneben,◇ Lagebeurteilung daneben
+lage.getroffen,◆ Lagebeurteilung zutreffend
+lage.keine,Lagebeurteilung: –
+lage.tipp,"Freiwillig: Schätze vor dem Einsatz, wie dein Programm abschneidet. Eine zutreffende Einschätzung bringt ◆."
+lage.tipp_alle,Tipp: Alle Wellen halten
+lage.tipp_fast_alle,Tipp: 1–2 Ausfälle
+lage.tipp_mehr,Tipp: mehr Ausfälle
+lage.vergleich,Deine Einschätzung – {tipp}. Verlorene Wellen: {verloren}.
 live.ausfall,Ausfall!
 live.gehalten,Einsatz erfolgreich!
 live.kein_gameover,Kein Problem: Dein Fortschritt bleibt erhalten. Prüfe die Rückmeldungen und starte den Einsatz erneut.
@@ -70,10 +78,13 @@ live.stern_robust,Robustheit: auch Randfälle
 logbuch.leer,Noch keine Einträge.
 logbuch.neu,(neu)
 logbuch.titel,Logbuch und Funksprüche
+maschine.drohnen,Drohnen
+maschine.drohnen_gezeigt,({n} gezeigt)
 maschine.gehalten,{n} von {von} gehalten
 maschine.keine_wirkung,Rückgabe None: keine Wirkung
 maschine.leer,(leer)
 maschine.offline,offline
+maschine.vorhersage,▲ deine Vorhersage: {wert}
 maschine.wartet,wartet auf Werte
 mission.ausfuehren,▶ Ausführen und prüfen
 mission.ausfuehren_tipp,Strg+Enter

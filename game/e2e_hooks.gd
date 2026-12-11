@@ -80,6 +80,9 @@ func _dispatch(cmd: String, a: Dictionary) -> Variant:
 		"hinweis":
 			if screen is MissionScreen:
 				return (screen as MissionScreen).e2e_hint()
+		"lage":
+			if screen is MissionScreen:
+				(screen as MissionScreen).session.assessment = int(a.get("tipp", -1))
 		"welle_ansehen":
 			if screen is MissionScreen:
 				await (screen as MissionScreen).e2e_view_case(int(a.get("index", 0)))

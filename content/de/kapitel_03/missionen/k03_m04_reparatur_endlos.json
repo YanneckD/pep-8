@@ -38,7 +38,11 @@
 				"name": "Schüsse",
 				"einheit": ""
 			}
-		]
+		],
+		"drohnen": {
+			"variable": "schuesse",
+			"name": "Abgeschossene Drohnen"
+		}
 	},
 	"story": {
 		"vorher": "k03_zen_schleife"

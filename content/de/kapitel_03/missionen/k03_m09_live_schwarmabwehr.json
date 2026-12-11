@@ -53,7 +53,11 @@
 				"name": "Letzte Welle",
 				"einheit": ""
 			}
-		]
+		],
+		"drohnen": {
+			"variable": "gesamt",
+			"name": "Drohnen im Schwarm"
+		}
 	},
 	"story": {
 		"vorher": "k03_einsatz_briefing"

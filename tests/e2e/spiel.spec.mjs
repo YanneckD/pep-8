@@ -226,9 +226,13 @@ test.describe("Raumstation PEP-8", () => {
 		await befehl(page, "oeffne_mission", { id: "k01_m10_live_notstrom" });
 		// Reserve vergessen: Beispielwelle 110 kW ergibt falsche Werte
 		await befehl(page, "code", { text: "reserve = 10\nlebenserhaltung = energie * 60 / 100\nlicht = energie * 25 / 100\nlabor = energie - lebenserhaltung - licht\n" });
+		await befehl(page, "lage", { tipp: 0 });
 		await befehl(page, "ausfuehren");
 		let z = await mission(page);
 		expect(z.letztes.live.bestanden).toBe(false);
+		// Lagebeurteilung „alle Wellen“ war zu optimistisch
+		expect(z.letztes.lage.getroffen).toBe(false);
+		expect(z.letztes.lage.verloren).toBeGreaterThan(2);
 		expect(z.geloest).toBe(false);
 		await page.waitForTimeout(1500);
 		await page.screenshot({ path: info.outputPath("live_fehlgeschlagen.png") });
@@ -252,9 +256,11 @@ test.describe("Raumstation PEP-8", () => {
 		expect(h.ok).toBe(true);
 		expect(h.kostet_eigenstaendigkeit).toBe(true);
 		await befehl(page, "code", { text: "reserve = 10\nverfuegbar = energie - reserve\nlebenserhaltung = verfuegbar * 0.6\nlicht = verfuegbar * 0.25\nlabor = verfuegbar - lebenserhaltung - licht\n" });
+		await befehl(page, "lage", { tipp: 0 });
 		await befehl(page, "ausfuehren");
 		z = await mission(page);
 		expect(z.letztes.live.bestanden).toBe(true);
+		expect(z.letztes.lage.getroffen).toBe(true);
 		expect(z.letztes.live.eigenstaendigkeit).toBe(false);
 		expect(z.letztes.live.sterne).toBe(2);
 		expect(z.letztes.live.punkte).toBeUndefined();

@@ -22,6 +22,15 @@
 		"range(5) beginnt bei 0 und hört vor der 5 auf: 0, 1, 2, 3, 4."
 	],
 	"visualisierung": {
-		"variablen": true
+		"variablen": true,
+		"maschine": "anzeige",
+		"titel": "Abwehrturm: Schusszähler",
+		"wert": "{{schuesse}}",
+		"einheit": "Schüsse",
+		"max": 10,
+		"drohnen": {
+			"variable": "{{schuesse}}",
+			"name": "Abgeschossene Drohnen"
+		}
 	}
 }

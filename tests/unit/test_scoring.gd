@@ -80,3 +80,13 @@ func test_effizienz() -> void:
 	assert_true(Scoring.efficiency_badge(10, 12))
 	assert_false(Scoring.efficiency_badge(13, 12))
 	assert_false(Scoring.efficiency_badge(10, 0))
+
+
+func test_lagebeurteilung() -> void:
+	var t := _tests([1, 1], [3, 4], [2, 3])
+	assert_eq(Scoring.lost_waves(t), 2)
+	assert_eq(Scoring.assessment_category(0), 0)
+	assert_eq(Scoring.assessment_category(1), 1)
+	assert_eq(Scoring.assessment_category(2), 1)
+	assert_eq(Scoring.assessment_category(3), 2)
+	assert_eq(Scoring.lost_waves({}), 0)

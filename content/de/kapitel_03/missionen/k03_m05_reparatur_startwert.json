@@ -38,6 +38,10 @@
 				"name": "Welle",
 				"einheit": ""
 			}
-		]
+		],
+		"drohnen": {
+			"variable": "gesamt",
+			"name": "Drohnen"
+		}
 	}
 }

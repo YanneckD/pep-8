@@ -45,7 +45,11 @@
 				"name": "Stärke",
 				"einheit": ""
 			}
-		]
+		],
+		"drohnen": {
+			"variable": "abgewehrt",
+			"name": "Abgewehrte Wellen"
+		}
 	},
 	"story": {
 		"nachher": "k03_syndikat"

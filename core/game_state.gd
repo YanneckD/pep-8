@@ -83,6 +83,8 @@ func progress(mission_id: String) -> Dictionary:
 			"eigenstaendig": false,
 			"sterne": 0,
 			"effizient": false,
+			"lage_beurteilt": 0,
+			"lage_getroffen": 0,
 			"vorhersagen": [],
 			"bester_schritte": 0,
 			"letzter_code": "",
@@ -163,6 +165,14 @@ func mission_unlocked(chapter: Chapter, index: int) -> bool:
 ## Abzeichen, die es je Mission einmal gibt und die gesammelt gezählt werden
 ## ("eigenstaendig_k01_m02" usw.).
 const COLLECTED_BADGES := ["eigenstaendig", "effizient"]
+
+
+## Zutreffende Lagebeurteilungen über alle Live-Einsätze.
+func assessment_hits() -> int:
+	var n := 0
+	for id: String in missions:
+		n += int(missions[id].get("lage_getroffen", 0))
+	return n
 
 
 func collected_badge_count(base: String) -> int:
@@ -277,6 +287,8 @@ func export_payload() -> Dictionary:
 			"eigenstaendig": p.get("eigenstaendig"),
 			"sterne": p.get("sterne"),
 			"effizient": p.get("effizient", false),
+			"lage_beurteilt": p.get("lage_beurteilt", 0),
+			"lage_getroffen": p.get("lage_getroffen", 0),
 			"vorhersagen": p.get("vorhersagen"),
 			"bester_schritte": p.get("bester_schritte"),
 			"abgaben": p.get("abgaben"),

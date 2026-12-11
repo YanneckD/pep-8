@@ -15,6 +15,8 @@ var mission: Mission
 var progress: Dictionary
 var last_result: Dictionary = {}
 var last_outcome: Dictionary = {}
+## Lagebeurteilung für den nächsten Live-Einsatz (-1 = keine), siehe Scoring.ASSESSMENTS
+var assessment: int = -1
 var current_seed: int = 0
 var running: bool = false
 var _last_run_code: String = ""
@@ -132,7 +134,18 @@ func _evaluate(code: String, result: Dictionary, counts: bool) -> Dictionary:
 		passed = live["bestanden"]
 		if passed:
 			progress["sterne"] = maxi(int(progress["sterne"]), int(live["sterne"]))
-		elif counts:
+		if counts and assessment >= 0 and not (tests.get("faelle", []) as Array).is_empty():
+			var lost := Scoring.lost_waves(tests)
+			var hit := Scoring.assessment_category(lost) == assessment
+			outcome["lage"] = {"tipp": assessment, "verloren": lost, "getroffen": hit}
+			progress["lage_beurteilt"] = int(progress.get("lage_beurteilt", 0)) + 1
+			if hit:
+				progress["lage_getroffen"] = int(progress.get("lage_getroffen", 0)) + 1
+				if Game.assessment_hits() >= 5:
+					Game.award_badge("lageoffizier")
+		if counts:
+			assessment = -1
+		if not passed and counts:
 			# Nur zur Information für die Lehrkraft, ohne Abzug.
 			progress["fehlversuche"] = int(progress["fehlversuche"]) + 1
 	if passed:

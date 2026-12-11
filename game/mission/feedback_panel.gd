@@ -174,6 +174,19 @@ func add_prediction(outcome: Dictionary) -> void:
 		v.add_child(jump)
 
 
+## Ergebnis der Lagebeurteilung vor dem Einsatz.
+func add_assessment(info: Dictionary) -> void:
+	var hit: bool = info.get("getroffen", false)
+	var v := _section(Ui.c_accent if hit else Ui.c_border)
+	var guesses := [Ui.t("lage.tipp_alle", "Tipp: Alle Wellen halten"), Ui.t("lage.tipp_fast_alle", "Tipp: 1–2 Ausfälle"), Ui.t("lage.tipp_mehr", "Tipp: mehr Ausfälle")]
+	var guess_text := str(guesses[clampi(int(info.get("tipp", 0)), 0, 2)])
+	var lost := int(info.get("verloren", 0))
+	var head := Ui.t("lage.getroffen", "◆ Lagebeurteilung zutreffend") if hit else Ui.t("lage.daneben", "◇ Lagebeurteilung daneben")
+	v.add_child(Ui.label(head, 0, Ui.c_accent if hit else Ui.c_text, true))
+	v.add_child(Ui.label(Ui.tf("lage.vergleich", {"tipp": guess_text, "verloren": lost},
+		"Deine Einschätzung – {tipp}. Verlorene Wellen: {verloren}."), 0, Ui.c_text))
+
+
 ## Bonusziel Effizienz nach dem Lösen: eigene Schritte gegen die Musterlösung.
 func add_efficiency(steps: int, reference: int, reached: bool) -> void:
 	var v := _section(Ui.c_accent)

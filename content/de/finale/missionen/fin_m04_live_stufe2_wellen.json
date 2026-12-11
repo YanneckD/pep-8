@@ -35,7 +35,11 @@
 		"maschine": "anzeige",
 		"titel": "Stufe 2: Energie für die Drohnenwellen",
 		"wert": "rueckgabe",
-		"einheit": "kW"
+		"einheit": "kW",
+		"drohnen": {
+			"variable": "wellen",
+			"name": "Drohnen in allen Wellen"
+		}
 	},
 	"story": {
 		"vorher": "fin_stufe2"

@@ -20,6 +20,10 @@
 			"name": "Execution model in your head",
 			"beschreibung": "Five correct predictions."
 		},
+		"lageoffizier": {
+			"name": "Situation officer",
+			"beschreibung": "Five times correctly judged before a live mission how many waves your own program would hold."
+		},
 		"zen": {
 			"name": "Zen reader",
 			"beschreibung": "Ran “import this” in the simulator and found the Zen of Python.",

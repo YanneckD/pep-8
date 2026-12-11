@@ -43,6 +43,11 @@
 		"Zeile 1 speichert 40. Zeile 2 nimmt diesen Wert, rechnet + 15 und speichert das Ergebnis wieder in {{energie}}."
 	],
 	"visualisierung": {
-		"variablen": true
+		"variablen": true,
+		"maschine": "anzeige",
+		"titel": "Notstromreaktor: Leistung",
+		"wert": "{{energie}}",
+		"einheit": "kW",
+		"max": 100
 	}
 }

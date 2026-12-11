@@ -28,6 +28,10 @@
 			"name": "Ausführungsmodell im Kopf",
 			"beschreibung": "Fünf Vorhersagen richtig getroffen."
 		},
+		"lageoffizier": {
+			"name": "Lageoffizier",
+			"beschreibung": "Fünfmal vor einem Live-Einsatz richtig eingeschätzt, wie viele Wellen das eigene Programm hält."
+		},
 		"zen": {
 			"name": "Zen-Leser",
 			"beschreibung": "Im Simulator „import this“ ausgeführt und den Zen of Python gefunden.",

@@ -45,6 +45,10 @@
 				"name": "Runden",
 				"einheit": ""
 			}
-		]
+		],
+		"drohnen": {
+			"variable": "runden",
+			"name": "Abgewehrte Angriffsrunden"
+		}
 	}
 }

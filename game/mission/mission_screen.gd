@@ -16,6 +16,7 @@ const ZEILEN_NENNEN_AB := 3
 
 ## Letzte Ansicht einer verlorenen Welle (nur für die E2E-Tests)
 var _last_view: Dictionary = {}
+var _assessment: OptionButton
 
 var mission: Mission
 var session: MissionSession
@@ -149,6 +150,8 @@ func _build() -> void:
 		machine.custom_minimum_size = Vector2(280, 170)
 	if machine != null:
 		machine.configure(vis_cfg)
+		if machine is StationMachine:
+			machine.custom_minimum_size.y = (machine as StationMachine).wanted_height(170)
 		_vis_panel.add_child(machine)
 	_vis_panel.add_child(Ui.label(Ui.t("vis.variablen", "Variablen"), 14, Ui.c_text_dim))
 	board = VariableBoard.new()
@@ -316,12 +319,37 @@ func _setup_code_task() -> void:
 		_actions.add_child(_probe_button)
 		_run_button = Ui.primary_button(Ui.t("live.starten", "▶ Einsatz starten"), _on_run.bind(false))
 		_actions.add_child(_run_button)
+		# Hinter dem Startknopf, damit er beim Umbrechen in der ersten Zeile bleibt
+		_actions.add_child(_build_assessment())
 	else:
 		_run_button = Ui.primary_button(Ui.t("mission.ausfuehren", "▶ Ausführen und prüfen"), _on_run.bind(false))
 		_run_button.tooltip_text = Ui.t("mission.ausfuehren_tipp", "Strg+Enter")
 		_actions.add_child(_run_button)
 		_step_button = Ui.button(Ui.t("mission.schritt", "Schritt für Schritt"), _on_run.bind(true))
 		_actions.add_child(_step_button)
+
+
+## Lagebeurteilung vor dem Einsatz: Wie viele Wellen hält das Programm?
+## Freiwillig; eine zutreffende Einschätzung bringt ◆ (kein vierter Stern).
+## Ein Auswahlfeld in der Knopfleiste, damit kein Platz verloren geht.
+func _build_assessment() -> OptionButton:
+	var opt := OptionButton.new()
+	opt.add_item(Ui.t("lage.keine", "Lagebeurteilung: –"), 0)
+	opt.add_item(Ui.t("lage.tipp_alle", "Tipp: Alle Wellen halten"), 1)
+	opt.add_item(Ui.t("lage.tipp_fast_alle", "Tipp: 1–2 Ausfälle"), 2)
+	opt.add_item(Ui.t("lage.tipp_mehr", "Tipp: mehr Ausfälle"), 3)
+	opt.tooltip_text = Ui.t("lage.tipp", "Freiwillig: Schätze vor dem Einsatz, wie dein Programm abschneidet. Eine zutreffende Einschätzung bringt ◆.")
+	opt.custom_minimum_size.y = 44
+	opt.item_selected.connect(func(i: int) -> void: session.assessment = i - 1)
+	_assessment = opt
+	return opt
+
+
+func _reset_assessment() -> void:
+	if _assessment != null:
+		_assessment.select(0)
+	if session != null:
+		session.assessment = -1
 
 
 func _setup_prediction() -> void:
@@ -399,7 +427,7 @@ func _setup_parsons() -> void:
 # ---------------------------------------------------------------- Aktionen
 func _set_busy(value: bool) -> void:
 	_busy = value
-	for b: Button in [_run_button, _step_button, _check_button, _probe_button, _hint_button]:
+	for b: Button in [_run_button, _step_button, _check_button, _probe_button, _hint_button, _assessment]:
 		if b != null:
 			b.disabled = value
 	if value:
@@ -485,6 +513,8 @@ func _on_submit_prediction() -> void:
 		_status.text = Ui.t("vorhersage.erst_waehlen", "Wähle oder schreibe zuerst deine Vorhersage.")
 		return
 	_set_busy(true)
+	if machine is StationMachine:
+		(machine as StationMachine).set_prediction(answer)
 	var outcome: Dictionary = await session.evaluate_prediction(answer, index)
 	_set_busy(false)
 	var executed := str(mission.prediction.get("code", mission.start_code))
@@ -589,6 +619,9 @@ func _show_outcome(outcome: Dictionary, step_mode: bool) -> void:
 	if mission.is_live() and outcome.has("live"):
 		await _animate_waves(tests)
 		feedback.add_live_result(outcome["live"])
+		if outcome.has("lage"):
+			feedback.add_assessment(outcome["lage"])
+		_reset_assessment()
 	if outcome.get("fall_ansicht", false):
 		var title := str((result.get("beispiel", {}) as Dictionary).get("titel", ""))
 		feedback.add_info(Ui.tf("tests.ansicht_info", {"titel": title},
@@ -839,6 +872,7 @@ func _summarize(outcome: Dictionary) -> Dictionary:
 			return {"index": c.get("index", -1), "bestanden": c.get("bestanden", false), "titel": c.get("titel", "")}),
 		"beispiel_index": (result.get("beispiel", {}) as Dictionary).get("index", -1),
 		"fall_ansicht": outcome.get("fall_ansicht", false),
+		"lage": outcome.get("lage", {}),
 	}
 
 
